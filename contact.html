@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact me | Math with Mr. Phan</title>
+<meta name="description" content="Send Mr. Phan a question, feedback, or an idea for a new math simulation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math with Mr. Phan">
+<meta property="og:title" content="Contact me | Math with Mr. Phan">
+<meta property="og:description" content="Send Mr. Phan a question, feedback, or an idea for a new math simulation.">
+<meta property="og:image" content="https://phungphan151.github.io/math-with-mr-phan/assets/logo.png">
+<meta property="og:image:alt" content="Math with Mr. Phan logo">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-small.png" alt="" width="135" height="90">
+      <span><span class="brand-name">Math with Mr.&nbsp;Phan</span><span class="brand-tag">Learn · Practice · Grow</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="simulations.html">Simulations</a></li>
+        <li><a href="about.html">About me</a></li>
+        <li><a href="contact.html" aria-current="page">Contact me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap contact page-head">
+    <h1>Contact me</h1>
+    <p class="lead">Questions, feedback, or ideas for a new simulation? Send me a message!</p>
+  </div>
+  <div class="wrap contact">
+    <!-- The Formspree form ID is the last part of the action address below. -->
+    <form class="card form" id="contact-form" action="https://formspree.io/f/mkjbbvrj" method="POST">
+      <p class="note">Students: please don't share personal information like your address or phone number.</p>
+      <div class="field">
+        <label for="name">Name <span class="opt">(optional)</span></label>
+        <input id="name" name="name" type="text" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">Email <span class="opt">(optional, but needed if you want a reply)</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+        <p class="err" id="email-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="role">I am a…</label>
+        <select id="role" name="role"><option>Student</option><option>Parent</option><option>Teacher</option><option>Other</option></select>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required aria-describedby="message-error"></textarea>
+        <p class="err" id="message-error" aria-live="polite"></p>
+      </div>
+      <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Send message</button>
+    </form>
+    <div class="card sent" id="sent" tabindex="-1" role="status" hidden>
+      <h2>Message sent</h2>
+      <p>Thanks! I'll get back to you soon.</p>
+      <button class="btn" type="button" id="again">Send another message</button>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Math with Mr. Phan · Free for all students</p>
+    <nav aria-label="Footer"><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="simulations.html">Simulations</a></li>
+      <li><a href="about.html">About me</a></li>
+      <li><a href="contact.html">Contact me</a></li>
+    </ul></nav>
+  </div>
+</footer>
+</body>
+</html>

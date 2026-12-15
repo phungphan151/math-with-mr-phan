@@ -1,0 +1,38 @@
+/*
+  THE LIST OF SIMULATIONS. The whole website reads from this file.
+
+  To add a new simulation:
+    1. Put its folder in /sims, for example  sims/ratios/index.html
+    2. Put a thumbnail in /assets/thumbs, for example  assets/thumbs/ratios.svg
+       (wide picture, 400 x 220 works best)
+    3. Copy one { ... } block below, paste it after the last one, and edit it.
+       Keep the comma between blocks.
+
+  That's all. The card, its tags and the topic filter appear by themselves.
+
+  topic:    reuse a topic's exact spelling to group simulations together,
+            or write a new topic and it gets its own filter button.
+  featured: true shows the card on the Home page too.
+*/
+window.SIMULATIONS = [
+  {
+    title: "Operations of Fractions",
+    description: "Simplify, add, subtract, multiply and divide fractions and mixed numbers, step by step.",
+    topic: "Number Sense",
+    grades: "Grades 6–8",
+    path: "sims/fractions/index.html",
+    thumbnail: "assets/thumbs/fractions.svg",
+    thumbnailAlt: "A circle and a bar, each with three of four equal parts shaded",
+    featured: true
+  },
+  {
+    title: "Solving Equations with One Variable",
+    description: "Balance the scale to solve linear equations and see why each step works.",
+    topic: "Expressions & Equations",
+    grades: "Grades 7–8",
+    path: "sims/equations/index.html",
+    thumbnail: "assets/thumbs/equations.svg",
+    thumbnailAlt: "A balanced scale with two x blocks and a 1 on the left and five 1s on the right",
+    featured: true
+  }
+];

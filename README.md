@@ -1,0 +1,61 @@
+# Math with Mr. Phan
+
+A free website of interactive math simulations. It is plain HTML, CSS and JavaScript, so there is nothing to install or build.
+
+To look at it on your computer, double-click `index.html`.
+
+## Add a new simulation
+
+1. Put the simulation in its own folder inside `sims/`, for example `sims/ratios/index.html`.
+2. Put a thumbnail in `assets/thumbs/`, for example `assets/thumbs/ratios.svg`. A 400 × 220 picture fits best.
+3. Open `data/simulations.js`, copy one `{ ... }` block, paste it after the last one, and change the details.
+
+The card, tags and topic filter appear by themselves. Set `featured: true` to show the card on the Home page too.
+
+To give the new simulation a back link, add this inside its `<body>`:
+
+```html
+<a href="../../simulations.html">← Back to all simulations</a>
+```
+
+## Change the contact form ID
+
+The Formspree ID is `mkjbbvrj`. It is in one place, the `<form>` tag in `contact.html`:
+
+```html
+action="https://formspree.io/f/mkjbbvrj"
+```
+
+Replace only the last part if you make a new form. Messages go to the email address on your Formspree account.
+
+## Put it on GitHub Pages
+
+This is already done: the site is at https://phungphan151.github.io/math-with-mr-phan/. The steps are here in case you need to do it again.
+
+1. Sign in to GitHub and create a new **public** repository, for example `math-with-mr-phan`. Leave it empty (no README).
+2. Open a terminal in this folder and run these commands, with your username in the address:
+
+   ```bash
+   git init
+   git add .
+   git commit -m "Math with Mr. Phan website"
+   git branch -M main
+   git remote add origin https://github.com/phungphan151/math-with-mr-phan.git
+   git push -u origin main
+   ```
+
+3. On GitHub, open the repository and go to **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**, then branch **main** and folder **/ (root)**. Press **Save**.
+5. After a minute or two the site is live at `https://phungphan151.github.io/math-with-mr-phan/`.
+
+To update the site later, change the files, then run `git add .`, `git commit -m "Update"` and `git push`.
+
+### Link previews
+
+The preview picture for shared links uses the site's full address, in the `og:image` line near the top of all four pages. If the address changes, update that line.
+
+## Pictures
+
+- `assets/logo.png` is the original logo.
+- `assets/logo-small.png` (page header) and `assets/favicon.png` (browser tab) are small copies made from it so pages load quickly. If you change the logo, replace these too.
+- `assets/me.jpg` is the photo on the About page. If it is missing, the page shows the initials "MP".
