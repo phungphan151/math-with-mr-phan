@@ -128,6 +128,11 @@ a{color:var(--purple-dark)}
 .prose h1{margin-bottom:6px}
 .prose p{max-width:66ch}
 .social{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+/* Brand colors: TikTok black with cyan and red edges, Instagram gradient */
+.btn-tiktok{background:#000;border-color:#000;color:#fff;box-shadow:-3px -3px 0 #25F4EE,4px 4px 0 #FE2C55}
+.btn-tiktok:hover{box-shadow:-4px -4px 0 #25F4EE,6px 6px 0 #FE2C55}
+.btn-tiktok:active{box-shadow:-1px -1px 0 #25F4EE,1px 1px 0 #FE2C55}
+.btn-instagram{background:linear-gradient(45deg,#F58529,#D62976 16%,#962FBF 62%,#4F5BD5) border-box;color:#fff}
 
 /* Contact */
 .contact{width:min(100% - 40px,680px)}
