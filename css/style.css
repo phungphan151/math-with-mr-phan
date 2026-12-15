@@ -127,7 +127,7 @@ a{color:var(--purple-dark)}
 .prose{display:grid;gap:18px;justify-items:start}
 .prose h1{margin-bottom:6px}
 .prose p{max-width:66ch}
-.prose .btn{margin-top:8px}
+.social{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
 
 /* Contact */
 .contact{width:min(100% - 40px,680px)}
