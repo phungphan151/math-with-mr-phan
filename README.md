@@ -1,6 +1,6 @@
 # Math with Mr. Phan
 
-A free website of interactive math simulations. It is plain HTML, CSS and JavaScript, so there is nothing to install or build.
+A free website of interactive math simulations. It is plain HTML, CSS and JavaScript, so there is nothing to install or build. The one exception is the Proportional Relationships simulation (see below).
 
 To look at it on your computer, double-click `index.html`.
 
@@ -22,6 +22,25 @@ To give the new simulation the website's header menu and footer, add these lines
 Then put `<site-header></site-header>` right after `<body>` and `<site-footer></site-footer>` right before `</body>`.
 
 The menu and footer for all simulations are in `js/app-shell.js`. The four website pages have their own copy, so if you add or rename a page, change both.
+
+## Change the Proportional Relationships simulation
+
+This one is written in React and TypeScript. Its source is in `apps-src/proportional-relationships/`, and the finished copy is in `sims/proportional-relationships/`. Don't edit the finished copy, because the next build replaces it.
+
+You need [Node.js](https://nodejs.org). Then, in `apps-src/proportional-relationships/`:
+
+```bash
+npm install      # first time only
+npm run dev      # preview while you edit
+npm test         # check the math
+npm run build    # update sims/proportional-relationships
+```
+
+- Practice questions: `src/lib/questions.ts`
+- Lesson tabs: `src/tabs/`
+- Translations: `src/i18n/dict.ts` (one block per sentence: English, Tiếng Việt, Español, ខ្មែរ, Hmoob). `npm test` tells you if one is missing.
+- Version number: `VERSION` in `src/App.tsx`. The copyright year goes up by itself.
+- Colors: the top of `src/index.css`
 
 ## Numbers that update by themselves
 

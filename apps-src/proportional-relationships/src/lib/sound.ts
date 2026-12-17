@@ -1,0 +1,65 @@
+import { useSyncExternalStore } from "react";
+
+const KEY = "proportional-muted";
+let muted = false;
+try {
+  muted = localStorage.getItem(KEY) === "1";
+} catch {
+  /* storage can be blocked; sound simply starts on */
+}
+const listeners = new Set<() => void>();
+let ctx: AudioContext | null = null;
+
+type Note = [freq: number, start: number, length: number];
+const SOUNDS = {
+  tap: [[520, 0, 0.06]],
+  step: [[440, 0, 0.08], [660, 0.06, 0.1]],
+  plot: [[780, 0, 0.09]],
+  win: [[523, 0, 0.14], [659, 0.1, 0.14], [784, 0.2, 0.14], [1047, 0.3, 0.3]],
+  oops: [[300, 0, 0.14], [240, 0.13, 0.2]],
+} satisfies Record<string, Note[]>;
+
+export function play(name: keyof typeof SOUNDS) {
+  if (muted) return;
+  try {
+    ctx ??= new AudioContext();
+    void ctx.resume();
+    const c = ctx;
+    for (const [freq, start, length] of SOUNDS[name]) {
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      const t = c.currentTime + start;
+      osc.type = "triangle";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.14, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+      osc.connect(gain).connect(c.destination);
+      osc.start(t);
+      osc.stop(t + length + 0.02);
+    }
+  } catch {
+    /* no audio available */
+  }
+}
+
+export function useMuted() {
+  const value = useSyncExternalStore(
+    (fn) => {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+    () => muted,
+  );
+  const toggle = () => {
+    muted = !muted;
+    try {
+      localStorage.setItem(KEY, muted ? "1" : "0");
+    } catch {
+      /* not saved, still works for this visit */
+    }
+    listeners.forEach((fn) => fn());
+    play("tap");
+  };
+  return [value, toggle] as const;
+}

@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fdfbf3;
+  --color-navy: #1e2140;
+  --color-muted: #4d5070;
+  --color-rule: #dcd9ee;
+  /* One color per idea, used everywhere. Named vx, vy, vk because Tailwind already uses border-x and border-y. */
+  --color-vx: #1b5fd0;
+  --color-vx-soft: #dceaff;
+  --color-vy: #0a7747;
+  --color-vy-soft: #d5f4e3;
+  --color-vk: #b84500;
+  --color-vk-soft: #ffe5cc;
+  --color-g: #5b47e0;
+  --color-g-dark: #4836c4;
+  --color-g-soft: #eae6ff;
+  --color-sun: #ffc93c;
+  --color-no: #b3261e;
+  --color-no-soft: #ffe3df;
+  --font-math: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-head: "Fredoka", "Kantumruy Pro", "Khmer OS", "Nunito", system-ui, sans-serif;
+  --font-body: "Nunito", "Kantumruy Pro", "Khmer OS", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow-hard: 4px 4px 0 #1e2140;
+  --shadow-press: 1px 1px 0 #1e2140;
+}
+
+@layer base {
+  /* Fredoka has no Vietnamese letters */
+  :root:lang(vi) { --font-head: "Baloo 2", "Nunito", sans-serif; }
+  :root:lang(km) { line-height: 1.7; }
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font: 600 1.0625rem/1.55 var(--font-body);
+    color: var(--color-navy);
+    background-color: var(--color-paper);
+    background-image: linear-gradient(#eceaf3 1px, transparent 1px), linear-gradient(90deg, #eceaf3 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-head);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 4px solid var(--color-g); outline-offset: 3px; }
+  input[type="range"] { accent-color: var(--color-vk); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

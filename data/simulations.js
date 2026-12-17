@@ -54,5 +54,15 @@ window.SIMULATIONS = [
     thumbnail: "assets/thumbs/slope.svg",
     thumbnailAlt: "A line through two points with a blue arrow going up for the rise and an orange arrow going right for the run",
     featured: true
+  },
+  {
+    title: "Proportional Relationships",
+    description: "See how one number, k, connects an equation, a table and a graph, then test yourself on three levels. Five languages.",
+    topic: "Ratios & Proportions",
+    grades: "Grades 6–8",
+    path: "sims/proportional-relationships/index.html",
+    thumbnail: "assets/thumbs/proportional-relationships.svg",
+    thumbnailAlt: "The equation y = 3x next to its table and a line that starts at the origin",
+    featured: true
   }
 ];
