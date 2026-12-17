@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slope Calculator: Rise Over Run</title>
+<meta name="description" content="Enter two points and watch the slope of a line build up step by step. Practice with hints and learn the four types of slope. Grades 6–8, five languages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Kantumruy+Pro:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Number colors: x1 red, y1 green, x2 blue, y2 purple.
+   Arrow colors:  rise royal blue, run orange, slope teal green (always a thick line or a filled label). */
+:root{color-scheme:light;--bg:#fffdf7;--grid:#ebe6f7;--card:#fff;--ink:#1f2340;--mut:#5b5f80;--line:#d9d4ee;--plane:#dcd8ea;
+  --x1:#d3172a;--y1:#2c7d0b;--x2:#0878bd;--y2:#9426c9;
+  --rise:#2340d9;--run:#c04d06;--slope:#0b7a5c;--rise-bg:#e4e9ff;--run-bg:#ffead9;--slope-bg:#d9f5ea;--pill:#fff;
+  --P:#6a3df0;--Pb:#6a3df0;--soft:#f3efff;--warn:#b4232c;--head:Fredoka,"Kantumruy Pro","Khmer OS",Nunito,sans-serif}
+:root:lang(vi){--head:"Baloo 2",Nunito,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#15162b;--grid:#1f2040;--card:#1d1f3a;--ink:#f1efff;--mut:#aeb1d4;--line:#363966;--plane:#33365f;
+  --x1:#ff8087;--y1:#8fdc62;--x2:#5cc3ff;--y2:#dc9bff;
+  --rise:#8fa5ff;--run:#ffa056;--slope:#45d9ae;--rise-bg:#263264;--run-bg:#4b3024;--slope-bg:#1a453c;--pill:#15162b;--P:#b199ff;--soft:#26284d;--warn:#ff8a90}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:700 16px/1.5 Nunito,"Kantumruy Pro","Khmer OS",system-ui,sans-serif;background:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+body>main{max-width:1180px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) 20px max(16px,env(safe-area-inset-left))}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.15}
+h1{font-family:Fredoka,Nunito,sans-serif;font-size:clamp(27px,4.4vw,46px);text-wrap:balance}
+h2{font-size:22px}h3{font-size:19px}
+h3 small{font:700 14px/1.2 Nunito,sans-serif;color:var(--mut)}
+sub{font-size:.65em;line-height:0}
+.x1{color:var(--x1);fill:var(--x1)}.y1{color:var(--y1);fill:var(--y1)}.x2{color:var(--x2);fill:var(--x2)}.y2{color:var(--y2);fill:var(--y2)}
+.rise{color:var(--rise)}.run{color:var(--run)}.slope{color:var(--slope)}
+.nb{white-space:nowrap}
+.card{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:16px;scroll-margin:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center}
+
+button,input,select{font:inherit;color:inherit}
+button,select,.back{cursor:pointer;border:2.5px solid var(--ink);background:var(--card);border-radius:14px;padding:8px 14px;min-height:46px;font-weight:800;touch-action:manipulation}
+select{max-width:100%}
+button:hover,.back:hover{background:var(--soft)}
+button:disabled{opacity:.4;cursor:default}
+:is(button,input,select,.back):focus-visible{outline:3px solid var(--P);outline-offset:2px}
+.primary,.primary:hover,.tab[aria-selected=true]{background:var(--Pb);color:#fff}
+.primary{font-size:19px;padding:10px 28px;min-height:52px}
+.primary:hover{filter:brightness(1.1)}
+
+/* Title bar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-right:auto}
+.back{display:inline-flex;align-items:center;font-size:15px;color:inherit;text-decoration:none;padding:6px 12px}
+
+/* Entering points */
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+fieldset{border:2.5px dashed var(--line);border-radius:16px;margin:0;padding:4px 14px 14px}
+legend{display:flex;align-items:center;gap:8px;padding:0 8px;font-family:var(--head);font-weight:600;font-size:19px}
+.dot{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);font:600 16px/1 Fredoka,sans-serif}
+.pair{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center}
+.field{display:flex;align-items:center;gap:8px;font:600 26px/1 Fredoka,Nunito,sans-serif}
+.field label{white-space:nowrap}
+.in{display:flex}
+.in input{width:84px;height:54px;padding:0 4px;text-align:center;font:800 25px Nunito,sans-serif;background:var(--bg);border:3px solid currentColor;border-radius:12px 0 0 12px}
+.in button{width:44px;min-height:54px;padding:0;border:3px solid currentColor;border-left:0;border-radius:0 12px 12px 0;font:800 20px Nunito,sans-serif}
+.in :focus-visible{position:relative;z-index:1}
+.in input[aria-invalid=true]{outline:3px dashed var(--warn);outline-offset:2px}
+#yours{text-align:center;font-family:var(--head);font-weight:500;font-size:clamp(19px,2.6vw,25px);line-height:1.4;margin:14px 0}
+#yours .nb{font-size:1.2em;font-weight:600}
+.msg{color:var(--warn);text-align:center;margin-bottom:10px;line-height:1.35}
+.msg:empty{display:none}
+.try{margin-top:14px;font-size:15px}
+.try button{min-height:44px;padding:4px 12px;border-width:2px;border-color:var(--line);font-size:15px}
+.try button:hover{border-color:var(--ink)}
+
+/* Plane and steps */
+.app{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 340px;align-items:start;margin-top:18px}
+#plane{padding:0;overflow:hidden}
+#plane>div{padding:12px 16px}
+#say{min-height:3.7em;display:flex;align-items:center;font:500 20px/1.4 var(--head)}
+#say b{font-weight:600}
+#svg{display:block;width:100%;height:clamp(380px,50vw,540px);border-block:2.5px solid var(--ink);user-select:none;-webkit-user-select:none}
+svg text{font-family:Nunito,"Kantumruy Pro",sans-serif;font-weight:800}
+.halo{paint-order:stroke;stroke:var(--card);stroke-width:6px;stroke-linejoin:round}
+.pt{cursor:grab;touch-action:none;outline:none}
+.pt:active{cursor:grabbing}
+.pt .ring{fill:none;stroke:var(--P);stroke-width:4;opacity:0}
+.pt:hover .ring{opacity:.45}
+.pt:focus-visible .ring{opacity:1}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#play{min-width:112px}
+.player label{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:15px}
+#prog{display:flex;gap:5px;flex:1 0 100%;height:10px}
+#prog i{flex:1;border-radius:9px;background:var(--line);overflow:hidden}
+#prog b{display:block;height:100%;width:0;background:var(--ink)}
+.tip{flex:1 0 100%;font-size:14px;color:var(--mut)}
+.math{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.1em .35em;font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.2}
+.frac{display:inline-flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap}
+.frac>:first-child{border-bottom:3px solid var(--ink);padding:0 .25em .08em;align-self:stretch}
+.frac>:last-child{padding:.08em .25em 0}
+#formula{font-size:23px;margin:10px 0 12px}
+#list{list-style:none;display:grid;gap:9px}
+.step{display:block;width:100%;text-align:left;padding:8px 12px;border:2px solid var(--line);line-height:1.35}
+.step:disabled{opacity:1;color:var(--mut);background:none;border-style:dashed}
+.step .t{display:block;font-family:var(--head);font-weight:600;font-size:17px}
+.step .m{font-size:20px;margin:3px 0}
+.step .w{display:block;font-size:15px}
+.step[aria-current]{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.s2.on{background:var(--soft)}.s4.on{background:var(--slope-bg)}
+.s2 .m{font-size:23px;margin:6px 0}
+#live{display:none;font-size:23px;margin-top:8px}
+.slot{display:inline-block}
+.slot.wait{color:var(--mut);opacity:.6}
+.slot.pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.45)}100%{transform:none}}
+.fly{position:fixed;left:0;top:0;z-index:9;pointer-events:none;font:600 26px/1.2 Fredoka,Nunito,sans-serif;background:var(--card);border:2.5px solid currentColor;border-radius:10px;padding:1px 9px}
+@media(prefers-reduced-motion:reduce){.slot.pop{animation:none}}
+
+/* Practice */
+#prac .card{max-width:760px;margin:0 auto}
+.score{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;color:var(--mut);margin-top:12px}
+.score b{color:var(--slope)}
+#ask{text-align:center;font:500 21px/1.4 var(--head);margin:14px 0 8px}
+#ask .nb{font-size:1.25em;font-weight:600}
+#fig svg{display:block;width:min(100%,360px);margin:0 auto 14px}
+#ans{margin:12px 0;font:600 27px/1 Fredoka,sans-serif}
+#ans input{width:120px}
+#pund{font:800 16px Nunito,"Kantumruy Pro",sans-serif;min-height:54px}
+#kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#kinds button{min-height:54px}
+button[aria-pressed=true].pk,button[aria-pressed=true].pk:hover{background:var(--ink);color:var(--card)}
+.hint{background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:17px}
+.hint.ok{background:var(--slope-bg)}
+.head{justify-content:space-between}
+.head button{min-height:44px;padding:4px 12px;font-size:15px}
+.sol{display:grid;gap:14px;margin-top:10px}
+.sol .math{font-size:24px}
+.pts{display:flex;flex-wrap:wrap;gap:8px 28px;font:600 20px/1.4 var(--head)}
+.rv{animation:rv .6s var(--d) ease-out both}
+@keyframes rv{from{opacity:0;transform:translateY(10px)}}
+.swap{display:inline-grid;justify-items:center}
+.swap>*{grid-area:1/1}
+.swap>:first-child{animation:gone .25s var(--d) both}
+.swap>:last-child{animation:land .6s var(--d) cubic-bezier(.3,1.6,.5,1) both}
+@keyframes gone{to{opacity:0;transform:translateY(14px)}}
+@keyframes land{0%{opacity:0;transform:translateY(-22px) scale(1.7)}60%{opacity:1}100%{opacity:1;transform:none}}
+
+/* Vocabulary */
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.kinds>div{border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.kinds svg{display:block;width:100%;border-bottom:2px solid var(--line)}
+.kinds>div>div{padding:10px 12px 14px;display:grid;gap:6px;font-size:15px;line-height:1.4}
+.kinds .math{font-size:20px}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.words>div{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45}
+.words .math{margin-top:auto;font-size:20px}
+#vocab .card+.card{margin-top:18px}
+
+dialog{border:2.5px solid var(--ink);border-radius:20px;background:var(--card);color:var(--ink);padding:20px;width:min(560px,calc(100vw - 32px));box-shadow:6px 6px 0 var(--ink)}
+dialog::backdrop{background:rgba(20,18,50,.55)}
+dialog ol{padding-left:1.4em;margin:12px 0 18px;display:grid;gap:9px}
+footer{text-align:center;font-size:14px;color:var(--mut);margin-top:24px}
+
+@media(max-width:940px){#live{display:flex}.app{grid-template-columns:minmax(0,1fr)}.kinds,.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.groups{grid-template-columns:minmax(0,1fr)}.back span{display:none}#svg{height:min(104vw,460px)}.field{font-size:23px;gap:6px}.in input{width:64px}fieldset{padding:2px 6px 12px}.pair{gap:10px 12px}.words{grid-template-columns:minmax(0,1fr)}#say{font-size:18px}}
+@media(max-width:520px){.kinds{grid-template-columns:minmax(0,1fr)}.kinds>div{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center}.kinds svg{border:0}}
+</style>
+<link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/app-shell.js" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+  <h1>Slope Calculator: Rise Over Run</h1>
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-solve" data-t="solve" data-i="solve" aria-controls="solve" aria-selected="true"></button>
+      <button class="tab" role="tab" id="t-prac" data-t="prac" data-i="prac" aria-controls="prac" aria-selected="false"></button>
+      <button class="tab" role="tab" id="t-vocab" data-t="vocab" data-i="vocab" aria-controls="vocab" aria-selected="false"></button>
+    </div>
+    <a class="back" href="../../simulations.html" aria-label="Back to all simulations">← Back<span>&nbsp;to all simulations</span></a>
+    <button id="guide" data-i="guide"></button>
+    <button id="snd" aria-pressed="true">🔊</button>
+    <select id="lang" data-ia="lang"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="es" lang="es">Español</option><option value="km" lang="km">ខ្មែរ</option><option value="hmn" lang="hmn">Hmoob</option></select>
+  </div>
+
+  <section id="solve" role="tabpanel" aria-labelledby="t-solve">
+    <form class="card" id="form" novalidate autocomplete="off">
+      <h2 data-i="enter"></h2>
+      <div class="groups" id="groups"></div>
+      <p id="yours"></p>
+      <p class="msg" id="msg" role="alert"></p>
+      <div class="row"><button class="primary" id="calc" data-i="calc"></button><button type="button" id="random" data-i="random"></button><button type="button" id="reset" data-i="reset"></button></div>
+      <div class="row try"><span data-i="tryOne"></span><span class="row" id="presets" style="gap:8px"></span></div>
+    </form>
+    <div class="app">
+      <section class="card" id="plane" data-ia="planeL">
+        <div><p id="say" aria-live="polite"></p><div class="math" id="live" aria-hidden="true"></div></div>
+        <svg id="svg" role="group" data-ia="planeL">
+          <g id="back"></g><g id="move"></g>
+          <g class="pt" id="pa" tabindex="0" role="button"><circle r="24" fill="transparent"/><circle class="ring" r="17"/><circle r="12" fill="var(--ink)"/><text text-anchor="middle" y="5" font-size="14" fill="var(--card)">A</text></g>
+          <g class="pt" id="pb" tabindex="0" role="button"><circle r="24" fill="transparent"/><circle class="ring" r="17"/><circle r="12" fill="var(--ink)"/><text text-anchor="middle" y="5" font-size="14" fill="var(--card)">B</text></g>
+          <g id="front" pointer-events="none"></g>
+        </svg>
+        <div class="player">
+          <div id="prog" aria-hidden="true"></div>
+          <button id="prev" data-i="prev"></button><button id="play"></button><button id="next" data-i="next"></button>
+          <label><span data-i="speed"></span> <select id="speed"><option value="0.6" data-i="slow"></option><option value="1" data-i="normal" selected></option><option value="2" data-i="fast"></option></select></label>
+          <p class="tip" data-i="dragTip"></p>
+        </div>
+      </section>
+      <section class="card" id="steps">
+        <h2 data-i="steps"></h2>
+        <div class="math" id="formula"><span class="slope">m</span><span>=</span><span class="frac"><span class="rise">rise</span><span class="run">run</span></span><span>=</span><span class="frac"><span><b class="y2">y<sub>2</sub></b> − <b class="y1">y<sub>1</sub></b></span><span><b class="x2">x<sub>2</sub></b> − <b class="x1">x<sub>1</sub></b></span></span></div>
+        <ol id="list"></ol>
+      </section>
+    </div>
+  </section>
+
+  <section id="prac" role="tabpanel" aria-labelledby="t-prac" hidden>
+    <div class="card">
+      <div class="row"><select id="mode" data-ia="modeL"><option value="mix" data-i="mMix"></option><option value="pts" data-i="mPts"></option><option value="graph" data-i="mGraph"></option><option value="kind" data-i="mKind"></option></select><button id="newp" data-i="newp"></button></div>
+      <div class="score" id="score"></div>
+      <p id="ask"></p>
+      <div id="fig"></div>
+      <div class="row" id="ans"><label class="slope" for="pm">m =</label><div class="in slope"><input id="pm" autocomplete="off" autocapitalize="off" maxlength="9" placeholder="?" data-ia="ansL"><button id="pneg" data-ia="sign">±</button></div><button class="pk" id="pund" aria-pressed="false" data-i="undef"></button></div>
+      <div id="kinds"></div>
+      <div class="row"><button class="primary" id="chk" data-i="check"></button><button id="shw" data-i="showSol"></button></div>
+      <div id="fb" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="vocab" role="tabpanel" aria-labelledby="t-vocab" hidden></section>
+  <footer>Slope Calculator: Rise Over Run · v1.0.4<br>Copyright 2026 Phung Phan. All rights reserved</footer>
+</main>
+<dialog id="gd" aria-labelledby="gh"><h2 id="gh" data-i="gTitle"></h2><ol id="gl"></ol><div class="row"><button class="primary" id="gx" data-i="gClose"></button></div></dialog>
+<site-footer></site-footer>
+
+<script>
+{
+const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+
+/* ===== Words. Each line: English, Vietnamese, Spanish, Khmer, Hmong. {a} is filled in by t(). ===== */
+const CODES = ["en", "vi", "es", "km", "hmn"];
+const TXT = {
+solve:["Solve","Giải","Resolver","ដោះស្រាយ","Daws"],
+prac:["Practice","Luyện tập","Práctica","លំហាត់","Xyaum"],
+vocab:["Vocabulary","Từ vựng","Vocabulario","វាក្យសព្ទ","Lo lus"],
+guide:["Guide","Hướng dẫn","Guía","ការណែនាំ","Qhia siv"],
+lang:["Language","Ngôn ngữ","Idioma","ភាសា","Lus"],
+sndOn:["Sound is on","Đang bật âm thanh","Sonido activado","សំឡេងបើក","Suab qhib"],
+sndOff:["Sound is off","Đang tắt âm thanh","Sonido desactivado","សំឡេងបិទ","Suab kaw"],
+enter:["Enter two points","Nhập hai điểm","Escribe dos puntos","បញ្ចូលចំណុចពីរ","Sau ob lub point"],
+point:["Point {p}","Điểm {p}","Punto {p}","ចំណុច {p}","Point {p}"],
+sign:["Change the sign","Đổi dấu","Cambiar el signo","ប្តូរសញ្ញា","Hloov lub cim"],
+yours:["Your points are {a} and {b}","Điểm của bạn là {a} và {b}","Tus puntos son {a} y {b}","ចំណុចរបស់អ្នកគឺ {a} និង {b}","Koj ob lub point yog {a} thiab {b}"],
+calc:["Calculate","Tính","Calcular","គណនា","Xam"],
+random:["Random example","Ví dụ ngẫu nhiên","Ejemplo al azar","ឧទាហរណ៍ចៃដន្យ","Piv txwv tshiab"],
+reset:["Reset","Làm lại","Borrar","សម្អាត","Pib dua"],
+tryOne:["Or try one:","Hoặc thử:","O prueba uno:","ឬសាកល្បង៖","Los sis sim:"],
+kup:["Positive slope","Độ dốc dương","Pendiente positiva","ជម្រាលវិជ្ជមាន","Slope zoo (+)"],
+kdown:["Negative slope","Độ dốc âm","Pendiente negativa","ជម្រាលអវិជ្ជមាន","Slope rho (−)"],
+kflat:["Zero slope","Độ dốc bằng 0","Pendiente cero","ជម្រាលសូន្យ","Slope xoom (0)"],
+knone:["Undefined slope","Độ dốc không xác định","Pendiente indefinida","ជម្រាលមិនកំណត់","Slope tsis muaj tus lej"],
+planeL:["Coordinate plane","Mặt phẳng tọa độ","Plano de coordenadas","ប្លង់កូអរដោនេ","Daim duab x thiab y"],
+moveL:["{p}. Press the arrow keys to move it.","{p}. Nhấn phím mũi tên để di chuyển.","{p}. Usa las flechas para moverlo.","{p}។ ចុចគ្រាប់ចុចព្រួញដើម្បីផ្លាស់ទី។","{p}. Nias cov xub kom txav."],
+prev:["Back","Lùi","Atrás","ថយ","Rov qab"],next:["Next","Tiếp","Siguiente","បន្ទាប់","Mus ntxiv"],
+play:["Play","Chạy","Iniciar","ចាក់","Pib"],pause:["Pause","Dừng","Pausa","ផ្អាក","Nres"],replay:["Replay","Xem lại","Repetir","ចាក់ម្តងទៀត","Saib dua"],
+speed:["Speed","Tốc độ","Velocidad","ល្បឿន","Ceev"],slow:["Slow","Chậm","Lento","យឺត","Qeeb"],normal:["Normal","Vừa","Normal","ធម្មតា","Nruab nrab"],fast:["Fast","Nhanh","Rápido","លឿន","Ceev"],
+dragTip:["Drag A or B to move a point, or select one and press the arrow keys.","Kéo A hoặc B để di chuyển điểm, hoặc chọn một điểm rồi nhấn phím mũi tên.","Arrastra A o B para mover un punto, o elige uno y usa las flechas.","អូស A ឬ B ដើម្បីផ្លាស់ទីចំណុច ឬជ្រើសចំណុចមួយ ហើយចុចគ្រាប់ចុចព្រួញ។","Cab A los sis B kom txav lub point, los sis xaiv ib lub thiab nias cov xub."],
+steps:["Step by step","Từng bước","Paso a paso","មួយជំហានម្តងៗ","Ib kauj ruam zuj zus"],
+tPlot:["Plot point {p}","Vẽ điểm {p}","Ubica el punto {p}","ដៅចំណុច {p}","Teeb point {p}"],
+tRR:["Find rise over run","Tìm rise trên run","Halla rise sobre run","រក rise លើ run","Nrhiav rise thiab run"],
+tLine:["Draw the line","Vẽ đường thẳng","Traza la recta","គូសបន្ទាត់","Kos txoj kab"],
+tDiv:["Divide rise by run","Lấy rise chia cho run","Divide rise entre run","ចែក rise នឹង run","Muab rise faib rau run"],
+qPlot:["Where is it on each axis?","Điểm nằm ở đâu trên mỗi trục?","¿Dónde está en cada eje?","វានៅត្រង់ណាលើអ័ក្សនីមួយៗ?","Nws nyob qhov twg ntawm ob txoj axis?"],
+qRise:["How far up or down?","Đi lên hay xuống bao nhiêu?","¿Cuánto sube o baja?","ឡើង ឬចុះប៉ុន្មាន?","Nce los nqes npaum li cas?"],
+qRun:["How far left or right?","Đi sang trái hay phải bao nhiêu?","¿Cuánto a la izquierda o derecha?","ទៅឆ្វេង ឬស្តាំប៉ុន្មាន?","Mus sab laug los sab xis npaum li cas?"],
+qLine:["Connect A and B.","Nối A với B.","Une A y B.","ភ្ជាប់ A និង B។","Txuas A thiab B."],
+qDiv:["Slope = rise ÷ run","Độ dốc = rise ÷ run","Pendiente = rise ÷ run","ជម្រាល = rise ÷ run","Slope = rise ÷ run"],
+sEmpty:["Type two points, or pick an example.","Nhập hai điểm, hoặc chọn một ví dụ.","Escribe dos puntos o elige un ejemplo.","វាយបញ្ចូលចំណុចពីរ ឬជ្រើសឧទាហរណ៍មួយ។","Ntaus ob lub point, los sis xaiv ib qho piv txwv."],
+sSame:["A and B are the same point. Move one of them to make a line.","A và B trùng nhau. Hãy đổi một điểm để có đường thẳng.","A y B son el mismo punto. Mueve uno para formar una recta.","A និង B ជាចំណុចតែមួយ។ សូមផ្លាស់ទីចំណុចមួយ ដើម្បីបង្កើតបន្ទាត់។","A thiab B yog tib lub point. Txav ib lub kom tau ib txoj kab."],
+sReady:["Press Calculate to see how the slope is found.","Bấm Tính để xem cách tìm độ dốc.","Pulsa Calcular para ver cómo se halla la pendiente.","ចុច គណនា ដើម្បីមើលវិធីរកជម្រាល។","Nias Xam kom pom yuav nrhiav slope li cas."],
+sDot:["This is point {p}.","Đây là điểm {p}.","Este es el punto {p}.","នេះជាចំណុច {p}។","Qhov no yog point {p}."],
+sX:["Follow the dashed line from {p} to the x-axis. It lands on {v}.","Đi theo nét đứt từ {p} tới trục x. Nó chạm vào {v}.","Sigue la línea punteada de {p} al eje x. Llega a {v}.","តាមបន្ទាត់ដាច់ៗពី {p} ទៅអ័ក្ស x។ វាប៉ះត្រង់ {v}។","Raws txoj kab tu tu ntawm {p} mus rau x-axis. Nws tsaws ntawm {v}."],
+sY:["Now follow the dashed line from {p} to the y-axis. It lands on {v}.","Bây giờ đi theo nét đứt từ {p} tới trục y. Nó chạm vào {v}.","Ahora sigue la línea punteada de {p} al eje y. Llega a {v}.","ឥឡូវតាមបន្ទាត់ដាច់ៗពី {p} ទៅអ័ក្ស y។ វាប៉ះត្រង់ {v}។","Tam sim no raws txoj kab tu tu ntawm {p} mus rau y-axis. Nws tsaws ntawm {v}."],
+sPt:["Point {p} is at {c}.","Điểm {p} nằm ở {c}.","El punto {p} está en {c}.","ចំណុច {p} នៅត្រង់ {c}។","Point {p} nyob ntawm {c}."],
+sSubY:["Put the y-values into the top of the formula.","Thay giá trị y vào phần trên của công thức.","Pon los valores de y en la parte de arriba de la fórmula.","ដាក់តម្លៃ y នៅផ្នែកខាងលើនៃរូបមន្ត។","Muab cov lej y tso rau sab saum ntawm tus qauv."],
+sSubX:["Put the x-values into the bottom of the formula.","Thay giá trị x vào phần dưới của công thức.","Pon los valores de x en la parte de abajo de la fórmula.","ដាក់តម្លៃ x នៅផ្នែកខាងក្រោមនៃរូបមន្ត។","Muab cov lej x tso rau sab hauv qab ntawm tus qauv."],
+unit:["1 unit","1 đơn vị","1 unidad","1 ឯកតា","1 unit"],units:["{n} units","{n} đơn vị","{n} unidades","{n} ឯកតា","{n} units"],
+sUp:["From A, go up {n}. The rise is {v}.","Từ A, đi lên {n}. Rise là {v}.","Desde A, sube {n}. El rise es {v}.","ពី A ឡើងលើ {n}។ Rise គឺ {v}។","Ntawm A, nce {n}. Rise yog {v}."],
+sDown:["From A, go down {n}. The rise is {v}.","Từ A, đi xuống {n}. Rise là {v}.","Desde A, baja {n}. El rise es {v}.","ពី A ចុះក្រោម {n}។ Rise គឺ {v}។","Ntawm A, nqes {n}. Rise yog {v}."],
+sR0:["A and B are at the same height, so the rise is 0.","A và B cao bằng nhau, nên rise là 0.","A y B están a la misma altura, así que el rise es 0.","A និង B មានកម្ពស់ស្មើគ្នា ដូច្នេះ rise គឺ 0។","A thiab B siab sib npaug, yog li rise yog 0."],
+sRight:["Then go right {n} to reach B. The run is {v}.","Sau đó sang phải {n} để tới B. Run là {v}.","Luego ve a la derecha {n} hasta B. El run es {v}.","បន្ទាប់មកទៅស្តាំ {n} ដល់ B។ Run គឺ {v}។","Ces mus sab xis {n} kom txog B. Run yog {v}."],
+sLeft:["Then go left {n} to reach B. The run is {v}.","Sau đó sang trái {n} để tới B. Run là {v}.","Luego ve a la izquierda {n} hasta B. El run es {v}.","បន្ទាប់មកទៅឆ្វេង {n} ដល់ B។ Run គឺ {v}។","Ces mus sab laug {n} kom txog B. Run yog {v}."],
+sU0:["B is straight above or below A, so the run is 0.","B nằm thẳng phía trên hoặc dưới A, nên run là 0.","B está justo arriba o abajo de A, así que el run es 0.","B នៅត្រង់ពីលើ ឬពីក្រោម A ដូច្នេះ run គឺ 0។","B nyob ncaj qha saum los hauv qab A, yog li run yog 0."],
+lup:["The line goes up from left to right, so the slope is positive.","Đường thẳng đi lên từ trái sang phải, nên độ dốc dương.","La recta sube de izquierda a derecha, así que la pendiente es positiva.","បន្ទាត់ឡើងពីឆ្វេងទៅស្តាំ ដូច្នេះជម្រាលវិជ្ជមាន។","Txoj kab nce ntawm sab laug mus sab xis, yog li slope yog tus lej zoo (+)."],
+ldown:["The line goes down from left to right, so the slope is negative.","Đường thẳng đi xuống từ trái sang phải, nên độ dốc âm.","La recta baja de izquierda a derecha, así que la pendiente es negativa.","បន្ទាត់ចុះពីឆ្វេងទៅស្តាំ ដូច្នេះជម្រាលអវិជ្ជមាន។","Txoj kab nqes ntawm sab laug mus sab xis, yog li slope yog tus lej rho (−)."],
+lflat:["The line is horizontal. It doesn't go up or down, so the slope is 0.","Đường thẳng nằm ngang, không lên không xuống, nên độ dốc bằng 0.","La recta es horizontal. No sube ni baja, así que la pendiente es 0.","បន្ទាត់ដេក មិនឡើងមិនចុះ ដូច្នេះជម្រាលគឺ 0។","Txoj kab pw tiaj, tsis nce tsis nqes, yog li slope yog 0."],
+lnone:["The line is vertical. The run is 0, and you can't divide by 0, so the slope is undefined.","Đường thẳng đứng. Run bằng 0 mà không thể chia cho 0, nên độ dốc không xác định.","La recta es vertical. El run es 0 y no se puede dividir entre 0, así que la pendiente es indefinida.","បន្ទាត់ឈរ។ Run គឺ 0 ហើយមិនអាចចែកនឹង 0 បានទេ ដូច្នេះជម្រាលមិនកំណត់។","Txoj kab sawv ntsug. Run yog 0, thiab faib rau 0 tsis tau, yog li slope tsis muaj tus lej."],
+vUp:["goes up","đi lên","sube","ឡើង","nce"],vDown:["goes down","đi xuống","baja","ចុះ","nqes"],
+mean:["Each time you go right {a}, the line {w} {b}.","Mỗi lần sang phải {a}, đường thẳng {w} {b}.","Cada vez que vas a la derecha {a}, la recta {w} {b}.","រាល់ពេលទៅស្តាំ {a} បន្ទាត់{w} {b}។","Txhua zaus koj mus sab xis {a}, txoj kab {w} {b}."],
+undef:["Undefined","Không xác định","Indefinida","មិនកំណត់","Tsis muaj tus lej"],
+isUndef:["is undefined","không xác định","es indefinida","មិនកំណត់","tsis muaj tus lej"],
+eEmpty:["Type a number for {v}.","Hãy nhập một số cho {v}.","Escribe un número para {v}.","សូមវាយលេខសម្រាប់ {v}។","Ntaus ib tus lej rau {v}."],
+eNan:["{v} needs a number, like 4, −3 or 2.5.","{v} cần một số, ví dụ 4, −3 hoặc 2.5.","{v} necesita un número, como 4, −3 o 2.5.","{v} ត្រូវការលេខ ដូចជា 4, −3 ឬ 2.5។","{v} yuav tsum yog ib tus lej, xws li 4, −3 los sis 2.5."],
+eLong:["Use up to 2 decimal places for {v}.","{v} chỉ dùng tối đa 2 chữ số thập phân.","Usa como máximo 2 decimales en {v}.","ប្រើខ្ទង់ទសភាគច្រើនបំផុត 2 សម្រាប់ {v}។","Siv tsis pub tshaj 2 tus lej tom qab lub teev rau {v}."],
+eBig:["Use a number from −100 to 100 for {v}.","Hãy dùng số từ −100 đến 100 cho {v}.","Usa un número de −100 a 100 para {v}.","ប្រើលេខពី −100 ដល់ 100 សម្រាប់ {v}។","Siv tus lej ntawm −100 txog 100 rau {v}."],
+modeL:["Question type","Loại câu hỏi","Tipo de pregunta","ប្រភេទសំណួរ","Hom lus nug"],
+mMix:["Mixed questions","Câu hỏi hỗn hợp","Preguntas mixtas","សំណួរចម្រុះ","Lus nug sib xyaw"],
+mPts:["Slope from two points","Độ dốc từ hai điểm","Pendiente con dos puntos","ជម្រាលពីចំណុចពីរ","Slope ntawm ob lub point"],
+mGraph:["Slope from a graph","Độ dốc từ đồ thị","Pendiente en una gráfica","ជម្រាលពីក្រាហ្វ","Slope ntawm daim duab"],
+mKind:["Name the type of slope","Gọi tên loại độ dốc","Nombra el tipo de pendiente","ប្រាប់ប្រភេទជម្រាល","Hais hom slope"],
+newp:["New problem","Bài mới","Otro problema","លំហាត់ថ្មី","Lus nug tshiab"],
+correct:["Correct","Đúng","Correctas","ត្រឹមត្រូវ","Yog"],streak:["Streak","Đúng liên tiếp","Racha","ត្រូវជាប់គ្នា","Yog sib law"],
+aPts:["Find the slope of the line through {a} and {b}.","Tìm độ dốc của đường thẳng đi qua {a} và {b}.","Halla la pendiente de la recta que pasa por {a} y {b}.","រកជម្រាលនៃបន្ទាត់ដែលកាត់តាម {a} និង {b}។","Nrhiav slope ntawm txoj kab uas hla {a} thiab {b}."],
+aGraph:["Find the slope of this line. Count from A to B.","Tìm độ dốc của đường thẳng này. Hãy đếm từ A đến B.","Halla la pendiente de esta recta. Cuenta de A a B.","រកជម្រាលនៃបន្ទាត់នេះ។ រាប់ពី A ទៅ B។","Nrhiav slope ntawm txoj kab no. Suav ntawm A mus rau B."],
+aKind:["What type of slope does this line have?","Đường thẳng này có loại độ dốc nào?","¿Qué tipo de pendiente tiene esta recta?","តើបន្ទាត់នេះមានជម្រាលប្រភេទអ្វី?","Txoj kab no yog hom slope dab tsi?"],
+ansL:["Your slope","Độ dốc của bạn","Tu pendiente","ជម្រាលរបស់អ្នក","Koj tus slope"],
+check:["Check","Kiểm tra","Comprobar","ពិនិត្យ","Kuaj"],showSol:["Show solution","Xem lời giải","Ver solución","មើលដំណោះស្រាយ","Saib lus teb"],
+pOk:["Correct! Nice work.","Đúng rồi! Làm tốt lắm.","¡Correcto! Buen trabajo.","ត្រឹមត្រូវ! ធ្វើបានល្អ។","Yog lawm! Ua tau zoo."],
+pType:["Type a whole number, a fraction like 3/4, or a decimal.","Hãy nhập số nguyên, phân số như 3/4, hoặc số thập phân.","Escribe un entero, una fracción como 3/4 o un decimal.","វាយចំនួនគត់ ប្រភាគដូចជា 3/4 ឬទសភាគ។","Ntaus ib tus lej, ib feem xws li 3/4, los sis lej teev."],
+pPick:["Pick one of the four types first.","Hãy chọn một trong bốn loại trước.","Primero elige uno de los cuatro tipos.","សូមជ្រើសប្រភេទមួយក្នុងចំណោមបួនសិន។","Xaiv ib hom ntawm plaub hom ua ntej."],
+pSign:["The number is right, but check the sign. Does the line go up or down from left to right?","Số đúng rồi, nhưng hãy xem lại dấu. Từ trái sang phải, đường thẳng đi lên hay đi xuống?","El número está bien, pero revisa el signo. ¿La recta sube o baja de izquierda a derecha?","លេខត្រូវហើយ តែសូមពិនិត្យសញ្ញា។ ពីឆ្វេងទៅស្តាំ តើបន្ទាត់ឡើង ឬចុះ?","Tus lej yog lawm, tab sis kuaj lub cim. Ntawm sab laug mus sab xis, txoj kab nce los nqes?"],
+pFlip:["It looks upside down. Rise goes on top, run goes on the bottom.","Có vẻ bị đảo ngược. Rise ở trên, run ở dưới.","Parece que está al revés. El rise va arriba y el run abajo.","ហាក់ដូចជាបញ្ច្រាស។ Rise នៅលើ run នៅក្រោម។","Zoo li ntxeev lawm. Rise nyob saum, run nyob hauv qab."],
+pH1:["Not yet. Start with the rise: how far up or down from A to B?","Chưa đúng. Bắt đầu với rise: từ A đến B đi lên hay xuống bao nhiêu?","Todavía no. Empieza con el rise: ¿cuánto sube o baja de A a B?","មិនទាន់ត្រូវទេ។ ចាប់ផ្តើមពី rise៖ ពី A ទៅ B ឡើង ឬចុះប៉ុន្មាន?","Tseem tsis tau yog. Pib nrog rise: ntawm A mus B nce los nqes npaum li cas?"],
+pH2:["The rise is {r}. The run is {u}. Now divide rise by run.","Rise là {r}. Run là {u}. Bây giờ lấy rise chia cho run.","El rise es {r}. El run es {u}. Ahora divide rise entre run.","Rise គឺ {r}។ Run គឺ {u}។ ឥឡូវចែក rise នឹង run។","Rise yog {r}. Run yog {u}. Tam sim no muab rise faib rau run."],
+pK1:["Not that one. Move along the line from left to right. Does it go up, go down, or neither?","Chưa đúng. Hãy đi dọc đường thẳng từ trái sang phải. Nó đi lên, đi xuống, hay không cái nào?","Ese no es. Recorre la recta de izquierda a derecha. ¿Sube, baja o ninguna de las dos?","មិនមែនទេ។ តាមបន្ទាត់ពីឆ្វេងទៅស្តាំ។ តើវាឡើង ចុះ ឬគ្មានទាំងពីរ?","Tsis yog qhov ntawd. Raws txoj kab ntawm sab laug mus sab xis. Nws nce, nqes, los tsis yog ob qho?"],
+pFull:["Here is how to do it.","Cách làm như sau.","Así se hace.","នេះជាវិធីធ្វើ។","Ua li no."],
+vKinds:["Four types of slope","Bốn loại độ dốc","Cuatro tipos de pendiente","ជម្រាលបួនប្រភេទ","Plaub hom slope"],
+vWords:["Words to know","Từ cần biết","Palabras clave","ពាក្យដែលត្រូវដឹង","Cov lus yuav tsum paub"],
+wSlope:["Slope","Độ dốc","Pendiente","ជម្រាល","Slope"],
+wRise:["Rise","Độ thay đổi dọc","Cambio vertical","បម្រែបម្រួលបញ្ឈរ","Nce los nqes"],
+wRun:["Run","Độ thay đổi ngang","Cambio horizontal","បម្រែបម្រួលផ្តេក","Mus sab xis los sab laug"],
+wPair:["Ordered pair","Cặp số có thứ tự","Par ordenado","គូលំដាប់","Khub lej raws kab"],
+wX:["x-axis","Trục x","Eje x","អ័ក្ស x","Txoj kab x"],wY:["y-axis","Trục y","Eje y","អ័ក្ស y","Txoj kab y"],
+dSlope:["A number that tells how steep a line is and which way it goes.","Số cho biết đường thẳng dốc bao nhiêu và đi theo hướng nào.","Un número que dice qué tan inclinada es una recta y hacia dónde va.","លេខដែលប្រាប់ថាបន្ទាត់ចោតប៉ុនណា និងទៅទិសណា។","Tus lej uas qhia tias txoj kab ntxhab npaum li cas thiab mus rau sab twg."],
+dRise:["How far you go up or down from one point to the other. Down is negative.","Đi lên hoặc xuống bao nhiêu từ điểm này đến điểm kia. Đi xuống là số âm.","Cuánto subes o bajas de un punto al otro. Bajar es negativo.","ចម្ងាយឡើង ឬចុះពីចំណុចមួយទៅចំណុចមួយទៀត។ ចុះគឺអវិជ្ជមាន។","Nce los nqes npaum li cas ntawm ib lub point mus rau ib lub. Nqes yog lej rho (−)."],
+dRun:["How far you go left or right from one point to the other. Left is negative.","Đi sang trái hoặc phải bao nhiêu từ điểm này đến điểm kia. Sang trái là số âm.","Cuánto vas a la izquierda o derecha de un punto al otro. La izquierda es negativa.","ចម្ងាយទៅឆ្វេង ឬស្តាំពីចំណុចមួយទៅចំណុចមួយទៀត។ ទៅឆ្វេងគឺអវិជ្ជមាន។","Mus sab laug los sab xis npaum li cas ntawm ib lub point mus rau ib lub. Sab laug yog lej rho (−)."],
+dPair:["Two numbers that show where a point is. x comes first, then y.","Hai số cho biết vị trí của một điểm. x đứng trước, rồi đến y.","Dos números que dicen dónde está un punto. Primero x, luego y.","លេខពីរដែលប្រាប់ទីតាំងចំណុច។ x មុន បន្ទាប់មក y។","Ob tus lej uas qhia lub point nyob qhov twg. x ua ntej, ces y."],
+dX:["The number line that goes left and right.","Trục số nằm ngang, từ trái sang phải.","La recta numérica que va de izquierda a derecha.","បន្ទាត់ចំនួនដេក ពីឆ្វេងទៅស្តាំ។","Txoj kab lej uas mus sab laug thiab sab xis."],
+dY:["The number line that goes up and down.","Trục số thẳng đứng, từ dưới lên trên.","La recta numérica que va de abajo hacia arriba.","បន្ទាត់ចំនួនឈរ ពីក្រោមឡើងលើ។","Txoj kab lej uas nce thiab nqes."],
+gTitle:["How to use this page","Cách dùng trang này","Cómo usar esta página","របៀបប្រើទំព័រនេះ","Siv nplooj no li cas"],
+gClose:["Got it","Đã hiểu","Entendido","យល់ហើយ","To taub lawm"],
+g1:["Type x and y for point A, then x and y for point B. The ± button changes a number's sign.","Nhập x và y cho điểm A, rồi x và y cho điểm B. Nút ± dùng để đổi dấu.","Escribe x e y del punto A y luego x e y del punto B. El botón ± cambia el signo.","វាយ x និង y សម្រាប់ចំណុច A រួច x និង y សម្រាប់ចំណុច B។ ប៊ូតុង ± ប្តូរសញ្ញា។","Ntaus x thiab y rau point A, ces x thiab y rau point B. Lub khawm ± hloov lub cim."],
+g2:["Press Calculate. Watch how each number matches a place on the x-axis or y-axis.","Bấm Tính. Xem mỗi số khớp với vị trí nào trên trục x hoặc trục y.","Pulsa Calcular. Mira cómo cada número corresponde a un lugar en el eje x o y.","ចុច គណនា។ មើលថាលេខនីមួយៗត្រូវនឹងទីតាំងណាលើអ័ក្ស x ឬ y។","Nias Xam. Saib txhua tus lej nyob qhov twg ntawm x-axis los sis y-axis."],
+g3:["Use Pause, Back and Next to go at your own pace. Press any step to see it again.","Dùng Dừng, Lùi và Tiếp để học theo tốc độ của bạn. Bấm vào một bước để xem lại.","Usa Pausa, Atrás y Siguiente para ir a tu ritmo. Pulsa un paso para verlo otra vez.","ប្រើ ផ្អាក ថយ និងបន្ទាប់ តាមល្បឿនរបស់អ្នក។ ចុចជំហានណាមួយដើម្បីមើលម្តងទៀត។","Siv Nres, Rov qab thiab Mus ntxiv raws li koj xav tau. Nias ib kauj ruam kom saib dua."],
+g4:["Drag A or B on the plane and watch the slope change.","Kéo A hoặc B trên mặt phẳng và xem độ dốc thay đổi.","Arrastra A o B en el plano y mira cómo cambia la pendiente.","អូស A ឬ B លើប្លង់ ហើយមើលជម្រាលប្រែប្រួល។","Cab A los sis B thiab saib slope hloov."],
+g5:["Open Practice to try problems with hints, and Vocabulary for the words and the four types of slope.","Mở Luyện tập để làm bài có gợi ý, và Từ vựng để xem từ mới và bốn loại độ dốc.","Abre Práctica para resolver problemas con pistas, y Vocabulario para ver las palabras y los cuatro tipos de pendiente.","បើក លំហាត់ ដើម្បីធ្វើលំហាត់មានតម្រុយ និង វាក្យសព្ទ សម្រាប់ពាក្យ និងជម្រាលបួនប្រភេទ។","Qhib Xyaum kom ua lus nug nrog lus pab, thiab Lo lus rau cov lus thiab plaub hom slope."]
+};
+let LG = "en";
+const t = (k, v = {}) => (TXT[k][CODES.indexOf(LG)] || TXT[k][0]).replace(/\{(\w+)\}/g, (_, n) => v[n]);
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+
+/* ===== Sound ===== */
+let soundOn = store("slope-sound") !== "0", ac, rang = false;
+function beep(f = 520, d = .12, wait = 0) {                          // one soft note, starting after `wait` seconds
+  rang = true;
+  if (!soundOn) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state !== "running") ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + wait;
+    o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.07, s + .008); g.gain.exponentialRampToValueAtTime(.0001, s + d);
+    o.connect(g); g.connect(ac.destination); o.start(s); o.stop(s + d + .02);
+  } catch (e) {}
+}
+const tune = (notes, d = .14, gap = .09) => notes.forEach((f, i) => beep(f, d, i * gap));
+const NOTES = [[".tab", [587, 740]], [".primary", [523, 784]], [".in button", [440]], [".step", [660]], ["button", [560]]];
+document.addEventListener("click", () => { rang = false; }, true);
+document.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !rang) tune(NOTES.find(([q]) => b.matches(q))[1], .1, .07); });   // silent if the button already played its own sound
+document.addEventListener("change", e => { if (e.target.matches("select")) beep(660, .1); });
+function sndText() { const b = $("#snd"), s = t(soundOn ? "sndOn" : "sndOff"); b.textContent = soundOn ? "🔊" : "🔇"; b.title = s; b.setAttribute("aria-label", s); b.setAttribute("aria-pressed", soundOn); }
+$("#snd").onclick = () => { if (soundOn) beep(392); soundOn = !soundOn; store("slope-sound", soundOn ? "1" : "0"); if (soundOn) tune([523, 784]); rang = true; sndText(); };
+
+/* ===== Math ===== */
+const IDS = ["x1", "y1", "x2", "y2"], LIMIT = 100;
+const num = v => String(v).replace("-", "−");                        // proper minus sign
+const cents = v => Math.round(v * 100);                              // work in whole hundredths, so 0.3 − 0.1 is exactly 0.2
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const name = id => `<b class="${id}">${id[0]}<sub>${id[1]}</sub></b>`;                        // x₁ in its color
+const col = (id, v, par) => `<b class="${id}">${par && v < 0 ? `(${num(v)})` : num(v)}</b>`;  // a number in its color
+const pairOf = (n, x, y) => `<span class="nb">(${col("x" + n, x)}, ${col("y" + n, y)})</span>`;
+const frac = (a, b, c = ["rise", "run"]) => `<span class="frac"><span class="${c[0]}">${a}</span><span class="${c[1]}">${b}</span></span>`;
+const units = n => Math.abs(n) === 1 ? t("unit") : t("units", { n: num(Math.abs(n)) });
+
+function parse(text) {
+  const s = text.trim().replace(/[−–]/g, "-").replace(",", ".");
+  if (!s) return { err: "eEmpty" };
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return { err: "eNan" };
+  if (/\.\d{3,}$/.test(s)) return { err: "eLong" };
+  if (Math.abs(+s) > LIMIT) return { err: "eBig" };
+  return { v: +s || 0 };
+}
+function solve([x1, y1, x2, y2]) {
+  const r = cents(y2) - cents(y1), u = cents(x2) - cents(x1);
+  const s = { x1, y1, x2, y2, rise: r / 100, run: u / 100, same: !r && !u };
+  if (!u) return Object.assign(s, { kind: "none" });
+  const g = gcd(r, u) * Math.sign(u);
+  s.n = r / g || 0; s.d = u / g; s.m = r / u || 0;
+  s.kind = r === 0 ? "flat" : s.m > 0 ? "up" : "down";
+  s.whole = s.d === 1;
+  s.exact = (r * 1000) % u === 0;                                    // does the decimal stop within 3 places?
+  s.dec = num(s.exact ? +s.m.toFixed(3) : +s.m.toPrecision(3));
+  s.short = s.whole || s.d > 100 ? s.dec : num(s.n) + "/" + s.d;
+  return s;
+}
+function slopeMath(s) {
+  let h = `<span class="slope">m</span><span>=</span>${frac(num(s.rise), num(s.run))}`;
+  if (s.kind === "none") return h + `<span class="slope">${t("isUndef")}</span>`;
+  if (s.whole) return h + `<span class="slope">= ${num(s.n)}</span>`;
+  if (!(s.rise === s.n && s.run === s.d) && s.d <= 100) h += `<span>=</span>${s.n < 0 ? '<span class="slope">−</span>' : ""}${frac(Math.abs(s.n), s.d, ["slope", "slope"])}`;
+  return h + `<span class="slope nb">${s.exact ? "=" : "≈"} ${s.dec}</span>`;
+}
+function meaning(s) {
+  if (s.kind === "none" || s.kind === "flat") return t("l" + s.kind);
+  const whole = s.d <= 20;
+  return t("mean", { a: units(whole ? s.d : 1), b: whole ? units(s.n) : t("units", { n: (s.exact ? "" : "≈ ") + s.dec.replace("−", "") }), w: t(s.m > 0 ? "vUp" : "vDown") });
+}
+
+/* ===== Steps ===== */
+const ptOf = (s, n) => ({ p: n === 1 ? "A" : "B", x: col("x" + n, s["x" + n]), y: col("y" + n, s["y" + n]), c: pairOf(n, s["x" + n], s["y" + n]) });
+const X_AT = [.2, .46], Y_AT = [.58, .84];                           // when the two dashed lines start and end inside a "plot" step
+const plotSay = n => (s, q) => {
+  const o = ptOf(s, n);
+  return q < X_AT[0] ? t("sDot", o) : q < Y_AT[0] ? t("sX", { p: o.p, v: o.x }) : q < .97 ? t("sY", { p: o.p, v: o.y }) : t("sPt", o);
+};
+const SUB = [[.1, .22], [.28, .4]], MOVE = [.48, 1];                 // inside rise/run: when each number flies into the formula, then when the arrow is drawn
+const STEPS = [
+  { ms: 8500, say: plotSay(1) },
+  { ms: 8500, say: plotSay(2) },
+  { ms: 7500, say: (s, q) => q < MOVE[0] ? t("sSubY") : s.rise ? t(s.rise > 0 ? "sUp" : "sDown", { n: units(s.rise), v: `<b class="rise">${num(s.rise)}</b>` }) : t("sR0") },
+  { ms: 7500, say: (s, q) => q < MOVE[0] ? t("sSubX") : s.run ? t(s.run > 0 ? "sRight" : "sLeft", { n: units(s.run), v: `<b class="run">${num(s.run)}</b>` }) : t("sU0") },
+  { ms: 2600, say: s => t("l" + s.kind) },
+  { ms: 1200, say: s => s.kind === "none" ? t("lnone") : `${num(s.rise)} ÷ ${s.run < 0 ? `(${num(s.run)})` : num(s.run)} ${s.exact ? "=" : "≈"} <b class="slope">${s.dec}</b>. ${s.kind === "flat" ? "" : meaning(s)}` }
+];
+// The cards beside the plane. "Rise over run" covers two steps and shows the live formula.
+const CARDS = [
+  { s: [0], t: () => t("tPlot", { p: "A" }), ask: () => t("qPlot") },
+  { s: [1], t: () => t("tPlot", { p: "B" }), ask: () => t("qPlot") },
+  { s: [2, 3], t: () => t("tRR"), ask: () => `${t("qRise")} ${t("qRun")}` },
+  { s: [4], t: () => t("tLine"), ask: () => t("qLine") },
+  { s: [5], t: () => t("tDiv"), c: "slope", ask: () => t("qDiv"), m: slopeMath, w: meaning }
+];
+const LAST = STEPS.length - 1, HOLD = 2000;
+const still = matchMedia("(prefers-reduced-motion:reduce)");
+
+let P = null, S = null;                                              // the four numbers (null until all are typed) and their slope
+let step = -1, prog = 0, seen = -1;                                  // step being shown, how far into it (0..1), furthest step reached
+let playing = false, raf = 0, last = 0, hold = 0, view = null, drag = null, cue = 0;
+
+const PRESETS = [["kup", 1, 2, 3, 4], ["kdown", -3, 5, 2, -4], ["kflat", -4, 3, 3, 3], ["knone", 3, -3, 3, 4]];
+$("#groups").innerHTML = [1, 2].map(n => `<fieldset><legend><span class="dot">${"AB"[n - 1]}</span><span class="pn" data-p="${"AB"[n - 1]}"></span></legend><div class="pair">${["x", "y"].map(c => c + n).map(id =>
+  `<div class="field ${id}"><label for="${id}">${id[0]}<sub>${id[1]}</sub> =</label><div class="in"><input id="${id}" inputmode="decimal" maxlength="7"><button type="button" data-neg="${id}">±</button></div></div>`).join("")}</div></fieldset>`).join("");
+$("#list").innerHTML = CARDS.map((s, i) => `<li><button class="step s${i}" data-i-step="${s.s[0]}" disabled><span class="t ${s.c || ""}"></span><span class="m math"></span><span class="w"></span></button></li>`).join("");
+$("#prog").innerHTML = "<i><b></b></i>".repeat(CARDS.length);
+$("#presets").innerHTML = PRESETS.map(([k], i) => `<button type="button" data-p="${i}" data-i="${k}"></button>`).join("");
+const put = (el, h) => { if (el._h !== h) { el.innerHTML = h; el._h = h; } };   // only touch the page when something changed
+
+// The formula starts as letters. Each number takes its letter's place, then rise and run appear in a second fraction.
+function liveFormula() {
+  const ok = S && !S.same, q = i => !ok ? 0 : step === i ? prog : step === 2 && i === 3 ? 0 : seen >= i ? 1 : 0;
+  const slot = (id, i, n) => { const on = q(i) >= SUB[n][1]; return `<span class="slot${on ? " in" : ""}" data-s="${id}">${on ? col(id, S[id], n) : name(id)}</span>`; };
+  const res = (i, c, v) => `<span class="slot ${q(i) === 1 ? "in " + c : "wait"}">${q(i) === 1 ? num(v) : "?"}</span>`;
+  return `<span class="slope">m</span><span>=</span>${frac(`${slot("y2", 2, 0)} − ${slot("y1", 2, 1)}`, `${slot("x2", 3, 0)} − ${slot("x1", 3, 1)}`, ["", ""])}` +
+    (q(2) === 1 ? `<span>=</span>${frac(res(2, "rise", S.rise), res(3, "run", S.run), ["", ""])}` : "");
+}
+// Redraw the formula, letting only the parts that changed play their pop animation.
+function putFormula(el) {
+  const h = liveFormula();
+  if (el._h === h) return;
+  const old = [...el.querySelectorAll(".slot")].map(e => e.textContent + e.classList.contains("in"));
+  el.innerHTML = h; el._h = h;
+  el.querySelectorAll(".slot").forEach((e, i) => { if (playing && e.classList.contains("in") && old[i] !== e.textContent + "true") e.classList.add("pop"); });
+}
+// Send a copy of a number from its point on the plane to its place in the formula.
+function fly(id, ms) {
+  const from = $(`#front .${id}`), to = $$(`[data-s=${id}]`).find(e => e.offsetParent);
+  if (!from || !to || still.matches) return;
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), e = document.createElement("b");
+  e.className = "fly " + id; e.textContent = num(S[id]); e.setAttribute("aria-hidden", "true");
+  document.body.append(e);
+  const w = e.getBoundingClientRect(), at = (r, k) => `translate(${r.left + r.width / 2 - w.width / 2}px,${r.top + r.height / 2 - w.height / 2}px) scale(${k})`;
+  e.animate([{ transform: at(a, .9) }, { transform: at(a, 1.5), offset: .25 }, { transform: at(b, 1) }], { duration: ms, easing: "ease-in-out" }).onfinish = () => e.remove();
+}
+
+function text() {
+  const ready = S && !S.same;
+  $$(".step").forEach((el, i) => {
+    const c = CARDS[i], end = c.s[c.s.length - 1], done = n => ready && (n < seen || n === seen && (n !== step || prog === 1)), on = !!done(end), [a, m, w] = el.children;
+    el.disabled = !ready;
+    el.classList.toggle("on", on);
+    if (c.s.includes(step)) el.setAttribute("aria-current", "step"); else el.removeAttribute("aria-current");
+    put(a, `${i + 1}. ${c.t()}`);
+    if (i === 2) putFormula(m);
+    else { m.hidden = !(on && c.m); put(m, on && c.m ? c.m(S) : ""); }
+    const said = c.s.filter(done).map(n => STEPS[n].say(S, 1));
+    put(w, !said.length ? c.ask() : c.w ? c.w(S) : said.join("<br>"));
+  });
+  putFormula($("#live"));
+  put($("#say"), `<span>${!P ? t("sEmpty") : S.same ? t("sSame") : step < 0 ? t("sReady") : STEPS[step].say(S, prog)}</span>`);
+  put($("#play"), t(playing ? "pause" : step === LAST && prog === 1 ? "replay" : "play"));
+  $("#play").disabled = !ready;
+  $("#prev").disabled = !ready || step < 0;
+  $("#next").disabled = !ready || step === LAST && prog === 1;
+  // "Your points are (x1, y1) and (x2, y2)": letters turn into numbers as they are typed
+  const part = id => { const g = parse($("#" + id).value); return g.err ? name(id) : col(id, g.v); };
+  const pair = n => `<span class="nb">(${part("x" + n)}, ${part("y" + n)})</span>`;
+  put($("#yours"), t("yours", { a: pair(1), b: pair(2) }));
+}
+
+/* ===== Coordinate plane ===== */
+const svg = $("#svg");
+const SIZES = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100], pick = ok => SIZES.find(ok) || 100;
+
+// Choose the part of the plane to show. Both axes use the same scale, so steepness looks true.
+function frame() {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W) return;
+  const [x1, y1, x2, y2] = P || [-4, -4, 4, 4];
+  const span = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1)) || 1;
+  const px = Math.max(W < 480 ? 84 : 112, `B (${x2}, ${y2})`.length * 8.5 + 26), py = 70;
+  const fit = (xs, ys) => {
+    const x0 = Math.min(...xs), xe = Math.max(...xs), y0 = Math.min(...ys), ye = Math.max(...ys);
+    return { k: Math.min((W - 2 * px) / (xe - x0 || .01), (H - 2 * py) / (ye - y0 || .01), span >= 2 ? 62 : 130 / span), cx: (x0 + xe) / 2, cy: (y0 + ye) / 2 };
+  };
+  let v = fit([x1, x2, 0], [y1, y2, 0]);
+  if (v.k * span < 80) v = fit([x1, x2], [y1, y2]);                  // points far from zero: zoom in on them instead
+  view = { W, H, k: v.k, X: x => W / 2 + (x - v.cx) * v.k, Y: y => H / 2 - (y - v.cy) * v.k, ux: p => (p - W / 2) / v.k + v.cx, uy: p => (H / 2 - p) / v.k + v.cy };
+  const { X, Y, ux, uy, k } = view;
+  const g = pick(s => s >= (span >= 2 ? 1 : 0) && s * k >= 20), l = pick(s => s * k >= 36 && Math.abs(s / g - Math.round(s / g)) < 1e-9);
+  view.snap = Math.min(g, 1);
+  const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+  const ax = view.ax = clamp(X(0), 0, W), ay = view.ay = clamp(Y(0), 0, H);            // axis position, pinned to the edge if off screen
+  const onX = X(0) > 0 && X(0) < W, onY = Y(0) > 0 && Y(0) < H, lx = clamp(ax - 8, 32, W - 8), ly = clamp(ay + 18, 18, H - 8);
+  const ticks = (a, b, s) => { const r = []; for (let i = Math.ceil(a / s); i <= b / s; i++) r.push(+(i * s).toFixed(2)); return r; };
+  const xs = ticks(ux(0), ux(W), g), ys = ticks(uy(H), uy(0), g);
+  $("#back").innerHTML = `<path d="${xs.map(v => `M${X(v)} 0V${H}`).join("")}${ys.map(v => `M0 ${Y(v)}H${W}`).join("")}" stroke="var(--plane)"/>
+    <path d="${onY ? `M4 ${ay}H${W - 4}M11 ${ay - 6}L4 ${ay}l7 6M${W - 11} ${ay - 6}l7 6-7 6` : ""}${onX ? `M${ax} 4V${H - 4}M${ax - 6} 11l6-7 6 7M${ax - 6} ${H - 11}l6 7 6-7` : ""}" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-size="14" fill="var(--mut)">${ticks(ux(0), ux(W), l).filter(v => v && X(v) > 16 && X(v) < W - 26).map(v => `<text class="halo" x="${X(v)}" y="${ly}" text-anchor="middle">${num(v)}</text>`).join("")}
+    ${ticks(uy(H), uy(0), l).filter(v => v && Y(v) > 26 && Y(v) < H - 12).map(v => `<text class="halo" x="${lx}" y="${Y(v) + 5}" text-anchor="end">${num(v)}</text>`).join("")}${onX && onY ? `<text class="halo" x="${ax - 8}" y="${ay + 18}" text-anchor="end">0</text>` : ""}</g>
+    <g font-size="18" fill="var(--ink)">${onY ? `<text class="halo" x="${W - 16}" y="${ay - 12}" text-anchor="middle">x</text>` : ""}${onX ? `<text class="halo" x="${ax + 16}" y="18" text-anchor="middle">y</text>` : ""}</g>`;
+}
+
+// An arrow in pixels. gap stops it short, so a point's circle doesn't cover the tip.
+function arrow(x, y, x2, y2, color, gap, w = 7) {
+  const full = Math.hypot(x2 - x, y2 - y), len = full - gap;
+  if (len < 1) return "";
+  x2 = x + (x2 - x) * len / full; y2 = y + (y2 - y) * len / full;
+  const h = Math.min(w * 2.3, len * .6), ux = (x2 - x) / len, uy = (y2 - y) / len, bx = x2 - ux * h, by = y2 - uy * h;
+  return `<path d="M${x} ${y}L${bx} ${by}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2}L${bx - uy * h * .6} ${by + ux * h * .6}L${bx + uy * h * .6} ${by - ux * h * .6}Z" fill="${color}" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
+}
+const ease = p => p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+const between = (p, [a, b]) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+const pill = (x, y, s, color, anchor = "middle") => `<g class="pill"><rect rx="9" fill="${color}"/><text x="${x}" y="${y + 5.5}" text-anchor="${anchor}" font-size="16" fill="var(--pill)">${s}</text></g>`;
+
+function draw() {
+  if (!view) frame();
+  if (!view) return;
+  const { W, H, k, X, Y, ax: zx, ay: zy } = view;
+  const now = i => step > i ? 1 : step === i ? prog : 0;             // how much of step i is finished
+  $$("#prog b").forEach((b, i) => b.style.width = CARDS[i].s.reduce((a, n) => a + now(n), 0) / CARDS[i].s.length * 100 + "%");
+  $("#pa").style.display = $("#pb").style.display = P ? "" : "none";
+  if (!P) { $("#move").innerHTML = $("#front").innerHTML = ""; return; }
+  const s = S, ax = X(s.x1), ay = Y(s.y1), bx = X(s.x2), by = Y(s.y2), right = s.run >= 0, up = s.rise >= 0;
+  let low = "", mid = "", top = "";
+
+  // Plot steps: the point lands, then a dashed line runs to the x-axis, then one to the y-axis.
+  const pop = [step < 0 ? 1 : between(now(0), [0, .1]), step < 0 ? 1 : between(now(1), [0, .1])];
+  ["pa", "pb"].forEach((id, i) => {
+    const q = pop[i];
+    $("#" + id).setAttribute("transform", `translate(${i ? bx : ax} ${i ? by : ay}) scale(${Math.max(.001, q < 1 ? q * (1 + .5 * Math.sin(q * Math.PI)) : 1)})`);
+    $("#" + id).setAttribute("aria-label", t("moveL", { p: i ? `B (${num(s.x2)}, ${num(s.y2)})` : `A (${num(s.x1)}, ${num(s.y1)})` }));
+  });
+  const dash = (x, y, x2, y2, id) => `<path d="M${x} ${y}L${x2} ${y2}" stroke="var(--${id})" stroke-width="4" stroke-dasharray="9 7"/>`;
+  [[0, ax, ay, 1], [1, bx, by, 2]].forEach(([i, x, y, n]) => {
+    const a = ease(between(now(i), X_AT)), b = ease(between(now(i), Y_AT));
+    if (a) low += dash(x, y, x, y + (zy - y) * a, "x" + n);
+    if (b) low += dash(x, y, x + (zx - x) * b, y, "y" + n);
+  });
+
+  if (!s.same) {
+    const r = ease(between(now(2), MOVE)), u = ease(between(now(3), MOVE)), l = ease(now(4)), m = now(5);
+    if (l) {                                                         // the line, then its extension to the edges
+      const far = Math.hypot(W, H), len = Math.hypot(bx - ax, by - ay), dx = (bx - ax) / len * far, dy = (by - ay) / len * far;
+      if (l === 1) mid += `<path d="M${ax - dx} ${ay - dy}L${bx + dx} ${by + dy}" stroke="var(--slope)" stroke-width="3.5" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+      mid += `<path d="M${ax} ${ay}L${ax + (bx - ax) * l} ${ay + (by - ay) * l}" stroke="var(--slope)" stroke-width="${s.rise && s.run ? 7 : 19}" stroke-linecap="round"/>`;   // wider when it runs under an arrow
+    }
+    const count = (total, p) => p === 1 ? total : Number.isInteger(total) ? Math.trunc(total * p + 1e-9) || 0 : +(total * p).toFixed(1) || 0;
+    const marks = (total, p, at) => { let o = ""; if (Number.isInteger(total) && Math.abs(total) <= 24 && k >= 11) for (let i = 1; i < Math.abs(total) * p; i++) o += at(i * Math.sign(total)); return o; };
+    if (now(2) > MOVE[0]) {
+      mid += arrow(ax, ay, ax, ay + (by - ay) * r, "var(--rise)", s.run ? 0 : 13) + marks(s.rise, r, i => `<path d="M${ax - 9} ${Y(s.y1 + i)}h18" stroke="var(--rise)" stroke-width="3"/>`);
+      top += pill(ax + (right ? -24 : 24), s.rise ? (ay + by) / 2 : ay - 30, `Rise = ${num(count(s.rise, r))}`, "var(--rise)", right ? "end" : "start");
+    }
+    if (now(3) > MOVE[0]) {
+      mid += arrow(ax, by, ax + (bx - ax) * u, by, "var(--run)", 13) + marks(s.run, u, i => `<path d="M${X(s.x1 + i)} ${by - 9}v18" stroke="var(--run)" stroke-width="3"/>`);
+      top += pill((ax + bx) / 2, by + (up ? -28 : 28), `Run = ${num(count(s.run, u))}`, "var(--run)");
+    }
+    if (m) {                                                         // m sits on the open side of the line
+      const label = s.kind === "none" ? `m: ${t("undef")}` : `m = ${s.short}`, len = Math.hypot(bx - ax, by - ay);
+      if (s.kind === "flat") top += pill((ax + bx) / 2, ay + 32, label, "var(--slope)");
+      else top += pill((ax + bx) / 2 + (right ? 1 : -1) * ((s.run ? Math.abs(by - ay) / len : 1) * 14 + 14), (ay + by) / 2 + (s.run ? Math.abs(bx - ax) / len * (up ? 20 : -20) : 0), label, "var(--slope)", right ? "start" : "end");
+    }
+  }
+  // (x, y) beside each point, on the side away from the triangle
+  const at = (n, x, y, dx, dy) => `<text class="halo" font-size="18" x="${x + dx}" y="${y + dy}" text-anchor="${dx > 0 ? "start" : "end"}" fill="var(--ink)">(<tspan class="x${n}">${num(s["x" + n])}</tspan>, <tspan class="y${n}">${num(s["y" + n])}</tspan>)</text>`;
+  if (pop[0] === 1) top = at(1, ax, ay, right ? 17 : -17, up ? 24 : -14) + top;
+  if (pop[1] === 1 && !s.same) top = at(2, bx, by, right ? 18 : -18, s.run ? up ? -10 : 24 : 6) + top;
+  $("#move").innerHTML = `<g fill="none"><g opacity="${1 - .9 * ease(between(now(2), [MOVE[0] - .08, MOVE[0] + .1]))}">${low}</g>${mid}</g>`;
+  $("#front").innerHTML = top;
+  spread();
+}
+// Size each filled label, then slide labels up or down until none of them overlap. The (x, y) labels go last.
+function spread() {
+  const { W, H } = view, taken = [[P[0], P[1]], [P[2], P[3]]].map(([x, y]) => ({ x: view.X(x) - 12, y: view.Y(y) - 12, w: 24, h: 24 }));
+  const all = [...$("#front").children].map(el => {
+    const p = el.matches(".pill"), b = (p ? el.lastChild : el).getBBox();
+    if (p) for (const [k, v] of Object.entries({ x: b.x - 7, y: b.y - 1, width: b.width + 14, height: b.height + 2 })) el.firstChild.setAttribute(k, v);
+    return p ? { el, x: b.x - 7, y: b.y - 1, w: b.width + 14, h: b.height + 2 } : { el, last: 1, x: b.x, y: b.y + 3, w: b.width, h: b.height - 6 };
+  });
+  all.sort((a, b) => (a.last || 0) - (b.last || 0)).forEach(a => {
+    const dx = Math.max(4 - a.x, Math.min(0, W - 4 - a.x - a.w)), free = dy => a.y + dy > 2 && a.y + dy + a.h < H - 2 && !taken.some(o => a.x + dx < o.x + o.w && o.x < a.x + dx + a.w && a.y + dy < o.y + o.h && o.y < a.y + dy + a.h);
+    const dy = [0, -14, 14, -27, 27, -40, 40, -54, 54, -70, 70].find(free) || 0;
+    if (dx || dy) a.el.setAttribute("transform", `translate(${dx} ${dy})`);
+    taken.push({ x: a.x + dx, y: a.y + dy, w: a.w, h: a.h });
+  });
+}
+const show = () => { draw(); text(); };
+
+/* ===== Playing the animation ===== */
+const stop = () => { playing = false; cancelAnimationFrame(raf); };
+function go(i, end) {                                                // play from step i to step end
+  stop();
+  step = i; seen = Math.max(seen, i); hold = 0; cue = 0; last = 0;
+  prog = still.matches ? 1 : 0;
+  playing = true; go.end = end;
+  if (prog) sounds();
+  show();
+  raf = requestAnimationFrame(tick);
+}
+function sounds() {                                                  // each step plays its notes as the drawing reaches them
+  const once = (n, f) => { if (cue < n) { cue = n; f(); } };
+  if (step <= 1) {
+    if (prog > .03) once(1, () => tune([step ? 587 : 523], .2));
+    if (prog >= X_AT[1]) once(2, () => tune([659, 784]));
+    if (prog >= Y_AT[1]) once(3, () => tune([698, 880]));
+  } else if (step <= 3) {
+    const ids = step === 2 ? ["y2", "y1"] : ["x2", "x1"], amount = step === 2 ? S.rise : S.run, total = Math.abs(amount), n = Number.isInteger(total) && total <= 24 ? total : 4;
+    SUB.forEach(([a, b], i) => {                                     // a number leaves the plane, then lands in the formula
+      if (prog > a) once(i * 2 + 1, () => { if (prog < b) fly(ids[i], (b - prog) * STEPS[step].ms / +$("#speed").value); beep(494, .08); });
+      if (prog >= b) once(i * 2 + 2, () => tune([659, 880], .12, .07));
+    });
+    const c = Math.floor(n * ease(between(prog, MOVE)) + 1e-9) + 4;
+    if (total && c > 4 && c > cue) { cue = c; beep((step === 2 ? 440 : 554) * 2 ** ((amount < 0 ? -1 : 1) * Math.min(c - 4, 14) / 12), .1); }
+    if (!total && prog > MOVE[0]) once(5, () => beep(330, .25));
+  } else if (step === 4) once(1, () => tune(S.kind === "down" ? [784, 659, 523] : S.kind === "flat" ? [587, 587, 587] : [523, 659, 784], .18, .16));
+  else once(1, () => S.kind === "none" ? tune([330, 262], .25, .18) : tune([523, 659, 784, 1047], .22, .11));
+}
+function tick(now) {
+  const dt = last ? Math.min(now - last, 1000) * +$("#speed").value : 0;
+  last = now;
+  if (prog < 1) { prog = Math.min(1, prog + dt / STEPS[step].ms); sounds(); show(); }
+  else {
+    hold += dt;
+    if (step >= go.end) { playing = false; return show(); }
+    if (hold > (still.matches ? 3500 : HOLD)) return go(step + 1, go.end);
+  }
+  if (playing) raf = requestAnimationFrame(tick);
+}
+
+/* ===== Entering points ===== */
+let bad = null;                                                      // [message key, field id], kept so it can be translated
+const warn = b => { bad = b; $("#msg").innerHTML = b ? t(b[0], { v: b[1] ? name(b[1]) : "" }) : ""; };
+function read(strict) {                                              // strict: also complain about empty boxes
+  const got = IDS.map(id => parse($("#" + id).value)), no = got.map(g => !!g.err && (strict || g.err !== "eEmpty"));
+  IDS.forEach((id, i) => $("#" + id).setAttribute("aria-invalid", no[i]));
+  const i = no.indexOf(true);
+  warn(i < 0 ? null : [got[i].err, IDS[i]]);
+  if (strict && i >= 0) { $("#" + IDS[i]).focus(); tune([247, 208], .18, .12); }
+  return got.some(g => g.err) ? null : got.map(g => g.v);
+}
+const setPoints = p => { P = p; S = p && solve(p); };
+const clear = () => { stop(); step = seen = -1; prog = 0; };
+const fill = p => p.forEach((v, i) => $("#" + IDS[i]).value = num(v));
+function edited() { clear(); setPoints(read(false)); frame(); show(); }
+function calculate() {
+  clear(); setPoints(read(true)); frame();
+  if (S && S.same) warn(["sSame"]);
+  if (!S || S.same) return show();
+  if (!rang) tune([523, 784], .1, .07);
+  go(0, LAST);
+  const r = $("#plane").getBoundingClientRect();
+  if (r.bottom > innerHeight || r.top < 0) scrollTo({ top: scrollY + r.top - 8, behavior: still.matches ? "auto" : "smooth" });
+}
+$("#form").addEventListener("submit", e => { e.preventDefault(); calculate(); });
+IDS.forEach(id => $("#" + id).addEventListener("input", edited));
+const flip = f => { const v = f.value.trim(); f.value = /^[-−–]/.test(v) ? v.slice(1) : v === "0" ? "0" : "−" + v.replace("+", ""); if (f.value === "−") f.focus(); };   // phone number pads have no minus key
+$("#form").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (b && b.dataset.neg) { flip($("#" + b.dataset.neg)); if ($("#" + b.dataset.neg).value !== "−") edited(); }
+  if (b && b.dataset.p) { fill(PRESETS[b.dataset.p].slice(1)); calculate(); }
+});
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+$("#random").onclick = () => {
+  let p;
+  do p = [rnd(-7, 7), rnd(-7, 7), rnd(-7, 7), rnd(-7, 7)]; while (Math.abs(p[2] - p[0]) < 2 || Math.abs(p[3] - p[1]) < 2 || P && p.join() === P.join());
+  fill(p); calculate();
+};
+$("#reset").onclick = () => { IDS.forEach(id => $("#" + id).value = ""); edited(); $("#x1").focus(); tune([523, 392], .12, .08); };
+
+$("#play").onclick = () => {
+  if (playing) { stop(); return show(); }
+  if (step < 0 || step === LAST && prog === 1) { seen = -1; return go(0, LAST); }
+  if (prog === 1) return go(step + 1, LAST);
+  playing = true; go.end = LAST; last = 0; text(); raf = requestAnimationFrame(tick);
+};
+$("#next").onclick = () => { if (step >= 0 && prog < 1) { stop(); prog = 1; show(); } else go(step + 1, step + 1); };   // first press finishes the step that is running
+$("#prev").onclick = () => { stop(); step--; prog = 1; seen = step; show(); };
+$("#list").onclick = e => { const b = e.target.closest(".step"); if (b) { const c = CARDS.find(c => c.s[0] === +b.dataset.iStep).s; go(c[0], c[c.length - 1]); } };
+
+/* ===== Moving the points ===== */
+function movePoint(i, x, y) {
+  const c = v => +Math.min(LIMIT, Math.max(-LIMIT, v)).toFixed(2) || 0, p = P.slice();
+  p[i] = c(x); p[i + 1] = c(y);
+  if (p.join() === P.join()) return;
+  const finished = step === LAST && prog === 1;                      // after the answer, keep it live while dragging
+  stop(); setPoints(p); fill(p); read(false);
+  if (!finished) clear();
+  beep(480, .05);
+  show();
+}
+["pa", "pb"].forEach((id, n) => {
+  const el = $("#" + id), i = n * 2;
+  el.addEventListener("pointerdown", e => { if (e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); el.focus({ preventScroll: true }); drag = id; });
+  el.addEventListener("pointermove", e => {
+    if (drag !== id) return;
+    const r = svg.getBoundingClientRect(), s = view.snap, q = v => Math.round(v / s) * s, lim = (v, m) => Math.min(Math.max(v, 14), m - 14);
+    movePoint(i, q(view.ux(lim(e.clientX - r.left, view.W))), q(view.uy(lim(e.clientY - r.top, view.H))));
+  });
+  ["pointerup", "pointercancel"].forEach(k => el.addEventListener(k, () => { if (drag !== id) return; drag = null; frame(); show(); }));
+  el.addEventListener("keydown", e => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    movePoint(i, P[i] + d[0] * view.snap, P[i + 1] + d[1] * view.snap);
+    frame(); show();
+  });
+});
+
+/* ===== Small graphs for Practice and Vocabulary, −size to size on both axes ===== */
+function graph([x1, y1, x2, y2], { dots = true, tri = false, names = false, label = "", size = 6, late = false } = {}) {
+  const k = 120 / size, X = x => 130 + x * k, Y = y => 130 - y * k, c = [X(x1), Y(y1), X(x2), Y(y2)], len = Math.hypot(c[2] - c[0], c[3] - c[1]), ux = (c[2] - c[0]) / len * 400, uy = (c[3] - c[1]) / len * 400;
+  const n = Array.from({ length: 2 * size + 1 }, (_, i) => i - size), marks = size > 6 ? [-8, -4, 4, 8] : [-4, -2, 2, 4];
+  const dot = (x, y, s) => `<circle cx="${x}" cy="${y}" r="${names ? 9 : 6}" fill="var(--ink)"/>${names ? `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" fill="var(--card)">${s}</text>` : ""}`;
+  return `<svg viewBox="0 0 260 260" role="img" aria-label="${label}"><path d="${n.map(v => `M${X(v)} 0V260M0 ${Y(v)}H260`).join("")}" stroke="var(--plane)"/>
+<path d="M2 130H258M9 125l-7 5 7 5M251 125l7 5-7 5M130 2V258M125 9l5-7 5 7M125 251l5 7 5-7" stroke="var(--ink)" stroke-width="2" fill="none"/>
+${names ? `<g font-size="10" fill="var(--mut)">${marks.map(v => `<text class="halo" x="${X(v)}" y="143" text-anchor="middle">${num(v)}</text><text class="halo" x="125" y="${Y(v) + 4}" text-anchor="end">${num(v)}</text>`).join("")}</g>` : ""}
+<path d="M${c[0] - ux} ${c[1] - uy}L${c[2] + ux} ${c[3] + uy}" stroke="var(--slope)" stroke-width="5"/>
+${tri ? `<g fill="none"><g${late ? rv(T.rise) : ""}>${y1 === y2 ? "" : arrow(c[0], c[1], c[0], c[3], "var(--rise)", x1 === x2 ? 9 : 0, 4)}</g><g${late ? rv(T.run) : ""}>${x1 === x2 ? "" : arrow(c[0], c[3], c[2], c[3], "var(--run)", 9, 4)}</g></g>` : ""}${dots ? dot(c[0], c[1], "A") + dot(c[2], c[3], "B") : ""}</svg>`;
+}
+
+/* ===== Practice ===== */
+const KINDS = ["up", "down", "flat", "none"];
+// When each part of a solution appears, in seconds. Parts are hidden until then only right after answering (fresh).
+const T = { a: .4, b: 1.1, formula: 2, y2: 3.2, y1: 3.9, x2: 4.6, x1: 5.3, rise: 6.2, run: 7, slope: 7.9, mean: 8.9 };
+let fresh = false, timers = [];
+const rv = at => fresh ? ` class="rv" style="--d:${at}s"` : "";
+let Q = null, tries = 0, over = false, choice = null, say = null;
+const sc = { c: 0, n: 0, s: 0 };
+$("#kinds").innerHTML = KINDS.map(k => `<button class="pk" data-k="${k}" aria-pressed="false" data-i="k${k}"></button>`).join("");
+const pressed = () => { $$(".pk").forEach(b => b.setAttribute("aria-pressed", (b.dataset.k || "und") === choice)); };
+function newProblem() {
+  const mode = $("#mode").value === "mix" ? ["pts", "graph", "kind"][rnd(0, 2)] : $("#mode").value;
+  const kind = mode === "kind" ? KINDS[rnd(0, 3)] : Math.random() < .12 ? "flat" : Math.random() < .12 ? "none" : "";
+  const m = mode === "pts" ? 9 : 5;
+  let p, s;
+  do {
+    p = [rnd(-m, m), rnd(-m, m), rnd(-m, m), rnd(-m, m)];
+    if (kind === "flat") p[3] = p[1];
+    if (kind === "none") p[2] = p[0];
+    s = solve(p);
+  } while (s.same || (kind ? s.kind !== kind : !s.rise || !s.run) || Math.hypot(s.rise, s.run) < 3 || s.d > 8 || Q && p.join() === Q.p.join());
+  quiet();
+  Q = { mode, p, s }; tries = 0; over = false; choice = null; say = null;
+  $("#pm").value = "";
+  pressed(); pracText();
+}
+function pracText() {
+  if (!Q) return;
+  const { mode, p, s } = Q, isK = mode === "kind";
+  $("#score").innerHTML = `<span>⭐ ${t("correct")}: <b>${sc.c}</b> / ${sc.n}</span><span>🔥 ${t("streak")}: <b>${sc.s}</b></span>`;
+  $("#ask").innerHTML = mode === "pts" ? t("aPts", { a: pairOf(1, p[0], p[1]), b: pairOf(2, p[2], p[3]) }) : t(isK ? "aKind" : "aGraph");
+  const size = Math.max(...p.map(Math.abs)) > 5 ? 10 : 6, dots = !isK || over;
+  $("#fig").innerHTML = mode === "pts" && !over ? "" : graph(p, { size, names: dots, dots, tri: over, late: fresh, label: dots ? `A (${num(p[0])}, ${num(p[1])}), B (${num(p[2])}, ${num(p[3])})` : t("aKind") });
+  $("#ans").hidden = isK; $("#kinds").hidden = !isK;
+  $("#chk").disabled = $("#shw").disabled = over;
+  $("#fb").innerHTML = say ? say() : "";
+}
+const tell = (f, ok) => { say = () => `<div class="hint${ok ? " ok" : ""}">${f()}</div>`; pracText(); };
+// The solution: name the points, show the formula, swap each letter for its number, then divide.
+function worked(s) {
+  const pt = (n, at) => `<div${rv(at)}><span class="dot">${"AB"[n - 1]}</span> ${t("point", { p: "AB"[n - 1] })}: <span class="nb">(${name("x" + n)}, ${name("y" + n)})</span> = ${pairOf(n, s["x" + n], s["y" + n])}</div>`;
+  const swap = (id, par) => fresh ? `<span class="swap" style="--d:${T[id]}s"><span>${name(id)}</span><span>${col(id, s[id], par)}</span></span>` : col(id, s[id], par);
+  return `<div class="sol"><div class="pts">${pt(1, T.a)}${pt(2, T.b)}</div>
+<div${rv(T.formula)}><div class="math"><span class="slope">m</span> = ${frac(`${name("y2")} − ${name("y1")}`, `${name("x2")} − ${name("x1")}`, ["", ""])} = ${frac(`${swap("y2")} − ${swap("y1", 1)}`, `${swap("x2")} − ${swap("x1", 1)}`, ["", ""])}</div></div>
+<div${rv(T.slope)}><div class="math">${slopeMath(s)}</div></div>
+<p${rv(T.mean)}>${Q.mode === "kind" ? `<b>${t("k" + s.kind)}.</b> ` : ""}${t("l" + s.kind)}${s.kind === "up" || s.kind === "down" ? " " + meaning(s) : ""}</p></div>`;
+}
+const quiet = () => { timers.forEach(clearTimeout); timers = []; };
+function playSolution() {
+  quiet();
+  fresh = !still.matches; pracText(); 
+  if (fresh) {
+    const tone = { a: [523], b: [587], formula: [494, 659], y2: [659, 880], y1: [659, 880], x2: [659, 880], x1: [659, 880], rise: [440, 554], run: [554, 698], slope: [523, 659, 784] };
+    timers = Object.keys(tone).map(k => setTimeout(() => tune(tone[k], .12, .08), T[k] * 1000));
+  }
+  fresh = false;
+  const b = $("#prac .card").getBoundingClientRect();                // keep the graph and the working in view
+  if (b.bottom > innerHeight) { const f = $("#fig").getBoundingClientRect(); scrollTo({ top: scrollY + f.top - 8, behavior: still.matches ? "auto" : "smooth" }); }
+}
+function finish(win, key) {
+  over = true; sc.n++;
+  if (win) { sc.c++; sc.s++; tune([523, 659, 784, 1047], .18, .1); } else sc.s = 0;
+  const s = Q.s;
+  say = () => `<div class="hint${win ? " ok" : ""}"><div class="row head"><b>${t(key)}</b><button id="again">↻ ${t("replay")}</button></div>${worked(s)}</div>`;
+  playSolution();
+}
+$("#fb").onclick = e => { if (e.target.closest("#again")) playSolution(); };
+const value = v => { const m = v.trim().replace(/[−–]/g, "-").replace(/\s/g, "").match(/^([-+]?(?:\d+\.?\d*|\.\d+))(?:\/([-+]?(?:\d+\.?\d*|\.\d+)))?$/); return m && (m[2] === undefined ? { n: +m[1], d: 1, frac: 0 } : { n: +m[1], d: +m[2], frac: 1 }); };
+function check() {
+  if (!Q || over) return;
+  const s = Q.s, isK = Q.mode === "kind";
+  const no = k => { tune([311, 247], .16, .12); tell(() => t(k, { r: `<b class="rise">${num(s.rise)}</b>`, u: `<b class="run">${num(s.run)}</b>` })); };
+  if (isK) {
+    if (!choice) return no("pPick");
+    if (choice === s.kind) return finish(true, "pOk");
+    return ++tries >= 2 ? finish(false, "pFull") : no("pK1");
+  }
+  const a = choice === "und" ? "und" : value($("#pm").value);
+  if (!a) return no("pType");
+  const und = a === "und" || a.d === 0, g = und ? null : a.n / a.d;
+  // a decimal answer may be rounded to 2 places (0.33 for 1/3, 0.13 for 1/8), a fraction must be exact
+  const near = (v, w) => Math.abs(v - w) < (a.frac ? 1e-9 : .0051);
+  if (und ? s.kind === "none" : s.kind !== "none" && near(g, s.m)) return finish(true, "pOk");
+  if (++tries >= 3) return finish(false, "pFull");
+  if (!und && s.kind !== "none" && s.m && near(g, -s.m)) return no("pSign");
+  if (!und && s.rise && near(g, s.run / s.rise) && s.run) return no("pFlip");
+  no(tries === 1 ? "pH1" : "pH2");
+}
+$("#chk").onclick = check;
+$("#shw").onclick = () => { if (!over) finish(false, "pFull"); };
+$("#newp").onclick = newProblem;
+$("#mode").onchange = newProblem;
+$("#pm").addEventListener("input", () => { if (choice) { choice = null; pressed(); } });
+$("#pm").addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+$("#pneg").onclick = () => { choice = null; pressed(); flip($("#pm")); };
+$("#pund").onclick = () => { choice = choice ? null : "und"; $("#pm").value = ""; pressed(); };
+$("#kinds").onclick = e => { const b = e.target.closest("button"); if (b && !over) { choice = b.dataset.k; pressed(); } };
+
+/* ===== Vocabulary. English words stay next to the translation, since classes and tests use them. ===== */
+function vocab() {
+  const term = k => `<h3>${t(k)}${t(k) === TXT[k][0] ? "" : ` <small lang="en">${TXT[k][0]}</small>`}</h3>`;
+  const kinds = [["up", [-4, -3, 2, 1], "m > 0"], ["down", [-3, 3, 3, -3], "m < 0"], ["flat", [-4, 3, 3, 3], "m = 0"], ["none", [3, -4, 3, 3], ""]];
+  const words = [["Slope", `<span class="slope">m</span> = ${frac("rise", "run")}`], ["Rise", `<span class="rise">rise</span> = ${name("y2")} − ${name("y1")}`], ["Run", `<span class="run">run</span> = ${name("x2")} − ${name("x1")}`], ["Pair", "(x, y) → (3, 4)"], ["X", "← x →"], ["Y", "↑ y ↓"]];
+  $("#vocab").innerHTML = `<div class="card"><h2>${t("vKinds")}</h2><div class="kinds">${kinds.map(([k, p, m]) => `<div>${graph(p, { tri: true, label: t("k" + k) })}<div>${term("k" + k)}<span class="math slope">${m || "m: " + frac(num(p[3] - p[1]), 0)}</span><p>${t("l" + k)}</p></div></div>`).join("")}</div></div>
+<div class="card"><h2>${t("vWords")}</h2><div class="words">${words.map(([k, x]) => `<div>${term("w" + k)}<p>${t("d" + k)}</p><div class="math">${x}</div></div>`).join("")}</div></div>`;
+}
+
+/* ===== Tabs, guide, language ===== */
+$$(".tab").forEach(b => b.onclick = () => {
+  $$(".tab").forEach(x => x.setAttribute("aria-selected", x === b));
+  ["solve", "prac", "vocab"].forEach(s => $("#" + s).hidden = s !== b.dataset.t);
+  if (b.dataset.t !== "solve" && playing) { stop(); show(); }
+  if (b.dataset.t !== "prac") quiet();
+  if (b.dataset.t === "prac" && !Q) newProblem();
+});
+$("#guide").onclick = () => $("#gd").showModal();
+$("#gx").onclick = () => $("#gd").close();
+$("#gd").onclick = e => { if (e.target === $("#gd")) $("#gd").close(); };
+function setLang(l) {
+  LG = CODES.includes(l) ? l : "en";
+  document.documentElement.lang = LG; $("#lang").value = LG; store("slope-lang", LG);
+  $$("[data-i]").forEach(e => e.textContent = t(e.dataset.i));
+  $$("[data-ia]").forEach(e => e.setAttribute("aria-label", t(e.dataset.ia)));
+  $$(".pn").forEach(e => e.textContent = t("point", { p: e.dataset.p }));
+  $$("[data-neg]").forEach(b => b.setAttribute("aria-label", `${t("sign")}: ${b.dataset.neg}`));
+  $("#gl").innerHTML = [1, 2, 3, 4, 5].map(n => `<li>${t("g" + n)}</li>`).join("");
+  sndText(); warn(bad); vocab(); pracText(); show();
+}
+$("#lang").onchange = e => setLang(e.target.value);
+
+fill(PRESETS[0].slice(1));
+setPoints(read(false));
+setLang(store("slope-lang") || "en");
+new ResizeObserver(() => { if (!drag && svg.clientWidth) { frame(); show(); } }).observe(svg);
+}
+</script>
+</body>
+</html>

@@ -44,5 +44,15 @@ window.SIMULATIONS = [
     thumbnail: "assets/thumbs/negative-numbers.svg",
     thumbnailAlt: "A number line with five hops to the right from a negative number to a positive one, under a minus chip and a plus chip",
     featured: true
+  },
+  {
+    title: "Slope Calculator: Rise Over Run",
+    description: "Enter two points and watch the rise, the run and the slope of the line build up step by step.",
+    topic: "Expressions & Equations",
+    grades: "Grades 6–8",
+    path: "sims/slope/index.html",
+    thumbnail: "assets/thumbs/slope.svg",
+    thumbnailAlt: "A line through two points with a blue arrow going up for the rise and an orange arrow going right for the run",
+    featured: true
   }
 ];
