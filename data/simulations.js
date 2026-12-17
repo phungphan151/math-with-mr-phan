@@ -34,5 +34,15 @@ window.SIMULATIONS = [
     thumbnail: "assets/thumbs/equations.svg",
     thumbnailAlt: "A balanced scale with two x blocks and a 1 on the left and five 1s on the right",
     featured: true
+  },
+  {
+    title: "Addition and Subtraction of Negative Numbers",
+    description: "Add and subtract negative numbers step by step with a number line, integer chips or absolute value.",
+    topic: "Number Sense",
+    grades: "Grades 6–8",
+    path: "sims/negative-numbers/index.html",
+    thumbnail: "assets/thumbs/negative-numbers.svg",
+    thumbnailAlt: "A number line with five hops to the right from a negative number to a positive one, under a minus chip and a plus chip",
+    featured: true
   }
 ];

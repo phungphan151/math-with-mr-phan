@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Addition and Subtraction of Negative Numbers</title>
+<meta name="description" content="Interactive tutor for adding and subtracting negative numbers, Grades 6–8. Students step through problems on a number line or with integer chips, explore zero pairs, and practice with hints.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600&family=Kantumruy+Pro:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf7;--grid:#ebe6f7;--card:#fff;--ink:#1f2340;--mut:#5b5f80;--line:#d9d4ee;--A:#2358e6;--B:#c9540a;--R:#0c8a4d;--P:#6a3df0;--Pb:#6a3df0;--warn:#b4232c;--soft:#f3efff;--pos:#ffc24d;--neg:#d3172a;--posz:#fff0cf;--negz:#fde3e5;
+--head:Fredoka,"Kantumruy Pro","Khmer OS",Nunito,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:lang(vi){--head:"Baloo 2",Nunito,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15162b;--grid:#1f2040;--card:#1d1f3a;--ink:#f1efff;--mut:#aeb1d4;--line:#363966;--A:#7ea2ff;--B:#ffa056;--R:#4fd890;--P:#b199ff;--warn:#ff8a90;--soft:#26284d;--posz:#4a3d22;--negz:#4d2433}}
+:root[data-theme="dark"]{--bg:#15162b;--grid:#1f2040;--card:#1d1f3a;--ink:#f1efff;--mut:#aeb1d4;--line:#363966;--A:#7ea2ff;--B:#ffa056;--R:#4fd890;--P:#b199ff;--warn:#ff8a90;--soft:#26284d;--posz:#4a3d22;--negz:#4d2433}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;font:700 clamp(16px,.2vw + 15px,19px)/1.5 Nunito,"Kantumruy Pro","Khmer OS",system-ui,sans-serif;color:var(--ink);background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:1120px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--head);margin:0}
+header{margin:4px 0 14px}
+h1{font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:-.01em;font-size:clamp(24px,5vw,52px);line-height:1.08;text-wrap:balance}
+.sub{margin:.2em 0 0;color:var(--mut);font-size:clamp(15px,2vw,20px);line-height:1.35}
+.sub:empty{display:none}
+.bar{display:flex;align-items:center;gap:8px;margin-top:12px}
+.card{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;padding:18px;margin:14px 0;box-shadow:5px 5px 0 var(--ink);scroll-margin:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{font:inherit;color:inherit}
+button,select{touch-action:manipulation}
+button{cursor:pointer;border:2.5px solid var(--ink);background:var(--card);border-radius:14px;padding:10px 16px;min-height:46px;font-weight:800}
+button:hover{background:var(--soft)}
+button:disabled{opacity:.45;cursor:default}
+select{border:2.5px solid var(--ink);background:var(--card);border-radius:14px;padding:8px 12px;min-height:46px;font-weight:800;max-width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.site-back:focus-visible{outline:3px solid var(--P);outline-offset:2px}
+.tab[aria-selected=true],.primary,.primary:hover{background:var(--Pb);color:#fff}
+.primary{font-size:1.1em;padding:12px 26px}
+.primary:hover{filter:brightness(1.1)}
+#snd{padding:8px 12px}
+.site-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-left:auto;padding:6px 12px;border:2.5px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-decoration:none;white-space:nowrap}
+.site-back:hover{background:var(--soft)}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.gap{margin-top:14px}
+.A{color:var(--A)}.B{color:var(--B)}.R{color:var(--R)}.P{color:var(--P)}
+.fin{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 14px;border-radius:16px;border:2.5px dashed currentColor}
+.fin small{font-weight:800;color:var(--mut)}
+.in{display:flex;align-items:center;gap:8px}
+.fin input{width:104px;height:58px;text-align:center;font-size:1.6em;font-weight:800;border:2.5px solid currentColor;border-radius:12px;background:var(--card)}
+.pm{min-width:46px;padding:0 8px;border-color:currentColor;border-radius:12px;font-size:1.2em;line-height:1}
+.ops{display:flex;gap:8px}
+.op{width:56px;height:56px;font-size:1.7em;padding:0;line-height:1}
+.op[aria-pressed=true],.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:inline-flex;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.seg button+button{border-left:2.5px solid var(--ink)}
+.seg button:focus-visible{outline-offset:-4px}
+.opt{color:var(--mut);gap:10px}
+.opt .seg{color:var(--ink)}
+.msg{color:var(--warn);font-weight:800;text-align:center;margin:10px 0 0}
+.msg:empty{margin:0}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:3;background:var(--card);padding:8px 0;margin:-8px 0 8px}
+.ctl .cnt{margin-left:auto;color:var(--mut)}
+.step{border-left:7px solid var(--P);background:var(--soft);border-radius:0 14px 14px 0;padding:10px 14px;margin:10px 0;scroll-margin:76px 0 14px}
+.step.cur{animation:in .45s ease-out;background:var(--card);border:2.5px solid var(--P);border-left-width:7px}
+@keyframes in{from{transform:translateY(10px);opacity:0}}
+.step h3{font-size:1.1em;color:var(--P)}
+.step .big{font-size:1.4em;margin:6px 0;line-height:1.7}
+.step .big p{margin:.1em 0}
+.note{font-size:.72em;line-height:1.5;color:var(--mut)}
+.step details{color:var(--mut)}
+.step details p{max-width:72ch;margin:.3em 0}
+.step summary{cursor:pointer;font-weight:800;min-height:32px}
+.ans{text-align:center}
+.ans .big{font-size:2.6em;line-height:1.3}
+.ans p{margin:.2em 0;font-size:1.2em}
+.hint{background:var(--soft);border-radius:14px;padding:10px 14px;margin:14px 0 0}
+.score{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;color:var(--mut);margin-top:12px}
+.score b{color:var(--R)}
+.big-prob{font-size:2.4em;text-align:center;line-height:1.9}
+.nw{white-space:nowrap}
+.again{display:none;font-size:.95rem;min-height:40px;padding:6px 12px}
+.cur .again{display:inline-block}
+footer{text-align:center;color:var(--mut);font-size:.85em;margin:28px 0 10px}
+[hidden]{display:none!important}
+/* number line */
+.nl{display:block;width:100%;height:auto;overflow:visible;font-weight:800}
+.nl .ax,.nl .tk{stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.nl .tk{stroke-width:2}.nl .tk.z{stroke-width:4}
+.nl .zn{fill:var(--negz)}.nl .zp{fill:var(--posz)}
+.nl text{text-anchor:middle;font-size:15px;fill:var(--mut)}
+.nl .v{font-size:21px;fill:currentColor}
+.nl .arc,.nl .head{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.nl .arc{stroke-dasharray:1}
+.nl .I{color:var(--ink)}
+.nl .drop{stroke:currentColor;stroke-width:2.5;stroke-dasharray:2 6;stroke-linecap:round;fill:none}
+.nl .tag{paint-order:stroke;stroke:var(--card);stroke-width:7;stroke-linejoin:round}
+.step:not(.cur) .nl .tag{stroke:var(--soft)}
+.nl circle{fill:currentColor;stroke:var(--card);stroke-width:2.5}
+.cur .nl .arc{animation:draw .34s var(--at) both}
+.cur .nl .k,.cur .k{animation:show .3s var(--at) both}
+@keyframes draw{0%{stroke-dashoffset:1;opacity:0}8%{opacity:1}}
+@keyframes show{from{opacity:0}}
+/* counters */
+.chip{--z:clamp(25px,7.2vw,44px);display:inline-grid;place-items:center;flex:none;width:var(--z);height:var(--z);min-height:0;padding:0;border:2.5px solid var(--ink);border-radius:50%;font:800 calc(var(--z)*.62)/1 Nunito,sans-serif;background:var(--pos);color:#1f2340}
+.chip.n{background:var(--neg);color:#fff}
+button.chip:hover{filter:brightness(1.12);background:var(--pos)}button.chip.n:hover{background:var(--neg)}
+.grp{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+.pile{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:9px;border:2.5px dashed currentColor;border-radius:16px;max-width:100%}
+.pile b{min-width:1.6em;text-align:center}
+.pairs{display:flex;flex-wrap:wrap;gap:8px 4px;margin:10px 0}
+.pair{position:relative;display:flex;flex-direction:column;gap:5px;padding:4px;border:2.5px solid transparent;border-radius:30px}
+.pair.off{border-color:var(--mut)}
+.pair.off .chip{opacity:.3}
+.pair.off::after{content:"";position:absolute;left:calc(50% - 2px);top:6%;height:88%;border-left:4px solid var(--ink);transform:rotate(24deg)}
+/* chips never fade in: the step appears at once, and a pair changes only when its line is drawn */
+.step.cur:has(.grp,.pairs){animation:none}
+.cur .pair.off .chip{animation:whole .01s calc(var(--at) + .2s) both}
+.cur .pair.off::after{animation:slash .25s var(--at) both}
+@keyframes whole{from{opacity:1}}
+@keyframes slash{from{transform:rotate(24deg) scaleY(0)}}
+/* Keep, Change, Opposite */
+.kco{display:inline-grid;grid-template-columns:repeat(3,minmax(4.6em,auto));justify-items:center;align-items:center;row-gap:.1em;line-height:1.3}
+.kco .hd{font-family:var(--head);font-weight:600;font-size:.82em;color:var(--P);padding:0 .3em}
+.kco svg{width:.9em;height:1.1em;fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.kco .new{font-size:1.2em}
+.cur .kco .k{animation:drop .45s var(--at) both}
+@keyframes drop{from{opacity:0;transform:translateY(-.5em)}}
+/* explore */
+#expl h2,#vocab h2{margin-bottom:.2em}
+#expl p{margin:.2em 0 .8em;max-width:72ch}
+.xrow{display:flex;align-items:center;gap:5px;min-height:calc(clamp(25px,7.2vw,44px) + 10px)}
+.mat{border:2.5px solid var(--ink);border-radius:16px;padding:8px 12px;margin:14px auto 8px;width:fit-content;min-width:min(100%,530px);max-width:100%}
+.mat .xrow+.xrow{border-top:2px dashed var(--line)}
+.val{text-align:center;font-size:2em;line-height:1.5}
+#expl #xsay{text-align:center;margin:.2em auto .6em;min-height:1.5em;color:var(--mut)}
+.walk{transition:transform .35s cubic-bezier(.4,0,.2,1)}
+#expl .hint p{margin:0;max-width:none}
+/* vocabulary */
+#vocab p{margin:.2em 0 .5em;max-width:62ch}
+#vocab h3{font-size:1.2em;line-height:1.35}
+#vocab h3 small{font:700 .75em Nunito,sans-serif;color:var(--mut)}
+#vocab .fig{max-width:760px;margin:12px auto 18px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px}
+.word{border-top:2px solid var(--line);padding:12px 0}
+#vocab .ex{font-size:1.2em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.frow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 32px;align-items:center;border-top:2px solid var(--line);padding:14px 0}
+h2+.frow{border-top:0}
+.frow p{color:var(--mut)}
+.fx{font-size:1.3em;line-height:1.8}
+@media (max-width:1000px){.site-back span{display:none}}
+@media (max-width:820px){.bar .tab{padding:10px 12px}}
+@media (max-width:600px){
+ .bar{flex-wrap:wrap}.site-back{margin-left:0}#snd{margin-left:auto}
+ .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+ .bar .tab{padding:6px 2px;font-size:clamp(11.5px,3.4vw,15px);line-height:1.2;min-width:0;overflow-wrap:anywhere}
+ .card{padding:12px;box-shadow:3px 3px 0 var(--ink)}
+ .op{width:50px;height:50px}
+ .ctl{gap:6px}.ctl button{padding:6px 10px;min-height:44px;font-size:.92em}
+ .ctl .lbl{display:none}.ctl .primary{padding:6px 16px}.ctl .cnt{font-size:.9em}
+ .step{padding:10px 12px;scroll-margin-top:72px}.step .big{font-size:1.2em}
+ .kco{font-size:.9em;grid-template-columns:repeat(3,minmax(min(4.6em,25vw),auto))}
+ .xbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.xbtn button{padding:6px 8px;line-height:1.25}.xbtn #xr{grid-column:1/-1}
+ .opt .seg button{padding:6px 9px;font-size:.92em;line-height:1.2}
+ .mat{padding:6px 5px}.xrow{gap:3px}
+ .big-prob{font-size:2em}.frow{grid-template-columns:1fr}}
+@media (max-height:500px) and (min-width:560px){
+ h1{font-size:28px}.sub{font-size:14px;margin:0}
+ header{margin:0 0 8px}.bar{margin-top:6px}.card{padding:10px 14px;margin:10px 0}
+ button,select{min-height:42px;padding-top:6px;padding-bottom:6px}
+ #inputs .fin{padding:8px}.op{width:46px;height:46px}.fin input{height:44px;width:84px}.ctl{padding:4px 0}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.cur .again{display:none}}
+</style>
+<link rel="preload" href="../../css/style.css" as="style">
+<link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/app-shell.js" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+<header>
+ <h1>Addition and Subtraction of Negative Numbers</h1><p class="sub" data-i="sub"></p>
+ <div class="bar">
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" data-t="solve" data-i="solve" aria-selected="true"></button>
+   <button class="tab" role="tab" data-t="expl" data-i="expl" aria-selected="false"></button>
+   <button class="tab" role="tab" data-t="prac" data-i="prac" aria-selected="false"></button>
+   <button class="tab" role="tab" data-t="vocab" data-i="vocab" aria-selected="false"></button>
+  </div>
+  <a class="site-back" href="../../simulations.html" aria-label="Back to all simulations">← Back<span>&nbsp;to all simulations</span></a>
+  <button id="snd" aria-pressed="true">🔊</button>
+  <select id="lang" data-ia="lang"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="es" lang="es">Español</option><option value="km" lang="km">ខ្មែរ</option><option value="hmn" lang="hmn">Hmoob</option></select>
+ </div>
+</header>
+
+<section id="solve">
+ <div class="card">
+  <div class="row" id="inputs"></div>
+  <div class="row opt gap"><span data-i="showW"></span><div class="seg" role="group" data-ia="showW"><button id="mL" data-i="line" aria-pressed="true"></button><button id="mC" data-i="ctr" aria-pressed="false"></button><button id="mA" data-i="mAbs" aria-pressed="false"></button></div></div>
+  <div class="row gap"><button class="primary" id="go" data-i="calc"></button></div>
+  <p class="msg" id="msg" role="alert"></p>
+ </div>
+ <div class="card" id="steps" hidden></div>
+ <div class="card ans" id="final" hidden></div>
+</section>
+
+<section id="expl" hidden>
+ <div class="card">
+  <h2 data-i="xH"></h2>
+  <p data-i="xP"></p>
+  <div class="row xbtn"><button id="xp"></button><button id="xn"></button><button id="xz" data-i="xz"></button><button id="xc" data-i="xc"></button><button id="xr" data-i="xr"></button></div>
+  <div class="mat" id="mat"></div>
+  <div class="val" id="val"></div>
+  <p id="xsay" aria-live="polite"></p>
+  <div id="xline"></div>
+  <div class="hint"><p data-i="xTry"></p></div>
+ </div>
+</section>
+
+<section id="prac" hidden>
+ <div class="card">
+  <div class="row"><select id="pop" data-ia="op"><option value="*" data-i="both"></option><option value="+" data-i="add"></option><option value="−" data-i="subt"></option></select>
+  <select id="lvl" data-ia="range"><option value="10">−10 … 10</option><option value="20">−20 … 20</option><option value="100">−100 … 100</option></select>
+  <button id="newp" data-i="newp"></button></div>
+  <div class="score" id="score"></div>
+  <div class="big-prob" id="prob"></div>
+  <div class="row" id="pain"></div>
+  <div class="row gap"><button class="primary" id="chk" data-i="check"></button><button id="shw" data-i="sol"></button></div>
+  <div id="fb" aria-live="polite"></div>
+ </div>
+ <div class="card" id="psteps" hidden></div>
+</section>
+
+<section id="vocab" hidden></section>
+<footer>Addition and Subtraction of Negative Numbers · v1.1.2<br>Copyright 2026 Phung Phan. All rights reserved</footer>
+</main>
+<site-footer></site-footer>
+
+<script>
+/* Text in five languages. Every row: English, Tiếng Việt, Español, ខ្មែរ, Hmoob */
+const CODES=['en','vi','es','km','hmn'];
+const TXT={
+sub:['','Phép cộng và phép trừ số âm','Suma y resta de números negativos','ការបូក និងដកចំនួនអវិជ្ជមាន','Ntxiv thiab rho cov lej negative'],
+solve:['Solve','Giải toán','Resolver','ដោះស្រាយ','Daws'],
+expl:['Explore','Khám phá','Explorar','ស្វែងយល់','Tshawb'],
+prac:['Practice','Luyện tập','Practicar','អនុវត្ត','Xyaum'],
+vocab:['Vocabulary','Từ vựng','Vocabulario','វាក្យសព្ទ','Lo lus'],
+lang:['Language','Ngôn ngữ','Idioma','ភាសា','Hom lus'],
+sndOn:['Sound is on','Âm thanh đang bật','El sonido está activado','សំឡេងបើក','Suab qhib lawm'],
+sndOff:['Sound is off','Âm thanh đang tắt','El sonido está desactivado','សំឡេងបិទ','Suab kaw lawm'],
+first:['First number','Số thứ nhất','Primer número','ចំនួនទីមួយ','Tus lej thib ib'],
+second:['Second number','Số thứ hai','Segundo número','ចំនួនទីពីរ','Tus lej thib ob'],
+sign:['Change the sign (+ or −)','Đổi dấu (+ hoặc −)','Cambiar el signo (+ o −)','ប្ដូរសញ្ញា (+ ឬ −)','Hloov lub cim (+ los sis −)'],
+op:['Operation','Phép tính','Operación','ប្រមាណវិធី','Hom lej'],
+add:['Addition','Phép cộng','Suma','ប្រមាណវិធីបូក','Ntxiv'],
+subt:['Subtraction','Phép trừ','Resta','ប្រមាណវិធីដក','Rho tawm'],
+both:['Addition and subtraction','Cộng và trừ','Suma y resta','បូក និងដក','Ntxiv thiab rho tawm'],
+range:['Number range','Phạm vi số','Rango de números','ដែនចំនួន','Cov lej siv'],
+showW:['Show it with','Minh họa bằng','Mostrar con','បង្ហាញដោយ','Qhia nrog'],
+line:['Number Line','Trục số','Recta numérica','បន្ទាត់ចំនួន','Kab lej'],
+ctr:['Integer Chips','Thẻ số nguyên','Fichas de enteros','គ្រាប់ចំនួនគត់','Integer chips'],
+mAbs:['Absolute Value','Giá trị tuyệt đối','Valor absoluto','តម្លៃដាច់ខាត','Absolute value'],
+calc:['Calculate','Tính','Calcular','គណនា','Xam'],
+newp:['New problem','Bài mới','Nuevo problema','លំហាត់ថ្មី','Zaj lej tshiab'],
+ans:['Your answer','Câu trả lời của bạn','Tu respuesta','ចម្លើយរបស់អ្នក','Koj cov lus teb'],
+check:['Check my answer','Kiểm tra','Revisar mi respuesta','ពិនិត្យចម្លើយ','Kuaj kuv cov lus teb'],
+sol:['Show solution','Xem lời giải','Ver la solución','បង្ហាញដំណោះស្រាយ','Qhia txoj kev daws'],
+correct:['Correct','Đúng','Correctas','ត្រឹមត្រូវ','Yog'],
+streak:['Streak','Đúng liên tiếp','Racha','ត្រូវជាប់គ្នា','Yog sib law'],
+back:['Back','Lùi lại','Atrás','ថយក្រោយ','Rov qab'],
+next:['Next step','Bước tiếp','Siguiente paso','ជំហានបន្ទាប់','Kauj ruam tom ntej'],
+play:['Play','Tự chạy','Reproducir','ចាក់','Tso'],
+pause:['Pause','Tạm dừng','Pausa','ផ្អាក','Nres'],
+replay:['Start over','Xem lại từ đầu','Empezar de nuevo','ចាប់ផ្ដើមឡើងវិញ','Pib dua'],
+again:['Watch again','Xem lại','Ver otra vez','មើលម្ដងទៀត','Saib dua'],
+stepN:['Step {i} of {n}','Bước {i}/{n}','Paso {i} de {n}','ជំហាន {i}/{n}','Kauj ruam {i}/{n}'],
+why:['Why does this work?','Vì sao làm như vậy?','¿Por qué funciona?','ហេតុអ្វីធ្វើដូចនេះ?','Vim li cas thiaj ua li no?'],
+final:['Final answer','Kết quả','Respuesta final','ចម្លើយចុងក្រោយ','Cov lus teb kawg'],
+eEmpty:['A box is empty. Type a number in each box to get started.','Còn ô trống. Hãy nhập một số vào mỗi ô để bắt đầu.','Hay una casilla vacía. Escribe un número en cada casilla para empezar.','មានប្រអប់ទទេ។ សូមវាយចំនួនក្នុងប្រអប់នីមួយៗ ដើម្បីចាប់ផ្ដើម។','Muaj ib lub npov khoob. Ntaus ib tus lej rau txhua lub npov thiaj pib tau.'],
+eAns:['Type your answer first, then check it.','Hãy nhập câu trả lời rồi kiểm tra.','Escribe primero tu respuesta y luego revísala.','សូមវាយចម្លើយជាមុនសិន រួចពិនិត្យ។','Ntaus koj cov lus teb ua ntej, ces mam li kuaj.'],
+eInt:['Use integers in the boxes, like 3 or −2.','Chỉ nhập số nguyên vào các ô, ví dụ 3 hoặc −2.','Usa números enteros en las casillas, como 3 o −2.','សូមប្រើចំនួនគត់ក្នុងប្រអប់ ដូចជា 3 ឬ −2។','Siv cov lej puv hauv cov npov, xws li 3 los sis −2.'],
+eBig:['Use numbers from −999 to 999.','Hãy dùng các số từ −999 đến 999.','Usa números del −999 al 999.','សូមប្រើចំនួនពី −999 ដល់ 999។','Siv cov lej txij −999 mus txog 999.'],
+sProb:['Here’s the problem','Đề bài','Este es el problema','នេះជាលំហាត់','Nov yog zaj lej'],
+wProb:['The first number is blue and the second is orange. Follow the colors through the steps. Parentheses keep a negative sign apart from the + or − in front of it.','Số thứ nhất màu xanh, số thứ hai màu cam. Hãy theo dõi màu qua từng bước. Dấu ngoặc giúp tách dấu âm của số với dấu + hoặc − của phép tính.','El primer número es azul y el segundo es anaranjado. Sigue los colores en cada paso. Los paréntesis separan el signo negativo del + o − que está delante.','ចំនួនទីមួយពណ៌ខៀវ ចំនួនទីពីរពណ៌ទឹកក្រូច។ សូមតាមដានពណ៌ក្នុងជំហាននីមួយៗ។ វង់ក្រចកញែកសញ្ញាអវិជ្ជមានពីសញ្ញា + ឬ − ដែលនៅខាងមុខ។','Tus lej thib ib yog xim xiav, tus thib ob yog xim txiv kab ntxwv. Saib cov xim hauv txhua kauj ruam. Cov kab nkhaus cais lub cim negative ntawm lub + los sis − uas nyob ua ntej.'],
+sKco:['Change subtraction to adding the opposite','Đổi phép trừ thành cộng với số đối','Cambia la resta por la suma del opuesto','ប្ដូរការដកទៅជាបូកនឹងចំនួនផ្ទុយ','Hloov kev rho mus ua ntxiv tus lej opposite'],
+keep:['Keep','Giữ nguyên','Mantén','រក្សា','Khaws'],
+chg:['Change','Đổi phép tính','Cambia','ប្ដូរ','Hloov'],
+oppo:['Opposite','Số đối','Opuesto','ផ្ទុយ','Opposite'],
+wKco:['Taking away {b} changes the total by the same amount as adding its opposite, {o}. For example, if someone takes away a $3 debt, you are $3 better off.','Bớt đi {b} làm tổng thay đổi đúng bằng khi cộng thêm số đối của nó là {o}. Ví dụ, nếu ai đó xóa cho bạn khoản nợ 3 đô la, bạn có thêm 3 đô la.','Quitar {b} cambia el total igual que sumar su opuesto, {o}. Por ejemplo, si alguien te quita una deuda de $3, tienes $3 más.','ការដក {b} ចេញ ធ្វើឱ្យផលបូកប្ដូរដូចគ្នានឹងការបូកចំនួនផ្ទុយរបស់វា គឺ {o}។ ឧទាហរណ៍ បើគេលុបបំណុល $3 ឱ្យអ្នក អ្នកមានលុយច្រើនជាងមុន $3។','Rho {b} tawm hloov tag nrho ib yam li ntxiv nws tus opposite, {o}. Piv txwv li, yog leej twg tshem koj tshuav $3 nuj nqis, koj muaj $3 ntau dua.'],
+sLine:['Move on the number line','Di chuyển trên trục số','Muévete en la recta numérica','ផ្លាស់ទីលើបន្ទាត់ចំនួន','Txav hauv kab lej'],
+l0R:['Start at 0. Move {k} to the right to reach {a}.','Bắt đầu tại 0. Đi sang phải {k} đơn vị để đến {a}.','Empieza en 0. Muévete {k} a la derecha hasta {a}.','ចាប់ផ្ដើមនៅ 0។ ផ្លាស់ទី {k} ទៅខាងស្ដាំ ដើម្បីទៅដល់ {a}។','Pib ntawm 0. Txav {k} mus rau sab xis kom txog {a}.'],
+l0L:['Start at 0. Move {k} to the left to reach {a}.','Bắt đầu tại 0. Đi sang trái {k} đơn vị để đến {a}.','Empieza en 0. Muévete {k} a la izquierda hasta {a}.','ចាប់ផ្ដើមនៅ 0។ ផ្លាស់ទី {k} ទៅខាងឆ្វេង ដើម្បីទៅដល់ {a}។','Pib ntawm 0. Txav {k} mus rau sab laug kom txog {a}.'],
+lR:['From {a}, adding {b} means moving {k} to the right. You land on {c}.','Từ {a}, cộng {b} nghĩa là đi sang phải {k} đơn vị. Bạn dừng ở {c}.','Desde {a}, sumar {b} es moverse {k} a la derecha. Llegas a {c}.','ពី {a} បូក {b} មានន័យថាផ្លាស់ទី {k} ទៅខាងស្ដាំ។ អ្នកទៅដល់ {c}។','Ntawm {a}, ntxiv {b} txhais tias txav {k} mus rau sab xis. Koj mus txog {c}.'],
+lL:['From {a}, adding {b} means moving {k} to the left. You land on {c}.','Từ {a}, cộng {b} nghĩa là đi sang trái {k} đơn vị. Bạn dừng ở {c}.','Desde {a}, sumar {b} es moverse {k} a la izquierda. Llegas a {c}.','ពី {a} បូក {b} មានន័យថាផ្លាស់ទី {k} ទៅខាងឆ្វេង។ អ្នកទៅដល់ {c}។','Ntawm {a}, ntxiv {b} txhais tias txav {k} mus rau sab laug. Koj mus txog {c}.'],
+wLine:['Numbers get greater to the right and smaller to the left. Adding a positive number moves right, and adding a negative number moves left.','Càng về bên phải, số càng lớn. Càng về bên trái, số càng nhỏ. Cộng số dương thì đi sang phải, cộng số âm thì đi sang trái.','Los números aumentan hacia la derecha y disminuyen hacia la izquierda. Sumar un positivo mueve a la derecha y sumar un negativo mueve a la izquierda.','ចំនួនកាន់តែធំទៅខាងស្ដាំ និងកាន់តែតូចទៅខាងឆ្វេង។ បូកចំនួនវិជ្ជមានផ្លាស់ទីទៅស្ដាំ បូកចំនួនអវិជ្ជមានផ្លាស់ទីទៅឆ្វេង។','Cov lej loj zuj zus rau sab xis thiab me zuj zus rau sab laug. Ntxiv tus lej positive txav mus sab xis, ntxiv tus lej negative txav mus sab laug.'],
+sCtr:['Show each number with chips','Biểu diễn mỗi số bằng thẻ số nguyên','Muestra cada número con fichas','បង្ហាញចំនួននីមួយៗដោយគ្រាប់រាប់','Qhia txhua tus lej nrog daim suav'],
+hCtr:['Each {p} is worth 1. Each {n} is worth −1.','Mỗi thẻ {p} có giá trị 1. Mỗi thẻ {n} có giá trị −1.','Cada {p} vale 1. Cada {n} vale −1.','{p} នីមួយៗមានតម្លៃ 1។ {n} នីមួយៗមានតម្លៃ −1។','Txhua lub {p} muaj nqi 1. Txhua lub {n} muaj nqi −1.'],
+sPair:['Cancel the zero pairs','Triệt tiêu các cặp bằng 0','Cancela los pares de cero','លុបគូសូន្យ','Tshem cov khub xoom'],
+hPair:['Cancel {k} zero pairs. What is left is worth {c}.','Triệt tiêu {k} cặp bằng 0. Các thẻ còn lại có giá trị {c}.','Cancela {k} pares de cero. Lo que queda vale {c}.','លុបគូសូន្យ {k} គូ។ អ្វីដែលនៅសល់មានតម្លៃ {c}។','Tshem {k} khub xoom. Qhov seem muaj nqi {c}.'],
+hPair1:['Cancel 1 zero pair. What is left is worth {c}.','Triệt tiêu 1 cặp bằng 0. Các thẻ còn lại có giá trị {c}.','Cancela 1 par de cero. Lo que queda vale {c}.','លុបគូសូន្យ 1 គូ។ អ្វីដែលនៅសល់មានតម្លៃ {c}។','Tshem 1 khub xoom. Qhov seem muaj nqi {c}.'],
+wPair:['1 + (−1) = 0, so one + chip and one − chip together are worth nothing. Removing them does not change the total.','1 + (−1) = 0, nên một thẻ + và một thẻ − ghép lại có giá trị bằng 0. Bỏ chúng đi thì tổng không đổi.','1 + (−1) = 0, así que una ficha + y una ficha − juntas valen cero. Quitarlas no cambia el total.','1 + (−1) = 0 ដូច្នេះគ្រាប់ + មួយ និងគ្រាប់ − មួយរួមគ្នាមានតម្លៃសូន្យ។ ដកវាចេញមិនធ្វើឱ្យផលបូកប្ដូរទេ។','1 + (−1) = 0, yog li ib lub + thiab ib lub − ua ke muaj nqi xoom. Tshem lawv tawm tsis hloov tag nrho.'],
+sTog:['Put the chips together','Gộp các thẻ lại','Junta las fichas','ដាក់គ្រាប់រាប់រួមគ្នា','Muab cov daim suav tso ua ke'],
+hTog:['There are no zero pairs, so count them all: {c}.','Không có cặp bằng 0 nào, nên đếm tất cả: {c}.','No hay pares de cero, así que cuéntalas todas: {c}.','គ្មានគូសូន្យទេ ដូច្នេះរាប់ទាំងអស់៖ {c}។','Tsis muaj khub xoom, yog li suav tag nrho: {c}.'],
+wTog:['A zero pair needs one of each sign. These chips all have the same sign.','Một cặp bằng 0 cần hai thẻ khác dấu. Ở đây tất cả các thẻ cùng dấu.','Un par de cero necesita una ficha de cada signo. Todas estas fichas tienen el mismo signo.','គូសូន្យត្រូវការសញ្ញាមួយម្ខាង។ គ្រាប់ទាំងនេះមានសញ្ញាដូចគ្នាទាំងអស់។','Ib khub xoom yuav tsum muaj ob lub cim sib txawv. Cov daim suav no muaj tib lub cim.'],
+nBig:['Chips work best for numbers from −12 to 12, so here is the number line.','Thẻ số nguyên phù hợp với các số từ −12 đến 12, nên ở đây dùng trục số.','Las fichas funcionan mejor con números del −12 al 12, así que aquí está la recta numérica.','គ្រាប់រាប់សមសម្រាប់ចំនួនពី −12 ដល់ 12 ដូច្នេះនៅទីនេះប្រើបន្ទាត់ចំនួន។','Daim suav zoo rau cov lej −12 txog 12, yog li no yog kab lej.'],
+sSign:['Compare the signs','So sánh dấu','Compara los signos','ប្រៀបធៀបសញ្ញា','Piv cov cim'],
+gPP:['Both numbers are positive, so the signs are the same.','Cả hai số đều dương, vậy chúng cùng dấu.','Los dos números son positivos, así que tienen el mismo signo.','ចំនួនទាំងពីរវិជ្ជមាន ដូច្នេះសញ្ញាដូចគ្នា។','Ob tus lej puav leej positive, yog li lub cim zoo ib yam.'],
+gNN:['Both numbers are negative, so the signs are the same.','Cả hai số đều âm, vậy chúng cùng dấu.','Los dos números son negativos, así que tienen el mismo signo.','ចំនួនទាំងពីរអវិជ្ជមាន ដូច្នេះសញ្ញាដូចគ្នា។','Ob tus lej puav leej negative, yog li lub cim zoo ib yam.'],
+gPN:['One number is positive and one is negative, so the signs are different.','Một số dương và một số âm, vậy chúng khác dấu.','Un número es positivo y el otro es negativo, así que tienen signos diferentes.','ចំនួនមួយវិជ្ជមាន និងមួយអវិជ្ជមាន ដូច្នេះសញ្ញាខុសគ្នា។','Ib tus lej positive thiab ib tus negative, yog li lub cim sib txawv.'],
+absv:['Absolute values:','Giá trị tuyệt đối:','Valores absolutos:','តម្លៃដាច់ខាត៖','Absolute value:'],
+wSign:['Absolute value is the distance from 0, so it is never negative. The signs tell you whether the two moves go the same way or opposite ways.','Giá trị tuyệt đối là khoảng cách đến 0 nên không bao giờ âm. Dấu cho biết hai bước di chuyển cùng chiều hay ngược chiều.','El valor absoluto es la distancia al 0, así que nunca es negativo. Los signos indican si los dos movimientos van en el mismo sentido o en sentidos opuestos.','តម្លៃដាច់ខាតគឺជាចម្ងាយពី 0 ដូច្នេះវាមិនដែលអវិជ្ជមានទេ។ សញ្ញាប្រាប់ថាចលនាទាំងពីរទៅទិសដូចគ្នា ឬផ្ទុយគ្នា។','Absolute value yog qhov deb ntawm 0, yog li nws yeej tsis negative. Cov cim qhia seb ob qho kev txav mus tib seem los sis sib rov.'],
+sSame:['Same signs: add and keep the sign','Cùng dấu: cộng và giữ nguyên dấu','Signos iguales: suma y conserva el signo','សញ្ញាដូចគ្នា៖ បូក ហើយរក្សាសញ្ញា','Cim zoo ib yam: ntxiv thiab khaws lub cim'],
+hSameP:['Both are positive, so the answer is positive:','Cả hai đều dương nên kết quả dương:','Los dos son positivos, así que la respuesta es positiva:','ទាំងពីរវិជ្ជមាន ដូច្នេះចម្លើយវិជ្ជមាន៖','Ob tus puav leej positive, yog li cov lus teb yog positive:'],
+hSameN:['Both are negative, so the answer is negative:','Cả hai đều âm nên kết quả âm:','Los dos son negativos, así que la respuesta es negativa:','ទាំងពីរអវិជ្ជមាន ដូច្នេះចម្លើយអវិជ្ជមាន៖','Ob tus puav leej negative, yog li cov lus teb yog negative:'],
+wSame:['Both moves go the same way from 0, so the distances add up.','Hai bước di chuyển cùng chiều tính từ 0 nên các khoảng cách cộng lại.','Los dos movimientos se alejan de 0 en el mismo sentido, así que las distancias se suman.','ចលនាទាំងពីរទៅទិសដូចគ្នាពី 0 ដូច្នេះចម្ងាយបូកបញ្ចូលគ្នា។','Ob qho kev txav mus tib seem ntawm 0, yog li qhov deb sib ntxiv.'],
+sDiff:['Different signs: subtract and take the sign of the larger absolute value','Khác dấu: trừ và lấy dấu của số có giá trị tuyệt đối lớn hơn','Signos diferentes: resta y usa el signo del mayor valor absoluto','សញ្ញាខុសគ្នា៖ ដក ហើយយកសញ្ញារបស់ចំនួនដែលមានតម្លៃដាច់ខាតធំជាង','Cim sib txawv: rho thiab siv lub cim ntawm tus uas muaj absolute value loj dua'],
+hDiff:['{x} has the larger absolute value, so the answer takes its sign:','{x} có giá trị tuyệt đối lớn hơn nên kết quả lấy dấu của số này:','{x} tiene el mayor valor absoluto, así que la respuesta lleva su signo:','{x} មានតម្លៃដាច់ខាតធំជាង ដូច្នេះចម្លើយយកសញ្ញារបស់វា៖','{x} muaj absolute value loj dua, yog li cov lus teb siv nws lub cim:'],
+wDiff:['The moves go opposite ways, so part of the longer one is undone. What is left is the difference, on the side of the longer move.','Hai bước di chuyển ngược chiều nên một phần của bước dài hơn bị triệt tiêu. Phần còn lại là hiệu, nằm về phía bước dài hơn.','Los movimientos van en sentidos opuestos, así que parte del más largo se deshace. Lo que queda es la diferencia, del lado del movimiento más largo.','ចលនាទៅទិសផ្ទុយគ្នា ដូច្នេះផ្នែកខ្លះនៃចលនាវែងជាងត្រូវបានលុប។ អ្វីដែលនៅសល់គឺផលដក នៅខាងចលនាវែងជាង។','Ob qho kev txav sib rov, yog li ib feem ntawm qhov ntev dua raug tshem. Qhov seem yog qhov sib txawv, nyob sab ntawm qhov ntev dua.'],
+sOpp:['Opposites add up to 0','Hai số đối nhau có tổng bằng 0','Los opuestos suman 0','ចំនួនផ្ទុយគ្នាបូកបាន 0','Cov lej opposite ntxiv ua ke tau 0'],
+wOpp:['They are the same distance from 0 on opposite sides, so one move exactly undoes the other.','Chúng cách đều 0 ở hai phía khác nhau nên bước này triệt tiêu hoàn toàn bước kia.','Están a la misma distancia de 0 en lados opuestos, así que un movimiento deshace exactamente el otro.','វានៅចម្ងាយស្មើគ្នាពី 0 នៅសងខាង ដូច្នេះចលនាមួយលុបចលនាមួយទៀតទាំងស្រុង។','Lawv nyob deb ntawm 0 ib yam tab sis nyob ob sab, yog li ib qho kev txav tshem tau lwm qho.'],
+sNil:['Work with zero','Tính với số 0','Opera con cero','គណនាជាមួយសូន្យ','Xam nrog xoom'],
+hAdd0:['Adding 0 does not change a number.','Cộng với 0 thì số không đổi.','Sumar 0 no cambia un número.','បូកនឹង 0 មិនធ្វើឱ្យចំនួនប្ដូរទេ។','Ntxiv 0 tsis hloov tus lej.'],
+hSub0:['Subtracting 0 does not change a number.','Trừ đi 0 thì số không đổi.','Restar 0 no cambia un número.','ដក 0 មិនធ្វើឱ្យចំនួនប្ដូរទេ។','Rho 0 tsis hloov tus lej.'],
+w0:['Adding or taking away nothing is a move of 0 steps, so you stay where you are.','Thêm hoặc bớt 0 nghĩa là đi 0 bước, nên bạn vẫn ở nguyên chỗ.','Sumar o quitar nada es moverse 0 pasos, así que te quedas donde estás.','បូក ឬដកសូន្យ គឺផ្លាស់ទី 0 ជំហាន ដូច្នេះអ្នកនៅកន្លែងដដែល។','Ntxiv los sis rho xoom yog txav 0 kauj ruam, yog li koj nyob qhov qub.'],
+xH:['Build numbers with chips','Tạo số bằng thẻ số nguyên','Forma números con fichas','បង្កើតចំនួនដោយគ្រាប់រាប់','Ua cov lej nrog daim suav'],
+xP:['Add chips and watch the value move on the number line. Tap a chip to take it away.','Thêm thẻ và xem giá trị di chuyển trên trục số. Chạm vào một thẻ để bớt thẻ đó đi.','Agrega fichas y mira cómo se mueve el valor en la recta numérica. Toca una ficha para quitarla.','បន្ថែមគ្រាប់រាប់ ហើយមើលតម្លៃផ្លាស់ទីលើបន្ទាត់ចំនួន។ ចុចលើគ្រាប់មួយដើម្បីដកវាចេញ។','Ntxiv daim suav thiab saib tus nqi txav hauv kab lej. Nias ib lub kom rho nws tawm.'],
+xa:['Add {x}','Thêm {x}','Agregar {x}','បន្ថែម {x}','Ntxiv {x}'],
+xz:['Add a zero pair','Thêm một cặp bằng 0','Agregar un par de cero','បន្ថែមគូសូន្យមួយ','Ntxiv ib khub xoom'],
+xc:['Cancel a zero pair','Triệt tiêu một cặp bằng 0','Cancelar un par de cero','លុបគូសូន្យមួយ','Tshem ib khub xoom'],
+xr:['Clear','Xóa hết','Borrar todo','សម្អាត','Lwv tag'],
+xt:['Take away {x}','Bớt {x}','Quitar {x}','ដក {x} ចេញ','Rho {x} tawm'],
+yR:['No chips yet, so the value is 0.','Chưa có thẻ nào nên giá trị là 0.','Aún no hay fichas, así que el valor es 0.','មិនទាន់មានគ្រាប់រាប់ទេ ដូច្នេះតម្លៃគឺ 0។','Tseem tsis tau muaj daim suav, yog li tus nqi yog 0.'],
+yAP:['You added 1. The value went up by 1.','Bạn thêm 1. Giá trị tăng 1.','Agregaste 1. El valor subió 1.','អ្នកបន្ថែម 1។ តម្លៃកើន 1។','Koj ntxiv 1. Tus nqi nce 1.'],
+yAN:['You added −1. The value went down by 1.','Bạn thêm −1. Giá trị giảm 1.','Agregaste −1. El valor bajó 1.','អ្នកបន្ថែម −1។ តម្លៃថយ 1។','Koj ntxiv −1. Tus nqi nqis 1.'],
+yTP:['You took away 1. The value went down by 1.','Bạn bớt 1. Giá trị giảm 1.','Quitaste 1. El valor bajó 1.','អ្នកដក 1 ចេញ។ តម្លៃថយ 1។','Koj rho 1 tawm. Tus nqi nqis 1.'],
+yTN:['You took away −1. The value went up by 1.','Bạn bớt −1. Giá trị tăng 1.','Quitaste −1. El valor subió 1.','អ្នកដក −1 ចេញ។ តម្លៃកើន 1។','Koj rho −1 tawm. Tus nqi nce 1.'],
+yZ:['You added 1 and −1 together. The value stayed the same.','Bạn thêm cả 1 và −1. Giá trị không đổi.','Agregaste 1 y −1 juntos. El valor no cambió.','អ្នកបន្ថែម 1 និង −1 ជាមួយគ្នា។ តម្លៃនៅដដែល។','Koj ntxiv 1 thiab −1 ua ke. Tus nqi nyob li qub.'],
+yC:['You removed 1 and −1 together. The value stayed the same.','Bạn bỏ cả 1 và −1. Giá trị không đổi.','Quitaste 1 y −1 juntos. El valor no cambió.','អ្នកដក 1 និង −1 ចេញជាមួយគ្នា។ តម្លៃនៅដដែល។','Koj tshem 1 thiab −1 ua ke. Tus nqi nyob li qub.'],
+xTry:['Try 2 − (−3): show 2, then take away three − chips. You don’t have any yet, so add zero pairs first. What value do you end with?','Thử tính 2 − (−3): tạo số 2, rồi bớt đi ba thẻ −. Bạn chưa có thẻ − nào, nên hãy thêm các cặp bằng 0 trước. Cuối cùng giá trị là bao nhiêu?','Prueba 2 − (−3): muestra 2 y luego quita tres fichas −. Todavía no tienes ninguna, así que primero agrega pares de cero. ¿Con qué valor terminas?','សាក 2 − (−3)៖ បង្ហាញ 2 រួចដកគ្រាប់ − បីចេញ។ អ្នកមិនទាន់មានទេ ដូច្នេះបន្ថែមគូសូន្យជាមុនសិន។ តើតម្លៃចុងក្រោយស្មើប៉ុន្មាន?','Sim 2 − (−3): qhia 2, ces rho peb lub − tawm. Koj tseem tsis tau muaj, yog li ntxiv cov khub xoom ua ntej. Thaum kawg tus nqi yog pes tsawg?'],
+pYes:['Correct! {x}','Đúng rồi! {x}','¡Correcto! {x}','ត្រឹមត្រូវ! {x}','Yog lawm! {x}'],
+pSign:['The number part is right. Now check the sign: is the answer left or right of 0?','Phần số đã đúng. Hãy xem lại dấu: kết quả nằm bên trái hay bên phải số 0?','El número está bien. Ahora revisa el signo: ¿la respuesta está a la izquierda o a la derecha del 0?','ផ្នែកលេខត្រឹមត្រូវ។ ឥឡូវពិនិត្យសញ្ញា៖ តើចម្លើយនៅខាងឆ្វេង ឬខាងស្ដាំ 0?','Tus lej yog lawm. Tam sim no kuaj lub cim: cov lus teb nyob sab laug los sab xis ntawm 0?'],
+pOp:['That is the answer to {p}. This problem is {q}, so look at the operation again.','Đó là kết quả của {p}. Bài này là {q}, hãy xem lại phép tính.','Esa es la respuesta de {p}. Este problema es {q}, así que mira otra vez la operación.','នោះជាចម្លើយនៃ {p}។ លំហាត់នេះគឺ {q} ដូច្នេះសូមមើលប្រមាណវិធីម្ដងទៀត។','Ntawd yog cov lus teb ntawm {p}. Zaj lej no yog {q}, yog li rov saib hom lej dua.'],
+qAdd:['Are the signs the same or different? Same signs: add. Different signs: subtract.','Hai số cùng dấu hay khác dấu? Cùng dấu thì cộng, khác dấu thì trừ.','¿Los signos son iguales o diferentes? Iguales: suma. Diferentes: resta.','តើសញ្ញាដូចគ្នា ឬខុសគ្នា? ដូចគ្នា៖ បូក។ ខុសគ្នា៖ ដក។','Cov cim zoo ib yam los sib txawv? Zoo ib yam: ntxiv. Sib txawv: rho.'],
+qSub:['Rewrite it as addition first: keep the first number, change − to +, and use the opposite of the second number.','Hãy viết lại thành phép cộng trước: giữ số thứ nhất, đổi − thành +, rồi lấy số đối của số thứ hai.','Primero escríbelo como suma: mantén el primer número, cambia − por + y usa el opuesto del segundo.','សរសេរវាជាការបូកជាមុនសិន៖ រក្សាចំនួនទីមួយ ប្ដូរ − ទៅ + ហើយប្រើចំនួនផ្ទុយនៃចំនួនទីពីរ។','Sau ua kev ntxiv ua ntej: khaws tus lej thib ib, hloov − mus ua +, thiab siv tus opposite ntawm tus lej thib ob.'],
+gR:['On a number line, start at {a} and move {k} to the right.','Trên trục số, bắt đầu tại {a} và đi sang phải {k} đơn vị.','En una recta numérica, empieza en {a} y muévete {k} a la derecha.','លើបន្ទាត់ចំនួន ចាប់ផ្ដើមនៅ {a} ហើយផ្លាស់ទី {k} ទៅខាងស្ដាំ។','Hauv kab lej, pib ntawm {a} thiab txav {k} mus rau sab xis.'],
+gL:['On a number line, start at {a} and move {k} to the left.','Trên trục số, bắt đầu tại {a} và đi sang trái {k} đơn vị.','En una recta numérica, empieza en {a} y muévete {k} a la izquierda.','លើបន្ទាត់ចំនួន ចាប់ផ្ដើមនៅ {a} ហើយផ្លាស់ទី {k} ទៅខាងឆ្វេង។','Hauv kab lej, pib ntawm {a} thiab txav {k} mus rau sab laug.'],
+pFull:['Here is the full solution. Compare it with your work, then try a new problem.','Đây là lời giải đầy đủ. Hãy so với bài của bạn rồi thử một bài mới.','Aquí está la solución completa. Compárala con tu trabajo y prueba otro problema.','នេះជាដំណោះស្រាយពេញលេញ។ ប្រៀបធៀបវាជាមួយកិច្ចការរបស់អ្នក រួចសាកលំហាត់ថ្មី។','Nov yog txoj kev daws tag nrho. Piv nrog koj li, ces sim ib zaj lej tshiab.'],
+vWords:['Words to know','Từ cần biết','Palabras que debes saber','ពាក្យដែលត្រូវដឹង','Cov lus yuav tsum paub'],
+vRules:['Rules','Quy tắc','Reglas','វិធាន','Cov cai'],
+pos:['Positive number','Số dương','Número positivo','ចំនួនវិជ្ជមាន','Tus lej positive'],
+dPos:['A number greater than 0. It is to the right of 0 on the number line.','Số lớn hơn 0. Trên trục số, số này nằm bên phải số 0.','Un número mayor que 0. Está a la derecha del 0 en la recta numérica.','ចំនួនធំជាង 0។ វានៅខាងស្ដាំ 0 លើបន្ទាត់ចំនួន។','Ib tus lej loj dua 0. Nws nyob sab xis ntawm 0 hauv kab lej.'],
+neg:['Negative number','Số âm','Número negativo','ចំនួនអវិជ្ជមាន','Tus lej negative'],
+dNeg:['A number less than 0, written with a − sign. It is to the left of 0.','Số nhỏ hơn 0, viết với dấu −. Số này nằm bên trái số 0.','Un número menor que 0, escrito con el signo −. Está a la izquierda del 0.','ចំនួនតូចជាង 0 សរសេរដោយមានសញ្ញា −។ វានៅខាងឆ្វេង 0។','Ib tus lej me dua 0, sau nrog lub cim −. Nws nyob sab laug ntawm 0.'],
+int:['Integer','Số nguyên','Número entero','ចំនួនគត់រ៉ឺឡាទីប','Integer'],
+dInt:['A whole number, the opposite of a whole number, or 0. Integers have no fraction part.','Các số 0, 1, 2, 3… và các số đối của chúng. Số nguyên không có phần lẻ.','Los números 0, 1, 2, 3… y sus opuestos. Los enteros no tienen parte fraccionaria.','ចំនួន 0, 1, 2, 3… និងចំនួនផ្ទុយរបស់វា។ វាគ្មានផ្នែកប្រភាគទេ។','Cov lej 0, 1, 2, 3… thiab lawv cov opposite. Lawv tsis muaj feem (fraction).'],
+opp:['Opposites','Số đối nhau','Opuestos','ចំនួនផ្ទុយគ្នា','Cov lej opposite'],
+dOpp:['Two numbers the same distance from 0 on different sides. They add up to 0.','Hai số cách đều 0 nhưng nằm ở hai phía khác nhau. Tổng của chúng bằng 0.','Dos números a la misma distancia del 0, en lados distintos. Suman 0.','ចំនួនពីរដែលនៅចម្ងាយស្មើគ្នាពី 0 តែនៅម្ខាងម្នាក់។ ផលបូករបស់វាស្មើ 0។','Ob tus lej nyob deb ntawm 0 ib yam tab sis nyob ob sab. Lawv ntxiv ua ke tau 0.'],
+abs:['Absolute value','Giá trị tuyệt đối','Valor absoluto','តម្លៃដាច់ខាត','Absolute value'],
+dAbs:['The distance of a number from 0. It is never negative.','Khoảng cách từ một số đến 0. Giá trị này không bao giờ âm.','La distancia de un número al 0. Nunca es negativo.','ចម្ងាយពីចំនួនមួយទៅ 0។ វាមិនដែលអវិជ្ជមានទេ។','Qhov deb ntawm ib tus lej mus rau 0. Nws yeej tsis negative.'],
+zp:['Zero pair','Cặp bằng 0','Par de cero','គូសូន្យ','Khub xoom'],
+dZp:['One + chip and one − chip. Together they are worth 0.','Một thẻ + và một thẻ −. Ghép lại có giá trị bằng 0.','Una ficha + y una ficha −. Juntas valen 0.','គ្រាប់ + មួយ និងគ្រាប់ − មួយ។ រួមគ្នាវាមានតម្លៃ 0។','Ib lub + thiab ib lub −. Ua ke lawv muaj nqi 0.'],
+rSame:['Adding numbers with the same sign','Cộng hai số cùng dấu','Sumar números con el mismo signo','បូកចំនួនដែលមានសញ្ញាដូចគ្នា','Ntxiv cov lej uas lub cim zoo ib yam'],
+nSame:['Add the absolute values and keep the sign.','Cộng các giá trị tuyệt đối và giữ nguyên dấu.','Suma los valores absolutos y conserva el signo.','បូកតម្លៃដាច់ខាត ហើយរក្សាសញ្ញា។','Ntxiv cov absolute value thiab khaws lub cim.'],
+rDiff:['Adding numbers with different signs','Cộng hai số khác dấu','Sumar números con signos diferentes','បូកចំនួនដែលមានសញ្ញាខុសគ្នា','Ntxiv cov lej uas lub cim sib txawv'],
+nDiff:['Subtract the smaller absolute value from the larger one. Use the sign of the number with the larger absolute value.','Lấy giá trị tuyệt đối lớn trừ giá trị tuyệt đối nhỏ. Kết quả lấy dấu của số có giá trị tuyệt đối lớn hơn.','Resta el menor valor absoluto del mayor. Usa el signo del número con mayor valor absoluto.','យកតម្លៃដាច់ខាតធំដកតម្លៃដាច់ខាតតូច។ ប្រើសញ្ញារបស់ចំនួនដែលមានតម្លៃដាច់ខាតធំជាង។','Muab absolute value loj rho qhov me. Siv lub cim ntawm tus lej uas muaj absolute value loj dua.'],
+rSub:['Subtracting any number','Trừ một số bất kỳ','Restar cualquier número','ដកចំនួនណាមួយ','Rho ib tus lej twg los tau'],
+nSub:['Add its opposite: keep, change, opposite.','Cộng với số đối: giữ nguyên, đổi phép tính, số đối.','Suma su opuesto: mantén, cambia, opuesto.','បូកនឹងចំនួនផ្ទុយរបស់វា៖ រក្សា ប្ដូរ ផ្ទុយ។','Ntxiv nws tus opposite: khaws, hloov, opposite.'],
+};
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let LG='en';
+const t=(k,p={})=>(TXT[k][CODES.indexOf(LG)]).replace(/\{(\w+)\}/g,(_,x)=>p[x]);
+const fm=n=>String(n).replace('-','−');
+const pr=n=>n<0?`(${fm(n)})`:String(n); // a negative number after an operation sign goes in parentheses
+const col=(n,c,f=fm)=>`<b class="${c}">${f(n)}</b>`;
+const ex=(a,o,b)=>`<span class="nw">${col(a,'A')} <span class="P">${o}</span> ${col(b,'B',pr)}</span>`;
+const at=s=>`--at:${s.toFixed(2)}s`;
+const small=matchMedia('(max-width:600px)');
+const againBtn=()=>`<button class="again" data-again>↻ ${t('again')}</button>`;
+
+/* number line. marks: {x,c,at}; arcs: {f,t,c,at,head,up}; up lifts an arc onto a higher track; tags: {x,s,c,at,up}; walk: a marker that slides */
+const niceStep=(per,min)=>[1,2,5,10,20,50,100,200,500].find(s=>s*per>=min)||1000;
+const TAG=28; // room above a row of arcs for its label
+const lineScale=(lo,hi)=>{const W=small.matches?350:860,pad=28;return{W,pad,per:(W-2*pad)/(hi-lo)}};
+const riseOf=(a,per)=>Math.min(a.tall||34,Math.abs(a.t-a.f)*per*.6+6);
+function nline({lo,hi,marks=[],arcs=[],drops=[],tags=[],walk,aria=''}){
+ const{W,pad,per}=lineScale(lo,hi),X=x=>pad+(x-lo)*per;
+ const top=Math.max(0,...arcs.map(a=>(a.up||0)+riseOf(a,per)),...tags.map(g=>g.up+TAG-6)),y=top+24,digits=String(Math.max(-lo,hi)).length;
+ const tk=niceStep(per,9),lb=niceStep(per,digits*9+15);
+ let s=`<rect class="zn" x="4" y="${y-9}" width="${X(0)-4}" height="18" rx="9"/><rect class="zp" x="${X(0)}" y="${y-9}" width="${W-4-X(0)}" height="18" rx="9"/><path class="ax" d="M6 ${y}H${W-6}M13 ${y-7}L6 ${y}l7 7M${W-13} ${y-7}l7 7l-7 7"/>`;
+ for(let v=Math.ceil(lo/tk)*tk;v<=hi;v+=tk)s+=`<path class="tk ${v===0?'z':''}" d="M${X(v)} ${y-(v===0?12:6)}v${v===0?24:12}"/>`;
+ for(let v=Math.ceil(lo/lb)*lb;v<=hi;v+=lb)if(!marks.some(m=>Math.abs(X(m.x)-X(v))<digits*9+15))s+=`<text x="${X(v)}" y="${y+31}">${fm(v)}</text>`;
+ // dashed lines tie the ends of a lifted row of arcs to the number line
+ drops.forEach(d=>s+=`<path class="drop k ${d.c}" style="${at(d.at)}" d="M${X(d.x)} ${y-11}V${y-11-d.up}"/>`);
+ arcs.forEach(a=>{const x1=X(a.f),x2=X(a.t),h=riseOf(a,per),b=y-11-(a.up||0),cx=(x1+x2)/2,cy=b-2*h;
+  s+=`<g class="${a.c}" style="${at(a.at)}"><path class="arc" pathLength="1" d="M${x1} ${b}Q${cx} ${cy} ${x2} ${b}"/>`;
+  if(a.head){const g=Math.atan2(b-cy,x2-cx),p=d=>`${x2-9*Math.cos(g+d)} ${b-9*Math.sin(g+d)}`;s+=`<path class="head k" style="${at(a.at+.2)}" d="M${p(.55)}L${x2} ${b}L${p(-.55)}"/>`}
+  s+='</g>'});
+ tags.forEach(g=>s+=`<text class="v tag k ${g.c}" style="${at(g.at)}" x="${X(g.x)}" y="${y-11-g.up-8}">${g.s}</text>`);
+ // labels that would touch move down a row
+ const put=[];let rows=0;
+ marks.forEach(m=>{let r=0;while(put.some(p=>p.r===r&&Math.abs(X(p.x)-X(m.x))<digits*12+14))r++;put.push({x:m.x,r});rows=Math.max(rows,r);
+  s+=`<g class="k ${m.c}" style="${at(m.at)}"><circle cx="${X(m.x)}" cy="${y}" r="9"/><text class="v" x="${X(m.x)}" y="${y+33+r*22}">${fm(m.x)}</text></g>`});
+ if(walk!==undefined)s+=`<g class="walk R" style="transform:translateX(${X(walk)}px)"><circle cx="0" cy="${y}" r="11"/></g>`;
+ return`<svg class="nl" viewBox="0 0 ${W} ${y+42+rows*22}" role="img" aria-label="${aria}">${s}</svg>`}
+function span(...xs){
+ let lo=Math.min(0,...xs),hi=Math.max(0,...xs);const e=Math.max(1,Math.ceil((hi-lo)*.06));lo-=e;hi+=e;
+ while(hi-lo<12){lo--;hi++}
+ return{lo,hi}}
+// the two sentences under the heading; f formats a number for the screen or for a screen reader
+const lineText=(a,b,f)=>[t(a>0?'l0R':'l0L',{a:f(a,'A'),k:f(Math.abs(a),'A')}),t(b>0?'lR':'lL',{a:f(a,'A'),b:f(b,'B'),k:f(Math.abs(b),'B'),c:f(a+b,'R')})];
+// both numbers are moves: from 0 to a, then from a to a + b
+function moveLine(a,b){
+ const c=a+b,R=span(a,c),{per}=lineScale(R.lo,R.hi),unit=Math.max(Math.abs(a),Math.abs(b))<=20,arcs=[];
+ const dt=unit?Math.min(.3,5/(Math.abs(a)+Math.abs(b))):.6;
+ // hops from f by n, starting at time s; returns the time they end
+ const hops=(f,n,cl,s,up)=>{const k=Math.abs(n),d=Math.sign(n);
+  if(!unit){arcs.push({f,t:f+n,c:cl,at:s,head:true,up,tall:46});return s+dt}
+  for(let i=0;i<k;i++)arcs.push({f:f+i*d,t:f+(i+1)*d,c:cl,at:s+i*dt,head:i===k-1,up});
+  return s+k*dt};
+ const t1=hops(0,a,'A',.5,0),r1=Math.max(...arcs.map(x=>riseOf(x,per))),n1=arcs.length;
+ const turn=a>0!==b>0,up=turn?r1+TAG+8:0,s2=t1+.7,t2=hops(a,b,'B',s2,up),r2=Math.max(...arcs.slice(n1).map(x=>riseOf(x,per)));
+ const sg=n=>(n>0?'+':'−')+Math.abs(n);
+ const marks=[{x:a,c:'A',at:t1+.15},{x:c,c:'R',at:t2+.2}];if(c!==0)marks.unshift({x:0,c:'I',at:.1});
+ return{ms:t2*1000+2600,h:nline({...R,marks,arcs,
+  drops:turn?[{x:a,c:'B',at:s2-.2,up},{x:c,c:'B',at:t2+.05,up}]:[],
+  tags:[{x:a/2,s:sg(a),c:'A',at:.5,up:r1},{x:a+b/2,s:sg(b),c:'B',at:s2,up:up+r2}],
+  aria:lineText(a,b,fm).join(' ')})}}
+
+/* integer chips */
+const chip=(n,a='')=>`<span class="chip ${n<0?'n':''}" ${a} aria-hidden="true">${n<0?'−':'+'}</span>`;
+const pile=(n,c)=>`<div class="pile ${c}"><b>${fm(n)}</b>${chip(n).repeat(Math.abs(n))}</div>`;
+// each zero pair is one column. Every chip is there from the start; only the cross-out lines are drawn, one by one
+function pairs(a,b){
+ const z=Math.min(Math.abs(a),Math.abs(b)),c=a+b,d=.4;let s='';
+ for(let i=0;i<z;i++)s+=`<div class="pair off" style="${at(.8+i*d)}">${chip(a)}${chip(b)}</div>`;
+ // leftovers stay in the row they started in
+ for(let i=0;i<Math.abs(c);i++)s+=`<div class="pair">${Math.abs(b)>Math.abs(a)?'<span class="chip" style="visibility:hidden"></span>':''}${chip(c)}</div>`;
+ return{h:`<div class="pairs">${s}</div>`,ms:z*d*1000+3200}}
+
+/* keep, change, opposite */
+function kco(a,b){
+ const ar='<svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 3V22M3 15l7 7l7-7"/></svg>',k=(s,i)=>`<span class="k new" style="${at(.5+i*.8)}">${s}</span>`;
+ const hd=(x,i)=>`<b class="hd k" style="${at(.4+i*.8)}">${t(x)}</b>`;
+ return`<div class="kco">${hd('keep',0)}${hd('chg',1)}${hd('oppo',2)}${col(a,'A')}<span class="P">−</span>${col(b,'B',pr)}${ar.repeat(3)}${k(col(a,'A'),0)}${k('<span class="P">+</span>',1)}${k(col(-b||0,'B',pr),2)}</div>`}
+
+/* sound */
+let soundOn=true,ac,rang=false;
+// one soft note; wait = seconds before it starts, so notes can follow each other
+function beep(f=520,d=.12,wait=0){rang=true;if(!soundOn)return;try{
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();
+ const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+wait;o.frequency.value=f;o.type='sine';
+ g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.07,s+.008);g.gain.exponentialRampToValueAtTime(.0001,s+d);
+ o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+const NOTES=[['.op[data-o]',b=>[b.dataset.o==='+'?587:523]],['.tab',()=>[587,740]],['.primary',()=>[523,784]],['.pm',()=>[440]],['.seg button',()=>[659]],['summary',()=>[494]],['button',()=>[560]]];
+const tap=e=>{const n=NOTES.find(([q])=>e.matches(q));n&&n[1](e).forEach((f,i)=>beep(f,.1,i*.07))};
+// the click sound steps aside when the button already played its own
+document.addEventListener('click',()=>{rang=false},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(b&&!rang)tap(b)});
+document.addEventListener('change',e=>{if(e.target.matches('select'))beep(660,.1)});
+const sndText=()=>{const b=$('#snd'),s=t(soundOn?'sndOn':'sndOff');b.textContent=soundOn?'🔊':'🔇';b.title=s;b.setAttribute('aria-label',s);b.setAttribute('aria-pressed',soundOn)};
+$('#snd').onclick=()=>{if(soundOn)beep(392,.12);soundOn=!soundOn;if(soundOn){beep(523,.1);beep(784,.12,.08)}sndText()};
+
+/* number inputs */
+const box=(id,c,label)=>`<div class="fin ${c}"><small data-i="${label}"></small><div class="in"><button class="pm" data-pm="${id}" data-ia="sign">±</button><input id="${id}" inputmode="numeric" autocomplete="off" maxlength="6" data-ia="${label}"></div></div>`;
+$('#inputs').innerHTML=box('a','A','first')+`<div class="ops" role="group" data-ia="op">${[['+','add'],['−','subt']].map(([o,k],i)=>`<button class="op" data-o="${o}" aria-pressed="${i===0}" data-ia="${k}">${o}</button>`).join('')}</div>`+box('b','B','second');
+$('#pain').innerHTML=box('pa','P','ans');
+// phone number pads have no minus key, so ± does it
+$$('.pm').forEach(b=>b.onclick=()=>{const e=$('#'+b.dataset.pm),v=e.value.trim();e.value=/^[-−–]/.test(v)?v.slice(1):'−'+v.replace(/^\+/,'');if(e.value==='−')e.focus()});
+$$('input[inputmode]').forEach(e=>e.addEventListener('keydown',k=>{if(k.key==='Enter')$(e.id==='pa'?'#chk':'#go').click()}));
+const press=(els,on)=>els.forEach(x=>x.setAttribute('aria-pressed',x===on));
+let OP='+',MODEL='line';
+$$('.op[data-o]').forEach(b=>b.onclick=()=>{OP=b.dataset.o;press($$('.op[data-o]'),b)});
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));['solve','expl','prac','vocab'].forEach(s=>$('#'+s).hidden=s!==b.dataset.t);if(b.dataset.t==='prac'&&!cur)newProb()});
+const warn=k=>{const m=$('#msg');m.dataset.k=k||'';m.textContent=k?t(k):'';if(k)beep(220,.2)};
+function read(id){
+ const v=$('#'+id).value.trim().replace(/[−–]/,'-').replace(/\s/g,'');
+ if(!v)return{err:'eEmpty'};
+ if(!/^[+-]?\d+$/.test(v))return{err:'eInt'};
+ const n=+v||0;
+ return Math.abs(n)>999?{err:'eBig'}:{n}}
+
+// bring e into view once the new layout has settled; pad = height covered by the sticky controls
+function reveal(e,pad=8){requestAnimationFrame(()=>{
+ const r=e.getBoundingClientRect(),H=innerHeight,tall=r.height>H-pad-14;
+ const by=tall||r.top<pad?r.top-pad:r.bottom>H-14?r.bottom-H+14:0;
+ if(Math.abs(by)>2)scrollTo({top:scrollY+by,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
+
+/* step engine. make() builds the steps, so a language change can rebuild them in place */
+function mount(el,make,o={}){
+ el._stop&&el._stop();
+ let steps=make(),i=o.all?steps.length-1:0,tm=null;
+ const draw=quiet=>{
+  const last=steps.length-1,had=el.contains(document.activeElement)&&document.activeElement.dataset.a;
+  el.hidden=false;
+  el.innerHTML=(o.all?'':`<div class="ctl"><button data-a="prev" aria-label="${t('back')}" ${i===0?'disabled':''}>◀<span class="lbl"> ${t('back')}</span></button><button class="primary" data-a="next" ${i===last?'disabled':''}>${t('next')} ▶</button><button data-a="play" aria-label="${t(tm?'pause':'play')}">${tm?'⏸':'▶'}<span class="lbl"> ${t(tm?'pause':'play')}</span></button><button data-a="re" aria-label="${t('replay')}">↻<span class="lbl"> ${t('replay')}</span></button><span class="cnt">${t('stepN',{i:i+1,n:steps.length})}</span></div>`)+
+  steps.slice(0,i+1).map((s,k)=>`<div class="step ${k===i&&!o.all?'cur':''}"><h3>${s.t}</h3><div class="big">${s.h}</div>${s.w?`<details><summary>${t('why')}</summary><p>${s.w}</p></details>`:''}</div>`).join('');
+  $$('[data-a]',el).forEach(b=>b.onclick=()=>act(b.dataset.a));
+  $$('[data-again]',el).forEach(b=>b.onclick=()=>b.closest('.step').getAnimations({subtree:true}).forEach(x=>{x.cancel();x.play()}));
+  if(had){const b=$$(`[data-a="${had}"]`,el)[0];(b.disabled?$$('[data-a="re"]',el)[0]:b).focus({preventScroll:true})}
+  o.onStep&&o.onStep(i===last,quiet)};
+ const go=d=>{i=Math.max(0,Math.min(steps.length-1,i+d));beep(i===steps.length-1?780:520);draw();
+  reveal(el.querySelector('.step.cur'),el.querySelector('.ctl').offsetHeight+10)};
+ const stop=()=>{clearTimeout(tm);tm=null};
+ const queue=()=>{tm=setTimeout(()=>{if(i+1>=steps.length-1)tm=null;else{i++;queue();i--}go(1)},steps[i].ms||2800)};
+ const act=a=>{
+  if(a==='next'||a==='prev'){stop();go(a==='next'?1:-1)}
+  if(a==='re'){stop();i=0;draw();beep(440)}
+  if(a==='play'){if(tm){stop();draw(true);return}if(i===steps.length-1)i=0;queue();draw()}};
+ el._stop=stop;el._re=()=>{steps=make();draw(true)};
+ draw()}
+const unmount=el=>{el._stop&&el._stop();el._re=null;el.hidden=true};
+
+/* step builder */
+function build(a,b,op,model){
+ const S=[],add=(h1,h,w,ms)=>S.push({t:h1,h,w,ms}),r=op==='+'?a+b:a-b,R=col(r,'R');
+ add(t('sProb'),ex(a,op,b),t('wProb'));
+ if(b===0||(a===0&&op==='+')){
+  add(t('sNil'),`<p>${t(op==='+'?'hAdd0':'hSub0')}</p>${ex(a,op,b)} = ${R}`,t('w0'));return{S,r}}
+ if(op==='−'){const o=-b;add(t('sKco'),`${kco(a,b)}<div>${againBtn()}</div>`,t('wKco',{b:fm(b),o:fm(o)}),4600);b=o}
+ if(a===0){add(t('sNil'),`<p>${t('hAdd0')}</p>${ex(a,'+',b)} = ${R}`,t('w0'));return{S,r}}
+ const x=Math.abs(a),y=Math.abs(b),same=a>0===b>0,big=x>12||y>12;
+ const sum=`${ex(a,'+',b)} = ${R}`;
+ if(model==='abs'){
+  add(t('sSign'),`<p>${t(same?(a>0?'gPP':'gNN'):'gPN')}</p><p>${t('absv')} <span class="nw">|${col(a,'A')}| = ${x}</span>, <span class="nw">|${col(b,'B')}| = ${y}</span></p>`,t('wSign'),4200);
+  if(same)add(t('sSame'),`<p>${x} + ${y} = ${x+y}</p><p>${t(a>0?'hSameP':'hSameN')} ${sum}</p>`,t('wSame'));
+  else if(x===y)add(t('sOpp'),sum,t('wOpp'));
+  else add(t('sDiff'),`<p>${Math.max(x,y)} − ${Math.min(x,y)} = ${Math.abs(x-y)}</p><p>${t('hDiff',{x:x>y?col(a,'A'):col(b,'B')})} ${sum}</p>`,t('wDiff'))}
+ else if(model==='line'||big){const m=moveLine(a,b);
+  add(t('sLine'),`${model==='line'?'':`<p class="note">${t('nBig')}</p>`}${lineText(a,b,col).map(l=>`<p>${l}</p>`).join('')}${m.h}${againBtn()}`,t('wLine'),m.ms)}
+ else{
+  add(t('sCtr'),`<div class="grp">${pile(a,'A')}${pile(b,'B')}</div><p class="note">${t('hCtr',{p:'+',n:'−'})}</p>`,'',3600);
+  if(same)add(t('sTog'),`<div class="pairs same">${chip(a).repeat(x+y)}</div><p>${t('hTog',{c:R})}</p>`,t('wTog'));
+  else{const m=pairs(a,b),k=Math.min(x,y);add(t('sPair'),`${m.h}<p>${t(k===1?'hPair1':'hPair',{k,c:R})}</p>${againBtn()}`,t('wPair'),m.ms)}}
+ return{S,r}}
+$('#go').onclick=()=>{
+ const A=read('a'),B=read('b'),op=OP,m=MODEL,e=A.err||B.err;
+ warn(e);if(e)return;
+ const a=A.n,b=B.n;let r;$('#final').hidden=true;
+ mount($('#steps'),()=>{const o=build(a,b,op,m);r=o.r;return o.S},{onStep:(end,q)=>{
+  const f=$('#final');f.hidden=!end;
+  if(end){f.innerHTML=`<h2>${t('final')}</h2><div class="big R">${fm(r)}</div><p>${ex(a,op,b)} = ${col(r,'R')}</p>`;if(!q)beep(880,.3)}}});
+ reveal($('#steps'))};
+const MODELS={line:'#mL',ctr:'#mC',abs:'#mA'};
+Object.entries(MODELS).forEach(([v,id])=>$(id).onclick=()=>{MODEL=v;press(Object.values(MODELS).map(q=>$(q)),$(id));if(!$('#steps').hidden)$('#go').click()});
+
+/* explore */
+let np=0,nn=0,xk='yR';
+function drawX(){
+ const row=(n,s)=>`<div class="xrow">${Array.from({length:n},()=>`<button class="chip ${s<0?'n':''}" data-x="${s}" aria-label="${t('xt',{x:fm(s)})}">${s<0?'−':'+'}</button>`).join('')}</div>`;
+ $('#mat').innerHTML=row(np,1)+row(nn,-1);
+ $('#val').innerHTML=`${np} + ${pr(-nn||0)} = ${col(np-nn,'R')}`;
+ $('#xsay').textContent=t(xk);
+ $('#xp').innerHTML=t('xa',{x:'1'});$('#xn').innerHTML=t('xa',{x:'−1'});
+ $('#xp').disabled=np>=10;$('#xn').disabled=nn>=10;$('#xz').disabled=np>=10||nn>=10;$('#xc').disabled=!np||!nn;$('#xr').disabled=!np&&!nn;
+ $$('#mat .chip').forEach(b=>b.onclick=()=>{const s=+b.dataset.x;s>0?move(-1,0,'yTP'):move(0,-1,'yTN');const l=$$(`#mat [data-x="${s}"]`).pop()||$(s>0?'#xp':'#xn');l.focus({preventScroll:true})});
+ // move the existing marker so it slides instead of jumping
+ const tmp=document.createElement('div');tmp.innerHTML=nline({lo:-11,hi:11,walk:np-nn,aria:`${t('line')}: ${fm(np-nn)}`});
+ const old=$('#xline svg'),nw=tmp.firstChild;
+ if(old&&old.getAttribute('viewBox')===nw.getAttribute('viewBox')){old.querySelector('.walk').style.transform=nw.querySelector('.walk').style.transform;old.setAttribute('aria-label',nw.getAttribute('aria-label'))}
+ else $('#xline').replaceChildren(nw)}
+function move(p,n,k){np+=p;nn+=n;xk=k;beep(520*2**((np-nn)/12),.14);drawX()}
+$('#xp').onclick=()=>move(1,0,'yAP');$('#xn').onclick=()=>move(0,1,'yAN');
+$('#xz').onclick=()=>move(1,1,'yZ');$('#xc').onclick=()=>move(-1,-1,'yC');$('#xr').onclick=()=>move(-np,-nn,'yR');
+
+/* practice */
+let cur=null,sc={c:0,t:0,s:0},tries=0,done=false,say=null;
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function newProb(){
+ const p=$('#pop').value,op=p==='*'?'+−'[ri(0,1)]:p,M=+$('#lvl').value,was=cur;let a,b;
+ const nz=()=>ri(1,M)*(Math.random()<.6?-1:1);
+ // always at least one negative number in the problem, and never the same problem twice in a row
+ do{a=nz();b=nz()}while((a>0&&b>0)||(was&&was.a===a&&was.b===b));
+ cur={a,b,op,r:op==='+'?a+b:a-b};tries=0;done=false;
+ $('#prob').innerHTML=`${ex(a,op,b)} = ?`;$('#pa').value='';tell(null);unmount($('#psteps'));upd()}
+function upd(){$('#score').innerHTML=`<span>⭐ ${t('correct')}: <b>${sc.c}</b> / ${sc.t}</span><span>🔥 ${t('streak')}: <b>${sc.s}</b></span>`}
+const tell=f=>{say=f;$('#fb').innerHTML=f?`<div class="hint">${f()}</div>`:''};
+// seeing the solution before answering correctly counts as a miss, once
+const miss=()=>{if(!done&&tries===0){sc.t++;sc.s=0;upd()}done=true};
+const showSol=()=>{const{a,b,op}=cur;mount($('#psteps'),()=>build(a,b,op,MODEL).S,{all:true})};
+$('#newp').onclick=newProb;$('#pop').onchange=newProb;$('#lvl').onchange=newProb;
+$('#shw').onclick=()=>{miss();showSol()};
+$('#chk').onclick=()=>{
+ const g=read('pa');
+ if(g.err)return tell(()=>t(g.err==='eEmpty'?'eAns':g.err));
+ const{a,b,op,r}=cur,v=g.n;
+ if(v===r){if(!done){if(tries===0){sc.t++;sc.c++;sc.s++}done=true}
+  upd();beep(880,.3);tell(()=>t('pYes',{x:`${ex(a,op,b)} = ${col(r,'R')}`}));showSol();return}
+ if(tries===0&&!done){sc.t++;sc.s=0;upd()}
+ tries++;beep(260,.2);
+ const e=op==='+'?b:-b,other=op==='+'?a-b:a+b;
+ if(tries>=3){done=true;tell(()=>t('pFull'));showSol()}
+ else if(v===-r)tell(()=>t('pSign'));
+ else if(v===other)tell(()=>t('pOp',{p:ex(a,op==='+'?'−':'+',b),q:ex(a,op,b)}));
+ else if(tries===1)tell(()=>t(op==='+'?'qAdd':'qSub'));
+ else tell(()=>t(e>0?'gR':'gL',{a:col(a,'A'),k:Math.abs(e)}))};
+
+/* vocabulary. English terms stay visible next to the translation, since tests and classes use them */
+function vocab(){
+ const term=k=>`<h3>${t(k)}${t(k)===TXT[k][0]?'':` <small lang="en">${TXT[k][0]}</small>`}</h3>`;
+ const word=(k,d,x)=>`<div class="word">${term(k)}<p>${t(d)}</p><div class="ex">${x}</div></div>`;
+ const row=(k,n,...x)=>`<div class="frow"><div>${term(k)}<p>${t(n)}</p></div><div class="fx">${x.map(y=>`<div>${y}</div>`).join('')}</div></div>`;
+ const eq=(a,o,b)=>`${ex(a,o,b)} = ${col(o==='+'?a+b:a-b,'R')}`;
+ $('#vocab').innerHTML=`<div class="card"><h2>${t('vWords')}</h2>
+<div class="fig">${nline({lo:-7,hi:7,marks:[{x:-4,c:'B',at:0},{x:4,c:'A',at:0}],arcs:[{f:0,t:-4,c:'B',at:0,head:1},{f:0,t:4,c:'A',at:0,head:1}],aria:`${t('opp')}: −4, 4`})}</div>
+<div class="words">${word('neg','dNeg','−4, −15, −100')}${word('pos','dPos','4, 15, 100')}${word('opp','dOpp','−4 + 4 = 0')}${word('abs','dAbs','<span>|−4| = 4, |4| = 4</span>')}${word('int','dInt','…, −2, −1, 0, 1, 2, …')}${word('zp','dZp',`${chip(1)}${chip(-1)}<span class="nw">1 + (−1) = 0</span>`)}</div></div>
+<div class="card"><h2>${t('vRules')}</h2>
+${row('rSame','nSame',eq(5,'+',3),eq(-5,'+',-3))}
+${row('rDiff','nDiff',eq(-5,'+',3),eq(5,'+',-3))}
+${row('rSub','nSub',...[[5,-3],[-5,3],[-5,-3]].map(([a,b])=>`${ex(a,'−',b)} = ${ex(a,'+',-b)} = ${col(a-b,'R')}`))}
+</div>`}
+
+/* language */
+function labels(){$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)))}
+const redraw=()=>{vocab();drawX();['#steps','#psteps'].forEach(s=>{const e=$(s);e._re&&e._re()})};
+function setLang(l){
+ LG=CODES.includes(l)?l:'en';document.documentElement.lang=LG;$('#lang').value=LG;
+ try{localStorage.setItem('negatives-lang',LG)}catch(e){}
+ labels();sndText();upd();tell(say);redraw();
+ const m=$('#msg');m.textContent=m.dataset.k?t(m.dataset.k):''}
+$('#lang').onchange=e=>setLang(e.target.value);
+small.addEventListener('change',redraw);
+let saved='en';try{saved=localStorage.getItem('negatives-lang')||'en'}catch(e){}
+setLang(saved);
+</script>
+</body>
+</html>

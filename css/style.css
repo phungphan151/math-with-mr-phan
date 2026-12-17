@@ -1,4 +1,4 @@
-:root{
+:root,:host{
   --cream:#FDFBF3; --grid:#ECEAF3; --navy:#1E2140; --muted:#4D5070;
   --purple:#5B47E0; --purple-dark:#4836C4;
   --yellow:#FFC93C; --blue:#3B82F6; --mint:#2BB673; --coral:#FF6B5B;
@@ -60,7 +60,7 @@ a{color:var(--purple-dark)}
   background:#fff;color:var(--navy);font-weight:800;line-height:1.2;text-decoration:none;white-space:nowrap;
 }
 .nav a:hover{background:#ECE9FC}
-.nav a[aria-current=page]{background:var(--purple);color:#fff}
+.nav a[aria-current]{background:var(--purple);color:#fff}
 .nav a:focus-visible{border-radius:999px}
 .menu-btn{display:none;width:52px;height:48px;flex:none;border:var(--line);border-radius:14px;background:#fff;color:var(--navy);cursor:pointer;padding:0;place-items:center}
 .menu-btn path{transition:transform .18s ease;transform-origin:12px 12px}
@@ -69,6 +69,12 @@ a{color:var(--purple-dark)}
 .menu-btn[aria-expanded=true] .l1{transform:translateY(6px) rotate(45deg)}
 .menu-btn[aria-expanded=true] .l2{transform:scaleX(0)}
 .menu-btn[aria-expanded=true] .l3{transform:translateY(-6px) rotate(-45deg)}
+
+/* Smaller header inside the simulations (see js/app-shell.js) */
+.compact .bar{min-height:0;padding-block:8px;width:min(100% - 24px,1280px)}
+.compact .brand img{height:50px}
+.compact .brand-name{font-size:1.25rem}
+.compact .brand-tag{display:none}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;text-align:center;padding-block:clamp(56px,9vw,108px) clamp(64px,9vw,112px)}

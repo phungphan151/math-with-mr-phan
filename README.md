@@ -12,11 +12,16 @@ To look at it on your computer, double-click `index.html`.
 
 The card, tags and topic filter appear by themselves. Set `featured: true` to show the card on the Home page too.
 
-To give the new simulation a back link, add this inside its `<body>`:
+To give the new simulation the website's header menu and footer, add these lines just before `</head>`:
 
 ```html
-<a href="../../simulations.html">← Back to all simulations</a>
+<link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/app-shell.js" defer></script>
 ```
+
+Then put `<site-header></site-header>` right after `<body>` and `<site-footer></site-footer>` right before `</body>`.
+
+The menu and footer for all simulations are in `js/app-shell.js`. The four website pages have their own copy, so if you add or rename a page, change both.
 
 ## Change the contact form ID
 

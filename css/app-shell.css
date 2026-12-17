@@ -1,0 +1,6 @@
+/* Page frame for simulations: website header on top, footer at the bottom. */
+:root{--site-header-h:69px}
+body{display:flex;flex-direction:column;min-height:100dvh}
+body>main{flex:1 0 auto;width:100%;min-width:0}
+site-header,site-footer{display:block;flex:none;font:600 1.0625rem/1.6 Nunito,system-ui,sans-serif;color:#1E2140}
+site-header{min-height:var(--site-header-h)}
