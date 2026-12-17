@@ -16,6 +16,14 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+/* ---------- Numbers that go up by themselves ---------- */
+// Copyright year: every January 1. Years teaching: every July 1 (8 in 2026, 9 from July 1, 2027).
+const today = new Date();
+const year = Math.max(2026, today.getFullYear());
+const teachingYears = Math.max(8, today.getFullYear() - 2018 - (today.getMonth() < 6 ? 1 : 0));
+for (const e of document.querySelectorAll(".year")) e.textContent = year;
+for (const e of document.querySelectorAll(".teaching-years")) e.textContent = teachingYears;
+
 /* ---------- Simulation cards ---------- */
 const sims = window.SIMULATIONS || [];
 const topics = [...new Set(sims.map((s) => s.topic))];

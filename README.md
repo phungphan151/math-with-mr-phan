@@ -23,6 +23,13 @@ Then put `<site-header></site-header>` right after `<body>` and `<site-footer></
 
 The menu and footer for all simulations are in `js/app-shell.js`. The four website pages have their own copy, so if you add or rename a page, change both.
 
+## Numbers that update by themselves
+
+- The copyright year goes up every January 1. In a new simulation, write it as `<span class="year">2026</span>`.
+- "8 years teaching" on the About page goes up every July 1 (9 from July 1, 2027).
+
+The code is in `js/main.js` for the website pages and `js/app-shell.js` for the simulations.
+
 ## Change the contact form ID
 
 The Formspree ID is `mkjbbvrj`. It is in one place, the `<form>` tag in `contact.html`:

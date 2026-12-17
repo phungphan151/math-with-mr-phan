@@ -6,6 +6,10 @@
   (and they can't change the simulation).
 */
 (() => {
+  // The copyright year goes up by itself every January 1. It never shows less than 2026, even if a device's clock is wrong.
+  const year = Math.max(2026, new Date().getFullYear());
+  document.querySelectorAll(".year").forEach((e) => { e.textContent = year; });
+
   const root = new URL("../", document.currentScript.src).href;
   const links = [["index.html", "Home"], ["simulations.html", "Simulations"], ["about.html", "About me"], ["contact.html", "Contact me"]];
   const list = (current) => links.map(([href, text]) =>
@@ -62,7 +66,7 @@
       build(this, `
         <footer class="site-footer">
           <div class="wrap">
-            <p>© 2026 Math with Mr. Phan · Free for all students</p>
+            <p>© ${year} Math with Mr. Phan · Free for all students</p>
             <nav aria-label="Footer"><ul>${list()}</ul></nav>
           </div>
         </footer>`);
