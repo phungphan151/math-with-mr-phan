@@ -59,8 +59,15 @@
 
   <section class="section">
     <div class="wrap">
-      <h2>Featured simulations</h2>
-      <ul class="grid pair" id="featured"><noscript><li>Turn on JavaScript to see the cards, or open <a href="sims/fractions/index.html">Operations of Fractions</a> or <a href="sims/equations/index.html">Solving Equations</a>.</li></noscript></ul>
+      <div class="slider-head">
+        <h2 id="featured-title">Featured simulations</h2>
+        <div class="slider-controls" hidden>
+          <button class="btn" type="button" data-slide="prev" aria-label="Previous simulation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="btn" type="button" data-slide="pause" aria-label="Pause slider"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7Z"/></svg></button>
+          <button class="btn" type="button" data-slide="next" aria-label="Next simulation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <ul class="slider" id="featured" aria-labelledby="featured-title"><noscript><li>Turn on JavaScript to see the cards, or open <a href="sims/fractions/index.html">Operations of Fractions</a> or <a href="sims/equations/index.html">Solving Equations</a>.</li></noscript></ul>
     </div>
   </section>
 

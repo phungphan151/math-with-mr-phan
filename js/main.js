@@ -50,7 +50,65 @@ function simCard(sim) {
 }
 
 const featured = document.querySelector("#featured");
-if (featured) featured.replaceChildren(...sims.filter((s) => s.featured).map(simCard));
+if (featured) {
+  featured.replaceChildren(...sims.filter((s) => s.featured).map(simCard));
+  startSlider(featured, document.querySelector(".slider-controls"));
+}
+
+/* Home page slider: moves one card every 5 seconds, and goes back to the first card after the last. */
+function startSlider(track, controls) {
+  const SECONDS = 5;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const button = (name) => controls.querySelector(`[data-slide=${name}]`);
+  let playing = !calm.matches; // people who ask for less motion press play themselves
+  let held = false; // the mouse or a finger is on the cards
+  let timer;
+  let goal = 0;
+  let movingUntil = 0;
+
+  function move(by) {
+    const [a, b] = track.children;
+    if (!b) return;
+    const step = b.offsetLeft - a.offsetLeft;
+    const last = Math.round((track.scrollWidth - track.clientWidth) / step);
+    const now = Date.now() < movingUntil ? goal : Math.round(track.scrollLeft / step);
+    goal = now + by > last ? 0 : now + by < 0 ? last : now + by;
+    movingUntil = Date.now() + 1000; // quick clicks count from where the slide is heading
+    track.scrollTo({ left: goal * step, behavior: calm.matches ? "auto" : "smooth" });
+  }
+
+  function restart() {
+    clearTimeout(timer);
+    if (!playing || held || document.hidden || track.querySelector(":focus-visible")) return;
+    timer = setTimeout(() => { move(1); restart(); }, SECONDS * 1000);
+  }
+  const hold = (on) => () => { held = on; restart(); };
+
+  function setPlaying(on) {
+    playing = on;
+    button("pause").setAttribute("aria-label", on ? "Pause slider" : "Play slider");
+    button("pause").classList.toggle("paused", !on);
+    restart();
+  }
+
+  button("prev").addEventListener("click", () => { move(-1); restart(); });
+  button("next").addEventListener("click", () => { move(1); restart(); });
+  button("pause").addEventListener("click", () => setPlaying(!playing));
+  track.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hold(true)(); });
+  track.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hold(false)(); });
+  track.addEventListener("touchstart", hold(true), { passive: true });
+  track.addEventListener("touchend", hold(false));
+  track.addEventListener("touchcancel", hold(false));
+  track.addEventListener("focusin", restart);
+  track.addEventListener("focusout", () => setTimeout(restart));
+  document.addEventListener("visibilitychange", restart);
+
+  // No buttons when every card already fits.
+  const fit = () => { controls.hidden = track.scrollWidth <= track.clientWidth + 1; };
+  addEventListener("resize", fit);
+  fit();
+  setPlaying(playing);
+}
 
 const allSims = document.querySelector("#all-sims");
 const chips = document.querySelector("#chips");

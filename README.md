@@ -10,7 +10,7 @@ To look at it on your computer, double-click `index.html`.
 2. Put a thumbnail in `assets/thumbs/`, for example `assets/thumbs/ratios.svg`. A 400 × 220 picture fits best.
 3. Open `data/simulations.js`, copy one `{ ... }` block, paste it after the last one, and change the details.
 
-The card, tags and topic filter appear by themselves. Set `featured: true` to show the card on the Home page too.
+The card, tags and topic filter appear by themselves. Set `featured: true` to show the card in the Home page slider too. The slider moves every 5 seconds; to change that, edit `SECONDS` in `js/main.js`.
 
 To give the new simulation the website's header menu and footer, add these lines just before `</head>`:
 
