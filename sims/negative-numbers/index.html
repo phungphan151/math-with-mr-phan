@@ -101,7 +101,7 @@ footer{text-align:center;color:var(--mut);font-size:.85em;margin:28px 0 10px}
 @keyframes draw{0%{stroke-dashoffset:1;opacity:0}8%{opacity:1}}
 @keyframes show{from{opacity:0}}
 /* counters */
-.chip{--z:clamp(25px,7.2vw,44px);display:inline-grid;place-items:center;flex:none;width:var(--z);height:var(--z);min-height:0;padding:0;border:2.5px solid var(--ink);border-radius:50%;font:800 calc(var(--z)*.62)/1 Nunito,sans-serif;background:var(--pos);color:#1f2340}
+.chip{--z:var(--cz,clamp(25px,7.2vw,44px));display:inline-grid;place-items:center;flex:none;width:var(--z);height:var(--z);min-height:0;padding:0;border:2.5px solid var(--ink);border-radius:50%;font:800 calc(var(--z)*.62)/1 Nunito,sans-serif;background:var(--pos);color:#1f2340}
 .chip.n{background:var(--neg);color:#fff}
 button.chip:hover{filter:brightness(1.12);background:var(--pos)}button.chip.n:hover{background:var(--neg)}
 .grp{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
@@ -112,6 +112,17 @@ button.chip:hover{filter:brightness(1.12);background:var(--pos)}button.chip.n:ho
 .pair.off{border-color:var(--mut)}
 .pair.off .chip{opacity:.3}
 .pair.off::after{content:"";position:absolute;left:calc(50% - 2px);top:6%;height:88%;border-left:4px solid var(--ink);transform:rotate(24deg)}
+/* many chips: smaller chips (--cz), counted in groups of ten */
+.ten{display:flex;flex-wrap:wrap;gap:inherit}
+.many .ten{flex-wrap:nowrap}
+.many .pile{column-gap:calc(var(--cz)*.9);row-gap:6px}
+.many .pile .ten{gap:2px}
+.many .pairs{gap:6px calc(var(--cz)*.7)}
+.many .pairs .ten{gap:1px}
+.many .pair{padding:2px;gap:3px;border-width:1.5px;border-radius:99px}
+.many .pair.off::after{border-left-width:2px;left:calc(50% - 1px)}
+.many .chip{border-width:clamp(1px,calc(var(--cz)*.09),2.5px)}
+.tiny .chip{font-size:0}
 /* chips never fade in: the step appears at once, and a pair changes only when its line is drawn */
 .step.cur:has(.grp,.pairs){animation:none}
 .cur .pair.off .chip{animation:whole .01s calc(var(--at) + .2s) both}
@@ -231,7 +242,7 @@ h2+.frow{border-top:0}
 </section>
 
 <section id="vocab" hidden></section>
-<footer>Addition and Subtraction of Negative Numbers · v1.1.2<br>Copyright <span class="year">2026</span> Phung Phan. All rights reserved</footer>
+<footer>Addition and Subtraction of Negative Numbers · v1.1.3<br>Copyright <span class="year">2026</span> Phung Phan. All rights reserved</footer>
 </main>
 <site-footer></site-footer>
 
@@ -301,7 +312,6 @@ wPair:['1 + (−1) = 0, so one + chip and one − chip together are worth nothin
 sTog:['Put the chips together','Gộp các thẻ lại','Junta las fichas','ដាក់គ្រាប់រាប់រួមគ្នា','Muab cov daim suav tso ua ke'],
 hTog:['There are no zero pairs, so count them all: {c}.','Không có cặp bằng 0 nào, nên đếm tất cả: {c}.','No hay pares de cero, así que cuéntalas todas: {c}.','គ្មានគូសូន្យទេ ដូច្នេះរាប់ទាំងអស់៖ {c}។','Tsis muaj khub xoom, yog li suav tag nrho: {c}.'],
 wTog:['A zero pair needs one of each sign. These chips all have the same sign.','Một cặp bằng 0 cần hai thẻ khác dấu. Ở đây tất cả các thẻ cùng dấu.','Un par de cero necesita una ficha de cada signo. Todas estas fichas tienen el mismo signo.','គូសូន្យត្រូវការសញ្ញាមួយម្ខាង។ គ្រាប់ទាំងនេះមានសញ្ញាដូចគ្នាទាំងអស់។','Ib khub xoom yuav tsum muaj ob lub cim sib txawv. Cov daim suav no muaj tib lub cim.'],
-nBig:['Chips work best for numbers from −12 to 12, so here is the number line.','Thẻ số nguyên phù hợp với các số từ −12 đến 12, nên ở đây dùng trục số.','Las fichas funcionan mejor con números del −12 al 12, así que aquí está la recta numérica.','គ្រាប់រាប់សមសម្រាប់ចំនួនពី −12 ដល់ 12 ដូច្នេះនៅទីនេះប្រើបន្ទាត់ចំនួន។','Daim suav zoo rau cov lej −12 txog 12, yog li no yog kab lej.'],
 sSign:['Compare the signs','So sánh dấu','Compara los signos','ប្រៀបធៀបសញ្ញា','Piv cov cim'],
 gPP:['Both numbers are positive, so the signs are the same.','Cả hai số đều dương, vậy chúng cùng dấu.','Los dos números son positivos, así que tienen el mismo signo.','ចំនួនទាំងពីរវិជ្ជមាន ដូច្នេះសញ្ញាដូចគ្នា។','Ob tus lej puav leej positive, yog li lub cim zoo ib yam.'],
 gNN:['Both numbers are negative, so the signs are the same.','Cả hai số đều âm, vậy chúng cùng dấu.','Los dos números son negativos, así que tienen el mismo signo.','ចំនួនទាំងពីរអវិជ្ជមាន ដូច្នេះសញ្ញាដូចគ្នា។','Ob tus lej puav leej negative, yog li lub cim zoo ib yam.'],
@@ -427,14 +437,21 @@ function moveLine(a,b){
 
 /* integer chips */
 const chip=(n,a='')=>`<span class="chip ${n<0?'n':''}" ${a} aria-hidden="true">${n<0?'−':'+'}</span>`;
-const pile=(n,c)=>`<div class="pile ${c}"><b>${fm(n)}</b>${chip(n).repeat(Math.abs(n))}</div>`;
+// put things in groups of ten, so a big pile can still be counted
+const tens=a=>Array.from({length:Math.ceil(a.length/10)},(_,i)=>`<span class="ten">${a.slice(i*10,i*10+10).join('')}</span>`).join('');
+const pile=(n,c)=>`<div class="pile ${c}"><b>${fm(n)}</b>${tens(Array(Math.abs(n)).fill(chip(n)))}</div>`;
+// up to 12 chips use the full size; more chips get smaller
+function sized(n,h){if(n<=12)return h;
+ const z=n<=30?'clamp(18px,4.6vw,30px)':n<=100?'clamp(12px,2.8vw,20px)':'clamp(8px,1.6vw,12px)';
+ return`<div class="many ${n>100?'tiny':''}" style="--cz:${z}">${h}</div>`}
 // each zero pair is one column. Every chip is there from the start; only the cross-out lines are drawn, one by one
 function pairs(a,b){
- const z=Math.min(Math.abs(a),Math.abs(b)),c=a+b,d=.4;let s='';
- for(let i=0;i<z;i++)s+=`<div class="pair off" style="${at(.8+i*d)}">${chip(a)}${chip(b)}</div>`;
+ // many pairs are crossed out faster, so it never takes more than about 6 seconds
+ const z=Math.min(Math.abs(a),Math.abs(b)),c=a+b,d=Math.min(.4,6/z),s=[];
+ for(let i=0;i<z;i++)s.push(`<div class="pair off" style="${at(.8+i*d)}">${chip(a)}${chip(b)}</div>`);
  // leftovers stay in the row they started in
- for(let i=0;i<Math.abs(c);i++)s+=`<div class="pair">${Math.abs(b)>Math.abs(a)?'<span class="chip" style="visibility:hidden"></span>':''}${chip(c)}</div>`;
- return{h:`<div class="pairs">${s}</div>`,ms:z*d*1000+3200}}
+ for(let i=0;i<Math.abs(c);i++)s.push(`<div class="pair">${Math.abs(b)>Math.abs(a)?'<span class="chip" style="visibility:hidden"></span>':''}${chip(c)}</div>`);
+ return{h:`<div class="pairs">${tens(s)}</div>`,ms:z*d*1000+3200}}
 
 /* keep, change, opposite */
 function kco(a,b){
@@ -517,19 +534,19 @@ function build(a,b,op,model){
   add(t('sNil'),`<p>${t(op==='+'?'hAdd0':'hSub0')}</p>${ex(a,op,b)} = ${R}`,t('w0'));return{S,r}}
  if(op==='−'){const o=-b;add(t('sKco'),`${kco(a,b)}<div>${againBtn()}</div>`,t('wKco',{b:fm(b),o:fm(o)}),4600);b=o}
  if(a===0){add(t('sNil'),`<p>${t('hAdd0')}</p>${ex(a,'+',b)} = ${R}`,t('w0'));return{S,r}}
- const x=Math.abs(a),y=Math.abs(b),same=a>0===b>0,big=x>12||y>12;
+ const x=Math.abs(a),y=Math.abs(b),same=a>0===b>0;
  const sum=`${ex(a,'+',b)} = ${R}`;
  if(model==='abs'){
   add(t('sSign'),`<p>${t(same?(a>0?'gPP':'gNN'):'gPN')}</p><p>${t('absv')} <span class="nw">|${col(a,'A')}| = ${x}</span>, <span class="nw">|${col(b,'B')}| = ${y}</span></p>`,t('wSign'),4200);
   if(same)add(t('sSame'),`<p>${x} + ${y} = ${x+y}</p><p>${t(a>0?'hSameP':'hSameN')} ${sum}</p>`,t('wSame'));
   else if(x===y)add(t('sOpp'),sum,t('wOpp'));
   else add(t('sDiff'),`<p>${Math.max(x,y)} − ${Math.min(x,y)} = ${Math.abs(x-y)}</p><p>${t('hDiff',{x:x>y?col(a,'A'):col(b,'B')})} ${sum}</p>`,t('wDiff'))}
- else if(model==='line'||big){const m=moveLine(a,b);
-  add(t('sLine'),`${model==='line'?'':`<p class="note">${t('nBig')}</p>`}${lineText(a,b,col).map(l=>`<p>${l}</p>`).join('')}${m.h}${againBtn()}`,t('wLine'),m.ms)}
+ else if(model==='line'){const m=moveLine(a,b);
+  add(t('sLine'),`${lineText(a,b,col).map(l=>`<p>${l}</p>`).join('')}${m.h}${againBtn()}`,t('wLine'),m.ms)}
  else{
-  add(t('sCtr'),`<div class="grp">${pile(a,'A')}${pile(b,'B')}</div><p class="note">${t('hCtr',{p:'+',n:'−'})}</p>`,'',3600);
-  if(same)add(t('sTog'),`<div class="pairs same">${chip(a).repeat(x+y)}</div><p>${t('hTog',{c:R})}</p>`,t('wTog'));
-  else{const m=pairs(a,b),k=Math.min(x,y);add(t('sPair'),`${m.h}<p>${t(k===1?'hPair1':'hPair',{k,c:R})}</p>${againBtn()}`,t('wPair'),m.ms)}}
+  add(t('sCtr'),`${sized(Math.max(x,y),`<div class="grp">${pile(a,'A')}${pile(b,'B')}</div>`)}<p class="note">${t('hCtr',{p:'+',n:'−'})}</p>`,'',3600);
+  if(same)add(t('sTog'),`${sized(x+y,`<div class="pairs same">${tens(Array(x+y).fill(chip(a)))}</div>`)}<p>${t('hTog',{c:R})}</p>`,t('wTog'));
+  else{const m=pairs(a,b),k=Math.min(x,y);add(t('sPair'),`${sized(Math.max(x,y),m.h)}<p>${t(k===1?'hPair1':'hPair',{k,c:R})}</p>${againBtn()}`,t('wPair'),m.ms)}}
  return{S,r}}
 $('#go').onclick=()=>{
  const A=read('a'),B=read('b'),op=OP,m=MODEL,e=A.err||B.err;
