@@ -64,7 +64,7 @@ It is plain HTML, CSS and JavaScript in `sims/percentage/`, so there is nothing 
 - The 100-grid, decimal-point animation, bar, circle, classroom and converter: `js/widgets.js`
 - The math (exact, no rounding errors): `js/numbers.js`
 - Colors: the top of `percentage.css`
-- Version number: `version` at the top of `js/content.js`
+- Version number: `version` at the top of `js/content.js`. Put the same number after `?v=` in the file links of `index.html`, so browsers load the new files instead of an old saved copy.
 
 ## Numbers that update by themselves
 
