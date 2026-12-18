@@ -87,6 +87,8 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Title and the row under it: tabs on the left, then Back, Guide, sound, animations, language (as in the other simulations) */
 h1 { margin: 0; }
+/* Title on the left, language menu on the right of the same row */
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 18px; }
 .btn, .bar > button { display: inline-flex; align-items: center; justify-content: center; gap: .4em; }
 #lang { max-width: 100%; padding: 8px 12px; }

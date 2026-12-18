@@ -17,7 +17,10 @@
 <body>
 <site-header></site-header>
 <main>
-  <h1 data-i="title">Percentage</h1>
+  <div class="title-row">
+    <h1 data-i="title">Percentage</h1>
+    <select id="lang" data-i-aria="lang"></select>
+  </div>
   <div class="bar">
     <nav class="tabs" role="tablist" aria-label="Lesson sections" data-i-aria="tabsAria">
       <button class="tab" role="tab" id="t-learn" aria-controls="learn" data-tab="learn" data-i="tabLearn">Learn</button>
@@ -30,7 +33,6 @@
     <button id="guideBtn" aria-haspopup="dialog" aria-controls="gd"><i data-icon="help"></i><span data-i="guide">Guide</span></button>
     <button id="soundBtn" class="icon-btn ico-only" aria-pressed="true"></button>
     <button id="motionBtn" class="icon-btn ico-only" aria-pressed="true"></button>
-    <select id="lang" data-i-aria="lang"></select>
   </div>
 
   <section id="learn" role="tabpanel" aria-labelledby="t-learn" class="panel">
