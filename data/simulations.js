@@ -64,5 +64,15 @@ window.SIMULATIONS = [
     thumbnail: "assets/thumbs/proportional-relationships.svg",
     thumbnailAlt: "The equation y = 3x next to its table and a line that starts at the origin",
     featured: true
+  },
+  {
+    title: "Percentage",
+    description: "See what percent means on a 100-grid, watch the decimal point move, find a percent of a number and solve word problems. Five languages.",
+    topic: "Ratios & Proportions",
+    grades: "Grades 6–8",
+    path: "sims/percentage/index.html",
+    thumbnail: "assets/thumbs/percentage.svg",
+    thumbnailAlt: "A 100-grid with 35 squares shaded yellow next to a large percent sign",
+    featured: true
   }
 ];

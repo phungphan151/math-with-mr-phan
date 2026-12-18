@@ -39,11 +39,11 @@ sub{font-size:.65em;line-height:0}
 .row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center}
 
 button,input,select{font:inherit;color:inherit}
-button,select,.back{cursor:pointer;border:2.5px solid var(--ink);background:var(--card);border-radius:14px;padding:8px 14px;min-height:46px;font-weight:800;touch-action:manipulation}
+button,select{cursor:pointer;border:2.5px solid var(--ink);background:var(--card);border-radius:14px;padding:8px 14px;min-height:46px;font-weight:800;touch-action:manipulation}
 select{max-width:100%}
-button:hover,.back:hover{background:var(--soft)}
+button:hover{background:var(--soft)}
 button:disabled{opacity:.4;cursor:default}
-:is(button,input,select,.back):focus-visible{outline:3px solid var(--P);outline-offset:2px}
+:is(button,input,select):focus-visible{outline:3px solid var(--P);outline-offset:2px}
 .primary,.primary:hover,.tab[aria-selected=true]{background:var(--Pb);color:#fff}
 .primary{font-size:19px;padding:10px 28px;min-height:52px}
 .primary:hover{filter:brightness(1.1)}
@@ -51,7 +51,7 @@ button:disabled{opacity:.4;cursor:default}
 /* Title bar */
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 14px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-right:auto}
-.back{display:inline-flex;align-items:center;font-size:15px;color:inherit;text-decoration:none;padding:6px 12px}
+#guide,#prev,#next,#play,#again{display:inline-flex;align-items:center;justify-content:center;gap:.4em}
 
 /* Entering points */
 .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
@@ -163,10 +163,11 @@ dialog ol{padding-left:1.4em;margin:12px 0 18px;display:grid;gap:9px}
 footer{text-align:center;font-size:14px;color:var(--mut);margin-top:24px}
 
 @media(max-width:940px){#live{display:flex}.app{grid-template-columns:minmax(0,1fr)}.kinds,.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){.groups{grid-template-columns:minmax(0,1fr)}.back span{display:none}#svg{height:min(104vw,460px)}.field{font-size:23px;gap:6px}.in input{width:64px}fieldset{padding:2px 6px 12px}.pair{gap:10px 12px}.words{grid-template-columns:minmax(0,1fr)}#say{font-size:18px}}
+@media(max-width:680px){.groups{grid-template-columns:minmax(0,1fr)}#svg{height:min(104vw,460px)}.field{font-size:23px;gap:6px}.in input{width:64px}fieldset{padding:2px 6px 12px}.pair{gap:10px 12px}.words{grid-template-columns:minmax(0,1fr)}#say{font-size:18px}}
 @media(max-width:520px){.kinds{grid-template-columns:minmax(0,1fr)}.kinds>div{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center}.kinds svg{border:0}}
 </style>
 <link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/sim-kit.js"></script>
 <script src="../../js/app-shell.js" defer></script>
 </head>
 <body>
@@ -179,9 +180,9 @@ footer{text-align:center;font-size:14px;color:var(--mut);margin-top:24px}
       <button class="tab" role="tab" id="t-prac" data-t="prac" data-i="prac" aria-controls="prac" aria-selected="false"></button>
       <button class="tab" role="tab" id="t-vocab" data-t="vocab" data-i="vocab" aria-controls="vocab" aria-selected="false"></button>
     </div>
-    <a class="back" href="../../simulations.html" aria-label="Back to all simulations">← Back<span>&nbsp;to all simulations</span></a>
-    <button id="guide" data-i="guide"></button>
-    <button id="snd" aria-pressed="true">🔊</button>
+    <a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>
+    <button id="guide"><i data-icon="help"></i><span data-i="guide"></span></button>
+    <button id="snd" class="ico-only" aria-pressed="true"></button>
     <select id="lang" data-ia="lang"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="es" lang="es">Español</option><option value="km" lang="km">ខ្មែរ</option><option value="hmn" lang="hmn">Hmoob</option></select>
   </div>
 
@@ -205,7 +206,7 @@ footer{text-align:center;font-size:14px;color:var(--mut);margin-top:24px}
         </svg>
         <div class="player">
           <div id="prog" aria-hidden="true"></div>
-          <button id="prev" data-i="prev"></button><button id="play"></button><button id="next" data-i="next"></button>
+          <button id="prev"><i data-icon="prev"></i><span data-i="prev"></span></button><button id="play"></button><button id="next"><span data-i="next"></span><i data-icon="next"></i></button>
           <label><span data-i="speed"></span> <select id="speed"><option value="0.6" data-i="slow"></option><option value="1" data-i="normal" selected></option><option value="2" data-i="fast"></option></select></label>
           <p class="tip" data-i="dragTip"></p>
         </div>
@@ -329,7 +330,7 @@ pH2:["The rise is {r}. The run is {u}. Now divide rise by run.","Rise là {r}. R
 pK1:["Not that one. Move along the line from left to right. Does it go up, go down, or neither?","Chưa đúng. Hãy đi dọc đường thẳng từ trái sang phải. Nó đi lên, đi xuống, hay không cái nào?","Ese no es. Recorre la recta de izquierda a derecha. ¿Sube, baja o ninguna de las dos?","មិនមែនទេ។ តាមបន្ទាត់ពីឆ្វេងទៅស្តាំ។ តើវាឡើង ចុះ ឬគ្មានទាំងពីរ?","Tsis yog qhov ntawd. Raws txoj kab ntawm sab laug mus sab xis. Nws nce, nqes, los tsis yog ob qho?"],
 pFull:["Here is how to do it.","Cách làm như sau.","Así se hace.","នេះជាវិធីធ្វើ។","Ua li no."],
 vKinds:["Four types of slope","Bốn loại độ dốc","Cuatro tipos de pendiente","ជម្រាលបួនប្រភេទ","Plaub hom slope"],
-vWords:["Words to know","Từ cần biết","Palabras clave","ពាក្យដែលត្រូវដឹង","Cov lus yuav tsum paub"],
+vWords:["Words to know","Từ cần biết","Palabras clave","ពាក្យដែលត្រូវដឹង","Cov lus yuav tsum paub"],hear:["Hear “{w}”","Nghe “{w}”","Escuchar “{w}”","ស្តាប់ “{w}”","Mloog “{w}”"],
 wSlope:["Slope","Độ dốc","Pendiente","ជម្រាល","Slope"],
 wRise:["Rise","Độ thay đổi dọc","Cambio vertical","បម្រែបម្រួលបញ្ឈរ","Nce los nqes"],
 wRun:["Run","Độ thay đổi ngang","Cambio horizontal","បម្រែបម្រួលផ្តេក","Mus sab xis los sab laug"],
@@ -372,7 +373,7 @@ const NOTES = [[".tab", [587, 740]], [".primary", [523, 784]], [".in button", [4
 document.addEventListener("click", () => { rang = false; }, true);
 document.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !rang) tune(NOTES.find(([q]) => b.matches(q))[1], .1, .07); });   // silent if the button already played its own sound
 document.addEventListener("change", e => { if (e.target.matches("select")) beep(660, .1); });
-function sndText() { const b = $("#snd"), s = t(soundOn ? "sndOn" : "sndOff"); b.textContent = soundOn ? "🔊" : "🔇"; b.title = s; b.setAttribute("aria-label", s); b.setAttribute("aria-pressed", soundOn); }
+function sndText() { const b = $("#snd"), s = t(soundOn ? "sndOn" : "sndOff"); b.innerHTML = SimKit.icon(soundOn ? "soundOn" : "soundOff"); b.title = s; b.setAttribute("aria-label", s); b.setAttribute("aria-pressed", soundOn); }
 $("#snd").onclick = () => { if (soundOn) beep(392); soundOn = !soundOn; store("slope-sound", soundOn ? "1" : "0"); if (soundOn) tune([523, 784]); rang = true; sndText(); };
 
 /* ===== Math ===== */
@@ -501,7 +502,8 @@ function text() {
   });
   putFormula($("#live"));
   put($("#say"), `<span>${!P ? t("sEmpty") : S.same ? t("sSame") : step < 0 ? t("sReady") : STEPS[step].say(S, prog)}</span>`);
-  put($("#play"), t(playing ? "pause" : step === LAST && prog === 1 ? "replay" : "play"));
+  const pk = playing ? "pause" : step === LAST && prog === 1 ? "replay" : "play";
+  put($("#play"), SimKit.icon(pk) + t(pk));
   $("#play").disabled = !ready;
   $("#prev").disabled = !ready || step < 0;
   $("#next").disabled = !ready || step === LAST && prog === 1;
@@ -824,7 +826,7 @@ function finish(win, key) {
   over = true; sc.n++;
   if (win) { sc.c++; sc.s++; tune([523, 659, 784, 1047], .18, .1); } else sc.s = 0;
   const s = Q.s;
-  say = () => `<div class="hint${win ? " ok" : ""}"><div class="row head"><b>${t(key)}</b><button id="again">↻ ${t("replay")}</button></div>${worked(s)}</div>`;
+  say = () => `<div class="hint${win ? " ok" : ""}"><div class="row head"><b>${t(key)}</b><button id="again">${SimKit.icon("replay")}${t("replay")}</button></div>${worked(s)}</div>`;
   playSolution();
 }
 $("#fb").onclick = e => { if (e.target.closest("#again")) playSolution(); };
@@ -861,7 +863,7 @@ $("#kinds").onclick = e => { const b = e.target.closest("button"); if (b && !ove
 
 /* ===== Vocabulary. English words stay next to the translation, since classes and tests use them. ===== */
 function vocab() {
-  const term = k => `<h3>${t(k)}${t(k) === TXT[k][0] ? "" : ` <small lang="en">${TXT[k][0]}</small>`}</h3>`;
+  const term = k => { const en = TXT[k][0]; return `<h3 class="vterm"><span>${t(k)}${t(k) === en ? "" : ` <small lang="en">${en}</small>`}</span>${SimKit.sayButton(en, t("hear", { w: en }))}</h3>`; };
   const kinds = [["up", [-4, -3, 2, 1], "m > 0"], ["down", [-3, 3, 3, -3], "m < 0"], ["flat", [-4, 3, 3, 3], "m = 0"], ["none", [3, -4, 3, 3], ""]];
   const words = [["Slope", `<span class="slope">m</span> = ${frac("rise", "run")}`], ["Rise", `<span class="rise">rise</span> = ${name("y2")} − ${name("y1")}`], ["Run", `<span class="run">run</span> = ${name("x2")} − ${name("x1")}`], ["Pair", "(x, y) → (3, 4)"], ["X", "← x →"], ["Y", "↑ y ↓"]];
   $("#vocab").innerHTML = `<div class="card"><h2>${t("vKinds")}</h2><div class="kinds">${kinds.map(([k, p, m]) => `<div>${graph(p, { tri: true, label: t("k" + k) })}<div>${term("k" + k)}<span class="math slope">${m || "m: " + frac(num(p[3] - p[1]), 0)}</span><p>${t("l" + k)}</p></div></div>`).join("")}</div></div>

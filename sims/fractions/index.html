@@ -61,7 +61,6 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--P)}
 .ans .big{font-size:2.2em}
 .pies{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
 .pie{width:min(34vw,128px);height:auto}
-.pie .bg{fill:var(--card);stroke:var(--ink);stroke-width:3}
 .pie .sl{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
 .pie .sl.on{fill:var(--R);animation:pop .5s both;animation-delay:var(--dl)}
 .pie.neg .sl.on{fill:var(--B)}
@@ -233,15 +232,13 @@ h2+.frow{border-top:0}
 </style>
 <style>
 /* Website back link (not part of the app) */
-.site-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:6px 12px;border:2.5px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-decoration:none;white-space:nowrap}
-.site-back:hover{background:var(--soft)}
-.site-back:focus-visible{outline:3px solid var(--P);outline-offset:2px}
-@media (max-width:1000px){.site-back span{display:none}}
+.ctl button,.again{display:inline-flex;align-items:center;justify-content:center;gap:.35em}
 .site-back{margin-left:auto}.site-back+#snd{margin-left:0}
 @media (max-width:600px){.site-back{margin-left:0}.site-back+#snd{margin-left:auto}}
 </style>
 <link rel="preload" href="../../css/style.css" as="style">
 <link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/sim-kit.js"></script>
 <script src="../../js/app-shell.js" defer></script>
 </head>
 <body>
@@ -256,8 +253,8 @@ h2+.frow{border-top:0}
    <button class="tab" role="tab" data-t="prac" data-i="prac" aria-selected="false"></button>
    <button class="tab" role="tab" data-t="vocab" data-i="vocab" aria-selected="false"></button>
   </div>
-  <a class="site-back" href="../../simulations.html" aria-label="Back to all simulations">← Back<span>&nbsp;to all simulations</span></a>
-  <button id="snd" aria-pressed="true">🔊</button>
+  <a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>
+  <button id="snd" class="ico-only" aria-pressed="true"></button>
   <select id="lang" data-ia="lang"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="es" lang="es">Español</option><option value="km" lang="km">ខ្មែរ</option><option value="hmn" lang="hmn">Hmoob</option></select>
  </div>
 </header>
@@ -436,9 +433,8 @@ pYes:['That’s it! 🎉 The answer is {x}. Here is how it works:','Chính xác!
 pDen:['It looks like you combined the denominators too. A denominator names the size of the pieces, so it stays the same once the pieces match. Try finding the LCD first.','Có vẻ bạn đã tính cả mẫu số. Mẫu số cho biết kích thước mỗi phần nên giữ nguyên khi các phần bằng nhau. Hãy tìm LCD trước.','Parece que también operaste con los denominadores. El denominador indica el tamaño de las partes, así que no cambia cuando las partes son iguales. Primero busca el LCD.','មើលទៅអ្នកបានគណនាភាគបែងដែរ។ ភាគបែងប្រាប់ទំហំចំណែក ដូច្នេះវានៅដដែល។ សូមរក LCD ជាមុន។','Zoo li koj xam cov lej hauv qab thiab. Tus lej hauv qab qhia qhov loj ntawm ib feem, yog li nws tsis hloov. Nrhiav tus LCD ua ntej.'],
 pFlip:['It looks like the first fraction was flipped. Keep the first, change ÷ to ×, and flip the second.','Có vẻ bạn đã đảo phân số thứ nhất. Hãy giữ phân số thứ nhất, đổi ÷ thành ×, và đảo phân số thứ hai.','Parece que invertiste la primera fracción. Mantén la primera, cambia ÷ por × e invierte la segunda.','មើលទៅអ្នកបានត្រឡប់ប្រភាគទីមួយ។ សូមរក្សាប្រភាគទីមួយ ប្ដូរ ÷ ទៅ × ហើយត្រឡប់ប្រភាគទីពីរ។','Zoo li koj ntxeev feem thib ib. Cia feem thib ib, hloov ÷ mus ua ×, thiab ntxeev feem thib ob.'],
 pFull:['Let’s look at the full solution together.','Cùng xem toàn bộ lời giải nhé.','Veamos juntos la solución completa.','តោះមើលដំណោះស្រាយពេញលេញជាមួយគ្នា។','Cia peb saib tag nrho txoj kev daws ua ke.'],
-vWords:['Words to know','Các khái niệm','Palabras clave','ពាក្យគន្លឹះ','Cov lus yuav tsum paub'],
+vWords:['Words to know','Các khái niệm','Palabras clave','ពាក្យគន្លឹះ','Cov lus yuav tsum paub'],hear:["Hear “{w}”","Nghe “{w}”","Escuchar “{w}”","ស្តាប់ “{w}”","Mloog “{w}”"],
 vForm:['Formulas','Công thức','Fórmulas','រូបមន្ត','Cov qauv xam'],
-vName:['Name','Tên','Nombre','ឈ្មោះ','Npe'],
 vEx:['Example','Ví dụ','Ejemplo','ឧទាហរណ៍','Piv txwv'],
 dNum:['The top number. It tells how many parts you have. Here, 3 parts are shaded.','Số ở trên. Cho biết ta có bao nhiêu phần. Ở đây có 3 phần được tô màu.','El número de arriba. Dice cuántas partes tienes. Aquí hay 3 partes sombreadas.','លេខខាងលើ។ វាប្រាប់ថាមានប៉ុន្មានចំណែក។ នៅទីនេះ មាន 3 ចំណែកផាត់ពណ៌។','Tus lej nyob saum toj. Nws qhia tias koj muaj pes tsawg feem. Ntawm no muaj 3 feem uas muaj xim.'],
 dDen:['The bottom number. It tells how many equal parts make one whole. Here, the whole is cut into 4 equal parts.','Số ở dưới. Cho biết một đơn vị được chia thành bao nhiêu phần bằng nhau. Ở đây hình tròn được chia thành 4 phần bằng nhau.','El número de abajo. Dice cuántas partes iguales forman un entero. Aquí el entero está cortado en 4 partes iguales.','លេខខាងក្រោម។ វាប្រាប់ថាមួយឯកតាចែកជាប៉ុន្មានចំណែកស្មើគ្នា។ នៅទីនេះ ចែកជា 4 ចំណែកស្មើគ្នា។','Tus lej nyob hauv qab. Nws qhia tias ib qho puv faib ua pes tsawg feem sib npaug. Ntawm no faib ua 4 feem sib npaug.'],
@@ -476,7 +472,7 @@ function multiples(d,L){const c=L/d,r=(a,b)=>{const o=[];for(let k=a;k<=b;k++)o.
 function cutdown(n,d,g,c='R'){
  const a=up=>`<svg viewBox="0 0 100 26" aria-hidden="true"><g${up?'':' transform="matrix(1 0 0 -1 0 26)"'}><path class="arc" pathLength="1" d="M4 22Q50 -10 95 21"/><path class="head" d="M79 19L95 21L90 5"/></g></svg>`;
  return `<div class="cutdown">${fs(n,d)}<span class="mid"><span>÷ ${g}</span>${a(1)}${a(0)}<span>÷ ${g}</span></span><span class="res">${fs(n/g,d/g,c)}${d/g===1?` = <b class="${c}">${fm(n/g)}</b>`:''}</span></div>`}
-const againBtn=()=>`<button class="again" data-again>↻ ${t('again')}</button>`;
+const againBtn=()=>`<button class="again" data-again>${SimKit.icon('replay')}${t('again')}</button>`;
 function kcf(a,b,q){
  const ar=up=>`<svg class="ar" viewBox="0 0 20 28" aria-hidden="true"><path d="${up?'M10 26V3M3 10L10 3L17 10':'M10 2V25M3 18L10 25L17 18'}"/></svg>`;
  const k=(s,h)=>`<span class="k" style="${at(s)}">${h}</span>`,T=[.2,1.2,2.6];
@@ -558,7 +554,7 @@ const tap=e=>{const n=NOTES.find(([q])=>e.matches(q));n&&n[1](e).forEach((f,i)=>
 document.addEventListener('click',()=>{rang=false},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(b&&!rang)tap(b)});
 document.addEventListener('change',e=>{if(e.target.matches('select'))beep(660,.1);if(e.target.matches('input[type=checkbox]'))beep(e.target.checked?660:440,.1)});
-const sndText=()=>{const b=$('#snd'),s=t(soundOn?'sndOn':'sndOff');b.textContent=soundOn?'🔊':'🔇';b.title=s;b.setAttribute('aria-label',s);b.setAttribute('aria-pressed',soundOn)};
+const sndText=()=>{const b=$('#snd'),s=t(soundOn?'sndOn':'sndOff');b.innerHTML=SimKit.icon(soundOn?'soundOn':'soundOff');b.title=s;b.setAttribute('aria-label',s);b.setAttribute('aria-pressed',soundOn)};
 $('#snd').onclick=()=>{if(soundOn)beep(392,.12);soundOn=!soundOn;if(soundOn){beep(523,.1);beep(784,.12,.08)}sndText()};
 
 /* number inputs */
@@ -600,7 +596,7 @@ function mount(el,make,o={}){
  const draw=quiet=>{
   const last=steps.length-1;
   el.hidden=false;$$('.m2i',el).forEach(x=>seen.unobserve(x));
-  el.innerHTML=(o.all?'':`<div class="ctl"><button data-a="prev" aria-label="${t('back')}" ${i===0?'disabled':''}>◀<span class="lbl"> ${t('back')}</span></button><button class="primary" data-a="next" ${i===last?'disabled':''}>${t('next')} ▶</button><button data-a="play" aria-label="${t(tm?'pause':'play')}">${tm?'⏸':'▶'}<span class="lbl"> ${t(tm?'pause':'play')}</span></button><button data-a="re" aria-label="${t('replay')}">↻<span class="lbl"> ${t('replay')}</span></button><span class="cnt">${t('stepN',{i:i+1,n:steps.length})}</span></div>`)+
+  el.innerHTML=(o.all?'':`<div class="ctl"><button data-a="prev" aria-label="${t('back')}" ${i===0?'disabled':''}>${SimKit.icon('prev')}<span class="lbl">${t('back')}</span></button><button class="primary" data-a="next" ${i===last?'disabled':''}>${t('next')}${SimKit.icon('next')}</button><button data-a="play" aria-label="${t(tm?'pause':'play')}">${SimKit.icon(tm?'pause':'play')}<span class="lbl">${t(tm?'pause':'play')}</span></button><button data-a="re" aria-label="${t('replay')}">${SimKit.icon('replay')}<span class="lbl">${t('replay')}</span></button><span class="cnt">${t('stepN',{i:i+1,n:steps.length})}</span></div>`)+
   steps.slice(0,i+1).map((s,k)=>`<div class="step ${k===i&&!o.all?'cur':''}"><h3>${s.t}</h3><div class="big">${s.h}</div>${s.w?`<details><summary>${t('why')}</summary><p>${s.w}</p></details>`:''}</div>`).join('');
   $$('.m2i',el).forEach(x=>{wire(x);seen.observe(x)});
   $$('[data-a]',el).forEach(b=>b.onclick=()=>act(b.dataset.a));
@@ -736,7 +732,7 @@ $('#chk').onclick=()=>{
 /* vocabulary. English terms stay visible next to the translation, since tests and classes use them */
 function vocab(){
  const A=x=>`<span class="A">${x}</span>`,B=x=>`<span class="B">${x}</span>`,a=A('a'),b=A('b'),c=B('c'),d=B('d');
- const term=k=>`<h3>${t(k)}${LG==='en'?'':` <small lang="en">${TXT[k][0].replace(/ \(...\)$/,'')}</small>`}</h3>`;
+ const term=k=>{const en=TXT[k][0].replace(/ \(...\)$/,'');return `<h3 class="vterm"><span>${t(k)}${LG==='en'?'':` <small lang="en">${en}</small>`}</span>${SimKit.sayButton(en,t('hear',{w:en}))}</h3>`};
  const word=(k,def,ex)=>`<div class="word">${term(k)}<p>${t(def)}</p>${ex?`<p class="ex">${ex}</p>`:''}</div>`;
  const row=(k,f,ex,note)=>`<div class="frow"><div>${term(k)}${note?`<p>${t(note)}</p>`:''}</div><div class="fx">${f}</div><div class="fx eg"><small>${t('vEx')}</small>${ex}</div></div>`;
  const eq=(...x)=>x.map((y,i)=>`<span class="nw">${i?'= ':''}${y}</span>`).join(' ');

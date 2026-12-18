@@ -32,13 +32,13 @@ button{cursor:pointer;border:2.5px solid var(--ink);background:var(--card);borde
 button:hover{background:var(--soft)}
 button:disabled{opacity:.45;cursor:default}
 select{border:2.5px solid var(--ink);background:var(--card);border-radius:14px;padding:8px 12px;min-height:46px;font-weight:800;max-width:100%}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.site-back:focus-visible{outline:3px solid var(--P);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--P);outline-offset:2px}
 .tab[aria-selected=true],.primary,.primary:hover{background:var(--Pb);color:#fff}
 .primary{font-size:1.1em;padding:12px 26px}
 .primary:hover{filter:brightness(1.1)}
 #snd{padding:8px 12px}
-.site-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-left:auto;padding:6px 12px;border:2.5px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-decoration:none;white-space:nowrap}
-.site-back:hover{background:var(--soft)}
+.site-back{margin-left:auto}
+.ctl button,.again{display:inline-flex;align-items:center;justify-content:center;gap:.35em}
 .row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
 .gap{margin-top:14px}
 .A{color:var(--A)}.B{color:var(--B)}.R{color:var(--R)}.P{color:var(--P)}
@@ -158,7 +158,6 @@ button.chip:hover{filter:brightness(1.12);background:var(--pos)}button.chip.n:ho
 h2+.frow{border-top:0}
 .frow p{color:var(--mut)}
 .fx{font-size:1.3em;line-height:1.8}
-@media (max-width:1000px){.site-back span{display:none}}
 @media (max-width:820px){.bar .tab{padding:10px 12px}}
 @media (max-width:600px){
  .bar{flex-wrap:wrap}.site-back{margin-left:0}#snd{margin-left:auto}
@@ -183,6 +182,7 @@ h2+.frow{border-top:0}
 </style>
 <link rel="preload" href="../../css/style.css" as="style">
 <link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/sim-kit.js"></script>
 <script src="../../js/app-shell.js" defer></script>
 </head>
 <body>
@@ -197,8 +197,8 @@ h2+.frow{border-top:0}
    <button class="tab" role="tab" data-t="prac" data-i="prac" aria-selected="false"></button>
    <button class="tab" role="tab" data-t="vocab" data-i="vocab" aria-selected="false"></button>
   </div>
-  <a class="site-back" href="../../simulations.html" aria-label="Back to all simulations">← Back<span>&nbsp;to all simulations</span></a>
-  <button id="snd" aria-pressed="true">🔊</button>
+  <a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>
+  <button id="snd" class="ico-only" aria-pressed="true"></button>
   <select id="lang" data-ia="lang"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="es" lang="es">Español</option><option value="km" lang="km">ខ្មែរ</option><option value="hmn" lang="hmn">Hmoob</option></select>
  </div>
 </header>
@@ -354,7 +354,7 @@ qSub:['Rewrite it as addition first: keep the first number, change − to +, and
 gR:['On a number line, start at {a} and move {k} to the right.','Trên trục số, bắt đầu tại {a} và đi sang phải {k} đơn vị.','En una recta numérica, empieza en {a} y muévete {k} a la derecha.','លើបន្ទាត់ចំនួន ចាប់ផ្ដើមនៅ {a} ហើយផ្លាស់ទី {k} ទៅខាងស្ដាំ។','Hauv kab lej, pib ntawm {a} thiab txav {k} mus rau sab xis.'],
 gL:['On a number line, start at {a} and move {k} to the left.','Trên trục số, bắt đầu tại {a} và đi sang trái {k} đơn vị.','En una recta numérica, empieza en {a} y muévete {k} a la izquierda.','លើបន្ទាត់ចំនួន ចាប់ផ្ដើមនៅ {a} ហើយផ្លាស់ទី {k} ទៅខាងឆ្វេង។','Hauv kab lej, pib ntawm {a} thiab txav {k} mus rau sab laug.'],
 pFull:['Here is the full solution. Compare it with your work, then try a new problem.','Đây là lời giải đầy đủ. Hãy so với bài của bạn rồi thử một bài mới.','Aquí está la solución completa. Compárala con tu trabajo y prueba otro problema.','នេះជាដំណោះស្រាយពេញលេញ។ ប្រៀបធៀបវាជាមួយកិច្ចការរបស់អ្នក រួចសាកលំហាត់ថ្មី។','Nov yog txoj kev daws tag nrho. Piv nrog koj li, ces sim ib zaj lej tshiab.'],
-vWords:['Words to know','Từ cần biết','Palabras que debes saber','ពាក្យដែលត្រូវដឹង','Cov lus yuav tsum paub'],
+vWords:['Words to know','Từ cần biết','Palabras que debes saber','ពាក្យដែលត្រូវដឹង','Cov lus yuav tsum paub'],hear:["Hear “{w}”","Nghe “{w}”","Escuchar “{w}”","ស្តាប់ “{w}”","Mloog “{w}”"],
 vRules:['Rules','Quy tắc','Reglas','វិធាន','Cov cai'],
 pos:['Positive number','Số dương','Número positivo','ចំនួនវិជ្ជមាន','Tus lej positive'],
 dPos:['A number greater than 0. It is to the right of 0 on the number line.','Số lớn hơn 0. Trên trục số, số này nằm bên phải số 0.','Un número mayor que 0. Está a la derecha del 0 en la recta numérica.','ចំនួនធំជាង 0។ វានៅខាងស្ដាំ 0 លើបន្ទាត់ចំនួន។','Ib tus lej loj dua 0. Nws nyob sab xis ntawm 0 hauv kab lej.'],
@@ -384,7 +384,7 @@ const col=(n,c,f=fm)=>`<b class="${c}">${f(n)}</b>`;
 const ex=(a,o,b)=>`<span class="nw">${col(a,'A')} <span class="P">${o}</span> ${col(b,'B',pr)}</span>`;
 const at=s=>`--at:${s.toFixed(2)}s`;
 const small=matchMedia('(max-width:600px)');
-const againBtn=()=>`<button class="again" data-again>↻ ${t('again')}</button>`;
+const againBtn=()=>`<button class="again" data-again>${SimKit.icon('replay')}${t('again')}</button>`;
 
 /* number line. marks: {x,c,at}; arcs: {f,t,c,at,head,up}; up lifts an arc onto a higher track; tags: {x,s,c,at,up}; walk: a marker that slides */
 const niceStep=(per,min)=>[1,2,5,10,20,50,100,200,500].find(s=>s*per>=min)||1000;
@@ -473,7 +473,7 @@ const tap=e=>{const n=NOTES.find(([q])=>e.matches(q));n&&n[1](e).forEach((f,i)=>
 document.addEventListener('click',()=>{rang=false},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(b&&!rang)tap(b)});
 document.addEventListener('change',e=>{if(e.target.matches('select'))beep(660,.1)});
-const sndText=()=>{const b=$('#snd'),s=t(soundOn?'sndOn':'sndOff');b.textContent=soundOn?'🔊':'🔇';b.title=s;b.setAttribute('aria-label',s);b.setAttribute('aria-pressed',soundOn)};
+const sndText=()=>{const b=$('#snd'),s=t(soundOn?'sndOn':'sndOff');b.innerHTML=SimKit.icon(soundOn?'soundOn':'soundOff');b.title=s;b.setAttribute('aria-label',s);b.setAttribute('aria-pressed',soundOn)};
 $('#snd').onclick=()=>{if(soundOn)beep(392,.12);soundOn=!soundOn;if(soundOn){beep(523,.1);beep(784,.12,.08)}sndText()};
 
 /* number inputs */
@@ -508,7 +508,7 @@ function mount(el,make,o={}){
  const draw=quiet=>{
   const last=steps.length-1,had=el.contains(document.activeElement)&&document.activeElement.dataset.a;
   el.hidden=false;
-  el.innerHTML=(o.all?'':`<div class="ctl"><button data-a="prev" aria-label="${t('back')}" ${i===0?'disabled':''}>◀<span class="lbl"> ${t('back')}</span></button><button class="primary" data-a="next" ${i===last?'disabled':''}>${t('next')} ▶</button><button data-a="play" aria-label="${t(tm?'pause':'play')}">${tm?'⏸':'▶'}<span class="lbl"> ${t(tm?'pause':'play')}</span></button><button data-a="re" aria-label="${t('replay')}">↻<span class="lbl"> ${t('replay')}</span></button><span class="cnt">${t('stepN',{i:i+1,n:steps.length})}</span></div>`)+
+  el.innerHTML=(o.all?'':`<div class="ctl"><button data-a="prev" aria-label="${t('back')}" ${i===0?'disabled':''}>${SimKit.icon('prev')}<span class="lbl">${t('back')}</span></button><button class="primary" data-a="next" ${i===last?'disabled':''}>${t('next')}${SimKit.icon('next')}</button><button data-a="play" aria-label="${t(tm?'pause':'play')}">${SimKit.icon(tm?'pause':'play')}<span class="lbl">${t(tm?'pause':'play')}</span></button><button data-a="re" aria-label="${t('replay')}">${SimKit.icon('replay')}<span class="lbl">${t('replay')}</span></button><span class="cnt">${t('stepN',{i:i+1,n:steps.length})}</span></div>`)+
   steps.slice(0,i+1).map((s,k)=>`<div class="step ${k===i&&!o.all?'cur':''}"><h3>${s.t}</h3><div class="big">${s.h}</div>${s.w?`<details><summary>${t('why')}</summary><p>${s.w}</p></details>`:''}</div>`).join('');
   $$('[data-a]',el).forEach(b=>b.onclick=()=>act(b.dataset.a));
   $$('[data-again]',el).forEach(b=>b.onclick=()=>b.closest('.step').getAnimations({subtree:true}).forEach(x=>{x.cancel();x.play()}));
@@ -612,7 +612,7 @@ $('#chk').onclick=()=>{
 
 /* vocabulary. English terms stay visible next to the translation, since tests and classes use them */
 function vocab(){
- const term=k=>`<h3>${t(k)}${t(k)===TXT[k][0]?'':` <small lang="en">${TXT[k][0]}</small>`}</h3>`;
+ const term=k=>{const en=TXT[k][0];return `<h3 class="vterm"><span>${t(k)}${t(k)===en?'':` <small lang="en">${en}</small>`}</span>${SimKit.sayButton(en,t('hear',{w:en}))}</h3>`};
  const word=(k,d,x)=>`<div class="word">${term(k)}<p>${t(d)}</p><div class="ex">${x}</div></div>`;
  const row=(k,n,...x)=>`<div class="frow"><div>${term(k)}<p>${t(n)}</p></div><div class="fx">${x.map(y=>`<div>${y}</div>`).join('')}</div></div>`;
  const eq=(a,o,b)=>`${ex(a,o,b)} = ${col(o==='+'?a+b:a-b,'R')}`;

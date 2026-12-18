@@ -17,9 +17,21 @@ To give the new simulation the website's header menu and footer, add these lines
 ```html
 <link rel="stylesheet" href="../../css/app-shell.css">
 <script src="../../js/app-shell.js" defer></script>
+<script src="../../js/sim-kit.js"></script>
 ```
 
 Then put `<site-header></site-header>` right after `<body>` and `<site-footer></site-footer>` right before `</body>`.
+
+### Buttons that look the same in every simulation
+
+`js/sim-kit.js` holds the icons every simulation shares (Lucide shapes) and reads English words aloud. Its styles are at the bottom of `css/app-shell.css`.
+
+- Back link: `<a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>`. The words "to all simulations" hide on narrow screens.
+- Icons in HTML: `<i data-icon="help"></i>`. In JavaScript: `SimKit.icon("soundOn")`. The names are `back`, `prev`, `next`, `play`, `pause`, `replay`, `help`, `soundOn` and `soundOff`.
+- Put the buttons above the lesson in this order: tabs, Back, Guide, sound, language. Give the sound button `class="ico-only"`.
+- Speaker button for a word in Vocabulary: `SimKit.sayButton("Numerator", "Hear “Numerator”")`. It reads the English word with the device's own voice. Put it in `<h3 class="vterm"><span>word</span>…</h3>` to place it on the right.
+
+The Proportional Relationships simulation uses the same icons from `lucide-react`, and the same classes.
 
 The menu and footer for all simulations are in `js/app-shell.js`. The four website pages have their own copy, so if you add or rename a page, change both.
 
@@ -41,6 +53,18 @@ npm run build    # update sims/proportional-relationships
 - Translations: `src/i18n/dict.ts` (one block per sentence: English, Tiếng Việt, Español, ខ្មែរ, Hmoob). `npm test` tells you if one is missing.
 - Version number: `VERSION` in `src/App.tsx`. The copyright year goes up by itself.
 - Colors: the top of `src/index.css`
+
+## Change the Percentage simulation
+
+It is plain HTML, CSS and JavaScript in `sims/percentage/`, so there is nothing to build: edit and refresh.
+
+- Lesson text, knowledge-check questions, examples, word problems and vocabulary: `js/content.js`. Every piece of text is a list in five languages: English, Vietnamese, Spanish, Khmer, Hmong.
+- Buttons, hints, the guide and other short sentences, in the same five languages: `js/i18n.js`
+- How the lessons, practice and word problems work: `js/app.js`
+- The 100-grid, decimal-point animation, bar, circle, classroom and converter: `js/widgets.js`
+- The math (exact, no rounding errors): `js/numbers.js`
+- Colors: the top of `percentage.css`
+- Version number: `version` at the top of `js/content.js`
 
 ## Numbers that update by themselves
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { MotionConfig } from "framer-motion";
-import { BookA, Equal, Link2, ListChecks, Table2, TrendingUp, Trophy, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, BookA, Equal, Link2, ListChecks, Table2, TrendingUp, Trophy, Volume2, VolumeX } from "lucide-react";
 import { LANGS, setLang, t, useLang, type Lang } from "./lib/i18n.ts";
 import { play, useMuted } from "./lib/sound.ts";
 import { Equations } from "./tabs/Equations.tsx";
@@ -62,15 +62,20 @@ export function App() {
             <h1 className="text-[clamp(2rem,1.3rem+3vw,3.25rem)]">{t("Proportional Relationships")}</h1>
             <p className="mt-1.5 max-w-[60ch] text-lg text-muted">{t("Learn how one number, k, connects a graph, a table and an equation.")}</p>
           </div>
-          <div className="flex items-center gap-3">
-          <label>
-            <select value={lang} aria-label={t("Language")} onChange={(e) => { setLang(e.target.value as Lang); play("tap"); }} className="h-12 rounded-2xl border-3 border-navy bg-white px-3 font-extrabold shadow-[3px_3px_0_#1e2140]">
-              {LANGS.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.name}</option>)}
-            </select>
-          </label>
-          <Btn onClick={toggleMute} aria-pressed={!muted} aria-label={t("Sound")} title={t(muted ? "Turn sound on" : "Turn sound off")} className="shrink-0 px-3">
-            {muted ? <VolumeX size={22} strokeWidth={2.75} /> : <Volume2 size={22} strokeWidth={2.75} />}
-          </Btn>
+          {/* Same order as the other simulations: Back, sound, language */}
+          <div className="flex flex-wrap items-center gap-3">
+            <a className="site-back" href="../../simulations.html" aria-label={t("Back to all simulations")}>
+              <ArrowLeft className="ico" strokeWidth={2.5} aria-hidden />
+              {t("Back")}<span className="more">{t("to all simulations")}</span>
+            </a>
+            <Btn onClick={toggleMute} aria-pressed={!muted} aria-label={t("Sound")} title={t(muted ? "Turn sound on" : "Turn sound off")} className="shrink-0 px-3">
+              {muted ? <VolumeX size={22} strokeWidth={2.5} /> : <Volume2 size={22} strokeWidth={2.5} />}
+            </Btn>
+            <label>
+              <select value={lang} aria-label={t("Language")} onChange={(e) => { setLang(e.target.value as Lang); play("tap"); }} className="h-12 rounded-2xl border-3 border-navy bg-white px-3 font-extrabold shadow-[3px_3px_0_#1e2140]">
+                {LANGS.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.name}</option>)}
+              </select>
+            </label>
           </div>
         </div>
 
@@ -87,7 +92,7 @@ export function App() {
               onClick={() => go(i)}
               className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border-3 border-navy bg-white px-3 py-2 text-[0.95rem] leading-tight font-extrabold hover:bg-g-soft aria-selected:bg-g aria-selected:text-white sm:text-base"
             >
-              <tab.icon size={20} strokeWidth={2.75} className="shrink-0" aria-hidden />
+              <tab.icon size={20} strokeWidth={2.5} className="shrink-0" aria-hidden />
               {t(tab.name)}
             </button>
           ))}

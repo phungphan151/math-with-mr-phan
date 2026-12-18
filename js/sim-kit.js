@@ -1,0 +1,59 @@
+/*
+  Shared by every simulation in sims/: one set of icons, and English words read aloud.
+  Load it in <head>, before the simulation's own script and without defer:
+    <script src="../../js/sim-kit.js"></script>
+
+  Icons: SimKit.icon("soundOn") gives the SVG as text. In HTML, <i data-icon="back"></i>
+  turns into that icon once the page loads. The shapes are Lucide's (lucide.dev), the same
+  set the Proportional Relationships simulation uses.
+
+  Words: SimKit.sayButton("Percent", label) gives a speaker button that reads the word in
+  English. label is what screen readers say, in the student's language.
+*/
+(() => {
+  const SPEAKER = '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>';
+  const shapes = {
+    back: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    prev: '<path d="m15 18-6-6 6-6"/>',
+    next: '<path d="m9 18 6-6-6-6"/>',
+    play: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
+    pause: '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>',
+    replay: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+    help: '<circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/>',
+    soundOn: SPEAKER + '<path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',
+    soundOff: SPEAKER + '<path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/>',
+  };
+  const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${shapes[name]}</svg>`;
+
+  // Reads English words aloud with the device's own voice. Nothing is sent anywhere.
+  const canSpeak = "speechSynthesis" in window;
+  let voice = null;
+  const pickVoice = () => {
+    const all = speechSynthesis.getVoices().filter((v) => /^en[-_]US/i.test(v.lang));
+    voice = all.find((v) => v.localService) || all[0] || null;
+  };
+  if (canSpeak) { pickVoice(); speechSynthesis.addEventListener?.("voiceschanged", pickVoice); }
+  function speak(text, btn) {
+    if (!canSpeak) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.9;
+    if (voice) u.voice = voice;
+    speechSynthesis.speak(u);
+    if (btn) { btn.classList.remove("talk"); void btn.offsetWidth; btn.classList.add("talk"); }
+  }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const sayButton = (word, label = `Hear “${word}”`) => canSpeak
+    ? `<button type="button" class="say-btn" data-say="${esc(word)}" data-quiet aria-label="${esc(label)}" title="${esc(label)}">${icon("soundOn")}</button>`
+    : "";
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-say]");
+    if (b) speak(b.dataset.say, b);
+  });
+
+  const fill = () => document.querySelectorAll("i[data-icon]").forEach((e) => { e.outerHTML = icon(e.dataset.icon); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill); else fill();
+
+  window.SimKit = { icon, speak, sayButton, canSpeak };
+})();

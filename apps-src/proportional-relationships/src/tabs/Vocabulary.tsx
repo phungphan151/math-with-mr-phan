@@ -1,4 +1,6 @@
+import { Volume2 } from "lucide-react";
 import { t } from "../lib/i18n.ts";
+import { speak } from "../lib/sound.ts";
 import { Math_, T } from "../components/math.tsx";
 import { Plane } from "../components/Plane.tsx";
 import { Panel } from "../components/ui.tsx";
@@ -33,9 +35,16 @@ export function Vocabulary() {
         {WORDS.map(([word, meaning, example]) => (
           <Panel key={word} className={`flex flex-col gap-3 ${typeof example === "number" ? "" : "justify-between"}`}>
             <div>
-              <dt className="font-head text-2xl leading-tight font-semibold">
-                {t(word)}
-                {t(word) !== word && <span lang="en" className="block font-body text-base font-bold text-g-dark">{word}</span>}
+              <dt className="vterm font-head text-2xl leading-tight font-semibold">
+                <span>
+                  {t(word)}
+                  {t(word) !== word && <span lang="en" className="block font-body text-base font-bold text-g-dark">{word}</span>}
+                </span>
+                {"speechSynthesis" in window && (
+                  <button type="button" className="say-btn" onClick={(e) => { speak(word); const b = e.currentTarget; b.classList.remove("talk"); void b.offsetWidth; b.classList.add("talk"); }} aria-label={t("Hear “{word}”", { word })} title={t("Hear “{word}”", { word })}>
+                    <Volume2 className="ico" strokeWidth={2.5} aria-hidden />
+                  </button>
+                )}
               </dt>
               <dd className="mt-2"><T>{t(meaning)}</T></dd>
             </div>

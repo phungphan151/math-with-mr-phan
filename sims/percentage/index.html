@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Percentage</title>
+<meta name="description" content="Learn what percent means, change percents into decimals, find a percent of a number and solve word problems, with a 100-grid, animations and practice. Grades 6–8.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Baloo+2:wght@500;600;700&family=Kantumruy+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="percentage.css">
+<link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/sim-kit.js"></script>
+<script src="../../js/app-shell.js" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+  <h1 data-i="title">Percentage</h1>
+  <div class="bar">
+    <nav class="tabs" role="tablist" aria-label="Lesson sections" data-i-aria="tabsAria">
+      <button class="tab" role="tab" id="t-learn" aria-controls="learn" data-tab="learn" data-i="tabLearn">Learn</button>
+      <button class="tab" role="tab" id="t-examples" aria-controls="examples" data-tab="examples" data-i="tabEx">Examples</button>
+      <button class="tab" role="tab" id="t-practice" aria-controls="practice" data-tab="practice" data-i="tabPr">Practice</button>
+      <button class="tab" role="tab" id="t-words" aria-controls="words" data-tab="words" data-i="tabWp">Word Problems</button>
+      <button class="tab" role="tab" id="t-vocab" aria-controls="vocab" data-tab="vocab" data-i="tabVoc">Vocabulary</button>
+    </nav>
+    <a class="site-back" href="../../simulations.html" data-i-aria="backAll"><i data-icon="back"></i><span data-i="back">Back</span><span class="more"><span data-i="backRest">to all simulations</span></span></a>
+    <button id="guideBtn" aria-haspopup="dialog" aria-controls="gd"><i data-icon="help"></i><span data-i="guide">Guide</span></button>
+    <button id="soundBtn" class="icon-btn ico-only" aria-pressed="true"></button>
+    <button id="motionBtn" class="icon-btn ico-only" aria-pressed="true"></button>
+    <select id="lang" data-i-aria="lang"></select>
+  </div>
+
+  <section id="learn" role="tabpanel" aria-labelledby="t-learn" class="panel">
+    <div class="split">
+      <div class="side-col">
+        <div class="prog-slot"><button id="progressBtn" class="progress-btn" aria-haspopup="dialog" aria-controls="dash">
+          <span class="mini100" id="mini100" aria-hidden="true"></span>
+          <span><b id="progressPct">0%</b><span class="lbl"> of the lesson done</span></span>
+        </button></div>
+        <ol class="side" id="lessonNav" aria-label="Lessons" data-i-aria="lessonsAria"></ol>
+      </div>
+      <article id="lesson" class="lesson" tabindex="-1"></article>
+    </div>
+  </section>
+
+  <section id="examples" role="tabpanel" aria-labelledby="t-examples" class="panel" hidden></section>
+  <section id="practice" role="tabpanel" aria-labelledby="t-practice" class="panel" hidden></section>
+  <section id="words" role="tabpanel" aria-labelledby="t-words" class="panel" hidden>
+    <div class="split">
+      <div class="side-col">
+        <div class="prog-slot"></div>
+        <ol class="side" id="wordNav" aria-label="Word problems" data-i-aria="lgWords"></ol>
+      </div>
+      <article id="word" class="lesson" tabindex="-1"></article>
+    </div>
+  </section>
+  <section id="vocab" role="tabpanel" aria-labelledby="t-vocab" class="panel" hidden></section>
+
+  <dialog id="dash" aria-labelledby="dashTitle">
+    <div class="dash-head">
+      <h2 id="dashTitle" data-i="dashTitle">Your progress</h2>
+      <button class="icon-btn" id="dashClose" aria-label="Close" data-i-aria="close">✕</button>
+    </div>
+    <div class="dash-body">
+      <div>
+        <div class="big100" id="big100" role="img"></div>
+        <p class="legend"><span class="k k-lesson"></span><span data-i="lgLessons">Lessons</span> <span class="k k-practice"></span><span data-i="lgPractice">Practice</span> <span class="k k-word"></span><span data-i="lgWords">Word problems</span></p>
+      </div>
+      <dl class="stats" id="stats"></dl>
+    </div>
+    <p class="dash-note" data-i="dashNote">Each lesson you finish fills 15 squares. Each correct practice answer fills 2 (up to 5 answers per level). Each word problem you solve fills 2. Your progress is saved on this device.</p>
+    <div class="row end"><button id="resetBtn" class="btn quiet" data-i="startOver">Start over</button></div>
+  </dialog>
+
+  <dialog id="gd" aria-labelledby="gTitle">
+    <h2 id="gTitle" data-i="gTitle">How to use this lesson</h2>
+    <ol id="gl" class="guide-list"></ol>
+    <div class="row end"><button class="btn primary" id="gClose" data-i="gClose">Got it</button></div>
+  </dialog>
+
+  <div id="live" class="sr" aria-live="polite"></div>
+  <footer>Percentage · v<span id="ver"></span><br>Copyright <span class="year">2026</span> Phung Phan. All rights reserved</footer>
+</main>
+<site-footer></site-footer>
+<script src="js/numbers.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/content.js" defer></script>
+<script src="js/widgets.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

@@ -24,7 +24,6 @@
   :root{color-scheme:dark;--paper:#17152e;--grid:rgba(190,175,255,.07);--card:#221f42;--ink:#f1eeff;--edge:#0a0918;--soft:#2f2a5c;
     --btn:#7b4dff;--btnh:#8e66ff;--warn:#ff7a4f;--ok:#5fe3b0;
     --bx:#3557c9;--bxs:#a9c0ff;--bn:#283a7c;--num:#8a4c25;--pan:#3a3470;--beam:#c9c1ff;--base:#0f0d22}
-  #logo{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
 }
 
 /* ===== Page frame ===== */
@@ -36,7 +35,6 @@ main{box-sizing:border-box;height:100dvh;display:flex;flex-direction:column;gap:
   padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 main>header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none}
 .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
-#logo{height:clamp(34px,6dvh,60px);width:auto;flex:none}
 h1{margin:0;font:700 clamp(16px,3.6vmin,28px)/1.15 var(--display);letter-spacing:-.01em}
 .hr{display:flex;gap:8px;align-items:center}
 .ver{margin:0;flex:none;text-align:center;font-size:11px;line-height:1.2;opacity:.55}
@@ -56,9 +54,8 @@ button,#langsel,#eqin{font:inherit;color:var(--ink)}
 button:active{transform:translateY(1px)}
 #reset{color:var(--warn);border-color:var(--warn)}
 #gb,#langsel{padding:6px 12px}
-#snb{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--btn)}
-#snb[aria-pressed=false]{color:#94a3b8}
-#snb svg{width:22px;height:22px}
+#snb{width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#gb{display:inline-flex;align-items:center;gap:.4em}
 #eqin{flex:1;min-width:200px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;padding:9px 14px;border-radius:12px;border:2px solid var(--edge);background:var(--card)}
 label[for=eqin],.rg>span{font-size:15px}
 .rowA #newq{margin-left:auto}
@@ -190,7 +187,6 @@ svg{display:block;touch-action:manipulation}
 @media(max-height:760px){
   #lock svg{width:28px;height:34px}
   .pi{width:38px;height:38px}
-  #logo{height:34px}
 }
 @media(max-height:500px) and (orientation:landscape){#eq{max-height:48dvh}}
 @media(min-width:561px){
@@ -227,13 +223,10 @@ svg{display:block;touch-action:manipulation}
 </style>
 <style>
 /* Website back link (not part of the app) */
-.site-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--edge);border-radius:12px;background:var(--card);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;text-decoration:none;white-space:nowrap}
-.site-back:hover{background:var(--soft)}
-.site-back:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
-@media (max-width:1000px){.site-back span{display:none}}
 </style>
 <link rel="preload" href="../../css/style.css" as="style">
 <link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/sim-kit.js"></script>
 <script src="../../js/app-shell.js" defer></script>
 <style>
 /* The app used to fill the whole window. Now it sits under the website header: it fills the space on wide screens, and scrolls on phones so the scale and pieces are all reachable. */
@@ -246,7 +239,7 @@ body>main{flex:none;height:auto;min-height:calc(100dvh - var(--site-header-h))}
 <body>
 <site-header></site-header>
 <main>
-<header><div class="brand"><h1 data-i18n="sub"></h1></div><div class="hr"><a class="site-back" href="../../simulations.html" aria-label="Back to all simulations">← Back<span>&nbsp;to all simulations</span></a><button id="snb" type="button" aria-label="Sound" title="Sound"></button><button id="gb" data-i18n="guide"></button><select id="langsel" aria-label="Language"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="es">Español</option><option value="hmn">Hmoob</option><option value="km">ភាសាខ្មែរ</option><option value="tl">Tagalog</option><option value="pa">ਪੰਜਾਬੀ</option></select></div></header>
+<header><div class="brand"><h1 data-i18n="sub"></h1></div><div class="hr"><a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a><button id="gb"><i data-icon="help"></i><span data-i18n="guide"></span></button><button id="snb" class="ico-only" type="button" aria-label="Sound" title="Sound"></button><select id="langsel" aria-label="Language"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="es">Español</option><option value="hmn">Hmoob</option><option value="km">ភាសាខ្មែរ</option><option value="tl">Tagalog</option><option value="pa">ਪੰਜਾਬੀ</option></select></div></header>
 <div id="ctl"><div class="row tools rowA"><label for="eqin" data-i18n="eqlabel"></label><input id="eqin" type="text" autocomplete="off" spellcheck="false" placeholder="3(4 + x) = 2x - 5"><button id="applyb"></button><span class="brk"></span><button id="simp2" data-i18n="simp"></button><button id="newq" data-i18n="newq"></button><button id="reset" data-i18n="reset"></button></div>
 <div id="eq" class="card"></div>
 <div class="row">
@@ -467,8 +460,7 @@ function noise(d,v,f0,f1,t0){const a=ac();if(!a)return;const n=Math.floor(a.samp
 const SFX={pick:()=>tone(560,.08,'triangle',.12,0,400),cross:()=>{noise(.06,.14,5200,3600);noise(.06,.14,4400,3000,.07);noise(.06,.12,5000,3200,.14);tone(260,.14,'sine',.12,.2,120)},btn:()=>tone(740,.05,'triangle',.08,0,520),go:()=>{tone(520,.07,'triangle',.1);tone(780,.1,'triangle',.1,.06)},shuf:()=>[400,520,640,800].forEach((f,i)=>tone(f,.05,'square',.04,i*.04)),rst:()=>{tone(600,.09,'triangle',.1,0,400);tone(400,.12,'triangle',.1,.07,260)},op:()=>{tone(450,.06,'square',.05,0,380);tone(600,.08,'triangle',.08,.05)},open:()=>{tone(784,.12,'sine',.1);tone(1047,.18,'sine',.09,.08)},close:()=>{tone(1047,.08,'sine',.08);tone(784,.14,'sine',.08,.06)},tick:()=>tone(880,.03,'square',.04),sel:()=>tone(660,.05,'triangle',.09,0,880),reveal:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.14,'sine',.07,i*.06)),set:()=>{tone(500,.06,'triangle',.1);tone(750,.09,'triangle',.1,.05)},lock:()=>{tone(200,.1,'square',.07,0,110);tone(95,.14,'sine',.14,.04)},unlock:()=>{tone(640,.07,'square',.05);tone(960,.1,'triangle',.09,.06)},warn:()=>{tone(320,.13,'sawtooth',.06,0,240);tone(250,.18,'sawtooth',.06,.14,170)},tilt:d=>tone(d>0?170:210,.45,'sine',.08,0,d>0?250:150),step:()=>{tone(660,.14,'triangle',.1);tone(990,.22,'triangle',.1,.1)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.12,i*.09))};
 function sfx(n,a){if(!snd)return;try{SFX[n](a)}catch(e){}}
 function stepSnd(){const s=steps[steps.length-1];if(s&&s.k=='a'&&isBal(s)&&sdone(s,co(S.L),co(S.R)))setTimeout(()=>sfx('step'),600)}
-const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/>';
-function setSnd(){snb.innerHTML=SPK+(snd?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>')+'</svg>';snb.setAttribute('aria-pressed',snd)}
+function setSnd(){snb.innerHTML=SimKit.icon(snd?'soundOn':'soundOff');snb.setAttribute('aria-pressed',snd)}
 const BS={applyb:'go',newq:'shuf',reset:'rst',simp:'op',simp2:'op',div:'op',gb:'open',gx:'close',chk:'reveal',setx:'set',vbtn:'tick',kbtn:'tick'};
 document.addEventListener('click',e=>{const el=e.target.closest('button,li[role=option]');if(!el||el.classList.contains('pi')||el.id=='lock'||el.id=='snb')return;sfx(BS[el.id]||(el.tagName=='LI'?'sel':'btn'))},true);
 langsel.addEventListener('change',()=>sfx('sel'));

@@ -63,3 +63,16 @@ export function useMuted() {
   };
   return [value, toggle] as const;
 }
+
+/** Reads an English word aloud with the device's own voice, even when the sound effects are off. */
+export function speak(text: string) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = 0.9;
+  const voices = speechSynthesis.getVoices().filter((v) => /^en[-_]US/i.test(v.lang));
+  const voice = voices.find((v) => v.localService) ?? voices[0];
+  if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+}

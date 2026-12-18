@@ -167,7 +167,7 @@ export function TapHint({ children }: { children: ReactNode }) {
       animate={{ y: [0, -5, 0] }}
       transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
     >
-      <Pointer size={20} strokeWidth={2.75} aria-hidden /> {children}
+      <Pointer size={20} strokeWidth={2.5} aria-hidden /> {children}
     </motion.span>
   );
 }
