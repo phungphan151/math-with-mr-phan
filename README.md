@@ -37,9 +37,14 @@ The menu and footer for all simulations are in `js/app-shell.js`. The five websi
 
 ## The Videos page
 
-To add an episode, open `data/videos.js`, copy one `{ ... }` block, paste it after the last one, and change the details. The page plays the episodes one by one, in that order.
+To add an episode, open `data/videos.js` and add a line like `{ id: "ZTVlih_yDI4" }` after the last one. The page gets the title from YouTube. A private video stays hidden and appears by itself when you make it public. You can also write a title, a lesson summary and a practice link; the notes in that file show how. The page plays the episodes in that order.
 
 Then add 1 to the number after `data/videos.js?v=` in `videos.html`, so browsers load the new list instead of an old saved copy.
+
+- The list shows 3 episodes at a time. To change that, edit `PER_PAGE` in `js/videos.js`.
+- What Mr. Phan, Math Monster and Mr. Calculator say when you tap them: `data/cast-lines.js`. Their voices are in `assets/voices/`.
+- Character voices: after changing words, run `node apps-src/character-voices/make-voices.mjs` in this folder. It makes the sounds with the cartoon voices and needs the `videos/mrphan-promo-reel` project and ffmpeg. Then add 1 to `?v=` after `.mp3` in `js/cast.js`.
+- Their pictures: `assets/characters/`, drawn with the same code as the cartoons. Each file is a strip of 6 poses.
 
 The page doesn't embed the YouTube playlist itself, because YouTube often shows "Video unavailable" for a playlist of Shorts on another website.
 

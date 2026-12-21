@@ -144,7 +144,7 @@ a{color:var(--purple-dark)}
 .watch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:start}
 .player-box{width:min(380px,calc((100dvh - 48px)*9/16));min-width:260px;aspect-ratio:9/16;overflow:hidden;background:var(--navy);scroll-margin-top:16px}
 .player-box iframe{display:block;width:100%;height:100%;border:0}
-.watch-side{display:grid;gap:18px;justify-items:start}
+.watch-side{display:grid;gap:14px;justify-items:start}
 .now{display:grid;gap:12px;margin-bottom:14px}
 .now p{color:var(--muted);max-width:60ch}
 .now-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
@@ -152,12 +152,80 @@ a{color:var(--purple-dark)}
 .now .episode-num,.episode-num{color:var(--purple-dark);font-weight:800}
 .episodes-head{display:flex;align-items:baseline;gap:12px;color:var(--muted)}
 .episodes-head h3{color:var(--navy)}
-.episodes{list-style:none;margin:0;padding:4px 8px 8px 4px;width:100%;display:grid;gap:14px;max-height:520px;overflow-y:auto}
-.episode{display:flex;align-items:center;gap:16px;width:100%;padding:10px;border:var(--line);border-radius:var(--r);background:#fff;color:var(--navy);font:600 1.0625rem/1.4 var(--body);text-align:left;cursor:pointer}
+.episodes{list-style:none;margin:0;padding:0 4px 4px 0;width:100%;display:grid;gap:12px;align-content:start}
+.episodes.from-right>li{animation:from-right .3s ease-out}
+.episodes.from-left>li{animation:from-left .3s ease-out}
+@keyframes from-right{from{transform:translateX(36px);opacity:0}}
+@keyframes from-left{from{transform:translateX(-36px);opacity:0}}
+.no-episodes{padding:22px;border:3px dashed var(--navy);border-radius:var(--r);background:#fff;font-weight:800}
+.find{position:relative;display:block;width:100%}
+.find svg,.pager svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.find svg{position:absolute;left:16px;top:50%;translate:0 -50%;pointer-events:none}
+.find input{width:100%;min-height:52px;padding:10px 16px 10px 52px;border:var(--line);border-radius:999px;background:#fff;color:var(--navy);font:600 1.0625rem/1.3 var(--body)}
+.find input::placeholder{color:var(--muted);opacity:1}
+.find input:focus-visible{border-radius:999px}
+.pager{display:flex;align-items:center;gap:16px;width:100%;padding-right:4px;margin-bottom:6px}
+.pager .btn{flex:none;width:52px;padding:0}
+.pager .btn[disabled]{cursor:default}
+.pager input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--purple);cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Videos: the cartoon scene at the top. Each character is a strip of 6 pictures (see js/cast.js). */
+.scene{position:relative;overflow:hidden;margin-bottom:clamp(28px,4vw,44px);border-bottom:var(--line);background:linear-gradient(#CFE2FF,#ECE9FC)}
+.scene-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding-top:24px}
+.scene-text{display:grid;gap:12px;align-self:center;padding-block:12px 64px}
+.scene-text .lead{color:var(--navy)}
+.scene-hills{position:absolute;inset:auto 0 0;width:100%;height:110px}
+.scene-math{position:absolute;inset:0;font:700 4rem/1 var(--head);color:var(--purple)}
+.scene-math span{position:absolute;opacity:.2;animation:float 7s ease-in-out infinite alternate}
+.scene-math span:nth-child(1){left:3%;top:12%}
+.scene-math span:nth-child(2){left:27%;top:5%;color:var(--coral);animation-delay:-3s}
+.scene-math span:nth-child(3){left:48%;top:12%;color:var(--blue);animation-delay:-5s}
+.scene-math span:nth-child(4){left:92%;top:10%;color:var(--mint);animation-delay:-2s}
+.scene-math span:nth-child(5){left:1%;top:52%;color:#D99A00;animation-delay:-4s}
+.scene-math span:nth-child(6){left:95%;top:50%;animation-delay:-6s}
+.scene-math span:nth-child(7){left:52%;top:55%;color:var(--mint);animation-delay:-1s}
+.cast{--w:136px;width:calc(var(--w)*3);padding-bottom:14px}
+.cast ul{display:flex;list-style:none;margin:0;padding:0}
+.bubble{
+  position:relative;display:flex;align-items:center;justify-content:center;min-height:84px;margin-bottom:12px;padding:10px 32px 10px 18px;
+  border:var(--line);border-radius:22px;background:#fff;font-weight:800;line-height:1.35;text-align:center;
+}
+.bubble-row{position:relative}
+.cast-sound{position:absolute;right:-8px;top:-14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:var(--line);border-radius:50%;background:var(--yellow);color:var(--navy);cursor:pointer}
+.cast-sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cast-sound:focus-visible{border-radius:50%}
+.cast-sound.off{background:#fff}
+.cast-sound .cross,.cast-sound.off .waves{display:none}
+.cast-sound.off .cross{display:inline}
+.bubble::after{
+  content:"";position:absolute;left:var(--tail,16.7%);bottom:-13px;width:20px;height:20px;translate:-50% 0;rotate:45deg;
+  border:solid var(--navy);border-width:0 3px 3px 0;background:#fff;transition:left .2s ease;
+}
+.bubble.pop{animation:bubble-pop .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bubble-pop{from{transform:scale(.9)}}
+.toon{display:block;width:var(--w);padding:0;border:0;background:none;color:inherit;font:800 .95rem/1.2 var(--body);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.toon-art{display:block;width:100%;aspect-ratio:2/3;background-size:600% 100%;background-position:calc(var(--frame,0)*20%) 0;transform-origin:50% 100%;transition:transform .15s ease}
+.toon:hover .toon-art{transform:scale(1.05)}
+.toon.hop .toon-art{animation:toon-hop .5s ease-out}
+@keyframes toon-hop{0%{transform:scale(1.08,.9)}40%{transform:translateY(-22px) scale(.97,1.05)}80%{transform:scale(1.05,.95)}}
+.toon-name{display:inline-block;padding:3px 10px;border:2.5px solid var(--navy);border-radius:999px;background:#fff;white-space:nowrap}
+.is-phan{color:#1D4ED8}.is-monster{color:var(--purple-dark)}.is-calc{color:var(--error)}
+@media (max-width:900px){
+  .scene-in{grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center}
+  .scene-text{padding-block:12px;justify-self:start}
+  .scene-math span:nth-child(-n+3){display:none} /* they would sit behind the words */
+}
+@media (max-width:480px){
+  .cast{--w:calc((100vw - 40px)/3);max-width:100%}
+  .toon{font-size:.8rem}
+  .toon-name{padding-inline:7px}
+}
+.episode{display:flex;align-items:center;gap:16px;width:100%;padding:8px 10px;border:var(--line);border-radius:var(--r);background:#fff;color:var(--navy);font:600 1.0625rem/1.4 var(--body);text-align:left;cursor:pointer}
 .episode:hover{background:#ECE9FC}
 .episode[aria-current]{background:#ECE9FC;box-shadow:4px 4px 0 var(--purple)}
 .episode:focus-visible{outline-offset:1px;border-radius:var(--r)}
-.episode img{flex:none;width:60px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:10px}
+.episode img{flex:none;width:46px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:10px}
 .episode-num,.episode-name{display:block}
 .episode-name{font-weight:800}
 .btn-youtube{background:#C00;color:#fff}

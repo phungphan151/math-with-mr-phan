@@ -4,12 +4,18 @@
   often answers "Video unavailable" (error 2 or 150) to that, even when every video is fine.
 */
 (() => {
-  const videos = window.VIDEOS;
+  const PER_PAGE = 3; // how many episodes the list shows at once
+  const all = window.VIDEOS;
+  let videos = all.filter((v) => v.title); // the ones that can be shown (see loadTitles)
   const $ = (id) => document.getElementById(id);
   const list = $("episodes");
   const prev = $("prev-episode");
   const next = $("next-episode");
   const message = $("player-error");
+  const search = $("episode-search");
+  const slider = $("page-slider");
+  let found = videos; // the episodes that match the search
+  let page = 0;
   let current = 0;
   let player; // set when YouTube's script is ready
   let startedAt = 0; // when the page last changed the episode
@@ -29,17 +35,106 @@
     $("player-error-link").href = `https://www.youtube.com/shorts/${id}`;
     prev.disabled = current === 0;
     next.disabled = current === videos.length - 1;
-    [...list.children].forEach((li, i) => {
-      if (i === current) li.firstChild.setAttribute("aria-current", "true");
-      else li.firstChild.removeAttribute("aria-current");
-    });
+    markCurrent();
   }
 
+  function markCurrent() {
+    for (const button of list.querySelectorAll(".episode")) {
+      if (button.dataset.id === videos[current].id) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    }
+  }
+
+  /* ---------- The list: 3 episodes at a time, with a search ---------- */
+  function card(video) {
+    const { id, label, title } = video;
+    const button = el("button", { type: "button", className: "episode", onclick: () => play(videos.indexOf(video)) },
+      el("img", { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: "", width: 72, height: 128 }),
+      el("span", {}, el("span", { className: "episode-num" }, label), el("span", { className: "episode-name" }, title)));
+    button.dataset.id = id;
+    return el("li", {}, button);
+  }
+
+  function showPage(to) {
+    const pages = Math.max(1, Math.ceil(found.length / PER_PAGE));
+    const from = page;
+    page = Math.min(Math.max(to, 0), pages - 1);
+    const first = page * PER_PAGE;
+    const shown = found.slice(first, first + PER_PAGE);
+    list.className = "episodes" + (page > from ? " from-right" : page < from ? " from-left" : "");
+    list.replaceChildren(...(shown.length ? shown.map(card)
+      : [el("li", { className: "no-episodes" }, "No episode matches. Try another word, like “percent”.")]));
+    const range = shown.length > 1 ? `${first + 1}–${first + shown.length}` : `${first + 1}`;
+    $("episode-count").textContent = !found.length ? "0 found"
+      : pages > 1 ? `${range} of ${found.length}` : `${found.length} ${found.length === 1 ? "episode" : "episodes"}`;
+    $("pager").hidden = pages === 1;
+    slider.max = pages;
+    slider.value = page + 1;
+    slider.setAttribute("aria-valuetext", `Episodes ${range} of ${found.length}`);
+    $("page-prev").disabled = page === 0;
+    $("page-next").disabled = page === pages - 1;
+    markCurrent();
+  }
+
+  const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  // Every word must be in the episode. A number means the episode number first: "12" finds Episode 12.
+  function matches() {
+    const query = plain(search.value).trim();
+    if (!query) return videos;
+    const number = query.match(/^(?:ep|episode)?\s*0*(\d+)$/);
+    const exact = number ? videos.filter((v) => (v.label.match(/\d+/) || [])[0] === number[1]) : [];
+    const words = query.split(/\s+/);
+    const others = videos.filter((v) => {
+      const text = plain([v.label, v.title, v.lesson, v.simulation && v.simulation.title].filter(Boolean).join(" "));
+      return !exact.includes(v) && words.every((word) => text.includes(word));
+    });
+    return [...exact, ...others];
+  }
+
+  function runSearch() {
+    const had = found.length;
+    found = matches();
+    page = 0;
+    showPage(0);
+    if (!found.length && had) Cast.event("notFound");
+  }
+  search.addEventListener("input", runSearch);
+  slider.addEventListener("input", () => showPage(slider.value - 1));
+  $("page-prev").addEventListener("click", () => showPage(page - 1));
+  $("page-next").addEventListener("click", () => showPage(page + 1));
+
+  // Asks YouTube for the titles that data/videos.js leaves out. Private videos get no answer, so they stay hidden.
+  async function loadTitles() {
+    const missing = all.filter((v) => !v.title);
+    await Promise.all(missing.map(async (v) => {
+      try {
+        const address = encodeURIComponent(`https://www.youtube.com/watch?v=${v.id}`);
+        const res = await fetch(`https://www.youtube.com/oembed?url=${address}&format=json`);
+        if (!res.ok) return;
+        // "EP03: The Birdhouse Ladder! #shorts" -> Episode 3, The Birdhouse Ladder!
+        const text = (await res.json()).title.replace(/(^|\s)#[^\s#]+/g, "").trim();
+        const ep = text.match(/^EP(?:ISODE)?\.?\s*0*(\d+)\s*[:.–—-]*\s*/i);
+        v.label ||= `Episode ${ep ? ep[1] : all.indexOf(v) + 1}`;
+        v.title = (ep && text.slice(ep[0].length)) || text || v.label;
+      } catch { /* no connection: the episode stays hidden */ }
+    }));
+    if (!missing.some((v) => v.title)) return;
+    const playing = videos[current];
+    videos = all.filter((v) => v.title);
+    current = Math.max(0, videos.indexOf(playing));
+    found = matches();
+    showPage(page);
+    showCurrent();
+  }
+
+  /* ---------- The player ---------- */
   function play(i) {
     current = i;
     startedAt = Date.now();
     message.hidden = true;
     showCurrent();
+    const place = found.indexOf(videos[i]);
+    if (place >= 0 && Math.floor(place / PER_PAGE) !== page) showPage(Math.floor(place / PER_PAGE));
     if (player) player.loadVideoById(videos[i].id);
     else frame.src = embed(videos[i].id, "&autoplay=1"); // YouTube's script is blocked or still loading
     const box = $("player-box");
@@ -57,15 +152,11 @@
     message.hidden = false;
   }
 
-  list.replaceChildren(...videos.map(({ id, label, title }, i) =>
-    el("li", {},
-      el("button", { type: "button", className: "episode", onclick: () => play(i) },
-        el("img", { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: "", width: 72, height: 128, loading: "lazy" }),
-        el("span", {}, el("span", { className: "episode-num" }, label), el("span", { className: "episode-name" }, title))))));
-  $("episode-count").textContent = videos.length === 1 ? "1 episode" : `${videos.length} episodes`;
   prev.addEventListener("click", () => play(current - 1));
   next.addEventListener("click", () => play(current + 1));
+  showPage(0);
   showCurrent();
+  loadTitles();
 
   // A plain YouTube frame, so the video still plays when a browser blocks YouTube's script.
   // YouTube refuses to play (error 153) unless it is told which website the frame is on: that is referrerPolicy.
@@ -82,12 +173,29 @@
   });
   $("player").replaceWith(frame);
 
+  // The video gets quieter while a character talks.
+  let volume = null;
+  Cast.onSpeaking((on) => {
+    if (!player) return;
+    if (on && volume === null && player.getPlayerState() === YT.PlayerState.PLAYING) {
+      volume = player.getVolume();
+      player.setVolume(Math.min(volume, 15));
+    } else if (!on && volume !== null) {
+      player.setVolume(volume);
+      volume = null;
+    }
+  });
+
   // With YouTube's script, the next episode starts by itself when one ends. The last one stops.
   function ended() {
     if (current < videos.length - 1) play(current + 1);
-    else player.pauseVideo();
+    else {
+      player.pauseVideo();
+      Cast.event("lastEpisode");
+    }
   }
   // The player for Shorts repeats a video instead of saying it ended, so watch for the jump from the end to the start.
+  let greeted = false;
   let last = 0;
   function watchForRepeat() {
     const now = player.getCurrentTime() || 0;
@@ -101,7 +209,11 @@
       events: {
         onReady: () => { player = made; setInterval(watchForRepeat, 300); },
         onStateChange: ({ data }) => {
-          if (data === YT.PlayerState.PLAYING) message.hidden = true;
+          if (data === YT.PlayerState.PLAYING) {
+            message.hidden = true;
+            if (!greeted) Cast.wave(); // the characters wave when the first video starts
+            greeted = true;
+          }
           if (data === YT.PlayerState.ENDED) ended();
         },
         onError: ({ data }) => failed(data)

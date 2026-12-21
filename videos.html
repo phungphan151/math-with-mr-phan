@@ -15,10 +15,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap">
-<link rel="stylesheet" href="css/style.css">
-<script src="data/videos.js?v=2" defer></script>
+<link rel="stylesheet" href="css/style.css?v=5">
+<script src="data/videos.js?v=3" defer></script>
 <script src="js/main.js" defer></script>
-<script src="js/videos.js?v=4" defer></script>
+<script src="data/cast-lines.js?v=1" defer></script>
+<script src="js/cast.js?v=2" defer></script>
+<script src="js/videos.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,9 +46,28 @@
 </header>
 
 <main id="main">
-  <div class="wrap page-head">
-    <h1>Learn Math by Videos</h1>
-    <p class="lead">Watch The Everyday Math Adventures of Mr. Phan. Each short episode turns a funny moment into a math lesson.</p>
+  <div class="scene">
+    <div class="scene-math" aria-hidden="true"><span>π</span><span>½</span><span>×</span><span>%</span><span>÷</span><span>+</span><span>=</span></div>
+    <svg class="scene-hills" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q180 5 400 55T820 50T1200 30V120H0Z" fill="#B4EBD0"/><path d="M0 100Q300 45 620 85T1200 70V120H0Z" fill="#7FDCB0"/></svg>
+    <div class="wrap scene-in">
+      <div class="scene-text">
+        <h1>Learn Math by Videos</h1>
+        <p class="lead">Watch The Everyday Math Adventures of Mr. Phan. Each short episode turns a funny moment into a math lesson.</p>
+      </div>
+      <div class="cast" id="cast">
+        <div class="bubble-row">
+          <p class="bubble" id="bubble" role="status">Hi! Tap one of us!</p>
+          <button class="cast-sound" type="button" id="cast-sound" aria-pressed="true" aria-label="Character voices">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          </button>
+        </div>
+        <ul>
+        <li><button type="button" class="toon" data-toon="mr-phan" aria-label="Talk to Mr. Phan"><span class="toon-art" style="background-image:url(assets/characters/mr-phan.webp)"></span><span class="toon-name is-phan">Mr. Phan</span></button></li>
+        <li><button type="button" class="toon" data-toon="math-monster" aria-label="Talk to Math Monster"><span class="toon-art" style="background-image:url(assets/characters/math-monster.webp)"></span><span class="toon-name is-monster">Math Monster</span></button></li>
+        <li><button type="button" class="toon" data-toon="mr-calculator" aria-label="Talk to Mr. Calculator"><span class="toon-art" style="background-image:url(assets/characters/mr-calculator.webp)"></span><span class="toon-name is-calc">Mr. Calculator</span></button></li>
+        </ul>
+      </div>
+    </div>
   </div>
   <section class="section" aria-label="Video episodes">
     <div class="wrap watch">
@@ -63,8 +84,17 @@
             <a class="btn" id="episode-sim" hidden></a>
           </div>
         </div>
-        <div class="episodes-head"><h3>All episodes</h3><span id="episode-count"></span></div>
+        <div class="episodes-head"><h3>All episodes</h3><span id="episode-count" role="status"></span></div>
+        <label class="find"><span class="sr-only">Search episodes</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+          <input type="search" id="episode-search" placeholder="Search by number or word" autocomplete="off">
+        </label>
         <ol class="episodes" id="episodes"></ol>
+        <div class="pager" id="pager">
+          <button class="btn" type="button" id="page-prev" aria-label="Earlier episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <input type="range" id="page-slider" min="1" value="1" aria-label="Move through the episodes">
+          <button class="btn" type="button" id="page-next" aria-label="Later episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
         <noscript><p>Turn on JavaScript to watch here, or use the YouTube link below.</p></noscript>
         <a class="btn btn-youtube" href="https://www.youtube.com/playlist?list=PLUSDrCGzeto4" target="_blank" rel="noopener">Open playlist on YouTube</a>
       </div>

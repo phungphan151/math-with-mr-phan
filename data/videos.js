@@ -1,11 +1,16 @@
 /*
   THE LIST OF EPISODES on the Learn Math by Videos page, in the order they play.
 
-  To add a new episode: copy one { ... } block, paste it after the last one, and edit it.
-  Keep the comma between blocks.
+  To add a new episode, copy one { ... } block, paste it after the last one, and edit it.
+  Keep the comma between blocks. Only the id is required:
+
+    { id: "ZTVlih_yDI4" }
 
   id:         the end of the video's address, for example  youtube.com/shorts/yR-DJykaybI
-  lesson:     optional, one or two sentences about the math
+  label and
+  title:      optional. Without a title, the page asks YouTube for it, and hides the episode
+              while the video is private. It appears by itself when the video becomes public.
+  lesson:     optional, one or two sentences about the math (the search box looks here too)
   simulation: optional, a link to the simulation that practices the same skill
 */
 window.VIDEOS = [
@@ -22,5 +27,6 @@ window.VIDEOS = [
     title: "Negative Number Attack! 🥶 Adding Integers with Mr. Phan",
     lesson: "Math Monster freezes the room to −5°. Use a thermometer as a number line to add integers: a negative goes down, a positive goes up.",
     simulation: { title: "Negative Numbers", path: "sims/negative-numbers/index.html" }
-  }
+  },
+  { id: "ZTVlih_yDI4" }
 ];
