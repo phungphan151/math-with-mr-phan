@@ -1,120 +1,114 @@
-/* The Videos page: one YouTube player, with the playlist's episodes listed next to it. */
+/*
+  The Learn Math by Videos page: one YouTube player, with the episodes listed next to it.
+  It loads one video at a time. Don't embed the whole playlist: YouTube's player for Shorts
+  often answers "Video unavailable" (error 2 or 150) to that, even when every video is fine.
+*/
 (() => {
-  const { playlist, notes } = window.VIDEOS;
+  const videos = window.VIDEOS;
   const $ = (id) => document.getElementById(id);
   const list = $("episodes");
   const prev = $("prev-episode");
   const next = $("next-episode");
-  let ids = Object.keys(notes); // used until YouTube sends the real list
+  const message = $("player-error");
   let current = 0;
-  let player;
-  const titles = Object.fromEntries(ids.map((id) => [id, notes[id].title]));
-
-  // "EP02: Negative Number Attack! #shorts" -> { label: "Episode 2", name: "Negative Number Attack!" }
-  function parts(id, i) {
-    const text = (titles[id] || "").replace(/(^|\s)#[^\s#]+/g, "").trim();
-    const ep = text.match(/^EP(?:ISODE)?\.?\s*0*(\d+)\s*[:.–—-]*\s*/i);
-    return {
-      label: ep ? `Episode ${ep[1]}` : `Video ${i + 1}`,
-      name: (ep ? text.slice(ep[0].length) : text) || "Math with Mr. Phan"
-    };
-  }
+  let player; // set when YouTube's script is ready
+  let startedAt = 0; // when the page last changed the episode
 
   function showCurrent() {
-    const id = ids[current];
-    const { label, name } = parts(id, current);
-    const note = notes[id] || {};
+    const { id, label, title, lesson, simulation } = videos[current];
     $("episode-label").textContent = label;
-    $("episode-title").textContent = name;
-    $("episode-lesson").textContent = note.lesson || "";
-    $("episode-lesson").hidden = !note.lesson;
+    $("episode-title").textContent = title;
+    $("episode-lesson").textContent = lesson || "";
+    $("episode-lesson").hidden = !lesson;
     const sim = $("episode-sim");
-    sim.hidden = !note.simulation;
-    if (note.simulation) {
-      sim.href = note.simulation.path;
-      sim.textContent = `Practice: ${note.simulation.title}`;
+    sim.hidden = !simulation;
+    if (simulation) {
+      sim.href = simulation.path;
+      sim.textContent = `Practice: ${simulation.title}`;
     }
+    $("player-error-link").href = `https://www.youtube.com/shorts/${id}`;
     prev.disabled = current === 0;
-    next.disabled = current === ids.length - 1;
+    next.disabled = current === videos.length - 1;
     [...list.children].forEach((li, i) => {
       if (i === current) li.firstChild.setAttribute("aria-current", "true");
       else li.firstChild.removeAttribute("aria-current");
     });
   }
 
-  function render() {
-    list.replaceChildren(...ids.map((id, i) => {
-      const { label, name } = parts(id, i);
-      return el("li", {},
-        el("button", { type: "button", className: "episode", onclick: () => play(i) },
-          el("img", { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: "", width: 72, height: 128, loading: "lazy" }),
-          el("span", {}, el("span", { className: "episode-num" }, label), el("span", { className: "episode-name" }, name))));
-    }));
-    $("episode-count").textContent = ids.length === 1 ? "1 episode" : `${ids.length} episodes`;
-    showCurrent();
-  }
-
   function play(i) {
-    if (!ids[i]) return;
-    if (!player) { // the player couldn't load: open the episode on YouTube instead
-      open(`https://www.youtube.com/watch?v=${ids[i]}&list=${playlist}`, "_blank", "noopener");
-      return;
-    }
     current = i;
+    startedAt = Date.now();
+    message.hidden = true;
     showCurrent();
-    player.playVideoAt(i);
+    if (player) player.loadVideoById(videos[i].id);
+    else frame.src = embed(videos[i].id, "&autoplay=1"); // YouTube's script is blocked or still loading
     const box = $("player-box");
     const { top, bottom } = box.getBoundingClientRect();
-    if (top < 0 || bottom > innerHeight) {
+    if (!document.fullscreenElement && (top < 0 || bottom > innerHeight)) {
       box.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
   }
 
-  // Asks YouTube for the titles of episodes that have no note in data/videos.js.
-  async function loadTitles() {
-    await Promise.all(ids.filter((id) => !titles[id]).map(async (id) => {
-      try {
-        const video = encodeURIComponent(`https://www.youtube.com/watch?v=${id}`);
-        const res = await fetch(`https://www.youtube.com/oembed?url=${video}&format=json`);
-        if (res.ok) titles[id] = (await res.json()).title;
-      } catch { /* the episode keeps its number */ }
-    }));
-    render();
+  // The message shows YouTube's error number, and goes away as soon as a video plays.
+  function failed(code) {
+    $("player-error-code").textContent = location.protocol === "file:"
+      ? "Open this page from the website, not from a file on your computer."
+      : `YouTube error ${code}.`;
+    message.hidden = false;
   }
 
-  // Called when the player has the playlist, and each time an episode starts.
-  function sync() {
-    const found = player.getPlaylist();
-    if (!found || !found.length) return;
-    const index = player.getPlaylistIndex();
-    if (index >= 0) current = index;
-    if (found.join() !== ids.join()) {
-      ids = found;
-      render();
-      loadTitles();
-    } else showCurrent();
-  }
-
+  list.replaceChildren(...videos.map(({ id, label, title }, i) =>
+    el("li", {},
+      el("button", { type: "button", className: "episode", onclick: () => play(i) },
+        el("img", { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: "", width: 72, height: 128, loading: "lazy" }),
+        el("span", {}, el("span", { className: "episode-num" }, label), el("span", { className: "episode-name" }, title))))));
+  $("episode-count").textContent = videos.length === 1 ? "1 episode" : `${videos.length} episodes`;
   prev.addEventListener("click", () => play(current - 1));
   next.addEventListener("click", () => play(current + 1));
-  render();
+  showCurrent();
 
-  const failed = () => { $("player-error").hidden = false; };
+  // A plain YouTube frame, so the video still plays when a browser blocks YouTube's script.
+  // YouTube refuses to play (error 153) unless it is told which website the frame is on: that is referrerPolicy.
+  const embed = (id, extra = "") =>
+    `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0&enablejsapi=1` +
+    (location.protocol === "file:" ? "" : `&origin=${encodeURIComponent(location.origin)}`) + extra;
+  const frame = el("iframe", {
+    id: "player",
+    title: "Math with Mr. Phan video player",
+    referrerPolicy: "strict-origin-when-cross-origin",
+    allow: "autoplay; encrypted-media; fullscreen; picture-in-picture; web-share",
+    allowFullscreen: true,
+    src: embed(videos[0].id)
+  });
+  $("player").replaceWith(frame);
+
+  // With YouTube's script, the next episode starts by itself when one ends. The last one stops.
+  function ended() {
+    if (current < videos.length - 1) play(current + 1);
+    else player.pauseVideo();
+  }
+  // The player for Shorts repeats a video instead of saying it ended, so watch for the jump from the end to the start.
+  let last = 0;
+  function watchForRepeat() {
+    const now = player.getCurrentTime() || 0;
+    const length = player.getDuration() || 0;
+    const jumped = length > 5 && last > length - 1.5 && now < 1.5;
+    last = now;
+    if (jumped && Date.now() - startedAt > 3000) ended();
+  }
   window.onYouTubeIframeAPIReady = () => {
-    const made = new YT.Player("player", {
-      host: "https://www.youtube-nocookie.com",
-      width: "100%",
-      height: "100%",
-      playerVars: { listType: "playlist", list: playlist, playsinline: 1, rel: 0 },
+    const made = new YT.Player(frame, {
       events: {
-        onReady: () => { player = made; sync(); },
-        onStateChange: () => { if (player) sync(); },
-        onError: failed
+        onReady: () => { player = made; setInterval(watchForRepeat, 300); },
+        onStateChange: ({ data }) => {
+          if (data === YT.PlayerState.PLAYING) message.hidden = true;
+          if (data === YT.PlayerState.ENDED) ended();
+        },
+        onError: ({ data }) => failed(data)
       }
     });
   };
   const api = document.createElement("script");
   api.src = "https://www.youtube.com/iframe_api";
-  api.onerror = failed;
   document.head.append(api);
 })();

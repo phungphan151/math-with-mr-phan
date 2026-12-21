@@ -37,9 +37,11 @@ The menu and footer for all simulations are in `js/app-shell.js`. The five websi
 
 ## The Videos page
 
-`videos.html` plays the YouTube playlist "Everyday Math Adventures". Add a video to the playlist on YouTube and it appears on the page by itself, so there is nothing to change here.
+To add an episode, open `data/videos.js`, copy one `{ ... }` block, paste it after the last one, and change the details. The page plays the episodes one by one, in that order.
 
-To add a lesson summary and a practice link under a new episode, write a note for it in `data/videos.js`. To use another playlist, change `playlist` in that file and the YouTube links in `videos.html`.
+Then add 1 to the number after `data/videos.js?v=` in `videos.html`, so browsers load the new list instead of an old saved copy.
+
+The page doesn't embed the YouTube playlist itself, because YouTube often shows "Video unavailable" for a playlist of Shorts on another website.
 
 YouTube videos don't play when you open the file by double-clicking. To test this page, run `python3 -m http.server` in this folder and open `http://localhost:8000/videos.html`.
 
