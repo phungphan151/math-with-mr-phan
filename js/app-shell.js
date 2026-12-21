@@ -11,7 +11,7 @@
   document.querySelectorAll(".year").forEach((e) => { e.textContent = year; });
 
   const root = new URL("../", document.currentScript.src).href;
-  const links = [["index.html", "Home"], ["simulations.html", "Simulations"], ["about.html", "About me"], ["contact.html", "Contact me"]];
+  const links = [["index.html", "Home"], ["simulations.html", "Simulations"], ["videos.html", "Learn Math by Videos"], ["about.html", "About me"], ["contact.html", "Contact me"]];
   const list = (current) => links.map(([href, text]) =>
     `<li><a href="${root}${href}"${href === current ? ' aria-current="true"' : ""}>${text}</a></li>`).join("");
 

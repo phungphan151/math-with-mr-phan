@@ -33,7 +33,15 @@ Then put `<site-header></site-header>` right after `<body>` and `<site-footer></
 
 The Proportional Relationships simulation uses the same icons from `lucide-react`, and the same classes.
 
-The menu and footer for all simulations are in `js/app-shell.js`. The four website pages have their own copy, so if you add or rename a page, change both.
+The menu and footer for all simulations are in `js/app-shell.js`. The five website pages have their own copy, so if you add or rename a page, change both.
+
+## The Videos page
+
+`videos.html` plays the YouTube playlist "Everyday Math Adventures". Add a video to the playlist on YouTube and it appears on the page by itself, so there is nothing to change here.
+
+To add a lesson summary and a practice link under a new episode, write a note for it in `data/videos.js`. To use another playlist, change `playlist` in that file and the YouTube links in `videos.html`.
+
+YouTube videos don't play when you open the file by double-clicking. To test this page, run `python3 -m http.server` in this folder and open `http://localhost:8000/videos.html`.
 
 ## Change the Proportional Relationships simulation
 
@@ -107,7 +115,7 @@ To update the site later, change the files, then run `git add .`, `git commit -m
 
 ### Link previews
 
-The preview picture for shared links uses the site's full address, in the `og:image` line near the top of all four pages. If the address changes, update that line.
+The preview picture for shared links uses the site's full address, in the `og:image` line near the top of all five pages. If the address changes, update that line.
 
 ## Pictures
 

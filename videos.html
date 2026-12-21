@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Math by Videos | Math with Mr. Phan</title>
+<meta name="description" content="Learn math with short, funny videos: The Everyday Math Adventures of Mr. Phan, one episode at a time.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math with Mr. Phan">
+<meta property="og:title" content="Learn Math by Videos | Math with Mr. Phan">
+<meta property="og:description" content="Learn math with short, funny videos: The Everyday Math Adventures of Mr. Phan, one episode at a time.">
+<meta property="og:image" content="https://phungphan151.github.io/math-with-mr-phan/assets/logo.png">
+<meta property="og:image:alt" content="Math with Mr. Phan logo">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="data/videos.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/videos.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-small.png" alt="" width="135" height="90">
+      <span><span class="brand-name">Math with Mr.&nbsp;Phan</span><span class="brand-tag">Learn · Practice · Grow</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="simulations.html">Simulations</a></li>
+        <li><a href="videos.html" aria-current="page">Learn Math by Videos</a></li>
+        <li><a href="about.html">About me</a></li>
+        <li><a href="contact.html">Contact me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <h1>Learn Math by Videos</h1>
+    <p class="lead">Watch The Everyday Math Adventures of Mr. Phan. Each short episode turns a funny moment into a math lesson.</p>
+  </div>
+  <section class="section" aria-label="Video episodes">
+    <div class="wrap watch">
+      <div class="card player-box" id="player-box"><div id="player"></div></div>
+      <div class="watch-side">
+        <div class="now">
+          <p class="episode-num" id="episode-label"></p>
+          <h2 id="episode-title" aria-live="polite"></h2>
+          <p id="episode-lesson"></p>
+          <p class="note" id="player-error" hidden>The video can't play here. <a href="https://www.youtube.com/playlist?list=PLUSDrCGzeto4" target="_blank" rel="noopener">Watch it on YouTube</a>.</p>
+          <div class="now-actions">
+            <button class="btn" type="button" id="prev-episode">Previous</button>
+            <button class="btn btn-primary" type="button" id="next-episode">Next episode</button>
+            <a class="btn" id="episode-sim" hidden></a>
+          </div>
+        </div>
+        <div class="episodes-head"><h3>All episodes</h3><span id="episode-count"></span></div>
+        <ol class="episodes" id="episodes"></ol>
+        <noscript><p>Turn on JavaScript to watch here, or use the YouTube link below.</p></noscript>
+        <a class="btn btn-youtube" href="https://www.youtube.com/playlist?list=PLUSDrCGzeto4" target="_blank" rel="noopener">Open playlist on YouTube</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span class="year">2026</span> Math with Mr. Phan · Free for all students</p>
+    <nav aria-label="Footer"><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="simulations.html">Simulations</a></li>
+      <li><a href="videos.html">Learn Math by Videos</a></li>
+      <li><a href="about.html">About me</a></li>
+      <li><a href="contact.html">Contact me</a></li>
+    </ul></nav>
+  </div>
+</footer>
+</body>
+</html>
