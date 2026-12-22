@@ -12,10 +12,10 @@ const calm = matchMedia("(prefers-reduced-motion:reduce)");
 let soundOn = store("ratios-sound") !== "0", rang = false;
 const beep = (f, d, wait) => { rang = true; if (soundOn) SimKit.note(f, d, wait); };
 const tune = (notes, d = .14, gap = .09) => notes.forEach((f, i) => beep(f, d, i * gap));
+document.addEventListener("click", () => { rang = false; }, true);
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (b && !rang && !b.hasAttribute("data-quiet")) tune(b.matches(".tab") ? [587, 740] : b.matches(".primary") ? [523, 784] : [560]);
-  rang = false;
 });
 function soundText() {
   const b = $("#snd"), s = t(soundOn ? "sndOn" : "sndOff");
@@ -30,6 +30,10 @@ $("#snd").onclick = () => { soundOn = !soundOn; store("ratios-sound", soundOn ? 
 const tint = (c, x) => `<b class="${c}">${x}</b>`;
 const ratio = (x, y, c = "a", d = "b") => `<span class="ratio">${tint(c, x)} : ${tint(d, y)}</span>`;
 const frac = (x, y, c = "", d = "") => `<span class="frac"><span class="${c}">${x}</span><span class="${d}">${y}</span></span>`;
+// (5 × 2) : (3 × 2) = 10 : 6. Each number shows its own multiplication, so nobody multiplies the answer again.
+const byBoth = (x, y, k, sign, end) => `<span class="nb">(${tint("a", x)} ${sign} ${tint("k", k)}) : (${tint("b", y)} ${sign} ${tint("k", k)})</span> <span class="nb">= ${end}</span>`;
+const scaled = (x, y, k) => byBoth(x, y, k, "×", ratio(x * k, y * k));
+const simplified = (x, y) => { const g = M.gcd(x, y), low = ratio(x / g, y / g); return g > 1 ? byBoth(x, y, g, "÷", low) : low; };
 const show = (x) => M.decimal(x) ?? frac(x.n, x.d);                     // 2.5, or a fraction when the decimal never ends
 const about = (x) => M.decimal(x) === null ? ` ≈ ${(x.n / x.d).toFixed(2)}` : "";
 const cups = (which, n) => tint(which.toLowerCase(), n === 1 && which !== "W" ? t(`c${which}1`) : t(`c${which}`, { n }));
@@ -59,7 +63,7 @@ function bucket(box, a, b, level = .7, note = true) {
   fill.setAttribute("y", a ? 143 - 92 * level : 150);
   if (a) fill.style.fill = paintColor(a, b);
   box.querySelector("svg").setAttribute("aria-label", a ? t("bucket", { f: `${x}/${y}` }) : "");
-  box.querySelector("span").innerHTML = a && note ? t("part", { f: frac(x, y, "a", "w") }) : "";
+  box.querySelector("span").innerHTML = a && note ? t("part", { f: (x < a ? `${frac(a, a + b, "a", "w")} = ` : "") + frac(x, y, "a", "w") }) : "";
 }
 const pail = (a, b, level, note) => { const d = document.createElement("div"); d.className = "bucket"; bucket(d, a, b, level, note); return d; };
 
@@ -86,8 +90,6 @@ function drawLearn() {
   const { a, b, cmp } = state.learn, amount = { a, b, w: a + b }, [p, q] = cmp;
   fillCups($("#cupsA"), "a", a);
   fillCups($("#cupsB"), "b", b);
-  $("#cupsB").classList.toggle("dimmed", cmp === "aw");
-  $("#cupsA").classList.toggle("dimmed", cmp === "bw");
   bucket($("#pail"), a, b, .3 + (a + b) / 20 * .65);
   $$("[data-cmp]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.cmp === cmp));
   const x = cups(p.toUpperCase(), amount[p]), y = cups(q.toUpperCase(), amount[q]);
@@ -107,12 +109,12 @@ function drawEquiv() {
   if (box.dataset.key !== key) { box.replaceChildren(); box.dataset.key = key; }
   while (box.children.length > k) box.lastElementChild.remove();
   while (box.children.length < k) box.insertAdjacentHTML("beforeend", `<div class="batch pop"><span>${cup("a").repeat(a)}</span><span>${cup("b").repeat(b)}</span></div>`);
-  bucket($("#pail2"), a, b, .25 + k * .07);
+  bucket($("#pail2"), a * k, b * k, .25 + k * .07);
   $("#e1r").innerHTML = k === 1 ? t("e1one", { r }) : t("e1r", { r, s: ratio(a * k, b * k), k: tint("k", k) });
 
   const cols = Array.from({ length: 10 }, (_, i) => i + 1), at = (i) => i === k ? "now" : i < k ? "on" : "";
   const line = (c, v, name) => `<tr><th scope="row" class="${c}">${t(name)}</th>${cols.map((i) => `<td class="${at(i)} ${c}">${i <= k ? v * i : ""}</td>`).join("")}</tr>`;
-  $("#tscroll").innerHTML = `<table class="rtab"><tr><th scope="col">${t("batches")}</th>${cols.map((i) => `<th scope="col" class="${at(i)}">${i === k ? "× " : ""}${i}</th>`).join("")}</tr>${line("a", a, "blueCups")}${line("b", b, "yellowCups")}</table>`;
+  $("#tscroll").innerHTML = `<table class="rtab"><tr><th scope="col">${t("batches")}</th>${cols.map((i) => `<th scope="col" class="${at(i)}">${i}</th>`).join("")}</tr>${line("a", a, "blueCups")}${line("b", b, "yellowCups")}</table>`;
   const now = $("#tscroll .now"), scroll = $("#tscroll");
   if (now && (now.offsetLeft + now.offsetWidth > scroll.scrollLeft + scroll.clientWidth || now.offsetLeft < scroll.scrollLeft + 112)) scroll.scrollLeft = now.offsetLeft - scroll.clientWidth / 2;
   drawLines();
@@ -138,7 +140,7 @@ function drawLines() {
   const row = (y, c, v, up) => `<g fill="var(--${c})" stroke="none"><path d="M${left} ${y}H${w - 6}" stroke="var(--${c})" stroke-width="4" stroke-linecap="round"/>${Array.from({ length: 11 }, (_, i) => `<path d="M${x(i)} ${y - 8}V${y + 8}" stroke="var(--${c})" stroke-width="3"/>${shown(i) ? `<text x="${x(i)}" y="${up ? y - 16 : y + 27}" text-anchor="middle"${i === k ? ' style="font-size:21px"' : ""} opacity="${i <= k ? 1 : .55}">${v * i}</text>` : ""}`).join("")}</g>`;
   $("#dnl").innerHTML = `<svg viewBox="0 0 ${w} 168" height="168" role="img" aria-label="${t("dLines")}"><text x="2" y="16" fill="var(--a)">${t("nA")}</text><text x="2" y="162" fill="var(--b)">${t("nB")}</text><path d="M${x(k)} 60V112" stroke="var(--k)" stroke-width="5" stroke-dasharray="1 9" stroke-linecap="round"/>${row(60, "a", a, true)}${row(112, "b", b, false)}<g fill="var(--k)"><circle cx="${x(k)}" cy="60" r="9"/><circle cx="${x(k)}" cy="112" r="9"/></g></svg>`;
 }
-$("#kk").oninput = (e) => { state.equiv.k = +e.target.value; beep(330 + 40 * state.equiv.k, .1); rang = false; drawEquiv(); };
+$("#kk").oninput = (e) => { state.equiv.k = +e.target.value; beep(330 + 40 * state.equiv.k, .1); drawEquiv(); };
 $("#ns").onclick = (e) => { const b = e.target.closest("[data-n]"); if (b) { state.equiv.n = +b.dataset.n; drawEquiv(); $(`[data-n="${b.dataset.n}"]`).focus(); } };
 new ResizeObserver(drawLines).observe($("#dnl"));
 
@@ -148,8 +150,8 @@ function drawSimplest() {
   ["#s1", "#s2"].forEach((q, i) => $(q).setAttribute("aria-invalid", $(q).value.trim() !== "" && [x, y][i] === null));
   if (!x || !y) { $("#sres").innerHTML = ""; $("#swhy").textContent = t("needInt", { m: 1000 }); return; }
   const g = M.gcd(x, y);
-  $("#sres").innerHTML = g > 1 ? `<span class="simp" style="margin:0"><span class="to">÷ ${g}<span>→</span></span>${ratio(x / g, y / g)}</span>` : tint("w", "✓");
-  $("#swhy").innerHTML = g > 1 ? `${t("wG1", { g: tint("k", g), a: x, b: y })} ${t("sG2")}` : t("wG0", { r: ratio(x, y) });
+  $("#sres").innerHTML = g > 1 ? `= ${ratio(x / g, y / g)}` : tint("w", "✓");
+  $("#swhy").innerHTML = g > 1 ? `${t("wG1", { g: tint("k", g), a: x, b: y })}<br>${simplified(x, y)}` : t("wG0", { r: ratio(x, y) });
 }
 ["#s1", "#s2"].forEach((q) => $(q).oninput = drawSimplest);
 
@@ -161,7 +163,7 @@ function stepsMissing(four) {
   const [f, u] = [s.full * 2 + 1 - s.col, (1 - s.full) * 2 + 1 - s.col], done = four.map((v) => v || s.x), [big, small] = s.down ? [f, u] : [u, f];
   const den = M.lcm(s.whole[0].d, s.whole[1].d), low = M.simplest(...s.whole.map((v) => v.n * den / v.d));
   return { s, done, list: [
-    [t("sM1"), eq(ratio(...row(0))) + eq(ratio(...row(1))), t("wM1")],
+    [t("sM1"), eq(ratio(...row(0)), "=", ratio(...row(1))), t("wM1")],
     [t("sM2"), eq(tint(known, show(four[big])), "÷", tint(known, show(four[small])), "=", tint("k", show(s.by))), t("wM2", { a: show(four[small]), c: show(four[big]) })],
     [t(s.down ? "sM3d" : "sM3"), eq(tint(other, full[s.col]), s.down ? "÷" : "×", tint("k", show(s.by)), "=", tint("w", show(s.x) + about(s.x))), t("wM3")],
     [t("sM4"), eq(ratio(show(done[0]), show(done[1])), "=", ratio(show(done[2]), show(done[3]))), t("wM4", { s: ratio(...low) })]] };
@@ -171,27 +173,27 @@ function stepsShare(a, b, total) {
   return { s, list: [
     [t("sS1"), eq(tint("a", a), "+", tint("b", b), "=", s.parts), t("wS1", { a, b })],
     [t("sS2"), eq(tint("w", T), "÷", s.parts, "=", one + about(s.one)), t("wS2", { t: T, n: s.parts })],
-    [t("sS3"), eq(tint("a", a), "×", one, "=", tint("a", show(s.a) + about(s.a))) + eq(tint("b", b), "×", one, "=", tint("b", show(s.b) + about(s.b))), t("wS3")],
+    [t("sS3"), eq(`${t("nA")}:`, tint("a", a), "×", one, "=", tint("a", show(s.a) + about(s.a))) + eq(`${t("nB")}:`, tint("b", b), "×", one, "=", tint("b", show(s.b) + about(s.b))), t("wS3")],
     [t("sS4"), eq(tint("a", show(s.a)), "+", tint("b", show(s.b)), "=", tint("w", T)), t("wS4")]] };
 }
 function stepsRate(p, q, ctx) {
   const x = M.over(p, q);
   return { x, list: [
     [t("sR1"), eq(ratio(show(p), show(q))), t("wR1", { a: tint("a", t("a" + ctx)), b: tint("b", t("b" + ctx)) })],
-    [t("sR2", { q: show(q) }), eq(tint("a", show(p)), "÷", show(q), "=", tint("w", show(x) + about(x))) + eq(tint("b", show(q)), "÷", show(q), "=", tint("b", 1)), t("wR2")],
+    [t("sR2", { q: show(q) }), eq(`${t("a" + ctx)}:`, tint("a", show(p)), "÷", show(q), "=", tint("w", show(x) + about(x))) + eq(`${t("b" + ctx)}:`, tint("b", show(q)), "÷", show(q), "=", tint("b", 1)), t("wR2")],
     [t("sR3"), eq(tint("w", show(x) + about(x)), t("per" + ctx)), t("wR3")]] };
 }
 function stepsCompare(m1, m2) {
-  const s = M.compare(m1, m2), up = (m, k, x) => eq(ratio(...m), ...(k > 1 ? ["→", ratio(x, s.m), tint("k", `(× ${k})`)] : []));
+  const s = M.compare(m1, m2), ready = s.k1 === 1 && s.k2 === 1, up = (n, m, k) => eq(`${t("mix", { n })}:`, k > 1 ? scaled(...m, k) : ratio(...m));
   return { s, list: [
     [t("sC1"), eq(`${t("mix", { n: 1 })}:`, ratio(...m1)) + eq(`${t("mix", { n: 2 })}:`, ratio(...m2)), t("wC1")],
-    [t("sC2"), up(m1, s.k1, s.a1) + up(m2, s.k2, s.a2), t("wC2")],
+    [t(ready ? "sC2e" : "sC2"), up(1, m1, s.k1) + up(2, m2, s.k2), t(ready ? "wC2e" : "wC2")],
     [t("sC3"), eq(tint("a", s.a1), s.a1 > s.a2 ? ">" : s.a1 < s.a2 ? "<" : "=", tint("a", s.a2)) + eq(tint("w", s.more ? t("bluer", { n: s.more }) : t("sameMix"))), t(s.more ? "wC3" : "wC0")]] };
 }
 const stepsSimplest = (a, b) => {
   const g = M.gcd(a, b);
   return [[t("sG1"), eq("GCF =", tint("k", g)), t("wG1", { g, a, b })],
-    [t("sG2"), eq(tint("a", a), "÷", tint("k", g), "=", tint("a", a / g)) + eq(tint("b", b), "÷", tint("k", g), "=", tint("b", b / g)) + eq(ratio(a / g, b / g)), ""]];
+    [t("sG2"), eq(simplified(a, b)), ""]];
 };
 const stepHTML = ([title, math, why], i, extra = "") => `<li class="${extra}" style="--i:${i}"><span class="t">${i + 1}. ${title}</span><span class="m">${math}</span>${why ? `<span class="why">${why}</span>` : ""}</li>`;
 
@@ -213,8 +215,8 @@ function twoMixes(m1, m2, stage, withCups) {
   box.className = "mixes";
   [[m1, s.k1, s.a1], [m2, s.k2, s.a2]].forEach(([m, k, x], i) => {
     const d = document.createElement("div");
-    d.innerHTML = `<b>${t("mix", { n: i + 1 })}</b>${ratio(...m)}${withCups ? `<div class="cups">${cup("a").repeat(m[0])}</div><div class="cups">${cup("b").repeat(m[1])}</div>` : ""}`;
-    if (!withCups) d.insertAdjacentHTML("beforeend", stage > 0 ? `<span class="ratio pop">${ratio(x, s.m)}</span>` : "");
+    const down = tint("k", `↓ × ${k}`);
+    d.innerHTML = `<b>${t("mix", { n: i + 1 })}</b>${!withCups && stage > 0 && k > 1 ? `<span class="grow">${tint("a", m[0])}<span>:</span>${tint("b", m[1])}${down}<span></span>${down}${tint("a", x)}<span>:</span>${tint("b", s.m)}</span>` : ratio(...m)}${withCups ? `<div class="cups">${cup("a").repeat(m[0])}</div><div class="cups">${cup("b").repeat(m[1])}</div>` : ""}`;
     if (!withCups || stage > 1) d.append(stage > 1 ? pail(...m, .7) : pail(0, 0));
     if (stage > 1 && (s.more === i + 1)) d.classList.add("win");
     box.append(d);
@@ -236,7 +238,7 @@ function drawForm() {
   $("#need").textContent = t({ miss: "pMiss", share: "pShare", rate: "pRate", comp: "pComp" }[mode]);
   $("#boxes").innerHTML = {
     miss: () => `<span class="set">${box(0, "a")}:${box(1, "b")}</span>=<span class="set">${box(2, "a")}:${box(3, "b")}</span>`,
-    share: () => `<span class="set">${named(0, "a", blue)}:${named(1, "b", yellow)}</span>${named(2, "w", t("total"))}`,
+    share: () => `<span class="set">${named(0, "a", t("blueParts"))}:${named(1, "b", t("yellowParts"))}</span>${named(2, "w", t("total"))}`,
     rate: () => `<label>${t("ctx")}<select id="ctx">${[0, 1, 2].map((i) => `<option value="${i}"${i === ctx ? " selected" : ""}>${t("ctx" + i)}</option>`).join("")}</select></label><span class="set">${named(0, "a", t("a" + ctx))}:${named(1, "b", t("b" + ctx))}</span>`,
     comp: () => [0, 1].map((i) => `<fieldset><legend>${t("mix", { n: i + 1 })}</legend>${named(i * 2, "a", blue)}:${named(i * 2 + 1, "b", yellow)}</fieldset>`).join("")
   }[mode]();
@@ -364,7 +366,7 @@ function solution(q) {
     write: () => { const n = { a: q.a, b: q.b, w: `${q.a + q.b}` }, [x, y] = q.ask; return [[t("sW1"), [x, y].map((c) => eq(`${t(NAMES[c])}:`, c === "w" ? `${tint("a", q.a)} + ${tint("b", q.b)} = ` : "", tint(c, n[c]))).join(""), ""], [t("sW2"), eq(ratio(n[x], n[y], x, y)), t("order")]]; },
     simp: () => stepsSimplest(q.a, q.b),
     miss: () => stepsMissing(q.four.map((v) => v && F(v))).list,
-    equiv: () => { const [x, y] = [M.simplest(...q.r1), M.simplest(...q.r2)]; return [[t("sE1"), eq(ratio(...q.r1), "→", ratio(...x)) + eq(ratio(...q.r2), "→", ratio(...y)), t(q.answer === "yes" ? "wE1" : "wE0", { n: q.n })]]; },
+    equiv: () => { return [[t("sE1"), eq(simplified(...q.r1)) + eq(simplified(...q.r2)), t(q.answer === "yes" ? "wE1" : "wE0", { n: q.n })]]; },
     rate: () => stepsRate(F(q.p), F(q.q), q.ctx).list,
     share: () => stepsShare(q.a, q.b, F(q.total)).list,
     comp: () => stepsCompare(q.m1, q.m2).list,
@@ -377,7 +379,7 @@ function drawPractice() {
   const { q, n, marks } = P, right = marks.filter(Boolean).length;
   if (n > ROUND) return drawScore(right);
   const box = (i) => `<input type="text" class="w" data-ans="${i}" inputmode="decimal" maxlength="7" autocomplete="off" aria-label="${t("answer")}">`;
-  const choice = (v, text) => `<button type="button" class="pick" data-pick="${v}" aria-pressed="${P.choice === v}">${text}</button>`;
+  const choice = (v, text) => `<button type="button" class="pick${P.over && v === q.answer ? " good" : ""}" data-pick="${v}" aria-pressed="${P.choice === v}">${text}</button>`;
   const kept = $$("[data-ans]").map((e) => e.value), sameQ = $("#pcard").dataset.n === `${P.lv}-${n}`;
   $("#pcard").dataset.n = `${P.lv}-${n}`;
   $("#pcard").innerHTML = `<div class="topline"><span>${t("qn", { n, m: ROUND })}</span><span>${t("right", { n: right })}</span></div>
@@ -398,7 +400,7 @@ const nextOrScore = () => { if (P.n === ROUND) { P.n += 1; drawPractice(); } els
 
 // Gives true, or the hint for this wrong answer.
 function judge(q) {
-  if (q.type === "equiv") return P.choice === null ? "hType" : P.choice === q.answer || (q.answer === "no" ? ["hAdd"] : ["hE"]);
+  if (q.type === "equiv") return P.choice === null ? "hType" : P.choice === q.answer || ["hE"];
   if (q.type === "comp") return P.choice === null ? "hType" : P.choice === q.answer || ["hC"];
   const v = $$("[data-ans]").map((e) => M.parse(e.value, 3));
   if (v.some((x) => !x)) return "hType";
@@ -412,7 +414,7 @@ function judge(q) {
   if (q.type === "miss") { const [a, b, c, d] = q.four, add = [b && c + (b - d) , a && d + (a - c), a && a + (d - b), b && b + (c - a)][q.four.indexOf(null)]; return [is(v[0], Math.max(add, 0) || -1) ? "hAdd" : "hM"]; }
   if (q.type === "rate") return ["hR", { b: q.q }];
   if (q.type === "share") return is(v[0], q.one) ? ["hOne"] : is(v[0], q.other) ? ["hOther"] : ["hH", q];
-  return [is(v[0], q.wrong) ? "hAdd" : "hM"];
+  return is(v[0], q.wrong) ? ["hAdd"] : ["hX", q];
 }
 function checkAnswer() {
   const r = judge(P.q);
@@ -466,11 +468,11 @@ function drawVocab() {
     ["vPP", "dPP", `${ratio(3, 2)}<small>${t("toAB")}</small>`],
     ["vPW", "dPW", `${ratio(3, 5, "a", "w")}<small>${t("toAW")}</small>`],
     ["vEq", "dEq", `${ratio(2, 3)} = ${ratio(8, 12)}`],
-    ["vSF", "dSF", `${ratio(12, 18)} → ${ratio(2, 3)}`],
-    ["vSc", "dSc", `${ratio(2, 3)} → ${ratio(8, 12)} ${tint("k", "(× 4)")}`],
-    ["vUR", "dUR", `${ratio(12, 4)} → <span>${tint("w", 3)} ${t("per0")}</span>`],
+    ["vSF", "dSF", `${ratio(12, 18)} = ${ratio(2, 3)}`],
+    ["vSc", "dSc", scaled(2, 3, 4)],
+    ["vUR", "dUR", `${frac(`12 ${t("a0")}`, `4 ${t("b0")}`, "a", "b")} = <span>${tint("w", 3)} ${t("per0")}</span>`],
     ["table", "dTable", `<table class="rtab" style="min-width:0;font-size:17px"><tr>${[2, 4, 6].map((v) => `<td class="a">${v}</td>`).join("")}</tr><tr>${[3, 6, 9].map((v) => `<td class="b">${v}</td>`).join("")}</tr></table>`],
-    ["vTape", "dTape", tape(2, 3)],
+    ["vTape", "dTape", ratio(2, 3) + tape(2, 3)],
     ["lines", "dLines", lines]];
   $("#vocab").innerHTML = `<div class="card"><h2>${t("vocab")}</h2><div class="words">${words.map(([k, d, x]) => `<div>${term(k)}<p>${t(d)}</p><div class="ex">${x}</div></div>`).join("")}</div></div>`;
 }

@@ -62,7 +62,6 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--Pb);cursor:
 @keyframes pop{from{transform:scale(.2);opacity:0}}
 .mixer{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;align-items:center;margin-top:14px}
 .paint{display:grid;gap:10px}
-.dimmed{opacity:.28}
 .bucket{display:grid;justify-items:center;gap:6px;text-align:center}
 .bucket svg{display:block;width:100%;max-width:170px}
 .bucket .fill{transition:fill .5s,y .5s}
@@ -107,7 +106,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--Pb);cursor:
 .tag.yes{background:var(--ws);color:var(--w)}
 .tag.no{background:var(--ks);color:var(--k)}
 .simp{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px;font:600 28px/1 Fredoka,sans-serif}
-.simp .to{color:var(--k);display:inline-grid;justify-items:center;font-size:20px;gap:2px}
+#swhy .nb{font-size:19px;line-height:1.7}
 
 /* Solve */
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -126,7 +125,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--Pb);cursor:
 .steps li.now{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
 .steps li.last{background:var(--ws)}
 .steps .t{display:block;font-family:var(--head);font-weight:600;font-size:18px}
-.steps .m{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;font:600 22px/1.4 var(--head);margin:4px 0}
+.steps .m{display:grid;justify-items:start;gap:2px;font:600 22px/1.4 var(--head);margin:4px 0}
 .steps .m>span{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .3em}
 .steps .why{display:block;font-size:15px}
 .steps.go li{animation:rv .5s calc(var(--i)*.45s) ease-out both}
@@ -138,7 +137,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--Pb);cursor:
 .rt .arr{min-height:56px;display:flex;align-items:center;gap:8px;font-size:22px;color:var(--k)}
 .rt .arr svg{width:22px;height:42px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .rt small{font:800 15px Nunito,"Kantumruy Pro",sans-serif}
-.tape{width:100%;display:grid;gap:4px 0;text-align:center;font:600 21px/1.2 Fredoka,sans-serif}
+.tape{width:100%;padding-right:2.5px;display:grid;gap:4px 0;text-align:center;font:600 21px/1.2 Fredoka,sans-serif}
 .tape .c{height:62px;display:grid;place-items:center;border:2.5px solid #1f2340;margin-right:-2.5px;color:#1f2340}
 .tape .c.a{background:var(--al)}.tape .c.b{background:var(--bf)}
 .tape .br{height:12px;border:3px solid currentColor;margin:0 2px}
@@ -147,8 +146,11 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--Pb);cursor:
 .tape .one{grid-column:1/-1;margin-top:12px;display:flex;gap:8px;align-items:center;justify-content:center}
 .tape .one i{width:26px;height:26px;border:2.5px solid var(--ink);border-radius:4px}
 .mixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;text-align:center}
-.mixes>div{display:grid;gap:8px;justify-items:center;align-content:start}
+.mixes>div{display:flex;flex-direction:column;gap:8px;align-items:center}
+.mixes .bucket{margin-top:auto}
 .mixes .ratio{font-size:27px}
+.mixes .grow{display:grid;grid-template-columns:auto auto auto;gap:3px 12px;justify-items:center;align-items:center;font:600 27px/1.2 Fredoka,sans-serif}
+.mixes .grow .k{font-size:18px;white-space:nowrap}
 .mixes .cups{justify-content:center;min-height:0}
 .mixes .cup{width:28px;height:32px}
 .mixes .win{outline:4px solid var(--w);outline-offset:4px;border-radius:16px}
@@ -165,6 +167,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--Pb);cursor:
 #fig .cups{justify-content:center;margin:3px 0}
 #ans{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;font:600 30px/1 Fredoka,sans-serif;margin-bottom:16px}
 #ans .pick{font:800 17px Nunito,"Kantumruy Pro",sans-serif;min-height:54px;padding:8px 20px}
+#ans .pick.good{background:var(--ws);border-color:var(--w);color:var(--w);opacity:1}
 #fb h3{margin-top:16px}
 .score{text-align:center;display:grid;gap:14px;justify-items:center;padding:14px 0}
 .stars svg{width:62px;height:62px;stroke:#1f2340;stroke-width:1.4;stroke-linejoin:round;fill:var(--line)}
