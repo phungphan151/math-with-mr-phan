@@ -15,10 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=10">
 <script src="js/main.js?v=6" defer></script>
 <script src="data/films.js?v=2" defer></script>
-<script src="js/films.js?v=2" defer></script>
+<script src="js/films.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -64,26 +64,32 @@
         <li><img src="assets/mathematicians/pythagoras.webp" alt="" width="400" height="698"><strong>Pythagoras</strong><span>Greece</span><span>Right triangles</span></li>
         <li><img src="assets/mathematicians/archimedes.webp" alt="" width="400" height="698"><strong>Archimedes</strong><span>Syracuse</span><span>Closing in on π</span></li>
         <li><img src="assets/mathematicians/eratosthenes.webp" alt="" width="400" height="698"><strong>Eratosthenes</strong><span>Alexandria</span><span>The size of the Earth</span></li>
-        <li><img src="assets/mathematicians/hypatia.webp" alt="" width="400" height="698"><strong>Hypatia</strong><span>Alexandria</span><span>Teaching math and the stars</span></li>
+        <li><img src="assets/mathematicians/hypatia.webp" alt="" width="400" height="698"><strong>Hypatia</strong><span>Alexandria</span><span>Math and the stars</span></li>
         <li><img src="assets/mathematicians/brahmagupta.webp" alt="" width="400" height="698"><strong>Brahmagupta</strong><span>India</span><span>Rules for zero</span></li>
         <li><img src="assets/mathematicians/luong-the-vinh.webp" alt="" width="400" height="698"><strong>Lương Thế Vinh</strong><span>Vietnam</span><span>Practical math</span></li>
       </ul>
     </div>
   </div>
   <section class="section" aria-label="Films">
-    <div class="wrap film-tools" id="film-tools" hidden>
-      <div class="episodes-head"><h2>Films</h2><span id="film-count" role="status"></span></div>
-      <label class="find"><span class="sr-only">Search films</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
-        <input type="search" id="film-search" placeholder="Search by name or word" autocomplete="off">
-      </label>
-      <div class="pager" id="film-pager" hidden>
-        <button class="btn" type="button" id="film-prev" aria-label="Previous film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <input type="range" id="film-slider" min="1" value="1" aria-label="Choose a film">
-        <button class="btn" type="button" id="film-next" aria-label="Next film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="wrap film">
+      <div class="film-main" id="film-main"><noscript><p><a href="https://www.youtube.com/watch?v=OkEFHOJ-xRk">Watch Film 1 on YouTube</a></p></noscript></div>
+      <div class="film-side">
+        <div class="film-text" id="film-text" aria-live="polite"></div>
+        <div class="film-tools" id="film-tools" hidden>
+          <span class="sr-only" id="film-count" role="status"></span>
+          <label class="find"><span class="sr-only">Search films</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+            <input type="search" id="film-search" placeholder="Search by name or word" autocomplete="off">
+          </label>
+          <p class="note" id="film-none" hidden>No film matches. Try a name, like “Eratosthenes”, or a word, like “Earth”.</p>
+          <div class="pager" id="film-pager" hidden>
+            <button class="btn" type="button" id="film-prev" aria-label="Previous film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <input type="range" id="film-slider" min="1" value="1" aria-label="Choose a film">
+            <button class="btn" type="button" id="film-next" aria-label="Next film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="wrap films" id="films"><noscript><p><a href="https://www.youtube.com/watch?v=OkEFHOJ-xRk">Watch Film 1 on YouTube</a></p></noscript></div>
   </section>
 </main>
 

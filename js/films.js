@@ -12,15 +12,15 @@
     probe.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
   });
 
-  function filmCard({ id, label, title, about, picture, simulation }) {
+  // Returns what goes under the banner: the picture with its buttons (left), and the words (right).
+  function filmParts({ id, label, title, about, picture, simulation }) {
     const poster = () => el("img", { src: picture, alt: "", width: 1280, height: 720 });
     const screen = el("div", { className: "card film-screen" }, poster());
-    const status = el("p", { className: "note", hidden: true }, "Coming soon. This film is not open to the public yet.");
     const actions = el("div", { className: "actions" });
     if (simulation) actions.append(el("a", { className: "btn", href: simulation.path }, `Practice: ${simulation.title}`));
 
     isReady(id).then((ready) => {
-      if (!ready) { status.hidden = false; return; }
+      if (!ready) { actions.prepend(el("span", { className: "film-soon" }, "Coming soon")); return; }
       const button = el("button", { type: "button", className: "card film-screen" }, poster());
       button.setAttribute("aria-label", `Play ${title}`);
       button.insertAdjacentHTML("beforeend", '<span class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9Z"/></svg></span>');
@@ -38,9 +38,10 @@
       actions.prepend(el("a", { className: "btn btn-youtube", href: `https://www.youtube.com/watch?v=${id}`, target: "_blank", rel: "noopener" }, "Watch on YouTube"));
     });
 
-    return el("article", { className: "film" }, screen,
-      el("div", { className: "film-text" },
-        el("p", { className: "episode-num" }, label), el("h2", {}, title), el("p", {}, about), status, actions));
+    return {
+      main: [screen, actions],
+      text: [el("p", { className: "episode-num" }, label), el("h2", {}, title), el("p", {}, about)]
+    };
   }
 
   /* ---------- Search, and one film per page ---------- */
@@ -64,11 +65,13 @@
     slider.setAttribute("aria-valuetext", film ? `${film.label}, ${film.title}` : "");
     $("film-prev").disabled = page === 0;
     $("film-next").disabled = page >= found.length - 1;
-    if (film && film === shown) return; // typing in the search box must not stop the film that is playing
+    $("film-none").hidden = Boolean(film);
+    if (!film || film === shown) return; // typing in the search box must not stop the film that is playing
     shown = film;
-    const view = film ? filmCard(film) : el("p", { className: "no-episodes" }, "No film matches. Try a name, like “Eratosthenes”, or a word, like “Earth”.");
-    if (page !== from) view.classList.add(page > from ? "from-right" : "from-left");
-    $("films").replaceChildren(view);
+    const { main, text } = filmParts(film);
+    $("film-main").replaceChildren(...main);
+    $("film-text").replaceChildren(...text);
+    if (page !== from) main[0].classList.add(page > from ? "from-right" : "from-left");
   }
 
   // Small letters without accents, so "luong the vinh" finds Lương Thế Vinh. The letter đ needs its own rule.
