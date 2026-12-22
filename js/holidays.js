@@ -1,12 +1,12 @@
 /*
-  Holiday decorations for the website pages: things that fall behind the page, a garland under the header,
+  Holiday decorations for the website pages: an outfit for the logo, things that fall behind the page, a garland under the header,
   a visitor that crosses the sky, two friends in the corners, and a scene above the footer.
   Which holiday, and when: data/holidays.js. Colors: css/holidays.css. Pictures: assets/holidays/.
   This file runs before the page is drawn, so the page never jumps when the decorations arrive.
 */
 (() => {
   const KEY = "holiday-effects"; // "off" when the visitor turned the decorations off
-  const VERSION = 1; // add 1 after changing css/holidays.css or a picture
+  const VERSION = 3; // add 1 after changing css/holidays.css or a picture
   const root = document.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   let choice = null; // "on", "off", or null when the visitor never pressed the button
@@ -33,6 +33,7 @@
   const STAR = path("M0-10 2.900-4 9.500-3.100 4.800 1.500 5.900 8.100 0 5-5.900 8.100-4.800 1.500-9.500-3.100-2.900-4Z");
   const TIE = path("M-3-10H3L2-6 5 6 0 11-5 6-2-6Z");
   const MUSTACHE = path("M0-2C3-6 7-4 8-1 9 1 11 0 12-1 11 6 3 6 0 2-3 6-11 6-12-1-11 0-9 1-8-1-7-4-3-6 0-2Z");
+  const BAT = path("M0-1C-3-6-8-7-12-6-9-3-10 0-10 3-8 1-6 2-5 5-3 3-1 4 0 7 1 4 3 3 5 5 6 2 8 1 10 3 10 0 9-3 12-6 8-7 3-6 0-1ZM-3-6-2.500 0H2.500L3-6 1-4H-1Z");
   const fill = (shape, edge) => (c, color) => {
     c.fillStyle = color;
     c.fill(shape);
@@ -50,8 +51,15 @@
     c.beginPath(); c.arc(0, -4, 3.5, 0, 7); c.fill();
   }
 
+  function candy(c, color) {
+    c.fillStyle = color;
+    c.fill(path("M-5 0-12-5V5ZM5 0 12-5V5Z"));
+    c.beginPath(); c.arc(0, 0, 6, 0, 7); c.fill();
+    c.strokeStyle = "#fff"; c.lineWidth = 1.800; c.stroke(path("M-3-3Q1 0-2 4M2-4Q5 0 3 3"));
+  }
+
   const PASTEL = ["#F79AC0", "#FFC93C", "#7CC7F2", "#8FD694", "#B79CF0"];
-  // [how to draw it, its colors, how often, size]. "slow" is how fast it falls: 1 is snow.
+  // [how to draw it, its colors, how often, size, true if it never turns upside down]. Speed 1 is snow; below 0 goes up.
   const FALLING = {
     "christmas": { pieces: [[dot, ["#fff"], 6, .5], [flake, ["#fff"], 3, .9]], speed: 1, count: 1.5 },
     "new-year": { pieces: [[paper, [...PASTEL, "#FF6B5B", "#5B47E0"], 5, .7], [fill(STAR), ["#F2B200"], 1, .8]], speed: 1.3, fireworks: true },
@@ -61,6 +69,7 @@
     "mothers-day": { pieces: [[fill(PETAL), ["#F58CB0", "#FBB6CC", "#F9A46B"], 4, .8], [fill(HEART), ["#F2547D"], 1, .7]], speed: .8 },
     "fathers-day": { pieces: [[fill(TIE), ["#3B82F6", "#FF6B5B", "#2BB673"], 2, .9], [fill(MUSTACHE), ["#6B4A35"], 1, .9], [fill(STAR), ["#F2B200"], 2, .7]], speed: .8, count: .7 },
     "july-4th": { pieces: [[fill(STAR, "#8A93C0"), ["#fff"], 1, .8], [fill(STAR), ["#D3263B", "#2B4BA8"], 2, .8]], speed: .8, count: .7, fireworks: true },
+    "halloween": { pieces: [[fill(BAT), ["#4B3F78"], 2, 1.1, true], [candy, ["#F27BB0", "#F2843A", "#5FB56A"], 2, .85], [fill(LEAF), ["#E8822B"], 1, .8]], speed: .8, count: .8 },
     "thanksgiving": { pieces: [[fill(LEAF), ["#D9541E", "#E8A317", "#B5371F", "#C97B2B"], 1, 1]], speed: .9 }
   };
   const FIRE = {
@@ -79,14 +88,14 @@
     const between = (a, b) => a + Math.random() * (b - a);
 
     // One small picture for each piece and color.
-    const stamps = pieces.flatMap(([draw, colors, often, size]) => colors.flatMap((color) => {
+    const stamps = pieces.flatMap(([draw, colors, often, size, upright]) => colors.flatMap((color) => {
       const stamp = document.createElement("canvas");
       stamp.width = stamp.height = 28 * scale;
       const s = stamp.getContext("2d");
       s.scale(scale, scale);
       s.translate(14, 14);
       draw(s, color);
-      return Array(Math.max(1, Math.round(often * 6 / colors.length))).fill({ stamp, size });
+      return Array(Math.max(1, Math.round(often * 6 / colors.length))).fill({ stamp, size, upright });
     }));
 
     let w, h, bits = [], bursts = [], next = 600, last = 0, frame;
@@ -131,7 +140,8 @@
         b.sway += s; b.turn += b.spin * s;
         const x = b.x + Math.sin(b.sway) * 22;
         const size = 28 * b.size * b.near;
-        const cos = Math.cos(b.turn) * scale, sin = Math.sin(b.turn) * scale;
+        const turn = b.upright ? Math.sin(b.turn * 2) * .3 : b.turn;
+        const cos = Math.cos(turn) * scale, sin = Math.sin(turn) * scale;
         c.setTransform(cos, sin, -sin, cos, x * scale, b.y * scale);
         c.drawImage(b.stamp, -size / 2, -size / 2, size, size);
         if (speed > 0 ? b.y > h + 20 : b.y < -20) Object.assign(b, bit(speed > 0 ? -20 : h + 20));
@@ -214,6 +224,13 @@
     const { canvas, stop } = sky(id, copies);
     put(document.body, "prepend", canvas);
     added.push(stop);
+
+    // The logo dresses up: a second picture that lies exactly on top of it.
+    const logo = document.querySelector(".brand img");
+    const dressed = make("span", "holiday-logo");
+    logo.before(dressed);
+    dressed.append(logo, picture(id, "logo", ""));
+    added.push(() => dressed.replaceWith(logo));
 
     const garland = make("div", "holiday-garland");
     put(document.querySelector(".site-header"), "after", garland);

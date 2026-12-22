@@ -43,6 +43,7 @@
     { id: "mothers-day", greeting: "Happy Mother's Day!", date: (year) => nth(year, 5, 0, 2) },
     { id: "fathers-day", greeting: "Happy Father's Day!", date: (year) => nth(year, 6, 0, 3) },
     { id: "july-4th", greeting: "Happy 4th of July!", date: () => [7, 4] },
+    { id: "halloween", greeting: "Happy Halloween!", date: () => [10, 31] },
     { id: "thanksgiving", greeting: "Happy Thanksgiving!", date: (year) => nth(year, 11, 4, 4) },
     { id: "christmas", greeting: "Merry Christmas!", date: () => [12, 25] }
   ];

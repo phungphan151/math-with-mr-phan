@@ -9,6 +9,7 @@
 [data-holiday=mothers-day]{--cream:#FFF0F0;--grid:#F8DFE0;--ground:#9BD38A;--ground-2:#C7E9B6}
 [data-holiday=fathers-day]{--cream:#E6F2FA;--grid:#D3E5F1;--ground:#7CC48A;--ground-2:#B3DFB4}
 [data-holiday=july-4th]{--cream:#EAF0FC;--grid:#D9E2F5;--ground:#7DBF72;--ground-2:#B2DCA0}
+[data-holiday=halloween]{--cream:#F3E8FB;--grid:#E6D6F3;--ground:#7A5BB5;--ground-2:#F2A35A}
 [data-holiday=thanksgiving]{--cream:#FFF1DA;--grid:#F6E2C1;--ground:#E2A03F;--ground-2:#F2C879}
 
 /* Behind the page: what falls, and the visitor that crosses the sky */
@@ -27,6 +28,10 @@
 .holiday-garland:not(:has(+main .hero)) .holiday-flyer{top:12px;height:clamp(56px,7vw,78px)}
 @keyframes holiday-fly{0%{transform:translateX(-110%)}72%,100%{transform:translateX(100vw)}}
 
+/* The logo's outfit: the picture is as wide as the logo and a little taller, for the hats */
+.holiday-logo{position:relative;flex:none}
+.brand .holiday-logo img+img{position:absolute;left:0;bottom:0;width:100%;height:auto;max-width:none;pointer-events:none}
+
 /* Under the header */
 .holiday-garland{position:relative;height:46px;background-repeat:repeat-x;background-position:50% 0;background-size:auto 46px;pointer-events:none}
 [data-holiday=christmas] .holiday-garland{background-image:url(../assets/holidays/christmas-garland.svg)}
@@ -37,6 +42,7 @@
 [data-holiday=mothers-day] .holiday-garland{background-image:url(../assets/holidays/mothers-day-garland.svg)}
 [data-holiday=fathers-day] .holiday-garland{background-image:url(../assets/holidays/fathers-day-garland.svg)}
 [data-holiday=july-4th] .holiday-garland{background-image:url(../assets/holidays/july-4th-garland.svg)}
+[data-holiday=halloween] .holiday-garland{background-image:url(../assets/holidays/halloween-garland.svg)}
 [data-holiday=thanksgiving] .holiday-garland{background-image:url(../assets/holidays/thanksgiving-garland.svg)}
 
 /* Two friends in the empty sides of wide screens (the page itself is 1080px wide) */

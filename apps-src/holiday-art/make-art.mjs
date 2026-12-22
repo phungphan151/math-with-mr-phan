@@ -1,7 +1,8 @@
 /*
   Draws the holiday pictures and saves them in assets/holidays/.
   Run it in the website folder:  node apps-src/holiday-art/make-art.mjs
-  Each holiday has 4 pictures: left and right (the two friends), flyer (crosses the sky) and garland (under the header).
+  Each holiday has 5 pictures: left and right (the two friends), flyer (crosses the sky), garland (under the header)
+  and logo (small things to put on top of assets/logo-small.webp).
   The ground is at y = 250 in the left and right pictures.
 */
 import { writeFileSync } from "node:fs";
@@ -39,8 +40,8 @@ g{animation:0s ease-in-out infinite alternate}
 @keyframes puff{0%{transform:translateY(6px);opacity:0}30%{opacity:.8}100%{transform:translateY(-14px);opacity:0}}
 @media (prefers-reduced-motion:reduce){g{animation:none!important}.puff{opacity:.8}}
 </style>`;
-function save(name, w, h, inside, style = STYLE) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${style}<g stroke="${NAVY}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">${inside}</g></svg>`;
+function save(name, w, h, inside, style = STYLE, top = 0) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 ${top} ${w} ${h}">${style}<g stroke="${NAVY}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">${inside}</g></svg>`;
   writeFileSync(new URL(name + ".svg", OUT), svg.replace(/ +\/>/g, "/>").replace(/\n/g, ""));
 }
 
@@ -332,6 +333,45 @@ const goose = (x, y, s, wait) => move("bob", G(
   + move("flap", P("M-22-4Q-34-44-18-64 12-48 22-6Z", "#8F7A66"), { oy: -4, time: .45, wait }), x, y, s), { time: 1.1, wait });
 save("thanksgiving-flyer", 520, 220, goose(90, 60, .72, .1) + goose(228, 82, .8, .4) + goose(396, 118, .95, 0) + goose(228, 146, .8, .7) + goose(90, 176, .72, .3));
 
+/* ---------- Halloween ---------- */
+const ORANGE = "#F2943A", GLOW = "#FFE36B", NIGHT = "#45406B";
+const GRIN = "M-27-6-17-22-7-6ZM27-6 17-22 7-6ZM-30 8Q0 18 30 8 26 32 12 32V25H4V34Q-14 35-20 29V22H-26Z";
+const jack = (x, y, s, wait = 0) => pumpkin(x, y, s, false) + G(P(GRIN, "#7A3412") + move("glow", P(GRIN, GLOW), { time: 1.3, wait }), x, y, s);
+const ghost = (arms = "") => arms + P("M-52 0V-98Q-52-164 0-164 52-164 52-98V0Q42 14 34 0 26 14 17 0 9 14 0 0-9 14-17 0-26 14-34 0-42 14-52 0Z", "#fff")
+  + face(0, -108, { gap: 18, eye: 7, smile: false, cheeks: "#FFB3C7" }) + E(0, -84, 8, 10, NAVY, 'stroke="none"');
+const bat = (x, y, s, wait = 0, f = NIGHT) => G(move("flap", P("M0 2Q-14-22-46-22-38-12-40 4-30-4-24 8-14-2 0 12 14-2 24 8 30-4 40 4 38-12 46-22 14-22 0 2Z", f), { oy: 0, time: .28, wait })
+  + P("M-10-6-9-19-3-13H3L9-19 10-6Q12 12 0 14-12 12-10-6Z", f) + flat(C(-4, -3, 2.600, "#fff") + C(4, -3, 2.600, "#fff")), x, y, s);
+const candy = (x, y, s, f, r = 0) => G(P("M-13 0-28-11V11ZM13 0 28-11V11Z", f) + C(0, 0, 15, f) + L("M-7-7Q2 0-4 10M4-11Q12-1 6 9", "#fff", 4), x, y, s, r);
+const candyCorn = (x, y, s, r = 0) => G(P("M0-20Q6-20 9-12L18 12Q18 20 10 20H-10Q-18 20-18 12L-9-12Q-6-20 0-20Z", ORANGE) + flat(P("M0-18Q5-18 7-12L10-5H-10L-7-12Q-5-18 0-18Z", "#fff") + P("M-15 8H15L16 13Q16 18 10 18H-10Q-16 18-16 13Z", "#FFC93C")) + P("M0-20Q6-20 9-12L18 12Q18 20 10 20H-10Q-18 20-18 12L-9-12Q-6-20 0-20Z"), x, y, s, r);
+// A pointed hat. The middle of its brim is (0, 0).
+const magicHat = (f, band, badge = "") => P("M-34-4Q-22-34-10-58-2-70 24-66 12-58 16-48L34-4Z", f) + P("M-32-16Q0-6 32-16L35-3Q0 8-35-3Z", band) + E(0, 2, 64, 11, f) + P("M-32-16Q0-6 32-16L35-3Q0 8-35-3Z", band) + badge;
+
+save("halloween-left", 290, 262,
+  move("bob", G(ghost(
+    P("M44-94Q76-98 80-80 78-66 44-64Z", "#fff") + P("M-44-94Q-76-106-82-86-78-68-44-64Z", "#fff")), 100, 232, 1)
+    + G(L("M-20-8Q-18-34 0-34 18-34 20-8", NAVY, 5) + jack(0, 14, .56, .6) + candy(-8, -10, .5, "#F27BB0", -20) + candyCorn(11, -11, .55, 14), 184, 176, 1), { time: 1.7 })
+  + jack(242, 216, .8, .3)
+  + candy(24, 244, .62, "#8FD694", 12));
+save("halloween-right", 300, 278, G(C(226, 62, 44, "#FFE9A0") + flat(C(212, 50, 7, "#F6D67A") + C(238, 74, 9, "#F6D67A") + C(236, 42, 4.500, "#F6D67A")) + bat(214, 78, .62, .2) + bat(272, 122, .5, .5) + bat(40, 74, .62)
+  + move("swing", limb("M172 150Q214 154 210 120 206 98 222 96", NIGHT, 11), { ox: 172, oy: 150, time: 1.3 })
+  + jack(138, 200, 1.12)
+  + P("M96 156Q92 108 136 102 180 108 176 156 156 166 136 166 112 166 96 156Z", NIGHT) + E(116, 160, 13, 8, NIGHT) + E(156, 160, 13, 8, NIGHT)
+  + P("M100 66 98 38 118 50H154L174 38 172 66Q182 112 136 114 90 112 100 66Z", NIGHT) + flat(P("M104 58 103 46 112 52ZM168 58 169 46 160 52Z", "#F79AC0"))
+  + move("blink", flat(E(118, 80, 11, 12, GLOW) + E(154, 80, 11, 12, GLOW) + E(118, 80, 3.500, 10, NAVY) + E(154, 80, 3.500, 10, NAVY)), { ox: 136, oy: 80, time: 3.4 })
+  + P("M131 92h10l-5 6Z", "#F79AC0", 'stroke-width="2.500"') + L("M128 101q4 5 8 0 4 5 8 0", "#fff", 3) + L("M96 90 78 86M96 97 78 99M176 90 194 86M176 97 194 99", NAVY, 3)
+  + G(magicHat("#7B4FD0", ORANGE), 136, 50, .82, -4)
+  + candyCorn(40, 236, .95, -14) + candy(238, 238, .8, "#F27BB0", -10) + candyCorn(270, 232, .8, 16), 0, 16));
+save("halloween-flyer", 470, 230,
+  range(6).map((i) => move("glow", star(16 + i * 17, 176 + (i % 2 ? 14 : -14), .4 + i % 3 * .12, i % 2 ? "#FFC93C" : "#B79CF0"), { time: .6, wait: i * .25 })).join("")
+  + move("bob", G(P("M4-6Q-52-30-84-16-66-6-86 2-64 8-82 20-48 28 4 8Z", "#E9B260") + L("M-56-8-18-2M-58 6-18 3", "#B97F3C", 4) + R(-4, -11, 14, 22, 4, RED), 176, 168, 1, -4)
+    + limb("M186 167 424 150", "#A9744F", 6)
+    + G(P("M-16 0Q-20-30 2-32 22-30 20 0Z", NIGHT) + P("M-10-36-14-54-2-48H8L20-54 16-36Q18-20 3-19-12-20-10-36Z", NIGHT) + flat(C(-2, -37, 3.500, GLOW) + C(9, -37, 3.500, GLOW)) + move("wave", limb("M-14-6Q-32-8-30-28", NIGHT, 6), { ox: -14, oy: -6, time: .8 }), 224, 166, 1)
+    + limb("M300 158Q326 164 330 188", "#fff", 11) + L("M311 156l-4 12M323 163l-9 8M333 174l-12 3", "#7B4FD0", 5) + P("M320 186h20q14 6 18 16h-36Z", "#33365C")
+    + move("swing", P("M262 104Q222 118 206 146 236 146 266 160Z", "#5B47E0"), { ox: 268, oy: 110, time: .6 })
+    + P("M262 162Q256 104 290 98 320 104 318 158 290 170 262 162Z", "#7B4FD0") + limb("M296 118Q318 136 346 146", "#7B4FD0", 13) + C(350, 148, 9, "#FFD3B0")
+    + P("M262 74Q246 106 256 122 276 120 280 104L300 100Q318 104 324 70Z", "#F2703A") + C(294, 76, 27, "#FFD3B0") + face(299, 76, { gap: 10, eye: 4 })
+    + G(magicHat("#7B4FD0", ORANGE), 290, 56, .82, -8), { time: 1.2 }));
+
 /* ---------- Garlands ---------- */
 // One tile is 240 wide and repeats. The string hangs from the header and carries four things.
 const HANG = [[30, 11], [90, 17.500], [150, 17.500], [210, 11]];
@@ -346,9 +386,63 @@ garland("easter", "#8FD694", (i) => egg(0, 21, .68, ["#F79AC0", "#7CC7F2", "#FFE
 garland("mothers-day", "#5CC46F", (i) => flower(0, 17, .85, ["#F58CB0", "#FFC93C", "#FF8F6B", "#B79CF0"][i], i === 1 ? "#F28C1D" : "#FFC93C"));
 garland("fathers-day", "#8A5A3B", (i) => P("M-7 1H7L4 9 10 32 0 41-10 32-4 9Z", ["#3B82F6", "#FF6B5B", "#2BB673", "#FFC93C"][i]) + L(i % 2 ? "M-4 18H4M-6 27H6" : "M-3 21 5 15M-6 30 7 21", "#fff", 3));
 garland("july-4th", "#fff", (i) => i % 2 ? star(0, 20, 1.1, "#fff") : P("M-26 1H26Q24 34 0 36-24 34-26 1Z", "#D3263B") + P("M-17 1H17Q15 23 0 24-15 23-17 1Z", "#fff", 'stroke-width="3"') + P("M-9 1H9Q8 12 0 13-8 12-9 1Z", "#2B4BA8", 'stroke-width="3"'));
+garland("halloween", "#7B4FD0", (i) => [() => jack(0, 24, .37), () => bat(0, 20, .62), () => `<g stroke-width="14">${G(ghost(), 0, 38, .22)}</g>`, () => candyCorn(0, 21, .85)][i]());
 garland("thanksgiving", "#8A5A3B", (i) => i % 2 ? P("M-10 13Q-10 33 0 40 10 33 10 13Z", "#C98E5C") + P("M-14 13Q-12 2 0 2 12 2 14 13Z", "#8A5A3B") : G(P("M0-18 5-9 13-12 11-2 18 1 10 7 11 14 2 10 0 18-2 10-11 14-10 7-18 1-11-2-13-12-5-9Z", i ? "#E8A317" : "#D9541E"), 0, 20, 1));
 
 // Snow for the buttons: the two ends keep their shape and the middle repeats.
 save("christmas-snow", 128, 20,
   P("M3 14Q0 8 8 7 13 1 22 3 28 1 34 2.500 49 6 64 2.500 79-.5 94 2.500 100 1 106 3 116 1 120 7 128 8 125 14 122 19 116 14 111 20 105 14 100 13 94 13 86 13 80 17 73 19 68 14 58 12 52 15 45 19 40 14 37 13 34 13 29 13 23 14 17 20 12 14 6 19 3 14Z", "#CFE3F8", 'stroke="#4E78AD" stroke-width="1.800"')
   + P("M7 11Q6 9 11 8.500 15 3.500 22 5 28 3 34 4.500 49 8 64 4.500 79 1.500 94 4.500 100 3 106 5 114 3.500 118 8.500 123 9 121 11 108 7.500 94 9.500 79 6.500 64 9.500 49 12.500 34 9.500 20 7.500 7 11Z", "#fff", 'stroke="none"'), "");
+
+/* ---------- The logo dresses up ---------- */
+// These pictures lie exactly on the logo, measured as 1500 wide and 1000 tall, with 110 more above it for tall hats.
+// The logo is small on the page, so everything here is big and simple.
+const onHead = (inside) => G(inside, 607, 104, 3, 8); // the middle of Mr. Phan's hairline; his head leans 8 degrees
+const onBooks = (inside, s = 3) => G(inside, 178, 512, s, -6); // standing on the top book
+const inCorner = (inside, s = 3) => G(inside, 1372, 190, s); // the empty corner at the top right
+const onCalculator = (inside, s = 2.4) => G(inside, 1308, 428, s, 14);
+const headband = (color) => P("M-49-2Q-50-33-3-34 46-33 50-2Z", "#1F1F27", 'stroke="none"') + L("M-54 8Q-53-34-3-35 48-34 55 8", NAVY, 14) + L("M-54 8Q-53-34-3-35 48-34 55 8", color, 6.500);
+const logo = (name, ...parts) => save(`${name}-logo`, 1500, 1110, parts.join(""), STYLE, -110);
+
+logo("christmas",
+  range(5).map((i) => G(L(i < 4 ? "M0 0Q16 11 32-2" : "", NAVY, 3.5) + move("glow", C(0, 8, 13, BULBS[i % 4], 'stroke="none" opacity=".4"'), { time: .9, wait: i * .4 }) + E(0, 8, 7.5, 9, BULBS[i % 4]), 805 + i * 84, 150 - i * 5, 2.7)).join(""),
+  onHead(P("M-57-4Q-56-64 2-64 54-64 80-12 66-22 52-2Z", "#E5383B") + move("swing", C(80, -4, 14, "#fff"), { ox: 66, oy: -30, time: 1.4 }) + R(-65, -15, 126, 25, 12.5, "#fff")),
+  onBooks(gift(-22, -34, 44, 34, "#E5383B", "#FFD84D")),
+  onCalculator(snowTip(0, 0, 1.5), 3));
+logo("new-year",
+  onHead(P("M-31-20 4-68 34-24Q0-12-31-20Z", "#5B47E0") + L("M-17-38Q4-32 22-40", "#FFC93C", 6) + move("swing", star(4, -62, .75, "#FF6B5B"), { ox: 4, oy: -58, time: .8 })),
+  G(L("M-6-2Q8 6 16 0", NAVY, 11) + L("M-6-2Q8 6 16 0", "#FFC93C", 5) + move("bob", P("M14-9 58-14V10L14 8Z", "#F27BB0") + L("M28-9V7M42-11V8", "#fff", 5) + C(60, -2, 13, "#F27BB0") + C(60, -2, 5, "#fff"), { time: .5 }), 672, 306, 2.4, 4),
+  inCorner(move("swing", L("M-6 32Q-12 70-22 84", NAVY, 3) + E(-6, 0, 25, 32, "#3BBFD0") + L("M-17-10q3-9 9-11", "#fff", 5), { ox: -22, oy: 84, time: 2 })),
+  onBooks(star(-6, -22, 1.5, "#FFC93C", -8)));
+logo("lunar-new-year",
+  onBooks(lucky(-24, -26, 1, -14) + lucky(10, -28, 1.05, 8)),
+  inCorner(move("swing", lantern(0, 4, 1.25), { oy: -50, time: 1.6 })),
+  [[800, 158, 1], [868, 140, .8], [1130, 138, 1]].map(([x, y, k], i) => flower(x, y, 3.2 * k, i % 2 ? "#F9A8C0" : "#FFD93B", "#F28C1D")).join(""));
+logo("valentines-day",
+  onHead(headband("#F2547D")
+    + move("swing", L("M-26-31-33-40", NAVY, 5) + heart(-36, -43, 1, "#F2405F", -16), { ox: -26, oy: -31, time: .8 }) + move("swing", L("M24-32 32-46", NAVY, 5) + heart(35, -50, 1, "#F2405F", 12), { ox: 26, oy: -36, time: .8, wait: .8 })),
+  G(P("M0 0Q-34-22-36-6-38 18-32 20-24 20 0 6Z", "#F2405F") + P("M0 0Q34-22 36-6 38 18 32 20 24 20 0 6Z", "#F2405F") + C(0, 3, 8, "#FF9DB5"), 600, 420, 2.6, 6),
+  onBooks(letter(-4, -20, 1.15, -8)), inCorner(move("hop", heart(0, 10, 1.75, "#FF9DB5", 10), { time: .7 })));
+logo("easter",
+  onBooks(egg(-24, -24, .95, "#7CC7F2", "#FFE07A", -12) + egg(16, -24, .95, "#F79AC0", "#fff", 10)),
+  onCalculator(move("hop", E(0, -28, 34, 33, "#FFDD4A") + face(0, -36, { gap: 13, eye: 5, smile: false }) + P("M-9-28H9L0-18Z", "#FF9F43"), { time: .7 })));
+logo("mothers-day",
+  onBooks(P("M-26-24H22L8 4H-12Z", "#fff") + flower(-22, -34, .95, "#F2547D") + flower(18, -34, .95, "#B79CF0") + flower(-2, -46, 1.05, "#FFB25C")),
+  inCorner(butterfly(-8, 24, .82, "#F58CB0", "#FFE07A", 0)));
+logo("fathers-day",
+  onHead(P("M-45-10Q-48-62-24-64-10-58 0-57 12-58 26-64 48-62 45-10Z", "#8A5A3B") + P("M-46-26Q0-14 46-26L46-8Q0 4-46-8Z", "#33365C") + P("M-78-12Q-40-2 0-2 40-2 78-12 74 10 0 11-74 10-78-12Z", "#A9744F")
+    + P("M10 49Q-2 42-9 49-13 55-20 52-18 63-6 63 6 62 10 57 14 62 26 63 38 63 40 52 33 55 29 49 22 42 10 49Z", "#3A2418", 'stroke-width="2"')),
+  onBooks(P("M-24-44H18V-6Q18 0 12 0H-18Q-24 0-24-6Z", "#fff") + L("M20-34Q38-36 36-22 34-10 20-12", NAVY, 11) + L("M20-34Q38-36 36-22 34-10 20-12", "#fff", 4) + heart(-3, -23, .8, "#F2405F")),
+  inCorner(plane(-12, 20, .8, "#fff", "#C9DDF2", 0)));
+logo("july-4th",
+  onHead(G(hat, 0, 2, 1.13)),
+  onBooks(L("M-26 2V-66", NAVY, 10) + L("M-26 2V-66", "#D7DBE6", 4) + move("swing", flag(-23, -60, 54, 34), { ox: -24, oy: -40, time: 1.4 }), 3),
+  inCorner(range(8).map((i) => move("glow", G(L("M0-14V-26", i % 2 ? "#2B4BA8" : "#D3263B", 8) + C(0, -37, 4, i % 2 ? "#D3263B" : "#2B4BA8", 'stroke="none"'), 0, 12, .9, i * 45), { time: .7, wait: i * .1 })).join("") + star(0, 12, .8, "#FFC93C")));
+logo("halloween",
+  onHead(`<g transform="translate(0 5) scale(1.28 1)">${magicHat("#7B4FD0", ORANGE, star(2, -36, .65, "#FFC93C", -8))}</g>`),
+  onBooks(jack(-2, -22, .62), 3), inCorner(bat(-4, 14, .85)), onCalculator(candyCorn(0, -18, 1.1, 8)));
+logo("thanksgiving",
+  onHead(P("M-42-10Q-42-46-18-66 6-66 20-60 40-46 43-10Z", "#A8703F") + P("M-43-24Q0-12 43-24L45-7Q0 5-45-7Z", "#C8401F") + P("M-80-6Q-44-14 0-4 46-14 80-6 66 12 0 12-66 12-80-6Z", "#C68B50")
+    + P("M28-18Q22-52 48-66 58-40 40-14Z", "#F2A33A") + L("M37-22 46-50", "#fff", 3) + G(P("M0-18 5-9 13-12 11-2 18 1 10 7 11 14 2 10 0 18-2 10-11 14-10 7-18 1-11-2-13-12-5-9Z", "#E8A317"), 20, -17, .95)),
+  onBooks(pumpkin(-2, -22, .62, true, 1), 3),
+  inCorner(move("swing", P("M0-18 5-9 13-12 11-2 18 1 10 7 11 14 2 10 0 18-2 10-11 14-10 7-18 1-11-2-13-12-5-9Z", "#D9541E", 'transform="translate(0 14) scale(2)" stroke-width="2"'), { oy: -20, time: 1.5 })));

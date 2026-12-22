@@ -85,13 +85,14 @@ It is plain HTML, CSS and JavaScript in `sims/percentage/`, so there is nothing 
 
 ## Holiday decorations
 
-The six website pages decorate themselves for 9 holidays: New Year, Lunar New Year, Valentine's Day, Easter, Mother's Day, Father's Day, July 4th, Thanksgiving and Christmas. The simulations stay plain, so students can focus.
+The six website pages decorate themselves for 10 holidays: New Year, Lunar New Year, Valentine's Day, Easter, Mother's Day, Father's Day, July 4th, Halloween, Thanksgiving and Christmas. The simulations stay plain, so students can focus.
 
 The decorations start 7 days before the holiday and end at midnight at the end of the holiday, every year, by the date on the visitor's device. When two holidays are close, the page shows the earlier one first. Christmas, for example, ends on December 25, and New Year starts on December 26.
 
-- **See a holiday now:** add `?holiday=` and its id to the address, for example `index.html?holiday=christmas`. The ids are `new-year`, `lunar-new-year`, `valentines-day`, `easter`, `mothers-day`, `fathers-day`, `july-4th`, `thanksgiving` and `christmas`.
+- **See a holiday now:** add `?holiday=` and its id to the address, for example `index.html?holiday=christmas`. The ids are `new-year`, `lunar-new-year`, `valentines-day`, `easter`, `mothers-day`, `fathers-day`, `july-4th`, `halloween`, `thanksgiving` and `christmas`.
 - **Dates, greetings, and turning a holiday off:** `data/holidays.js`. The Lunar New Year dates follow the Vietnamese calendar and are listed up to 2075.
 - **What falls, fireworks, and how it all works:** `js/holidays.js`. **Colors and the snow on the buttons:** `css/holidays.css`.
+- **The logo:** it is decorated differently on each holiday, for example with a Santa hat at Christmas. These are the `-logo.svg` pictures, which lie on top of `logo-small.webp`. If you change the logo, move the decorations in `make-art.mjs` too.
 - **Pictures:** `assets/holidays/`. They are drawn by code: edit `apps-src/holiday-art/make-art.mjs`, then run `node apps-src/holiday-art/make-art.mjs` in this folder.
 - After a change to the colors or pictures, add 1 to `VERSION` in `js/holidays.js`. After a change to either `holidays.js` file, add 1 to its `?v=` in all six pages.
 
