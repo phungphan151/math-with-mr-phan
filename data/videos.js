@@ -34,5 +34,12 @@ window.VIDEOS = [
     title: "The Birdhouse Ladder 🐦 How steep is too steep?",
     lesson: "Mr. Phan leans a ladder on a tree, and it keeps falling. Use slope, rise over run, to find how far from the tree a safe ladder should stand.",
     simulation: { title: "Slope", path: "sims/slope/index.html" }
+  },
+  {
+    // No title here on purpose: the video is still private, so the page hides it and takes the title from YouTube when it is public.
+    id: "5CgF1lN2_CU",
+    label: "Episode 4",
+    lesson: "Mr. Phan's pizza has 8 slices, and 5 are gone. Add and subtract fractions with the same denominator to find out who ate them.",
+    simulation: { title: "Fractions", path: "sims/fractions/index.html" }
   }
 ];

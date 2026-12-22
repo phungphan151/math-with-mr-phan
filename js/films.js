@@ -13,7 +13,7 @@
   });
 
   // Returns what goes under the banner: the picture with its buttons (left), and the words (right).
-  function filmParts({ id, label, title, about, picture, simulation }) {
+  function filmParts({ id, label, title, about, picture, premiere, simulation }) {
     const poster = el("img", { src: picture, alt: "", width: 1280, height: 720 });
     const screen = el("div", { className: "card film-screen" }, poster);
     const actions = el("div", { className: "actions" });
@@ -21,13 +21,21 @@
 
     isReady(id).then((ready) => {
       if (!ready) { actions.prepend(el("span", { className: "film-soon" }, "Coming soon")); return; }
+      const youtubeLink = (text) => el("a", { className: "btn btn-youtube", href: `https://www.youtube.com/watch?v=${id}`, target: "_blank", rel: "noopener" }, text);
+      // Before the premiere YouTube only shows a countdown, so say when the film starts instead of offering to play it.
+      const start = premiere && new Date(premiere);
+      if (start > Date.now()) {
+        const when = start.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+        actions.prepend(el("span", { className: "film-soon" }, `Premieres ${when}`), youtubeLink("Get a reminder on YouTube"));
+        return;
+      }
       const button = playButton("card film-screen", title, poster, () => {
         const frame = youtubeFrame(id, title);
         button.replaceWith(el("div", { className: "card film-screen" }, frame));
         frame.focus();
       });
       screen.replaceWith(button);
-      actions.prepend(el("a", { className: "btn btn-youtube", href: `https://www.youtube.com/watch?v=${id}`, target: "_blank", rel: "noopener" }, "Watch on YouTube"));
+      actions.prepend(youtubeLink("Watch on YouTube"));
     });
 
     return {
