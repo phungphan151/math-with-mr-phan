@@ -9,12 +9,24 @@
        Keep the comma between blocks.
 
   That's all. The card, its tags and the topic filter appear by themselves.
+  The cards show in this order. After a change, add 1 to the number after data/simulations.js?v=
+  in index.html and simulations.html, so browsers load the new list.
 
   topic:    reuse a topic's exact spelling to group simulations together,
             or write a new topic and it gets its own filter button.
   featured: true shows the card on the Home page too.
 */
 window.SIMULATIONS = [
+  {
+    title: "Ratios",
+    description: "Mix blue and yellow paint to see what a ratio means, find equivalent ratios and unit rates, and practice on three levels. Five languages.",
+    topic: "Ratios & Proportions",
+    grades: "Grades 6–7",
+    path: "sims/ratios/index.html",
+    thumbnail: "assets/thumbs/ratios.svg",
+    thumbnailAlt: "Three blue cups and two yellow cups of paint next to a bucket of green paint labeled 3 to 2",
+    featured: true
+  },
   {
     title: "Operations of Fractions",
     description: "Simplify, add, subtract, multiply and divide fractions and mixed numbers, step by step.",
@@ -53,16 +65,6 @@ window.SIMULATIONS = [
     path: "sims/slope/index.html",
     thumbnail: "assets/thumbs/slope.svg",
     thumbnailAlt: "A line through two points with a blue arrow going up for the rise and an orange arrow going right for the run",
-    featured: true
-  },
-  {
-    title: "Ratios",
-    description: "Mix blue and yellow paint to see what a ratio means, find equivalent ratios and unit rates, and practice on three levels. Five languages.",
-    topic: "Ratios & Proportions",
-    grades: "Grades 6–7",
-    path: "sims/ratios/index.html",
-    thumbnail: "assets/thumbs/ratios.svg",
-    thumbnailAlt: "Three blue cups and two yellow cups of paint next to a bucket of green paint labeled 3 to 2",
     featured: true
   },
   {
