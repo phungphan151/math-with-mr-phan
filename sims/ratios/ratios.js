@@ -462,7 +462,7 @@ function drawVocab() {
   const term = (k) => { const en = WORDS[k][0], x = t(k); return `<h3 class="vterm"><span>${x}${x === en ? "" : ` <small lang="en">${en}</small>`}</span>${SimKit.sayButton(en, t("hear", { w: en }))}</h3>`; };
   const lines = `<svg class="mini" viewBox="0 0 240 74" aria-hidden="true"><g stroke-width="3" stroke="var(--a)"><path d="M10 28H230"/><path d="M10 21v14M80 21v14M150 21v14M220 21v14"/></g><g stroke-width="3" stroke="var(--b)"><path d="M10 48H230"/><path d="M10 41v14M80 41v14M150 41v14M220 41v14"/></g><g font-size="15" text-anchor="middle" font-weight="800"><g fill="var(--a)"><text x="10" y="15">0</text><text x="80" y="15">2</text><text x="150" y="15">4</text><text x="220" y="15">6</text></g><g fill="var(--b)"><text x="10" y="71">0</text><text x="80" y="71">3</text><text x="150" y="71">6</text><text x="220" y="71">9</text></g></g></svg>`;
   const words = [
-    ["vRatio", "dRatio", ratio(3, 2) + frac(3, 2, "a", "b")],
+    ["vRatio", "dRatio", `${ratio(3, 2)} = ${frac(3, 2, "a", "b")}`],
     ["vPP", "dPP", `${ratio(3, 2)}<small>${t("toAB")}</small>`],
     ["vPW", "dPW", `${ratio(3, 5, "a", "w")}<small>${t("toAW")}</small>`],
     ["vEq", "dEq", `${ratio(2, 3)} = ${ratio(8, 12)}`],
