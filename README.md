@@ -131,7 +131,7 @@ Replace only the last part if you make a new form. Messages go to the email addr
 
 ## Put it on GitHub Pages
 
-This is already done: the site is at https://phungphan151.github.io/math-with-mr-phan/. The steps are here in case you need to do it again.
+This is already done: the site is at https://mathwithmrphan.com/. The steps are here in case you need to do it again.
 
 1. Sign in to GitHub and create a new **public** repository, for example `math-with-mr-phan`. Leave it empty (no README).
 2. Open a terminal in this folder and run these commands, with your username in the address:
@@ -147,7 +147,14 @@ This is already done: the site is at https://phungphan151.github.io/math-with-mr
 
 3. On GitHub, open the repository and go to **Settings → Pages**.
 4. Under **Build and deployment**, choose **Deploy from a branch**, then branch **main** and folder **/ (root)**. Press **Save**.
-5. After a minute or two the site is live at `https://phungphan151.github.io/math-with-mr-phan/`.
+5. After a minute or two the site is live at `https://mathwithmrphan.com/`.
+
+The domain `mathwithmrphan.com` was bought at GoDaddy. It is connected in two places:
+
+- GitHub: **Settings → Pages → Custom domain**. This is also the `CNAME` file here, so do not delete that file.
+- GoDaddy, in the domain's **DNS** page: four `A` records named `@` with the values `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and one `CNAME` record named `www` with the value `phungphan151.github.io`.
+
+The old address, `phungphan151.github.io/math-with-mr-phan/`, sends visitors to the domain.
 
 To update the site later, change the files, then run `git add .`, `git commit -m "Update"` and `git push`.
 
