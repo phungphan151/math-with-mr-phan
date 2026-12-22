@@ -2,8 +2,8 @@
   THE LIST OF SIMULATIONS. The whole website reads from this file.
 
   To add a new simulation:
-    1. Put its folder in /sims, for example  sims/ratios/index.html
-    2. Put a thumbnail in /assets/thumbs, for example  assets/thumbs/ratios.svg
+    1. Put its folder in /sims, for example  sims/geometry/index.html
+    2. Put a thumbnail in /assets/thumbs, for example  assets/thumbs/geometry.svg
        (wide picture, 400 x 220 works best)
     3. Copy one { ... } block below, paste it after the last one, and edit it.
        Keep the comma between blocks.
@@ -53,6 +53,16 @@ window.SIMULATIONS = [
     path: "sims/slope/index.html",
     thumbnail: "assets/thumbs/slope.svg",
     thumbnailAlt: "A line through two points with a blue arrow going up for the rise and an orange arrow going right for the run",
+    featured: true
+  },
+  {
+    title: "Ratios",
+    description: "Mix blue and yellow paint to see what a ratio means, find equivalent ratios and unit rates, and practice on three levels. Five languages.",
+    topic: "Ratios & Proportions",
+    grades: "Grades 6–7",
+    path: "sims/ratios/index.html",
+    thumbnail: "assets/thumbs/ratios.svg",
+    thumbnailAlt: "Three blue cups and two yellow cups of paint next to a bucket of green paint labeled 3 to 2",
     featured: true
   },
   {

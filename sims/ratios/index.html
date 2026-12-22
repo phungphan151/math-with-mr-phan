@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ratios | Math with Mr. Phan</title>
+<meta name="description" content="Mix blue and yellow paint to learn ratios: three ways to write them, equivalent ratios, unit rates, sharing a total and comparing. Practice on three levels. Grades 6–7, five languages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Kantumruy+Pro:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="ratios.css?v=1">
+<link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/sim-kit.js?v=2"></script>
+<script src="../../js/app-shell.js" defer></script>
+<script src="math.js?v=1" defer></script>
+<script src="words.js?v=1" defer></script>
+<script src="ratios.js?v=1" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+  <h1>Ratios</h1>
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-learn" data-t="learn" data-i="learn" aria-controls="learn" aria-selected="true"></button>
+      <button class="tab" role="tab" id="t-equiv" data-t="equiv" data-i="equiv" aria-controls="equiv" aria-selected="false"></button>
+      <button class="tab" role="tab" id="t-solve" data-t="solve" data-i="solve" aria-controls="solve" aria-selected="false"></button>
+      <button class="tab" role="tab" id="t-prac" data-t="prac" data-i="prac" aria-controls="prac" aria-selected="false"></button>
+      <button class="tab" role="tab" id="t-vocab" data-t="vocab" data-i="vocab" aria-controls="vocab" aria-selected="false"></button>
+    </div>
+    <a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>
+    <button id="guide"><i data-icon="help"></i><span data-i="guide"></span></button>
+    <button id="snd" class="ico-only" aria-pressed="true"></button>
+    <select id="lang" data-ia="lang"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="es" lang="es">Español</option><option value="km" lang="km">ខ្មែរ</option><option value="hmn" lang="hmn">Hmoob</option></select>
+  </div>
+
+  <section id="learn" role="tabpanel" aria-labelledby="t-learn">
+    <div class="duo">
+      <div class="card">
+        <h2 data-i="l1"></h2><p class="sub" data-i="l1p"></p>
+        <div class="mixer">
+          <div class="paint">
+            <div class="stepn a" data-step="learn.a" data-min="1" data-max="10" data-name="blueCups"></div><div class="cups" id="cupsA"></div>
+            <div class="stepn b" data-step="learn.b" data-min="1" data-max="10" data-name="yellowCups"></div><div class="cups" id="cupsB"></div>
+          </div>
+          <div class="bucket" id="pail"></div>
+        </div>
+        <h2 class="gap" data-i="l2"></h2>
+        <div class="cmp">
+          <div><h3 data-i="pp"></h3><button class="pick" data-cmp="ab" data-i="toAB"></button><button class="pick" data-cmp="ba" data-i="toBA"></button></div>
+          <div><h3 data-i="pw"></h3><button class="pick" data-cmp="aw" data-i="toAW"></button><button class="pick" data-cmp="bw" data-i="toBW"></button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 data-i="l3"></h2>
+        <div id="ways" aria-live="polite"></div>
+        <p class="note" data-i="order"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="equiv" role="tabpanel" aria-labelledby="t-equiv" hidden>
+    <div class="card">
+      <h2 data-i="e1"></h2><p class="sub" data-i="e1p"></p>
+      <div class="ctrl">
+        <div class="stepn a" data-step="equiv.a" data-min="1" data-max="9" data-name="blueCups"></div>
+        <div class="stepn b" data-step="equiv.b" data-min="1" data-max="9" data-name="yellowCups"></div>
+        <label class="slide"><span data-i="batches"></span><input type="range" id="kk" min="1" max="10"><b class="k" id="kv"></b></label>
+      </div>
+      <div class="mixer"><div class="batches" id="batches"></div><div class="bucket" id="pail2"></div></div>
+      <p class="note ok" id="e1r" aria-live="polite"></p>
+      <h3 class="gap" data-i="table"></h3><div class="scroll" id="tscroll" tabindex="0" role="group" data-ia="table"></div>
+      <h3 class="gap" data-i="lines"></h3><div id="dnl"></div>
+    </div>
+    <div class="card">
+      <h2 data-i="e2"></h2><p class="sub" id="e2p"></p>
+      <div class="row gap" id="ns"></div>
+      <div class="three" id="three"></div>
+      <p class="note" id="e2r"></p>
+    </div>
+    <div class="card">
+      <h2 data-i="e3"></h2><p class="sub" data-i="e3p"></p>
+      <div class="simp"><input type="text" class="a" id="s1" inputmode="numeric" maxlength="4" value="12" autocomplete="off" data-ia="first"><span>:</span><input type="text" class="b" id="s2" inputmode="numeric" maxlength="4" value="18" autocomplete="off" data-ia="second"><span id="sres" aria-live="polite"></span></div>
+      <p class="note" id="swhy"></p>
+    </div>
+  </section>
+
+  <section id="solve" role="tabpanel" aria-labelledby="t-solve" hidden>
+    <div class="modes">
+      <button class="pick" data-mode="miss" data-i="mMiss"></button><button class="pick" data-mode="share" data-i="mShare"></button><button class="pick" data-mode="rate" data-i="mRate"></button><button class="pick" data-mode="comp" data-i="mComp"></button>
+    </div>
+    <form class="card" id="form" novalidate autocomplete="off">
+      <p class="say" id="need"></p>
+      <div class="boxes" id="boxes"></div>
+      <div class="row"><button class="primary" data-i="calc"></button><button type="button" id="random" data-i="random"></button></div>
+      <p class="msg" id="msg" role="alert"></p>
+    </form>
+    <div id="out" hidden>
+      <div class="card"><div id="draw"></div>
+        <div class="player"><button id="prev"><i data-icon="prev"></i><span data-i="prev"></span></button><button id="play"></button><button id="next"><span data-i="next"></span><i data-icon="next"></i></button></div></div>
+      <div class="card"><h2 data-i="steps"></h2><ol class="steps" id="list" aria-live="polite"></ol></div>
+    </div>
+  </section>
+
+  <section id="prac" role="tabpanel" aria-labelledby="t-prac" hidden>
+    <div id="levels"><button class="pick" data-lv="1" data-i="lv1"></button><button class="pick" data-lv="2" data-i="lv2"></button><button class="pick" data-lv="3" data-i="lv3"></button></div>
+    <div class="card" id="pcard"></div>
+  </section>
+
+  <section id="vocab" role="tabpanel" aria-labelledby="t-vocab" hidden></section>
+  <footer>Ratios · v1.0.0<br>Copyright <span class="year">2026</span> Phung Phan. All rights reserved</footer>
+</main>
+<dialog id="gd" aria-labelledby="gh"><h2 id="gh" data-i="gTitle"></h2><ol id="gl"></ol><div class="row"><button class="primary" id="gx" data-i="gClose"></button></div></dialog>
+<site-footer></site-footer>
+</body>
+</html>

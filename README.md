@@ -6,8 +6,8 @@ To look at it on your computer, double-click `index.html`.
 
 ## Add a new simulation
 
-1. Put the simulation in its own folder inside `sims/`, for example `sims/ratios/index.html`.
-2. Put a thumbnail in `assets/thumbs/`, for example `assets/thumbs/ratios.svg`. A 400 × 220 picture fits best.
+1. Put the simulation in its own folder inside `sims/`, for example `sims/geometry/index.html`.
+2. Put a thumbnail in `assets/thumbs/`, for example `assets/thumbs/geometry.svg`. A 400 × 220 picture fits best.
 3. Open `data/simulations.js`, copy one `{ ... }` block, paste it after the last one, and change the details.
 
 The card, tags and topic filter appear by themselves. Set `featured: true` to show the card in the Home page slider too. The slider moves every 5 seconds; to change that, edit `SECONDS` in `js/main.js`.
@@ -72,6 +72,17 @@ npm run build    # update sims/proportional-relationships
 - Translations: `src/i18n/dict.ts` (one block per sentence: English, Tiếng Việt, Español, ខ្មែរ, Hmoob). `npm test` tells you if one is missing.
 - Version number: `VERSION` in `src/App.tsx`. The copyright year goes up by itself.
 - Colors: the top of `src/index.css`
+
+## Change the Ratios simulation
+
+It is plain JavaScript in `sims/ratios/`:
+
+- Words in five languages: `words.js`
+- The math and the practice questions: `math.js`
+- The page, the paint and the step-by-step solutions: `ratios.js`
+- Colors: the top of `ratios.css`
+
+After a change, add 1 to that file's `?v=` in `sims/ratios/index.html`. The version number is in the footer of the same file.
 
 ## Change the Percentage simulation
 
