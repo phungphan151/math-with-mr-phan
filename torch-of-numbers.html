@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torch of Numbers | Math with Mr. Phan</title>
+<meta name="description" content="Animated films about the great mathematicians of the world, starting with Eratosthenes, who measured the Earth with a stick and a shadow.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math with Mr. Phan">
+<meta property="og:title" content="Torch of Numbers | Math with Mr. Phan">
+<meta property="og:description" content="Animated films about the great mathematicians of the world, starting with Eratosthenes, who measured the Earth with a stick and a shadow.">
+<meta property="og:image" content="https://phungphan151.github.io/math-with-mr-phan/assets/logo.png">
+<meta property="og:image:alt" content="Math with Mr. Phan logo">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="css/style.css?v=7">
+<script src="js/main.js?v=6" defer></script>
+<script src="data/films.js?v=2" defer></script>
+<script src="js/films.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-small.png" alt="" width="135" height="90">
+      <span><span class="brand-name">Math with Mr.&nbsp;Phan</span><span class="brand-tag">Learn · Practice · Grow</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="simulations.html">Simulations</a></li>
+        <li>
+          <details class="submenu">
+            <summary class="is-current">Learn Math by Videos</summary>
+            <ul>
+              <li><a href="videos.html">Everyday Math Adventures<small>Short, funny episodes</small></a></li>
+              <li><a href="torch-of-numbers.html" aria-current="page">Torch of Numbers<small>Films about great mathematicians</small></a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="about.html">About me</a></li>
+        <li><a href="contact.html">Contact me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="wrap series-tabs" aria-label="Video series">
+    <a href="videos.html">Everyday Math Adventures</a>
+    <a href="torch-of-numbers.html" aria-current="page">Torch of Numbers</a>
+  </nav>
+  <div class="torch">
+    <div class="wrap">
+      <h1>Torch of Numbers</h1>
+      <p class="lead">Meet the great mathematicians of the world. Each animated film tells the story of one person and the idea they passed on to us.</p>
+      <ul class="thinkers" aria-label="Mathematicians in this series">
+        <li><img src="assets/mathematicians/pythagoras.webp" alt="" width="400" height="698"><strong>Pythagoras</strong><span>Greece</span><span>Right triangles</span></li>
+        <li><img src="assets/mathematicians/archimedes.webp" alt="" width="400" height="698"><strong>Archimedes</strong><span>Syracuse</span><span>Closing in on π</span></li>
+        <li><img src="assets/mathematicians/eratosthenes.webp" alt="" width="400" height="698"><strong>Eratosthenes</strong><span>Alexandria</span><span>The size of the Earth</span></li>
+        <li><img src="assets/mathematicians/hypatia.webp" alt="" width="400" height="698"><strong>Hypatia</strong><span>Alexandria</span><span>Teaching math and the stars</span></li>
+        <li><img src="assets/mathematicians/brahmagupta.webp" alt="" width="400" height="698"><strong>Brahmagupta</strong><span>India</span><span>Rules for zero</span></li>
+        <li><img src="assets/mathematicians/luong-the-vinh.webp" alt="" width="400" height="698"><strong>Lương Thế Vinh</strong><span>Vietnam</span><span>Practical math</span></li>
+      </ul>
+    </div>
+  </div>
+  <section class="section" aria-label="Films">
+    <div class="wrap film-tools" id="film-tools" hidden>
+      <div class="episodes-head"><h2>Films</h2><span id="film-count" role="status"></span></div>
+      <label class="find"><span class="sr-only">Search films</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+        <input type="search" id="film-search" placeholder="Search by name or word" autocomplete="off">
+      </label>
+      <div class="pager" id="film-pager" hidden>
+        <button class="btn" type="button" id="film-prev" aria-label="Previous film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <input type="range" id="film-slider" min="1" value="1" aria-label="Choose a film">
+        <button class="btn" type="button" id="film-next" aria-label="Next film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="wrap films" id="films"><noscript><p><a href="https://www.youtube.com/watch?v=OkEFHOJ-xRk">Watch Film 1 on YouTube</a></p></noscript></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span class="year">2026</span> Math with Mr. Phan · Free for all students</p>
+    <nav aria-label="Footer"><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="simulations.html">Simulations</a></li>
+      <li><a href="videos.html">Learn Math by Videos</a></li>
+      <li><a href="about.html">About me</a></li>
+      <li><a href="contact.html">Contact me</a></li>
+    </ul></nav>
+  </div>
+</footer>
+</body>
+</html>

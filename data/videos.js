@@ -28,5 +28,11 @@ window.VIDEOS = [
     lesson: "Math Monster freezes the room to −5°. Use a thermometer as a number line to add integers: a negative goes down, a positive goes up.",
     simulation: { title: "Negative Numbers", path: "sims/negative-numbers/index.html" }
   },
-  { id: "ZTVlih_yDI4" }
+  {
+    id: "ZTVlih_yDI4",
+    label: "Episode 3",
+    title: "The Birdhouse Ladder 🐦 How steep is too steep?",
+    lesson: "Mr. Phan leans a ladder on a tree, and it keeps falling. Use slope, rise over run, to find how far from the tree a safe ladder should stand.",
+    simulation: { title: "Slope", path: "sims/slope/index.html" }
+  }
 ];

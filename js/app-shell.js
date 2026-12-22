@@ -12,15 +12,20 @@
 
   const root = new URL("../", document.currentScript.src).href;
   const links = [["index.html", "Home"], ["simulations.html", "Simulations"], ["videos.html", "Learn Math by Videos"], ["about.html", "About me"], ["contact.html", "Contact me"]];
-  const list = (current) => links.map(([href, text]) =>
-    `<li><a href="${root}${href}"${href === current ? ' aria-current="true"' : ""}>${text}</a></li>`).join("");
+  const series = [["videos.html", "Everyday Math Adventures", "Short, funny episodes"], ["torch-of-numbers.html", "Torch of Numbers", "Films about great mathematicians"]];
+  const videoMenu = `<li><details class="submenu"><summary>Learn Math by Videos</summary><ul>${series.map(([href, text, note]) =>
+    `<li><a href="${root}${href}">${text}<small>${note}</small></a></li>`).join("")}</ul></details></li>`;
+
+  const headerList = links.map(([href, text]) => href === "videos.html" ? videoMenu :
+    `<li><a href="${root}${href}"${href === "simulations.html" ? ' aria-current="true"' : ""}>${text}</a></li>`).join("");
+  const footerList = links.map(([href, text]) => `<li><a href="${root}${href}">${text}</a></li>`).join("");
 
   // Adds the markup, hidden until the website's stylesheet is ready so it never flashes unstyled.
   function build(host, html) {
     const shadow = host.attachShadow({ mode: "open" });
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = root + "css/style.css";
+    css.href = root + "css/style.css?v=7";
     host.style.visibility = "hidden";
     css.onload = css.onerror = () => { host.style.visibility = ""; };
     shadow.innerHTML = html;
@@ -41,7 +46,7 @@
             <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg>
             </button>
-            <nav class="nav" id="nav" aria-label="Main"><ul>${list("simulations.html")}</ul></nav>
+            <nav class="nav" id="nav" aria-label="Main"><ul>${headerList}</ul></nav>
           </div>
         </header>`);
       const btn = shadow.querySelector(".menu-btn");
@@ -51,7 +56,15 @@
         btn.setAttribute("aria-expanded", open);
       };
       btn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+      // The video menu closes with Escape, or with a click anywhere else.
+      const submenu = shadow.querySelector(".submenu");
+      document.addEventListener("click", (e) => { if (!e.composedPath().includes(submenu)) submenu.open = false; });
       shadow.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && submenu.open) {
+          submenu.open = false;
+          submenu.firstElementChild.focus();
+          return;
+        }
         if (e.key === "Escape" && nav.classList.contains("open")) {
           setMenu(false);
           btn.focus();
@@ -67,7 +80,7 @@
         <footer class="site-footer">
           <div class="wrap">
             <p>© ${year} Math with Mr. Phan · Free for all students</p>
-            <nav aria-label="Footer"><ul>${list()}</ul></nav>
+            <nav aria-label="Footer"><ul>${footerList}</ul></nav>
           </div>
         </footer>`);
     }

@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap">
-<link rel="stylesheet" href="css/style.css">
-<script src="js/main.js" defer></script>
+<link rel="stylesheet" href="css/style.css?v=7">
+<script src="js/main.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,15 @@
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="simulations.html">Simulations</a></li>
-        <li><a href="videos.html">Learn Math by Videos</a></li>
+        <li>
+          <details class="submenu">
+            <summary>Learn Math by Videos</summary>
+            <ul>
+              <li><a href="videos.html">Everyday Math Adventures<small>Short, funny episodes</small></a></li>
+              <li><a href="torch-of-numbers.html">Torch of Numbers<small>Films about great mathematicians</small></a></li>
+            </ul>
+          </details>
+        </li>
         <li><a href="about.html" aria-current="page">About me</a></li>
         <li><a href="contact.html">Contact me</a></li>
       </ul>

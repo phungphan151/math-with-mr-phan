@@ -62,6 +62,21 @@ a{color:var(--purple-dark)}
 .nav a:hover{background:#ECE9FC}
 .nav a[aria-current]{background:var(--purple);color:#fff}
 .nav a:focus-visible{border-radius:999px}
+/* The "Learn Math by Videos" menu with its two series */
+.submenu{position:relative}
+.submenu summary{
+  display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border:var(--line);border-radius:999px;
+  background:#fff;color:var(--navy);font-weight:800;line-height:1.2;white-space:nowrap;cursor:pointer;list-style:none;
+}
+.submenu summary::-webkit-details-marker{display:none}
+.submenu summary::after{content:"";width:9px;height:9px;margin-top:-5px;border:solid currentColor;border-width:0 3px 3px 0;rotate:45deg;transition:rotate .15s ease,margin .15s ease}
+.submenu[open] summary::after{rotate:225deg;margin-top:5px}
+.submenu summary:hover,.submenu[open] summary{background:#ECE9FC}
+.submenu summary.is-current{background:var(--purple);color:#fff}
+.submenu summary:focus-visible{border-radius:999px}
+.nav .submenu ul{position:absolute;z-index:15;top:calc(100% + 10px);left:0;flex-direction:column;gap:8px;min-width:100%;padding:10px;border:var(--line);border-radius:22px;background:#fff;box-shadow:4px 4px 0 var(--navy)}
+.nav .submenu a{display:block;padding:9px 16px;border-color:transparent;border-radius:14px}
+.nav .submenu small{display:block;margin-top:3px;font-size:.88rem;font-weight:600}
 .menu-btn{display:none;width:52px;height:48px;flex:none;border:var(--line);border-radius:14px;background:#fff;color:var(--navy);cursor:pointer;padding:0;place-items:center}
 .menu-btn path{transition:transform .18s ease;transform-origin:12px 12px}
 .menu-btn .l1{transform-origin:12px 6px}
@@ -230,6 +245,60 @@ a{color:var(--purple-dark)}
 .episode-name{font-weight:800}
 .btn-youtube{background:#C00;color:#fff}
 
+/* Videos: the tabs that switch between the two series */
+.series-tabs{display:flex;flex-wrap:wrap;gap:10px;padding-block:18px}
+.series-tabs a{display:flex;align-items:center;min-height:48px;padding:8px 20px;border:var(--line);border-radius:999px;background:#fff;color:var(--navy);font-weight:800;line-height:1.2;text-decoration:none}
+.series-tabs a:hover{background:#ECE9FC}
+.series-tabs a[aria-current]{background:var(--purple);color:#fff}
+.series-tabs a:focus-visible{border-radius:999px}
+.series-tabs + .scene,.series-tabs + .torch{border-top:var(--line)}
+
+/* Torch of Numbers: mathematicians from the films, each holding up their idea as a light */
+.torch{
+  margin-bottom:clamp(28px,4vw,48px);border-bottom:var(--line);color:#FFF3D6;text-align:center;
+  background:
+    radial-gradient(circle at 2% 9%,#fff 0 1.5px,transparent 2.0px),
+    radial-gradient(circle at 6% 3%,#fff 0 1px,transparent 1.5px),
+    radial-gradient(circle at 14% 5%,#fff 0 1.5px,transparent 2.0px),
+    radial-gradient(circle at 27% 2.5%,#fff 0 1px,transparent 1.5px),
+    radial-gradient(circle at 41% 4%,#fff 0 1.5px,transparent 2.0px),
+    radial-gradient(circle at 58% 2%,#fff 0 1px,transparent 1.5px),
+    radial-gradient(circle at 70% 5%,#fff 0 1.5px,transparent 2.0px),
+    radial-gradient(circle at 86% 3%,#fff 0 1px,transparent 1.5px),
+    radial-gradient(circle at 95% 7%,#fff 0 1.5px,transparent 2.0px),
+    radial-gradient(circle at 98% 20%,#fff 0 1px,transparent 1.5px),
+    radial-gradient(circle at 1.5% 26%,#fff 0 1px,transparent 1.5px),
+    radial-gradient(circle at 98.5% 41%,#fff 0 1.5px,transparent 2.0px),
+    radial-gradient(circle at 1.5% 48%,#fff 0 1.5px,transparent 2.0px),
+    linear-gradient(#12143F,#2B2472 50%,#5E3474 78%,#94484A);
+}
+.torch h1{padding-top:clamp(28px,4vw,44px);color:#FFD98A}
+.torch .lead{margin:12px auto 0;color:#FFF3D6;text-wrap:balance}
+.thinkers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 10px;list-style:none;margin:8px 0 0;padding:0 0 20px}
+.thinkers li{display:grid;justify-items:center;align-content:start;line-height:1.3}
+.thinkers img{width:100%;max-width:190px;height:auto;margin-bottom:8px}
+.thinkers strong{font:800 1.15rem/1.2 var(--body); /* Fredoka has no Vietnamese letters */color:#fff}
+.thinkers span{font-size:.95rem}
+.film-tools{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 28px;align-items:center;margin-bottom:28px}
+.film-tools .episodes-head h2{color:var(--navy)}
+.film-tools .find{max-width:480px;justify-self:end}
+.film-tools .pager{grid-column:1/-1;margin:0}
+.films>.from-right{animation:from-right .3s ease-out}
+.films>.from-left{animation:from-left .3s ease-out}
+.film .actions{justify-content:flex-start}
+.films{display:grid;gap:44px}
+.film{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,3.5vw,44px);align-items:center}
+.film-screen{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;overflow:hidden;background:var(--navy);color:var(--navy)}
+.film-screen img,.film-screen iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
+button.film-screen{cursor:pointer}
+button.film-screen:focus-visible{border-radius:var(--r)}
+.film-play{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:84px;height:84px;border:var(--line);border-radius:50%;background:var(--yellow);transition:scale .12s ease}
+.film-play svg{width:38px;height:38px;margin-left:5px;fill:currentColor}
+button.film-screen:hover .film-play{scale:1.08}
+.film-text{display:grid;gap:12px;justify-items:start}
+.film-text h2{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem)}
+.film-text p:not(.episode-num){color:var(--muted)}
+
 /* About */
 .about{display:grid;grid-template-columns:300px 1fr;gap:clamp(28px,5vw,64px);align-items:start;padding-block:clamp(36px,6vw,72px) 48px}
 .photo{position:relative;width:100%;max-width:300px;aspect-ratio:1;border:var(--line);border-radius:50%;box-shadow:6px 6px 0 var(--navy);background:var(--yellow);overflow:hidden;display:grid;place-items:center;font:700 6rem/1 var(--head)}
@@ -272,13 +341,14 @@ a{color:var(--purple-dark)}
 .site-footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
 .site-footer :focus-visible{outline-color:var(--yellow)}
 
-/* The menu folds into a button when its five links no longer fit next to the logo. */
+/* The menu folds into a button when its links no longer fit next to the logo. */
 @media (max-width:1140px){
   .bar{flex-wrap:wrap;min-height:0;gap:0 12px}
   .brand{flex:1;min-width:0}
   .nav{flex-basis:100%}
   .nav ul{flex-direction:column;padding-block:12px 8px}
-  .nav a{padding-inline:20px}
+  .nav a,.submenu summary{padding-inline:20px}
+  .nav .submenu ul{position:static;margin-top:8px;padding:8px;box-shadow:none}
   .js .menu-btn{display:grid}
   .js .nav:not(.open){display:none}
 }
@@ -295,6 +365,14 @@ a{color:var(--purple-dark)}
   .photo{max-width:220px;font-size:4.5rem}
 }
 @media (max-width:719px){
+  .film{grid-template-columns:minmax(0,1fr)}
+  .film-tools{grid-template-columns:minmax(0,1fr)}
+  .film-tools .find{max-width:none}
+  .thinkers{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .thinkers img{max-width:130px}
+  .thinkers strong{font-size:1rem}
+  .thinkers span{font-size:.85rem}
+  .series-tabs a{flex:1 1 auto;justify-content:center}
   .slider{--show:1}
   .watch{grid-template-columns:minmax(0,1fr)}
   .player-box{width:min(100%,380px,calc((100dvh - 32px)*9/16));margin-inline:auto}

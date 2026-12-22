@@ -9,7 +9,15 @@ function setMenu(open) {
   menuBtn.setAttribute("aria-expanded", open);
 }
 menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+// The "Learn Math by Videos" menu closes with Escape, or with a click anywhere else.
+const submenu = document.querySelector(".submenu");
+document.addEventListener("click", (e) => { if (!submenu.contains(e.target)) submenu.open = false; });
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && submenu.open) {
+    submenu.open = false;
+    submenu.firstElementChild.focus();
+    return;
+  }
   if (e.key === "Escape" && nav.classList.contains("open")) {
     setMenu(false);
     menuBtn.focus();

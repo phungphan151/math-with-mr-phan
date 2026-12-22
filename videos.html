@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=5">
-<script src="data/videos.js?v=3" defer></script>
-<script src="js/main.js" defer></script>
+<link rel="stylesheet" href="css/style.css?v=7">
+<script src="data/videos.js?v=4" defer></script>
+<script src="js/main.js?v=6" defer></script>
 <script src="data/cast-lines.js?v=1" defer></script>
 <script src="js/cast.js?v=2" defer></script>
 <script src="js/videos.js?v=6" defer></script>
@@ -37,7 +37,15 @@
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="simulations.html">Simulations</a></li>
-        <li><a href="videos.html" aria-current="page">Learn Math by Videos</a></li>
+        <li>
+          <details class="submenu">
+            <summary class="is-current">Learn Math by Videos</summary>
+            <ul>
+              <li><a href="videos.html" aria-current="page">Everyday Math Adventures<small>Short, funny episodes</small></a></li>
+              <li><a href="torch-of-numbers.html">Torch of Numbers<small>Films about great mathematicians</small></a></li>
+            </ul>
+          </details>
+        </li>
         <li><a href="about.html">About me</a></li>
         <li><a href="contact.html">Contact me</a></li>
       </ul>
@@ -46,6 +54,10 @@
 </header>
 
 <main id="main">
+  <nav class="wrap series-tabs" aria-label="Video series">
+    <a href="videos.html" aria-current="page">Everyday Math Adventures</a>
+    <a href="torch-of-numbers.html">Torch of Numbers</a>
+  </nav>
   <div class="scene">
     <div class="scene-math" aria-hidden="true"><span>π</span><span>½</span><span>×</span><span>%</span><span>÷</span><span>+</span><span>=</span></div>
     <svg class="scene-hills" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q180 5 400 55T820 50T1200 30V120H0Z" fill="#B4EBD0"/><path d="M0 100Q300 45 620 85T1200 70V120H0Z" fill="#7FDCB0"/></svg>
