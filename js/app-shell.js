@@ -25,7 +25,7 @@
     const shadow = host.attachShadow({ mode: "open" });
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = root + "css/style.css?v=10";
+    css.href = root + "css/style.css?v=11";
     host.style.visibility = "hidden";
     css.onload = css.onerror = () => { host.style.visibility = ""; };
     shadow.innerHTML = html;
@@ -40,7 +40,7 @@
         <header class="site-header compact js">
           <div class="wrap bar">
             <a class="brand" href="${root}index.html">
-              <img src="${root}assets/logo-small.png" alt="" width="75" height="50">
+              <img src="${root}assets/logo-small.webp" alt="" width="75" height="50">
               <span><span class="brand-name">Math with Mr.&nbsp;Phan</span><span class="brand-tag">Learn · Practice · Grow</span></span>
             </a>
             <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">

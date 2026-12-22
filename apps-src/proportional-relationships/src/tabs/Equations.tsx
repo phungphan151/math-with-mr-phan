@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import * as motion from "framer-motion/m";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { approx, div, fmt, isZero, kx, mul, parseRat, type Rat } from "../lib/rational.ts";
 import { multiplyLines, simplify } from "../lib/work.ts";

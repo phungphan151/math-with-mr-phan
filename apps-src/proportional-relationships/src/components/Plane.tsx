@@ -1,5 +1,6 @@
 import { useId, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import * as motion from "framer-motion/m";
 import { clipLine, type Bounds } from "../lib/plane.ts";
 
 export interface Dot {

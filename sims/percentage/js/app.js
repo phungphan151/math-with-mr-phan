@@ -153,9 +153,7 @@
 
   // ================= tabs =================
   const tabs = $$(".tab");
-  let currentTab = "learn";
   function openTab(name, focus) {
-    currentTab = name;
     tabs.forEach((tb) => {
       const on = tb.dataset.tab === name;
       tb.setAttribute("aria-selected", String(on));

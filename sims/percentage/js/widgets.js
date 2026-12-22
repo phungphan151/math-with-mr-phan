@@ -51,6 +51,7 @@
   // ---------- sound (made in the browser, no files) ----------
   let ctx = null;
   function tone(freq, start, dur, type = "sine", vol = 0.18) {
+    if (!W.settings.sound) return;
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === "suspended") ctx.resume();
     const t0 = ctx.currentTime + start;
@@ -66,13 +67,13 @@
     o.stop(t0 + dur + 0.05);
   }
   W.sound = {
-    right() { if (!W.settings.sound) return; tone(659, 0, 0.18, "triangle"); tone(988, 0.1, 0.3, "triangle"); },
-    wrong() { if (!W.settings.sound) return; tone(330, 0, 0.22, "sine", 0.12); tone(262, 0.16, 0.32, "sine", 0.12); },
-    party() { if (!W.settings.sound) return; [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.35, "triangle", 0.16)); tone(1319, 0.48, 0.6, "sine", 0.12); },
-    tick() { if (!W.settings.sound) return; tone(1200, 0, 0.05, "square", 0.03); },
+    right() { tone(659, 0, 0.18, "triangle"); tone(988, 0.1, 0.3, "triangle"); },
+    wrong() { tone(330, 0, 0.22, "sine", 0.12); tone(262, 0.16, 0.32, "sine", 0.12); },
+    party() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.35, "triangle", 0.16)); tone(1319, 0.48, 0.6, "sine", 0.12); },
+    tick() { tone(1200, 0, 0.05, "square", 0.03); },
     // a soft wooden "tok" for ordinary button presses
-    click() { if (!W.settings.sound) return; tone(720, 0, 0.07, "sine", 0.09); tone(1080, 0.012, 0.05, "triangle", 0.03); },
-    whoosh() { if (!W.settings.sound) return; tone(420, 0, 0.12, "sine", 0.05); tone(640, 0.05, 0.14, "sine", 0.05); },
+    click() { tone(720, 0, 0.07, "sine", 0.09); tone(1080, 0.012, 0.05, "triangle", 0.03); },
+    whoosh() { tone(420, 0, 0.12, "sine", 0.05); tone(640, 0.05, 0.14, "sine", 0.05); },
   };
 
   // ---------- celebration: little squares fly out of an element ----------
@@ -133,9 +134,9 @@
       clearTimeout(timer);
       i = Math.max(0, Math.min(steps.length - 1, n));
       reset(stage);
-      const instant = () => (ms, fn) => fn();
-      for (let j = 0; j < i; j++) steps[j].draw(stage, false, instant());
-      steps[i].draw(stage, anim && W.motion(), anim && W.motion() ? later(gen) : instant());
+      const instant = (_, fn) => fn();
+      for (let j = 0; j < i; j++) steps[j].draw(stage, false, instant);
+      steps[i].draw(stage, anim && W.motion(), anim && W.motion() ? later(gen) : instant);
       sayEl.innerHTML = steps[i].say;
       W.$$(".dots i", host).forEach((d, j) => d.classList.toggle("on", j <= i));
       W.$(".count", host).textContent = t("stepOf", { i: i + 1, n: steps.length });

@@ -5,7 +5,7 @@
   Buttons, hints and other short sentences are in i18n.js.
 */
 window.CONTENT = {
-  version: "2.0.3",
+  version: "2.0.4",
 
   praise: [
     ["Excellent work!", "Làm rất tốt!", "¡Excelente trabajo!", "ធ្វើបានល្អណាស់!", "Ua tau zoo heev!"],

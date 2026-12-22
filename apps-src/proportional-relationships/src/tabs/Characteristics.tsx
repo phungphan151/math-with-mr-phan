@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/m";
 import { Check, X } from "lucide-react";
 import type { Bounds } from "../lib/plane.ts";
 import { t } from "../lib/i18n.ts";

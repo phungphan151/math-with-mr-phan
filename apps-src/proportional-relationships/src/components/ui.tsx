@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
+import * as motion from "framer-motion/m";
 import { ChevronLeft, ChevronRight, Minus, Pause, Play, Plus, Pointer, RotateCcw } from "lucide-react";
 import { fmt, num, parseRat, rat, type Rat } from "../lib/rational.ts";
 import { play } from "../lib/sound.ts";

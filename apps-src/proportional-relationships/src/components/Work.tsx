@@ -1,4 +1,5 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import * as motion from "framer-motion/m";
 import { approx, div, fmt, type Rat } from "../lib/rational.ts";
 import { longDivision, simplify } from "../lib/work.ts";
 import { useTimeline } from "../lib/useSteps.ts";

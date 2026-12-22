@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/m";
 import { Eraser, Plus, Trash2 } from "lucide-react";
 import { div, fmt, isZero, kx, mul, num, parseRat, rat } from "../lib/rational.ts";
 import { analyze, ratio, type Pair } from "../lib/table.ts";

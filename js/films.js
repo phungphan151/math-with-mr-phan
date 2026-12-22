@@ -14,23 +14,15 @@
 
   // Returns what goes under the banner: the picture with its buttons (left), and the words (right).
   function filmParts({ id, label, title, about, picture, simulation }) {
-    const poster = () => el("img", { src: picture, alt: "", width: 1280, height: 720 });
-    const screen = el("div", { className: "card film-screen" }, poster());
+    const poster = el("img", { src: picture, alt: "", width: 1280, height: 720 });
+    const screen = el("div", { className: "card film-screen" }, poster);
     const actions = el("div", { className: "actions" });
     if (simulation) actions.append(el("a", { className: "btn", href: simulation.path }, `Practice: ${simulation.title}`));
 
     isReady(id).then((ready) => {
       if (!ready) { actions.prepend(el("span", { className: "film-soon" }, "Coming soon")); return; }
-      const button = el("button", { type: "button", className: "card film-screen" }, poster());
-      button.setAttribute("aria-label", `Play ${title}`);
-      button.insertAdjacentHTML("beforeend", '<span class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9Z"/></svg></span>');
-      button.addEventListener("click", () => {
-        // YouTube refuses to play (error 153) unless it is told which website the frame is on: that is referrerPolicy.
-        const frame = el("iframe", {
-          title, allowFullscreen: true, referrerPolicy: "strict-origin-when-cross-origin",
-          allow: "autoplay; encrypted-media; fullscreen; picture-in-picture; web-share",
-          src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`
-        });
+      const button = playButton("card film-screen", title, poster, () => {
+        const frame = youtubeFrame(id, title);
         button.replaceWith(el("div", { className: "card film-screen" }, frame));
         frame.focus();
       });
@@ -74,8 +66,6 @@
     if (page !== from) main[0].classList.add(page > from ? "from-right" : "from-left");
   }
 
-  // Small letters without accents, so "luong the vinh" finds Lương Thế Vinh. The letter đ needs its own rule.
-  const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
   search.addEventListener("input", () => {
     const words = plain(search.value).split(/\s+/).filter(Boolean);
     found = films.filter((f) => {

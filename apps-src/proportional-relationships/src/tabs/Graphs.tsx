@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/m";
 import { ArrowRight, ArrowUp } from "lucide-react";
 import { fmt, kx, mul, num, rat, type Rat } from "../lib/rational.ts";
 import type { Bounds } from "../lib/plane.ts";

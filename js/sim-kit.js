@@ -1,5 +1,5 @@
 /*
-  Shared by every simulation in sims/: one set of icons, and English words read aloud.
+  Shared by every simulation in sims/: one set of icons, English words read aloud, and soft notes.
   Load it in <head>, before the simulation's own script and without defer:
     <script src="../../js/sim-kit.js"></script>
 
@@ -9,6 +9,9 @@
 
   Words: SimKit.sayButton("Percent", label) gives a speaker button that reads the word in
   English. label is what screen readers say, in the student's language.
+
+  Notes: SimKit.note(520, .12, .3) plays one soft note: pitch, length, and how long to wait
+  before it starts (in seconds), so notes can follow each other.
 */
 (() => {
   const SPEAKER = '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>';
@@ -52,8 +55,24 @@
     if (b) speak(b.dataset.say, b);
   });
 
+  let audio;
+  function note(pitch = 520, length = 0.12, wait = 0) {
+    try {
+      audio ??= new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state !== "running") audio.resume();
+      const osc = audio.createOscillator(), gain = audio.createGain(), start = audio.currentTime + wait;
+      osc.frequency.value = pitch;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.07, start + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(start);
+      osc.stop(start + length + 0.02);
+    } catch { /* no sound on this device */ }
+  }
+
   const fill = () => document.querySelectorAll("i[data-icon]").forEach((e) => { e.outerHTML = icon(e.dataset.icon); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill); else fill();
 
-  window.SimKit = { icon, speak, sayButton, canSpeak };
+  window.SimKit = { icon, speak, sayButton, canSpeak, note };
 })();

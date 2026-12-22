@@ -1,5 +1,6 @@
 /*
   The Learn Math by Videos page: one YouTube player, with the episodes listed next to it.
+  The player loads when a student first presses play. Until then the page shows the episode's picture.
   It loads one video at a time. Don't embed the whole playlist: YouTube's player for Shorts
   often answers "Video unavailable" (error 2 or 150) to that, even when every video is fine.
 */
@@ -17,7 +18,8 @@
   let found = videos; // the episodes that match the search
   let page = 0;
   let current = 0;
-  let player; // set when YouTube's script is ready
+  let frame; // YouTube's player, from the first press of play
+  let player; // controls the frame, once YouTube's script is ready
   let startedAt = 0; // when the page last changed the episode
 
   function showCurrent() {
@@ -76,7 +78,6 @@
     markCurrent();
   }
 
-  const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   // Every word must be in the episode. A number means the episode number first: "12" finds Episode 12.
   function matches() {
     const query = plain(search.value).trim();
@@ -136,8 +137,8 @@
     const place = found.indexOf(videos[i]);
     if (place >= 0 && Math.floor(place / PER_PAGE) !== page) showPage(Math.floor(place / PER_PAGE));
     if (player) player.loadVideoById(videos[i].id);
-    else frame.src = embed(videos[i].id, "&autoplay=1"); // YouTube's script is blocked or still loading
-    const box = $("player-box");
+    else if (frame) frame.src = youtubeFrame(videos[i].id, "", FRAME_EXTRA).src; // YouTube's script is blocked or still loading
+    else loadPlayer(videos[i].id);
     const { top, bottom } = box.getBoundingClientRect();
     if (!document.fullscreenElement && (top < 0 || bottom > innerHeight)) {
       box.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -158,20 +159,21 @@
   showCurrent();
   loadTitles();
 
-  // A plain YouTube frame, so the video still plays when a browser blocks YouTube's script.
-  // YouTube refuses to play (error 153) unless it is told which website the frame is on: that is referrerPolicy.
-  const embed = (id, extra = "") =>
-    `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0&enablejsapi=1` +
-    (location.protocol === "file:" ? "" : `&origin=${encodeURIComponent(location.origin)}`) + extra;
-  const frame = el("iframe", {
-    id: "player",
-    title: "Math with Mr. Phan video player",
-    referrerPolicy: "strict-origin-when-cross-origin",
-    allow: "autoplay; encrypted-media; fullscreen; picture-in-picture; web-share",
-    allowFullscreen: true,
-    src: embed(videos[0].id)
-  });
-  $("player").replaceWith(frame);
+  // The first episode's picture. The large one is missing for some videos; the small one always exists.
+  const picture = (size) => `https://i.ytimg.com/vi/${videos[0].id}/${size}.jpg`;
+  const poster = el("img", { src: picture("maxresdefault"), alt: "", width: 1280, height: 720 });
+  poster.addEventListener("error", () => { poster.src = picture("hqdefault"); }, { once: true });
+  const box = $("player-box");
+  box.append(playButton("poster", videos[0].title, poster, () => play(current)));
+
+  // A plain YouTube frame first, so the video still plays when a browser blocks YouTube's script.
+  const FRAME_EXTRA = "&enablejsapi=1" + (location.protocol === "file:" ? "" : `&origin=${encodeURIComponent(location.origin)}`);
+  function loadPlayer(id) {
+    frame = youtubeFrame(id, "Math with Mr. Phan video player", FRAME_EXTRA);
+    box.replaceChildren(frame);
+    frame.focus();
+    document.head.append(el("script", { src: "https://www.youtube.com/iframe_api" }));
+  }
 
   // The video gets quieter while a character talks.
   let volume = null;
@@ -188,6 +190,7 @@
 
   // With YouTube's script, the next episode starts by itself when one ends. The last one stops.
   function ended() {
+    if (Date.now() - startedAt < 3000) return; // the episode just changed: don't count the same ending twice
     if (current < videos.length - 1) play(current + 1);
     else {
       player.pauseVideo();
@@ -202,7 +205,7 @@
     const length = player.getDuration() || 0;
     const jumped = length > 5 && last > length - 1.5 && now < 1.5;
     last = now;
-    if (jumped && Date.now() - startedAt > 3000) ended();
+    if (jumped) ended();
   }
   window.onYouTubeIframeAPIReady = () => {
     const made = new YT.Player(frame, {
@@ -220,7 +223,4 @@
       }
     });
   };
-  const api = document.createElement("script");
-  api.src = "https://www.youtube.com/iframe_api";
-  document.head.append(api);
 })();

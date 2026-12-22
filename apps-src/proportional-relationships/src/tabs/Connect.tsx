@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/m";
 import { Check } from "lucide-react";
 import { fmt, kx, mul, rat, type Rat } from "../lib/rational.ts";
 import { t } from "../lib/i18n.ts";

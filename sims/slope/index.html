@@ -14,12 +14,12 @@
    Arrow colors:  rise royal blue, run orange, slope teal green (always a thick line or a filled label). */
 :root{color-scheme:light;--bg:#fffdf7;--grid:#ebe6f7;--card:#fff;--ink:#1f2340;--mut:#5b5f80;--line:#d9d4ee;--plane:#dcd8ea;
   --x1:#d3172a;--y1:#2c7d0b;--x2:#0878bd;--y2:#9426c9;
-  --rise:#2340d9;--run:#c04d06;--slope:#0b7a5c;--rise-bg:#e4e9ff;--run-bg:#ffead9;--slope-bg:#d9f5ea;--pill:#fff;
+  --rise:#2340d9;--run:#c04d06;--slope:#0b7a5c;--slope-bg:#d9f5ea;--pill:#fff;
   --P:#6a3df0;--Pb:#6a3df0;--soft:#f3efff;--warn:#b4232c;--head:Fredoka,"Kantumruy Pro","Khmer OS",Nunito,sans-serif}
 :root:lang(vi){--head:"Baloo 2",Nunito,sans-serif}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#15162b;--grid:#1f2040;--card:#1d1f3a;--ink:#f1efff;--mut:#aeb1d4;--line:#363966;--plane:#33365f;
   --x1:#ff8087;--y1:#8fdc62;--x2:#5cc3ff;--y2:#dc9bff;
-  --rise:#8fa5ff;--run:#ffa056;--slope:#45d9ae;--rise-bg:#263264;--run-bg:#4b3024;--slope-bg:#1a453c;--pill:#15162b;--P:#b199ff;--soft:#26284d;--warn:#ff8a90}}
+  --rise:#8fa5ff;--run:#ffa056;--slope:#45d9ae;--slope-bg:#1a453c;--pill:#15162b;--P:#b199ff;--soft:#26284d;--warn:#ff8a90}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -167,7 +167,7 @@ footer{text-align:center;font-size:14px;color:var(--mut);margin-top:24px}
 @media(max-width:520px){.kinds{grid-template-columns:minmax(0,1fr)}.kinds>div{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center}.kinds svg{border:0}}
 </style>
 <link rel="stylesheet" href="../../css/app-shell.css">
-<script src="../../js/sim-kit.js"></script>
+<script src="../../js/sim-kit.js?v=2"></script>
 <script src="../../js/app-shell.js" defer></script>
 </head>
 <body>
@@ -355,19 +355,8 @@ const t = (k, v = {}) => (TXT[k][CODES.indexOf(LG)] || TXT[k][0]).replace(/\{(\w
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
 /* ===== Sound ===== */
-let soundOn = store("slope-sound") !== "0", ac, rang = false;
-function beep(f = 520, d = .12, wait = 0) {                          // one soft note, starting after `wait` seconds
-  rang = true;
-  if (!soundOn) return;
-  try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    if (ac.state !== "running") ac.resume();
-    const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + wait;
-    o.frequency.value = f;
-    g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.07, s + .008); g.gain.exponentialRampToValueAtTime(.0001, s + d);
-    o.connect(g); g.connect(ac.destination); o.start(s); o.stop(s + d + .02);
-  } catch (e) {}
-}
+let soundOn = store("slope-sound") !== "0", rang = false;
+function beep(f, d, wait) { rang = true; if (soundOn) SimKit.note(f, d, wait); }
 const tune = (notes, d = .14, gap = .09) => notes.forEach((f, i) => beep(f, d, i * gap));
 const NOTES = [[".tab", [587, 740]], [".primary", [523, 784]], [".in button", [440]], [".step", [660]], ["button", [560]]];
 document.addEventListener("click", () => { rang = false; }, true);
@@ -791,7 +780,7 @@ function newProblem() {
 }
 function pracText() {
   if (!Q) return;
-  const { mode, p, s } = Q, isK = mode === "kind";
+  const { mode, p } = Q, isK = mode === "kind";
   $("#score").innerHTML = `<span>⭐ ${t("correct")}: <b>${sc.c}</b> / ${sc.n}</span><span>🔥 ${t("streak")}: <b>${sc.s}</b></span>`;
   $("#ask").innerHTML = mode === "pts" ? t("aPts", { a: pairOf(1, p[0], p[1]), b: pairOf(2, p[2], p[3]) }) : t(isK ? "aKind" : "aGraph");
   const size = Math.max(...p.map(Math.abs)) > 5 ? 10 : 6, dots = !isK || over;

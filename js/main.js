@@ -57,6 +57,27 @@ function simCard(sim) {
         play)));
 }
 
+/* ---------- Shared by the two video pages (js/videos.js and js/films.js) ---------- */
+// Small letters without accents, so "luong the vinh" finds Lương Thế Vinh. The letter đ needs its own rule.
+const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+
+// YouTube's player is heavy, so the pages show a picture with this button and load the player on the first press.
+function playButton(className, title, picture, onclick) {
+  const button = el("button", { type: "button", className, onclick }, picture);
+  button.setAttribute("aria-label", `Play ${title}`);
+  button.insertAdjacentHTML("beforeend", '<span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9Z"/></svg></span>');
+  return button;
+}
+
+// YouTube refuses to play (error 153) unless it is told which website the frame is on: that is referrerPolicy.
+const youtubeFrame = (id, title, extra = "") => el("iframe", {
+  title,
+  allowFullscreen: true,
+  referrerPolicy: "strict-origin-when-cross-origin",
+  allow: "autoplay; encrypted-media; fullscreen; picture-in-picture; web-share",
+  src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0${extra}`
+});
+
 const featured = document.querySelector("#featured");
 if (featured) {
   featured.replaceChildren(...sims.filter((s) => s.featured).map(simCard));

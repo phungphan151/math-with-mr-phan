@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/m";
 import { Check, ChevronRight, RotateCcw, Star, X } from "lucide-react";
 import { LEVELS, makeLevel, type Question, type Visual } from "../lib/questions.ts";
 import type { Bounds } from "../lib/plane.ts";

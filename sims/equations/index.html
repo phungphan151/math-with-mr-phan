@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Learning Math with Mr. Phan</title>
-<meta name="claude:search" content="Ứng dụng bàn cân đại số cho học sinh trung học giải phương trình bậc nhất một ẩn. Người học thêm hoặc bỏ các khối x, -x, 1, -1 lên hai đĩa cân, bàn cân nghiêng khi hai vế không bằng nhau và nghiệm x được cập nhật. Giống công cụ algebra balance scales. Học sinh có thể nhập phương trình, kể cả có dấu ngoặc như 3(4+x) (tự khai triển thành 3x + 12), để bàn cân cập nhật trực tiếp. Vừa mọi thiết bị, hai kiểu hiển thị: bàn cân hoặc hanger (móc treo); nghiệm chỉ hiện khi bấm kiểm tra. Có bảy ngôn ngữ (Việt, English, Español, Hmoob, Khmer, Tagalog, Punjabi) và nút hướng dẫn sử dụng.">
+<meta name="description" content="Solve linear equations with one variable on a balance scale or a hanger. Add and remove x and number pieces and see every step. Grades 7–8, seven languages.">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Noto+Sans+Khmer&family=Noto+Sans+Gurmukhi&display=swap">
+<link rel="stylesheet" href="../../css/app-shell.css">
 <style>
 /* ===== Tokens ===== */
 :root{
@@ -28,14 +30,12 @@
 
 /* ===== Page frame ===== */
 html{-webkit-text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-html,body{height:100%;overflow:hidden}
-body{margin:0;height:100dvh;color:var(--ink);font-family:var(--ui);font-weight:600;
+body{margin:0;color:var(--ink);font-family:var(--ui);font-weight:600;
   background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--paper)}
-main{box-sizing:border-box;height:100dvh;display:flex;flex-direction:column;gap:8px;
+body>main{box-sizing:border-box;flex:none;min-height:calc(100dvh - var(--site-header-h));display:flex;flex-direction:column;gap:8px;
   padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 main>header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none}
-.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
-h1{margin:0;font:700 clamp(16px,3.6vmin,28px)/1.15 var(--display);letter-spacing:-.01em}
+h1{flex:1 1 auto;min-width:0;margin:0;font:700 clamp(16px,3.6vmin,28px)/1.15 var(--display);letter-spacing:-.01em}
 .hr{display:flex;gap:8px;align-items:center}
 .ver{margin:0;flex:none;text-align:center;font-size:11px;line-height:1.2;opacity:.55}
 
@@ -169,6 +169,7 @@ svg{display:block;touch-action:manipulation}
 
 /* ===== Responsive ===== */
 @media(max-width:560px){
+  .hr,#slc{flex-wrap:wrap}
   .pal{gap:4px}
   .pal .card{gap:3px;min-width:0}
   .pi{flex:1;min-width:0;max-width:44px;width:auto;height:auto;aspect-ratio:1;font-size:18px}
@@ -198,7 +199,7 @@ svg{display:block;touch-action:manipulation}
 }
 /* Wide screens: scene left, equation sheet right */
 @media(min-aspect-ratio:5/4) and (min-width:700px){
-  main{display:grid;grid-template-columns:minmax(0,.675fr) minmax(0,.675fr) minmax(320px,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto;column-gap:16px;row-gap:8px}
+  body>main{height:calc(100dvh - var(--site-header-h));min-height:600px;display:grid;grid-template-columns:minmax(0,.675fr) minmax(0,.675fr) minmax(320px,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto;column-gap:16px;row-gap:8px}
   main>header{grid-column:1/-1;grid-row:1}
   #ctl,#scw,#ctl>.row:not(.rowA){display:contents}
   #ctl>.rowA{grid-column:3;grid-row:2}
@@ -221,25 +222,13 @@ svg{display:block;touch-action:manipulation}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important}}
 </style>
-<style>
-/* Website back link (not part of the app) */
-</style>
-<link rel="preload" href="../../css/style.css" as="style">
-<link rel="stylesheet" href="../../css/app-shell.css">
 <script src="../../js/sim-kit.js"></script>
 <script src="../../js/app-shell.js" defer></script>
-<style>
-/* The app used to fill the whole window. Now it sits under the website header: it fills the space on wide screens, and scrolls on phones so the scale and pieces are all reachable. */
-html,body{height:auto;overflow:visible}
-body>main{flex:none;height:auto;min-height:calc(100dvh - var(--site-header-h))}
-@media(min-aspect-ratio:5/4) and (min-width:700px){body>main{height:calc(100dvh - var(--site-header-h));min-height:600px}}
-@media(max-width:560px){.hr,#slc{flex-wrap:wrap}}
-</style>
 </head>
 <body>
 <site-header></site-header>
 <main>
-<header><div class="brand"><h1 data-i18n="sub"></h1></div><div class="hr"><a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a><button id="gb"><i data-icon="help"></i><span data-i18n="guide"></span></button><button id="snb" class="ico-only" type="button" aria-label="Sound" title="Sound"></button><select id="langsel" aria-label="Language"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="es">Español</option><option value="hmn">Hmoob</option><option value="km">ភាសាខ្មែរ</option><option value="tl">Tagalog</option><option value="pa">ਪੰਜਾਬੀ</option></select></div></header>
+<header><h1 data-i18n="sub"></h1><div class="hr"><a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a><button id="gb"><i data-icon="help"></i><span data-i18n="guide"></span></button><button id="snb" class="ico-only" type="button" aria-label="Sound" title="Sound"></button><select id="langsel" aria-label="Language"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="es">Español</option><option value="hmn">Hmoob</option><option value="km">ភាសាខ្មែរ</option><option value="tl">Tagalog</option><option value="pa">ਪੰਜਾਬੀ</option></select></div></header>
 <div id="ctl"><div class="row tools rowA"><label for="eqin" data-i18n="eqlabel"></label><input id="eqin" type="text" autocomplete="off" spellcheck="false" placeholder="3(4 + x) = 2x - 5"><button id="applyb"></button><span class="brk"></span><button id="simp2" data-i18n="simp"></button><button id="newq" data-i18n="newq"></button><button id="reset" data-i18n="reset"></button></div>
 <div id="eq" class="card"></div>
 <div class="row">
@@ -259,216 +248,1061 @@ body>main{flex:none;height:auto;min-height:calc(100dvh - var(--site-header-h))}
 </main>
 <site-footer></site-footer>
 <script>
-const D={
-vi:{gDoneX:'x đã được gạch bỏ hết ở một bên rồi. Bây giờ hãy gạch bỏ các số (1 hoặc −1).',gDoneC:'Các số đã được gạch bỏ hết ở một bên rồi. Bây giờ hãy gạch bỏ các khối x.',gFinal:'Gần xong rồi! Bây giờ hãy chia cả hai vế cho số đứng trước x.',gNeedD:'Trước khi chia, hãy gạch bỏ để x chỉ còn ở một bên và các số chỉ còn ở bên kia.',gDivC:'Hãy chia cho số đứng trước x (hệ số của x).',gX:'Hãy tiếp tục bấm các khối x (hoặc −x) cho đến khi x ở một bên được gạch bỏ hết, rồi mới giải tiếp.',gC:'Hãy tiếp tục bấm các khối 1 (hoặc −1) cho đến khi số 1 ở một bên được gạch bỏ hết, rồi mới giải tiếp.',gMax:'Bài giải tối đa 4 bước. Hãy làm lại từ đầu hoặc tạo phương trình mới.',stp:'Bước {0}:',stSub:'Trừ {0} ở cả hai vế',stAdd:'Cộng {0} vào cả hai vế',stDiv:'Chia cả hai vế cho {0}',stNo:'Phương trình chưa cân bằng',stMix:'Đổi cả hai vế như nhau',applyH:'Treo lên hanger',title:'Learning Math with Mr. Phan',sub:'Giải phương trình bậc nhất một ẩn.',eqlabel:'Nhập phương trình',apply:'Đặt lên cân',badeq:'Chưa hiểu phương trình. Ví dụ đúng: 4x - 6 = 8x + 6 hoặc 3(4 + x) = 2x - 5 (số nguyên, chỉ dùng x, +, −, phép nhân, dấu ngoặc và một dấu =; không nhân x với x).',bigeq:'Sau khi khai triển ngoặc, mỗi vế chỉ nhận hệ số và số hạng tự do có giá trị tuyệt đối tối đa 20.',tryx:'Thử x =',simp:'Rút gọn',divby:'Chia cả hai vế cho',div:'Chia',setx:'Đặt x = nghiệm',newq:'Phương trình ngẫu nhiên mới',reset:'Làm lại',hint:'Bấm vào khối trong bảng dưới để thêm vào đĩa cân. Bấm vào khối trên đĩa cân để bỏ bớt. Khóa 🔒 đóng thì hai vế thay đổi cùng nhau. Mở khóa 🔓 để kéo một khối sang đĩa cân bên kia.',aria:'Bàn cân phương trình',none:'Phương trình vô nghiệm (hai vế không bao giờ bằng nhau)',all:'Vô số nghiệm (hai vế luôn bằng nhau)',tipR:'Gợi ý: bên trái chỉ còn số âm. Hãy bấm vào các số 1 ở đĩa cân bên phải: mỗi lần bấm, một số 1 ở bên phải bị bỏ đi và một số −1 được thêm vào bên trái.',tipL:'Gợi ý: bên phải chỉ còn số âm. Hãy bấm vào các số 1 ở đĩa cân bên trái: mỗi lần bấm, một số 1 ở bên trái bị bỏ đi và một số −1 được thêm vào bên phải.',sideL:'trái',sideR:'phải',tipLock:'Gợi ý: đĩa {0} chỉ còn số {1}. Hãy bấm ổ khóa 🔒 để mở khóa, rồi kéo một số {2} từ đĩa {3} thả sang đĩa {0}: đĩa {3} mất một số {2} và đĩa {0} có thêm một số {1}.',tipDrag:'Gợi ý: đĩa {0} chỉ còn số {1}. Hãy kéo một số {2} từ đĩa {3} thả sang đĩa {0}: đĩa {3} mất một số {2} và đĩa {0} có thêm một số {1}.',unlockfirst:'Hãy bấm ổ khóa 🔒 để mở khóa trước khi kéo khối sang đĩa cân bên kia.',sol:'Nghiệm:',when:'khi x =',done:' 🎉 Đã tìm ra x!',max:'Mỗi đĩa chỉ chứa tối đa {0} khối cùng loại.',needboth:'Khóa đang đóng: cần có khối {0} ở cả hai vế để bỏ cùng lúc. Mở khóa để bỏ một vế.',lockon:'Khóa đóng: hai vế thay đổi cùng nhau.',lockoff:'Khóa mở: bạn có thể thay đổi từng vế riêng.',simpd:'Đã rút gọn: x và −x, 1 và −1 triệt tiêu nhau.',k2:'Nhập số chia từ 2 trở lên.',divd:'Đã chia cả hai vế cho {0}.',nodiv:'Không chia hết cho {0}. Hãy thử số khác hoặc rút gọn trước.',noset:'Không đặt được x trên thanh trượt.',balanced:'Cân thăng bằng khi x bằng nghiệm.',add:'Thêm',lockt:'Khóa: thêm hoặc bỏ cùng lúc ở cả hai vế',kl:'Số chia',expd:'Đã khai triển ngoặc: {0}',tipClick:'Gợi ý: đĩa {0} chỉ còn số {1}. Hãy bấm vào số {2} ở đĩa {3}: đĩa {3} bỏ đi một số {2}, còn đĩa {0} thêm một số {1}.',ask:'Bạn muốn kiểm tra nghiệm không?',lk1:'ĐÓNG',lk0:'MỞ',vscale:'Bàn cân',vhang:'Hanger',guide:'Hướng dẫn',gt:'Cách sử dụng',close:'Đóng',g1:'Nhập phương trình (ví dụ 3(4+x) = 2x - 5) rồi bấm "Đặt lên cân".',g2:'Bấm một khối trong khay để thêm vào đĩa cân. Bấm khối trên đĩa cân để bỏ bớt.',g3:'Khóa đóng (đỏ): hai vế thay đổi cùng nhau. Khóa mở (xanh): chỉ đổi một vế, và có thể kéo khối sang đĩa bên kia.',g4:'Mục tiêu: để x đứng một mình (x = số). Dùng "Rút gọn" và "Chia".',g5:'Bấm "Bạn muốn kiểm tra nghiệm không?" để hiện nghiệm và thanh trượt "Thử x".',g6:'Chọn giao diện Bàn cân hoặc Hanger. Chọn ngôn ngữ ở góc trên bên phải.'},
-en:{gDoneX:'The x pieces are already crossed out on one side. Now cancel the numbers (1 or −1).',gDoneC:'The numbers are already crossed out on one side. Now cancel the x pieces.',gFinal:'Almost there! Now divide both sides by the number in front of x.',gNeedD:'Before dividing, cancel so that x is on one side and the numbers are on the other side.',gDivC:'Divide by the number in front of x (the coefficient).',gX:'Keep clicking the x (or −x) pieces until every x on one side is crossed out. Then you can continue.',gC:'Keep clicking the 1 (or −1) pieces until every 1 on one side is crossed out. Then you can continue.',gMax:'A solution can have at most 4 steps. Start over or make a new equation.',stp:'Step {0}:',stSub:'Subtract {0} from both sides',stAdd:'Add {0} to both sides',stDiv:'Divide both sides by {0}',stNo:'Equation is not balanced',stMix:'Change both sides the same way',applyH:'Put on hanger',title:'Learning Math with Mr. Phan',sub:'Solving linear equation with one variable.',eqlabel:'Type an equation',apply:'Put on scale',badeq:'Cannot read that equation. Example: 4x - 6 = 8x + 6 or 3(4 + x) = 2x - 5 (whole numbers, only x, +, −, multiplication, parentheses and one =; x cannot be multiplied by x).',bigeq:'After expanding brackets, each side can hold coefficients and constants up to 20.',tryx:'Try x =',simp:'Simplify',divby:'Divide both sides by',div:'Divide',setx:'Set x = solution',newq:'New random equation',reset:'Start over',hint:'Tap a piece in the tray below to put it on a pan. Tap a piece on a pan to remove it. With the lock 🔒 closed, both sides change together. Unlock 🔓 to drag a piece to the other pan.',aria:'Equation balance scale',none:'No solution (the two sides are never equal)',all:'Infinite solutions (both sides are always equal)',tipR:'Hint: the left pan has only negative numbers. Tap the 1s on the right pan: each tap removes a 1 from the right and adds a −1 to the left.',tipL:'Hint: the right pan has only negative numbers. Tap the 1s on the left pan: each tap removes a 1 from the left and adds a −1 to the right.',sideL:'left',sideR:'right',tipLock:'Hint: the {0} pan has only {1}s. Click the lock 🔒 to unlock it, then drag a {2} from the {3} pan to the {0} pan: the {3} pan loses a {2} and the {0} pan gains a {1}.',tipDrag:'Hint: the {0} pan has only {1}s. Drag a {2} from the {3} pan to the {0} pan: the {3} pan loses a {2} and the {0} pan gains a {1}.',unlockfirst:'Click the lock 🔒 to unlock it before dragging a piece to the other pan.',sol:'Solution:',when:'when x =',done:' 🎉 You found x!',max:'Each pan holds at most {0} pieces of the same kind.',needboth:'Lock is closed: both sides need a {0} piece to remove one from each. Open the lock to remove from one side.',lockon:'Lock closed: both sides change together.',lockoff:'Lock open: you can change each side on its own.',simpd:'Simplified: x and −x, 1 and −1 cancel each other.',k2:'Enter a divisor of 2 or more.',divd:'Divided both sides by {0}.',nodiv:'Not divisible by {0}. Try another number or simplify first.',noset:'Cannot set x on the slider.',balanced:'The scale balances when x equals the solution.',add:'Add',lockt:'Lock: add or remove on both sides at once',kl:'Divisor',expd:'Brackets expanded: {0}',tipClick:'Hint: the {0} pan has only {1}s. Tap a {2} on the {3} pan: the {3} pan loses a {2} and the {0} pan gains a {1}.',ask:'Want to check the solution?',lk1:'CLOSED',lk0:'OPEN',vscale:'Balance scale',vhang:'Hanger',guide:'Guide',gt:'How to use',close:'Close',g1:'Type an equation (for example 3(4+x) = 2x - 5) and press "Put on scale".',g2:'Tap a piece in the tray to add it. Tap a piece on a pan to remove it.',g3:'Lock closed (red): both sides change together. Lock open (green): only one side changes, and you can drag a piece to the other pan.',g4:'Goal: get x alone (x = number). Use "Simplify" and "Divide".',g5:'Tap "Want to check the solution?" to reveal the solution and the "Try x" slider.',g6:'Switch between Balance scale and Hanger. Choose the language at the top right.'},
-es:{gDoneX:'Las x ya están tachadas en un lado. Ahora cancela los números (1 o −1).',gDoneC:'Los números ya están tachados en un lado. Ahora cancela las piezas x.',gFinal:'¡Casi listo! Ahora divide ambos lados entre el número que está delante de la x.',gNeedD:'Antes de dividir, cancela para que la x quede en un lado y los números en el otro.',gDivC:'Divide entre el número que está delante de la x (el coeficiente).',gX:'Sigue tocando las piezas x (o −x) hasta tachar todas las x de un lado. Después podrás continuar.',gC:'Sigue tocando las piezas 1 (o −1) hasta tachar todos los 1 de un lado. Después podrás continuar.',gMax:'Una solución puede tener como máximo 4 pasos. Empieza de nuevo o crea otra ecuación.',stp:'Paso {0}:',stSub:'Resta {0} en ambos lados',stAdd:'Suma {0} en ambos lados',stDiv:'Divide ambos lados entre {0}',stNo:'La ecuación no está equilibrada',stMix:'Cambia ambos lados por igual',applyH:'Poner en la percha',title:'Learning Math with Mr. Phan',sub:'Resolver ecuaciones lineales con una variable.',eqlabel:'Escribe una ecuación',apply:'Poner en la balanza',badeq:'No se entiende la ecuación. Ejemplo: 4x - 6 = 8x + 6 o 3(4 + x) = 2x - 5 (números enteros, solo x, +, −, multiplicación, paréntesis y un =; no se multiplica x por x).',bigeq:'Tras desarrollar los paréntesis, cada lado admite coeficientes y constantes de hasta 20.',tryx:'Probar x =',simp:'Simplificar',divby:'Dividir ambos lados entre',div:'Dividir',setx:'Poner x = solución',newq:'Nueva ecuación aleatoria',reset:'Reiniciar',hint:'Toca una pieza de la bandeja para ponerla en un plato. Toca una pieza del plato para quitarla. Con el candado 🔒 cerrado, ambos lados cambian juntos. Abre el candado 🔓 para arrastrar una pieza al otro plato.',aria:'Balanza de ecuaciones',none:'Sin solución (los dos lados nunca son iguales)',all:'Infinitas soluciones (ambos lados siempre son iguales)',tipR:'Pista: el plato izquierdo solo tiene números negativos. Toca los 1 del plato derecho: cada toque quita un 1 de la derecha y agrega un −1 a la izquierda.',tipL:'Pista: el plato derecho solo tiene números negativos. Toca los 1 del plato izquierdo: cada toque quita un 1 de la izquierda y agrega un −1 a la derecha.',sideL:'izquierdo',sideR:'derecho',tipLock:'Pista: el plato {0} solo tiene {1}. Abre el candado 🔒 y arrastra un {2} del plato {3} al plato {0}: el plato {3} pierde un {2} y el plato {0} gana un {1}.',tipDrag:'Pista: el plato {0} solo tiene {1}. Arrastra un {2} del plato {3} al plato {0}: el plato {3} pierde un {2} y el plato {0} gana un {1}.',unlockfirst:'Abre el candado 🔒 antes de arrastrar una pieza al otro plato.',sol:'Solución:',when:'cuando x =',done:' 🎉 ¡Encontraste x!',max:'Cada plato admite como máximo {0} piezas del mismo tipo.',needboth:'Candado cerrado: hace falta una pieza {0} en ambos lados para quitar una de cada uno. Abre el candado para quitar de un solo lado.',lockon:'Candado cerrado: ambos lados cambian juntos.',lockoff:'Candado abierto: puedes cambiar cada lado por separado.',simpd:'Simplificado: x y −x, 1 y −1 se cancelan.',k2:'Escribe un divisor de 2 o más.',divd:'Se dividieron ambos lados entre {0}.',nodiv:'No es divisible entre {0}. Prueba otro número o simplifica primero.',noset:'No se puede poner x en el control deslizante.',balanced:'La balanza se equilibra cuando x es la solución.',add:'Agregar',lockt:'Candado: agregar o quitar en ambos lados a la vez',kl:'Divisor',expd:'Paréntesis desarrollados: {0}',tipClick:'Pista: el plato {0} solo tiene {1}. Toca un {2} del plato {3}: el plato {3} pierde un {2} y el plato {0} gana un {1}.',ask:'¿Quieres comprobar la solución?',lk1:'CERRADO',lk0:'ABIERTO',vscale:'Balanza',vhang:'Percha',guide:'Guía',gt:'Cómo se usa',close:'Cerrar',g1:'Escribe una ecuación (por ejemplo 3(4+x) = 2x - 5) y pulsa "Poner en la balanza".',g2:'Toca una pieza de la bandeja para agregarla. Toca una pieza del plato para quitarla.',g3:'Candado cerrado (rojo): ambos lados cambian juntos. Candado abierto (verde): cambia un solo lado y puedes arrastrar una pieza al otro plato.',g4:'Meta: dejar la x sola (x = número). Usa "Simplificar" y "Dividir".',g5:'Pulsa "¿Quieres comprobar la solución?" para ver la solución y el control "Probar x".',g6:'Elige entre Balanza y Percha. Elige el idioma arriba a la derecha.'},hmn:{applyH:'Tso rau ntawm hanger',title:'Learning Math with Mr. Phan',sub:'Daws kab zauv linear uas muaj ib tug x.',eqlabel:'Sau kab zauv',apply:'Tso rau ntawm lub ntsuas hnyav',tryx:'Sim x =',simp:'Ua kom yooj yim',divby:'Faib ob sab los ntawm',div:'Faib',setx:'Teeb x = cov lus teb',newq:'Kab zauv tshiab',reset:'Pib dua',sol:'Cov lus teb:',when:'thaum x =',done:' 🎉 Koj pom x lawm!',add:'Ntxiv',lk1:'KAW',lk0:'QHIB',vscale:'Lub ntsuas hnyav',vhang:'Hanger',ask:'Koj puas xav xyuas cov lus teb?',none:'Tsis muaj lus teb (ob sab yeej tsis sib npaug)',all:'Muaj lus teb ntau tsis kawg (ob sab sib npaug ib txwm)',guide:'Qhia kev siv',gt:'Yuav siv li cas',close:'Kaw',g1:'Sau ib kab zauv (piv txwv 3(4+x) = 2x - 5) ces nias "Tso rau ntawm lub ntsuas hnyav".',g2:'Nias ib daim hauv lub tais kom ntxiv rau. Nias ib daim saum lub ntsuas kom muab tshem tawm.',g3:'Xauv kaw (liab): ob sab hloov ua ke. Xauv qhib (ntsuab): hloov ib sab xwb; rub ib daim mus rau sab tod.',g4:'Lub hom phiaj: ua kom x nyob ib leeg (x = tus lej). Siv "Ua kom yooj yim" thiab "Faib".',g5:'Nias "Koj puas xav xyuas cov lus teb?" kom pom cov lus teb thiab "Sim x".',g6:'Xaiv ntawm Lub ntsuas hnyav lossis Hanger. Xaiv hom lus nyob sab xis saum toj.'},km:{applyH:'ដាក់លើព្យួរ',title:'Learning Math with Mr. Phan',sub:'ដោះស្រាយសមីការដឺក្រេទីមួយមួយអញ្ញាត។',eqlabel:'វាយសមីការ',apply:'ដាក់លើជញ្ជីង',tryx:'សាក x =',simp:'សម្រួល',divby:'ចែកជ្រុងទាំងពីរនឹង',div:'ចែក',setx:'កំណត់ x = ចម្លើយ',newq:'សមីការចៃដន្យថ្មី',reset:'ចាប់ផ្តើមឡើងវិញ',sol:'ចម្លើយ៖',when:'ពេល x =',done:' 🎉 អ្នករកឃើញ x ហើយ!',add:'បន្ថែម',lk1:'បិទ',lk0:'បើក',vscale:'ជញ្ជីង',vhang:'ព្យួរ',ask:'តើអ្នកចង់ពិនិត្យចម្លើយទេ?',none:'គ្មានចម្លើយ (ជ្រុងទាំងពីរមិនដែលស្មើគ្នា)',all:'ចម្លើយច្រើនរាប់មិនអស់ (ជ្រុងទាំងពីរស្មើគ្នាជានិច្ច)',guide:'ការណែនាំ',gt:'របៀបប្រើ',close:'បិទ',g1:'វាយសមីការ (ឧ. 3(4+x) = 2x - 5) រួចចុច "ដាក់លើជញ្ជីង"។',g2:'ចុចដុំមួយក្នុងថាសដើម្បីបន្ថែម។ ចុចដុំនៅលើជញ្ជីងដើម្បីដកចេញ។',g3:'សោបិទ (ក្រហម)៖ ជ្រុងទាំងពីរប្តូរព្រមគ្នា។ សោបើក (បៃតង)៖ ប្តូរតែមួយជ្រុង ហើយអូសដុំទៅចានម្ខាងទៀតបាន។',g4:'គោលដៅ៖ ធ្វើឱ្យ x នៅតែម្នាក់ឯង (x = ចំនួន)។ ប្រើ "សម្រួល" និង "ចែក"។',g5:'ចុច "តើអ្នកចង់ពិនិត្យចម្លើយទេ?" ដើម្បីបង្ហាញចម្លើយ និង "សាក x"។',g6:'ជ្រើសរវាងជញ្ជីង ឬ ព្យួរ។ ជ្រើសភាសានៅជ្រុងខាងលើស្តាំ។'},tl:{applyH:'Ilagay sa hanger',title:'Learning Math with Mr. Phan',sub:'Paglutas ng linear na equation na may isang variable.',eqlabel:'Mag-type ng equation',apply:'Ilagay sa timbangan',tryx:'Subukan x =',simp:'Pasimplehin',divby:'Hatiin ang magkabilang panig sa',div:'Hatiin',setx:'Gawing x = sagot',newq:'Bagong random na equation',reset:'Ulitin',sol:'Sagot:',when:'kapag x =',done:' 🎉 Nahanap mo na ang x!',add:'Idagdag',lk1:'SARADO',lk0:'BUKAS',vscale:'Timbangan',vhang:'Hanger',ask:'Gusto mo bang tingnan ang sagot?',none:'Walang sagot (hindi kailanman magiging pantay ang dalawang panig)',all:'Walang katapusang sagot (laging pantay ang dalawang panig)',guide:'Gabay',gt:'Paano gamitin',close:'Isara',g1:'Mag-type ng equation (hal. 3(4+x) = 2x - 5) at pindutin ang "Ilagay sa timbangan".',g2:'Pindutin ang isang piraso sa tray para idagdag ito. Pindutin ang piraso sa timbangan para alisin ito.',g3:'Saradong kandado (pula): sabay na nagbabago ang dalawang panig. Bukas na kandado (berde): isang panig lang ang nagbabago; i-drag ang piraso sa kabilang panig.',g4:'Layunin: ihiwalay ang x para maging x = numero. Gamitin ang "Pasimplehin" at "Hatiin".',g5:'Pindutin ang "Gusto mo bang tingnan ang sagot?" para lumabas ang sagot at ang "Subukan x".',g6:'Pumili sa pagitan ng Timbangan at Hanger. Piliin ang wika sa kanang itaas.'},pa:{applyH:'ਹੈਂਗਰ ਉੱਤੇ ਰੱਖੋ',title:'Learning Math with Mr. Phan',sub:'ਇੱਕ ਅਗਿਆਤ ਵਾਲੇ ਰੇਖਿਕ ਸਮੀਕਰਨ ਹੱਲ ਕਰੋ।',eqlabel:'ਸਮੀਕਰਨ ਲਿਖੋ',apply:'ਤੱਕੜੀ ਉੱਤੇ ਰੱਖੋ',tryx:'x ਅਜ਼ਮਾਓ =',simp:'ਸਰਲ ਕਰੋ',divby:'ਦੋਵੇਂ ਪਾਸੇ ਭਾਗ ਦਿਓ',div:'ਭਾਗ',setx:'x = ਹੱਲ ਕਰੋ',newq:'ਨਵਾਂ ਸਮੀਕਰਨ',reset:'ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ',sol:'ਹੱਲ:',when:'ਜਦੋਂ x =',done:' 🎉 ਤੁਹਾਨੂੰ x ਮਿਲ ਗਿਆ!',add:'ਜੋੜੋ',lk1:'ਬੰਦ',lk0:'ਖੁੱਲ੍ਹਾ',vscale:'ਤੱਕੜੀ',vhang:'ਹੈਂਗਰ',ask:'ਕੀ ਤੁਸੀਂ ਹੱਲ ਦੇਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?',none:'ਕੋਈ ਹੱਲ ਨਹੀਂ (ਦੋਵੇਂ ਪਾਸੇ ਕਦੇ ਬਰਾਬਰ ਨਹੀਂ ਹੁੰਦੇ)',all:'ਅਨੰਤ ਹੱਲ (ਦੋਵੇਂ ਪਾਸੇ ਹਮੇਸ਼ਾ ਬਰਾਬਰ ਹਨ)',guide:'ਹਦਾਇਤਾਂ',gt:'ਵਰਤੋਂ ਕਿਵੇਂ ਕਰੀਏ',close:'ਬੰਦ ਕਰੋ',g1:'ਸਮੀਕਰਨ ਲਿਖੋ (ਜਿਵੇਂ 3(4+x) = 2x - 5) ਅਤੇ "ਤੱਕੜੀ ਉੱਤੇ ਰੱਖੋ" ਦਬਾਓ।',g2:'ਟ੍ਰੇ ਵਿੱਚੋਂ ਕੋਈ ਟੁਕੜਾ ਦਬਾ ਕੇ ਜੋੜੋ। ਤੱਕੜੀ ਉੱਤੇ ਟੁਕੜਾ ਦਬਾ ਕੇ ਹਟਾਓ।',g3:'ਬੰਦ ਤਾਲਾ (ਲਾਲ): ਦੋਵੇਂ ਪਾਸੇ ਇਕੱਠੇ ਬਦਲਦੇ ਹਨ। ਖੁੱਲ੍ਹਾ ਤਾਲਾ (ਹਰਾ): ਸਿਰਫ਼ ਇੱਕ ਪਾਸਾ ਬਦਲਦਾ ਹੈ; ਟੁਕੜੇ ਨੂੰ ਦੂਜੇ ਪਲੜੇ ਵਿੱਚ ਖਿੱਚੋ।',g4:'ਟੀਚਾ: x ਨੂੰ ਇਕੱਲਾ ਕਰੋ (x = ਸੰਖਿਆ)। "ਸਰਲ ਕਰੋ" ਅਤੇ "ਭਾਗ" ਵਰਤੋ।',g5:'"ਕੀ ਤੁਸੀਂ ਹੱਲ ਦੇਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?" ਦਬਾਓ ਤਾਂ ਹੱਲ ਅਤੇ "x ਅਜ਼ਮਾਓ" ਦਿਖਾਈ ਦੇਣਗੇ।',g6:'ਤੱਕੜੀ ਜਾਂ ਹੈਂਗਰ ਵਿੱਚੋਂ ਚੁਣੋ। ਭਾਸ਼ਾ ਉੱਪਰ ਸੱਜੇ ਪਾਸੇ ਤੋਂ ਚੁਣੋ।'}};
-let LG='en',tipSide=null,tipP=null,tipT=null;
-const tr=(k,...a)=>(D[LG][k]??D.en[k]).replace(/\{(\d)\}/g,(m,i)=>a[i]);
-const num=v=>(+v.toFixed(2)+'').replace('.',['en','tl','pa','hmn'].includes(LG)?'.':',');
-function applyLang(l){LG=l;try{localStorage.setItem('lang',l)}catch(e){}
- document.documentElement.lang=l;document.title=tr('title');langsel.value=l;
- document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));
- sc.setAttribute('aria-label',tr('aria'));document.querySelector('h1').textContent=tr('sub').replace(/[.\u3002\u17d4\u0964]$/,'');lock.title=tr('lockt');setLock();setView();gd.innerHTML='<h2>'+tr('gt')+'</h2><ol>'+[1,2,3,4,5,6].map(i=>'<li>'+tr('g'+i)+'</li>').join('')+'</ol><button id="gx">'+tr('close')+'</button>';document.getElementById('k').setAttribute('aria-label',tr('kl'));
- palette(pl,'L');palette(pr,'R');msg('');if(S)render()}
-const T=['x','nx','o','no'],LBL={x:'x',nx:'−x',o:'1',no:'−1'},MAX=20;
-let S,start,locked=true,cur=0,raf=0,view='s',showSol=false,sync=true,X0=null,steps=[],rec=false;
-const mk=(a,b)=>({x:Math.max(a,0),nx:Math.max(-a,0),o:Math.max(b,0),no:Math.max(-b,0)});
-const co=s=>[s.x-s.nx,s.o-s.no];
-function load(l,r){steps=[];wasDone=false;S={L:{...l},R:{...r}};rec=Object.values(l).concat(Object.values(r)).some(Boolean);start=JSON.parse(JSON.stringify(S));showSol=false;sync=true;X0=Object.values(S.L).concat(Object.values(S.R)).some(Boolean)?solve().v:null;msg('');render()}
-function fmt(s){const[a,b]=co(s);let t='';
- if(a){t=(a==1?'':a==-1?'−':(a<0?'−'+(-a):a))+'<i>x</i>'}
- if(b||!a){const m=Math.abs(b);t+=!a?(b<0?'−':'')+m:(b<0?' − ':' + ')+m}
- return t}
-const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
-function solve(){const[a1,b1]=co(S.L),[a2,b2]=co(S.R),d=a1-a2,e=b2-b1;
- if(!a1&&!b1&&!a2&&!b2)return{t:tr('sol')+' <i>x</i> = 0',v:0};
- if(!d)return{t:e?tr('none'):tr('all'),v:null};
- const g=gcd(e,d)||1;let n=e/g,m=d/g;if(m<0){n=-n;m=-m}
- const v=e/d,dec=num(v);
- return{t:tr('sol')+' <i>x</i> = '+(m==1?n:n+'/'+m+(Math.abs(v*100-Math.round(v*100))>1e-9||m!=1?' ≈ '+dec:'')),v}}
-function render(){
- const sv0=solve(),bx=X0!==null?X0:(sv0.v!==null?sv0.v:0),tv=showSol&&!sync?+tx.value:bx,[a1,b1]=co(S.L),[a2,b2]=co(S.R),dl=a1*tv+b1,dr=a2*tv+b2,df=dl-dr;
- const sy=Math.abs(df)<1e-9?'=':df<0?'&lt;':'&gt;';slc.hidden=!showSol;if(sync)tx.value=Math.max(-15,Math.min(15,Math.round(bx*10)/10));txv.textContent=num(tv);
- 
- 
- const s=solve();
- const fin=(x,y)=>x.x==1&&!x.nx&&!x.o&&!x.no&&!y.x&&!y.nx&&!(y.o&&y.no);
- const done=s.v!==null&&(fin(S.L,S.R)||fin(S.R,S.L));if(done&&!wasDone)sfx('win');wasDone=done;
- eq.innerHTML='<div id="gn" class="gn" hidden></div><div class="ew">'+sheet(sy,done)+(showSol?'<small>'+tr('when')+' '+num(tv)+'</small>':'')+'</div>';eq.scrollTop=eq.scrollHeight;
- if(document.activeElement!==eqin)eqin.value=(fmt(S.L)+' = '+fmt(S.R)).replace(/<\/?i>/g,'').replace(/−/g,'-');
- const only=(p,q)=>{if(p.x||p.nx)return null;const t=p.o>0&&!p.no?'no':p.no>0&&!p.o?'o':null;return t&&(q.x+q.nx>0)&&q[t]>0?t:null};
- tipSide=tipP=tipT=null;
- for(const[P,Q] of [['L','R'],['R','L']]){const t=only(S[P],S[Q]);if(t){tipP=P;tipSide=Q;tipT=t;break}}
- tip.textContent=tipSide?tr(locked?'tipClick':'tipDrag',tr(tipP=='L'?'sideL':'sideR'),LBL[tipT=='o'?'no':'o'],LBL[tipT],tr(tipSide=='L'?'sideL':'sideR')):'';tip.hidden=!tipSide;
- lock.classList.remove('pulse');
- sol.className='card'+(done?' done':'');
- sol.innerHTML=(showSol?s.t:(done?'':'<button id="chk">'+tr('ask')+'</button>'))+(done?tr('done'):'');
- const nt=Math.abs(df)<1e-9?0:Math.sign(df)*(6+9*Math.tanh(Math.abs(df)/6));if(Math.abs(nt-target)>1.5)sfx('tilt',nt-target);target=nt;loop()}
-let target=0;
-let vel=0;
-function loop(){cancelAnimationFrame(raf);const f=()=>{vel=(vel+(target-cur)*.06)*.86;cur+=vel;draw();if(Math.abs(target-cur)>.03||Math.abs(vel)>.03)raf=requestAnimationFrame(f);else{cur=target;vel=0;draw()}};f()}
-function item(t,x,y,h){const id=`class="it${h?' hl':''}" data-t="${t}"`;
- if(t=='x'||t=='nx')return`<g ${id}><rect x="${x}" y="${y-30}" width="30" height="30" class="r-${t}"/><text class="tx" x="${x+15}" y="${y-9}">${t=='x'?'x':'−x'}</text></g>`;
- return`<g ${id}><circle cx="${x+15}" cy="${y-15}" r="14" class="c-${t}"/><text class="tn" x="${x+15}" y="${y-10}">${LBL[t]}</text></g>`}
-function pan(s,cx,py,side,k,hang){k=k||1;let o=hang?'':`<ellipse cx="${cx}" cy="${py}" rx="${145*k}" ry="14" fill="var(--pan)" stroke="var(--beam)" stroke-width="2"/>`;
- const cols=[];T.forEach(t=>{const n=s[t];for(let c=0;c<Math.ceil(n/6);c++)cols.push([t,Math.min(6,n-c*6)])});
- const W=cols.length*34,x0=cx-W/2;
- const sc2=Math.min(1,280*k/Math.max(W,1));o+=`<g data-s="${side}"><g transform="translate(${cx} ${py}) scale(${sc2}) translate(${-cx} ${-py})">`;
- cols.forEach(([t,n],i)=>{if(hang)o+=`<line x1="${cx}" y1="${py}" x2="${x0+i*34+17}" y2="${py+14}" stroke="var(--beam)" stroke-width="3"/>`;for(let j=0;j<n;j++)o+=item(t,x0+i*34+2,hang?py+44+j*31:py-4-j*31,t==tipT&&side==tipSide)});
- return o+'</g></g>'}
-function draw(){
- const VW=innerWidth<700?560:900,k=VW/900,P=[450,view=='h'?135:400],L=290*k,r=cur*Math.PI/180;const vy=view=='h'?0:56;sc.setAttribute('viewBox',(450-VW/2)+' '+vy+' '+VW+' '+(520-vy));sc.parentElement.style.setProperty('--ar',VW+'/'+(520-vy));
- const lx=P[0]-L*Math.cos(r),ly=P[1]+L*Math.sin(r),rx=P[0]+L*Math.cos(r),ry=P[1]-L*Math.sin(r);
- const ax=P[0]-95*Math.sin(2*r*1.0),ay=P[1]-95*Math.cos(2*r);
- if(view=='h')return drawH(lx,ly,rx,ry,k);let h=`<path d="M425 470 L475 470 L462 400 L438 400Z" fill="var(--pan)" stroke="var(--beam)" stroke-width="2"/><rect x="330" y="468" width="240" height="46" rx="4" fill="var(--base)"/>`;
- h+=`<line x1="${lx}" y1="${ly}" x2="${lx}" y2="${ly-60}" stroke="var(--beam)" stroke-width="7"/><line x1="${rx}" y1="${ry}" x2="${rx}" y2="${ry-60}" stroke="var(--beam)" stroke-width="7"/>`;
- h+=`<line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="var(--beam)" stroke-width="12" stroke-linecap="round"/><circle cx="${lx}" cy="${ly}" r="9" fill="var(--pan)" stroke="var(--beam)" stroke-width="2"/><circle cx="${rx}" cy="${ry}" r="9" fill="var(--pan)" stroke="var(--beam)" stroke-width="2"/>`;
- h+=`<line x1="450" y1="400" x2="450" y2="300" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/><line x1="450" y1="400" x2="${ax}" y2="${ay}" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>`;
- h+=pan(S.L,lx,ly-60,'L',k)+pan(S.R,rx,ry-60,'R',k);
- sc.innerHTML=h}
-function drawH(lx,ly,rx,ry,k){const Py=135,st='stroke="var(--beam)"';
- let h=`<rect x="360" y="6" width="180" height="14" rx="5" fill="var(--base)"/><line x1="450" y1="20" x2="450" y2="${Py}" ${st} stroke-width="9" stroke-linecap="round"/><line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" ${st} stroke-width="12" stroke-linecap="round"/>`;
- for(const[x,y] of [[lx,ly],[rx,ry]])h+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+30}" ${st} stroke-width="5"/><circle cx="${x}" cy="${y}" r="9" fill="var(--pan)" ${st} stroke-width="2"/>`;
- h+=`<circle cx="450" cy="${Py}" r="13" fill="var(--pan)" ${st} stroke-width="3"/>`;
- sc.innerHTML=h+pan(S.L,lx,ly+30,'L',k,1)+pan(S.R,rx,ry+30,'R',k,1)}
-const CV={x:[1,0],nx:[-1,0],o:[0,1],no:[0,-1]},nd=t=>CV[t].map(v=>0-v);
-const veq=(u,v)=>u[0]==v[0]&&u[1]==v[1],vsg=(u,v)=>Math.sign(u[0])==Math.sign(v[0])&&Math.sign(u[1])==Math.sign(v[1]),isBal=st=>st.k=='a'&&veq(st.dL,st.dR)&&(st.dL[0]||st.dL[1]),
- sdone=(st,L,R)=>{if(st.k!='a')return true;if(!isBal(st))return false;const i=st.dL[0]?0:1;return L[i]==0||R[i]==0},
- mrg=(st,a,b,L,R)=>st&&st.k=='a'&&!sdone(st,L,R),kindOf=t=>t=='x'||t=='nx'?'x':'c';
-const isoF=(L,R)=>(L[0]&&!L[1]&&!R[0])||(R[0]&&!R[1]&&!L[0]);
-function note(m){sfx('warn');const g=document.getElementById('gn');if(!g){msg(m);return}g.hidden=false;g.textContent=m;g.classList.remove('on');void g.offsetWidth;g.classList.add('on')}
-function guard(kind,a,b){if(!rec)return true;
- const st=steps[steps.length-1],L=co(S.L),R=co(S.R);
- if(st&&st.k=='a'&&!sdone(st,L,R)){const sk=(st.dL[0]||st.dR[0])?'x':'c';if(kind!=sk){note(tr(sk=='x'?'gX':'gC'));return false}}else if(kind=='d'){if(!isoF(L,R)){note(tr('gNeedD'));return false}}else{if(isoF(L,R)&&Math.abs(L[0]||R[0])!=1){note(tr('gFinal'));return false}const i=kind=='x'?0:1,sp=n=>(!!L[n])!=(!!R[n]);if(sp(i)&&!sp(1-i)){note(tr(i?'gDoneC':'gDoneX'));return false}}
- if(steps.length>=4&&!(kind!='d'&&mrg(st,a||[0,0],b||[0,0],L,R))){note(tr('gMax'));return false}
- return true}
-function logOp(dL,dR){if(!rec)return;const L=co(S.L),R=co(S.R),z=[0,0],a=dL||z,b=dR||z,st=steps[steps.length-1],
- eq=(u,v)=>u[0]==v[0]&&u[1]==v[1],sg=(u,v)=>Math.sign(u[0])==Math.sign(v[0])&&Math.sign(u[1])==Math.sign(v[1]),
- bal=st&&st.k=='a'&&eq(st.dL,st.dR)&&(st.dL[0]||st.dL[1]);
- if(mrg(st,a,b,[L[0]-a[0],L[1]-a[1]],[R[0]-b[0],R[1]-b[1]])){st.dL=[st.dL[0]+a[0],st.dL[1]+a[1]];st.dR=[st.dR[0]+b[0],st.dR[1]+b[1]];
-  if(!st.dL[0]&&!st.dL[1]&&!st.dR[0]&&!st.dR[1])steps.pop();stepSnd();return}
- steps.push({k:'a',dL:a,dR:b,bL:[L[0]-a[0],L[1]-a[1]],bR:[R[0]-b[0],R[1]-b[1]]});stepSnd()}
-const opT=(k,d)=>(d<0?'−':'+')+(k=='x'?(Math.abs(d)==1?'':Math.abs(d))+'<i>x</i>':Math.abs(d));
-function terms(b){const[a,c]=b,r=[];
- if(a)r.push({k:'x',v:a,t:(a==1?'':a==-1?'−':a<0?'−'+(-a):a)+'<i>x</i>'});
- if(c||!a)r.push({k:'c',v:c,t:r.length?(c<0?'− ':'+ ')+Math.abs(c):(c<0?'−':'')+Math.abs(c)});
- return r}
-function sideH(b,d,bal){const dd={x:d?d[0]:0,c:d?d[1]:0},u={},
- cell=(t,o,c)=>`<span class="tc${c||''}"><span class="tt">${t}</span><span class="to${o?'':' e'}">${o||'&nbsp;'}</span></span>`;
- let h=terms(b).map(t=>{const o=t.v&&dd[t.k]&&!u[t.k]?(u[t.k]=1,dd[t.k]):0;return cell(t.t,o?opT(t.k,o):'',o&&bal?(t.v+o?' bx':' cx'):'')}).join('');
- ['x','c'].forEach(k=>{if(dd[k]&&!u[k])h+=cell('&nbsp;',opT(k,dd[k]))});return h}
-const row=(L,R,sy,dL,dR,bal)=>`<div class="er"><span class="sd">${sideH(L,dL,bal)}</span><b>${sy}</b><span class="sd">${sideH(R,dR,bal)}</span></div>`,
- wholeH=(b,n)=>`<span class="tc bx"><span class="tt">${terms(b).map(t=>t.t).join(' ')}</span><span class="to">÷${(''+n).replace('-','−')}</span></span>`;
-function sheet(sy,done){
- if(!steps.length)return fmt(S.L)+'<b>'+sy+'</b>'+fmt(S.R);
- const sb=st=>st.k=='d'||(st.dL[0]==st.dR[0]&&st.dL[1]==st.dR[1]&&(st.dL[0]||st.dL[1])),
- lb=st=>{if(st.k=='d')return tr('stDiv',(''+st.n).replace('-','−'));if(!sb(st))return tr('stNo');const[p,q]=st.dL;if(p&&q)return tr('stMix');const d=p||q;return tr(d<0?'stSub':'stAdd',p?(Math.abs(d)==1?'':Math.abs(d))+'<i>x</i>':Math.abs(d))};
- let h='<div class="ws">';
- steps.forEach((st,i)=>{const b=sb(st),r=st.k=='d'?`<div class="er"><span class="sd">${wholeH(st.bL,st.n)}</span><b>=</b><span class="sd">${wholeH(st.bR,st.n)}</span></div>`:row(st.bL,st.bR,'=',st.dL,st.dR,b);
-  h+=`<div class="stp${i==steps.length-1?' nw':''}"><div class="sl2"><b>${tr('stp',i+1)}</b> <mark${b?'':' class="bad"'}>${lb(st)}</mark></div><div class="sr">${r}<hr></div></div>`});
- if(sb(steps[steps.length-1]))h+=`<div class="stp"><div class="sl2">${done?'<b>'+tr('sol')+'</b>':''}</div><div class="sr">${row(co(S.L),co(S.R),sy)}</div></div>`;
- return h+'</div>'}
-function msg(m){document.getElementById('msg').textContent=m}
-function add(side,t){const o=side=='L'?'R':'L',sides=locked?['L','R']:[side];
- if(!guard(kindOf(t),sides.includes('L')?CV[t]:null,sides.includes('R')?CV[t]:null))return;
- for(const k of sides)if(S[k][t]>=MAX){sfx('warn');msg(tr('max',MAX));return}
- sides.forEach(k=>S[k][t]++);sfx('pick');logOp(sides.includes('L')?CV[t]:null,sides.includes('R')?CV[t]:null);msg('');render()}
-function rem(side,t){
- const sides=locked?['L','R']:[side];
- if(!guard(kindOf(t),sides.includes('L')?nd(t):null,sides.includes('R')?nd(t):null))return;const op=OPPT[t];for(const k of sides)if(!S[k][t]&&S[k][op]>=MAX){sfx('warn');msg(tr('max',MAX));return}
- const R0={},ad=[];sides.forEach(k=>R0[k]=lr(k,t));
- sides.forEach(k=>{if(S[k][t])S[k][t]--;else{S[k][op]++;ad.push(k)}});sfx('pick');logOp(sides.includes('L')?nd(t):null,sides.includes('R')?nd(t):null);msg('');render();sides.forEach(k=>{const r=ad.includes(k)?lr(k,op):R0[k];if(r)pop(t,r);if(!ad.includes(k)&&R0[k])fadeItem(t,R0[k])});return true}
-const PL={x:'−x',nx:'+x',o:'−1',no:'+1'};const OPPT={x:'nx',nx:'x',o:'no',no:'o'};const lr=(s,t)=>{const e=sc.querySelectorAll('[data-s="'+s+'"] [data-t="'+t+'"]');return e.length?e[e.length-1].getBoundingClientRect():null};
-function fadeItem(t,r){const nw=performance.now();if(!fadeItem.t||nw-fadeItem.t>150)sfx('cross');fadeItem.t=nw;const d=document.createElement('div');d.className='pi gh '+t;d.textContent=LBL[t];Object.assign(d.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',fontSize:r.height*.55+'px',pointerEvents:'none',zIndex:'15'});document.body.appendChild(d);setTimeout(()=>d.remove(),2050)}
-function pop(t,r){const d=document.createElement('div');d.className='pop';d.textContent=PL[t];d.style.left=r.left+r.width/2+'px';d.style.top=r.top-2+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}
-let drag=null,ghost=null;
-sc.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-t]');if(!g)return;drag={side:g.closest('[data-s]').dataset.s,t:g.dataset.t,x:e.clientX,y:e.clientY,moved:false,rect:g.getBoundingClientRect()};try{sc.setPointerCapture(e.pointerId)}catch(_){}});
-sc.addEventListener('pointermove',e=>{if(!drag)return;
- if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){drag.moved=true;ghost=document.createElement('div');ghost.className='pi '+drag.t;ghost.textContent=LBL[drag.t];ghost.style.cssText='position:fixed;pointer-events:none;z-index:9;opacity:.9;width:38px;height:38px;margin:-19px 0 0 -19px';document.body.appendChild(ghost)}
- if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'}});
-sc.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
-function endDrag(e,cancel){if(!drag)return;const d=drag;drag=null;if(ghost){ghost.remove();ghost=null}
- if(cancel)return;
- if(!d.moved){if(!locked&&d.t==tipT&&d.side==tipSide)moveItem(d.side,tipP,d.t);else rem(d.side,d.t);return}
- const r=sc.getBoundingClientRect(),to=(e.clientX-r.left)/r.width<.5?'L':'R';
- if(to!=d.side)moveItem(d.side,to,d.t)}
-sc.addEventListener('pointerup',e=>endDrag(e));sc.addEventListener('pointercancel',e=>endDrag(e,true));
-function moveItem(from,to,t){if(locked){msg(tr('unlockfirst'));return}
- const opp={x:'nx',nx:'x',o:'no',no:'o'}[t];if(!S[from][t])return;
- if(!guard(kindOf(t),nd(t),nd(t)))return;
- if(S[to][opp]>=MAX){sfx('warn');msg(tr('max',MAX));return}
- const r0=lr(from,t);S[from][t]--;S[to][opp]++;sfx('pick');logOp(nd(t),nd(t));msg('');render();if(r0){pop(t,r0);fadeItem(t,r0)}const r1=lr(to,opp);if(r1)pop(t,r1);return true}
-function palette(el,side){el.innerHTML=T.map(t=>`<button class="pi ${t}" data-t="${t}" aria-label="${tr('add')} ${LBL[t]}">${LBL[t]}</button>`).join('');
- el.onclick=e=>{const b=e.target.closest('[data-t]');if(b)add(side,b.dataset.t)}}
-palette(pl,'L');palette(pr,'R');
-function lockIcon(on){const c=on?'#e03131':'#2f9e44',sh=on?'M11 22V15a7 7 0 0 1 14 0v7':'M11 22V15a7 7 0 0 1 13.5-2.6';
- return`<svg viewBox="0 0 36 44" aria-hidden="true"><path d="${sh}" fill="none" stroke="var(--beam)" stroke-width="4.5" stroke-linecap="round"/><rect x="5" y="22" width="26" height="20" rx="5" fill="${c}" stroke="var(--ink)" stroke-width="2"/><circle cx="18" cy="31" r="3" fill="#fff"/><rect x="16.7" y="32" width="2.6" height="6" rx="1" fill="#fff"/></svg><span>${tr(on?'lk1':'lk0')}</span>`}
-function setLock(){lock.innerHTML=lockIcon(locked);lock.setAttribute('aria-pressed',locked)}
-const IC_S='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6v20M9 27h14M5 9h22"/><path d="M5 9l-3 8M5 9l3 8M27 9l-3 8M27 9l3 8"/><path d="M1.5 17h7a3.5 3.5 0 0 1-7 0zM23.5 17h7a3.5 3.5 0 0 1-7 0z"/><circle cx="16" cy="5" r="1.6"/></svg>',IC_H='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14v-2c0-1.5 3-2 3-4.5A3 3 0 1 0 13 7.5"/><path d="M16 14L3 24h26z"/></svg>';
-function setView(){const h=view=='h';vbtn.querySelector('.ic').innerHTML=h?IC_H:IC_S;vbtn.querySelector('.lb').textContent=tr(h?'vhang':'vscale');vlist.querySelectorAll('[data-v]').forEach(li=>{li.querySelector('.ic').innerHTML=li.dataset.v=='h'?IC_H:IC_S;li.setAttribute('aria-selected',li.dataset.v==view)});applyb.textContent=tr(h?'applyH':'apply')}
-lock.onclick=()=>{locked=!locked;setLock();sfx(locked?'lock':'unlock');msg(tr(locked?'lockon':'lockoff'));render()};
-sol.onclick=e=>{if(e.target.closest('#chk')){showSol=true;sync=true;render()}};tx.oninput=()=>{sync=false;render()};setx.onclick=()=>{sync=true;msg(tr('balanced'));render()};const closeDD=()=>{[[vlist,vbtn],[klist,kbtn]].forEach(([l,b])=>{l.hidden=true;b.setAttribute('aria-expanded','false')})};
-vbtn.onclick=e=>{e.stopPropagation();const o=vlist.hidden;closeDD();vlist.hidden=!o;vbtn.setAttribute('aria-expanded',o)};
-vlist.onclick=e=>{e.stopPropagation();const li=e.target.closest('[data-v]');if(li){view=li.dataset.v;closeDD();setView();draw()}};
-vlist.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){const li=e.target.closest('[data-v]');if(li){e.preventDefault();li.click()}}};
-document.addEventListener('click',closeDD);document.addEventListener('keydown',e=>{if(e.key=='Escape')closeDD()});
-simp.onclick=()=>{S.L=mk(...co(S.L));S.R=mk(...co(S.R));msg(tr('simpd'));render()};
-div.onclick=()=>{const k=+document.getElementById('k').value;if(!k||k==1){msg(tr('k2'));return}
- const c=[...co(S.L),...co(S.R)];if(rec&&c.some(v=>v)){if(!guard('d'))return;const cf=c[0]||c[2];if(k!=cf){note(tr('gDivC'));return}}
- if(c.every(v=>v%k===0)&&c.some(v=>v)){if(rec)steps.push({k:'d',n:k,bL:[c[0],c[1]],bR:[c[2],c[3]]});S.L=mk(c[0]/k,c[1]/k);S.R=mk(c[2]/k,c[3]/k);msg(tr('divd',k));render()}else msg(tr('nodiv',k))};
+/* Text in seven languages. Every row: English, Tiếng Việt, Español, Hmoob, ខ្មែរ, Tagalog, ਪੰਜਾਬੀ.
+   A row with only three languages shows English in the other four. {0}, {1} … are filled in by tr(). */
+const CODES=['en','vi','es','hmn','km','tl','pa'];
+const TXT={
+gDoneX:['The x pieces are already crossed out on one side. Now cancel the numbers (1 or −1).','x đã được gạch bỏ hết ở một bên rồi. Bây giờ hãy gạch bỏ các số (1 hoặc −1).','Las x ya están tachadas en un lado. Ahora cancela los números (1 o −1).'],
+gDoneC:['The numbers are already crossed out on one side. Now cancel the x pieces.','Các số đã được gạch bỏ hết ở một bên rồi. Bây giờ hãy gạch bỏ các khối x.','Los números ya están tachados en un lado. Ahora cancela las piezas x.'],
+gFinal:['Almost there! Now divide both sides by the number in front of x.','Gần xong rồi! Bây giờ hãy chia cả hai vế cho số đứng trước x.','¡Casi listo! Ahora divide ambos lados entre el número que está delante de la x.'],
+gNeedD:['Before dividing, cancel so that x is on one side and the numbers are on the other side.','Trước khi chia, hãy gạch bỏ để x chỉ còn ở một bên và các số chỉ còn ở bên kia.','Antes de dividir, cancela para que la x quede en un lado y los números en el otro.'],
+gDivC:['Divide by the number in front of x (the coefficient).','Hãy chia cho số đứng trước x (hệ số của x).','Divide entre el número que está delante de la x (el coeficiente).'],
+gX:['Keep clicking the x (or −x) pieces until every x on one side is crossed out. Then you can continue.','Hãy tiếp tục bấm các khối x (hoặc −x) cho đến khi x ở một bên được gạch bỏ hết, rồi mới giải tiếp.','Sigue tocando las piezas x (o −x) hasta tachar todas las x de un lado. Después podrás continuar.'],
+gC:['Keep clicking the 1 (or −1) pieces until every 1 on one side is crossed out. Then you can continue.','Hãy tiếp tục bấm các khối 1 (hoặc −1) cho đến khi số 1 ở một bên được gạch bỏ hết, rồi mới giải tiếp.','Sigue tocando las piezas 1 (o −1) hasta tachar todos los 1 de un lado. Después podrás continuar.'],
+gMax:['A solution can have at most 4 steps. Start over or make a new equation.','Bài giải tối đa 4 bước. Hãy làm lại từ đầu hoặc tạo phương trình mới.','Una solución puede tener como máximo 4 pasos. Empieza de nuevo o crea otra ecuación.'],
+stp:['Step {0}:','Bước {0}:','Paso {0}:'],
+stSub:['Subtract {0} from both sides','Trừ {0} ở cả hai vế','Resta {0} en ambos lados'],
+stAdd:['Add {0} to both sides','Cộng {0} vào cả hai vế','Suma {0} en ambos lados'],
+stDiv:['Divide both sides by {0}','Chia cả hai vế cho {0}','Divide ambos lados entre {0}'],
+stNo:['Equation is not balanced','Phương trình chưa cân bằng','La ecuación no está equilibrada'],
+stMix:['Change both sides the same way','Đổi cả hai vế như nhau','Cambia ambos lados por igual'],
+applyH:['Put on hanger','Treo lên hanger','Poner en la percha','Tso rau ntawm hanger','ដាក់លើព្យួរ','Ilagay sa hanger','ਹੈਂਗਰ ਉੱਤੇ ਰੱਖੋ'],
+title:['Learning Math with Mr. Phan','Learning Math with Mr. Phan','Learning Math with Mr. Phan','Learning Math with Mr. Phan','Learning Math with Mr. Phan','Learning Math with Mr. Phan','Learning Math with Mr. Phan'],
+sub:['Solving linear equation with one variable.','Giải phương trình bậc nhất một ẩn.','Resolver ecuaciones lineales con una variable.','Daws kab zauv linear uas muaj ib tug x.','ដោះស្រាយសមីការដឺក្រេទីមួយមួយអញ្ញាត។','Paglutas ng linear na equation na may isang variable.','ਇੱਕ ਅਗਿਆਤ ਵਾਲੇ ਰੇਖਿਕ ਸਮੀਕਰਨ ਹੱਲ ਕਰੋ।'],
+eqlabel:['Type an equation','Nhập phương trình','Escribe una ecuación','Sau kab zauv','វាយសមីការ','Mag-type ng equation','ਸਮੀਕਰਨ ਲਿਖੋ'],
+apply:['Put on scale','Đặt lên cân','Poner en la balanza','Tso rau ntawm lub ntsuas hnyav','ដាក់លើជញ្ជីង','Ilagay sa timbangan','ਤੱਕੜੀ ਉੱਤੇ ਰੱਖੋ'],
+badeq:['Cannot read that equation. Example: 4x - 6 = 8x + 6 or 3(4 + x) = 2x - 5 (whole numbers, only x, +, −, multiplication, parentheses and one =; x cannot be multiplied by x).','Chưa hiểu phương trình. Ví dụ đúng: 4x - 6 = 8x + 6 hoặc 3(4 + x) = 2x - 5 (số nguyên, chỉ dùng x, +, −, phép nhân, dấu ngoặc và một dấu =; không nhân x với x).','No se entiende la ecuación. Ejemplo: 4x - 6 = 8x + 6 o 3(4 + x) = 2x - 5 (números enteros, solo x, +, −, multiplicación, paréntesis y un =; no se multiplica x por x).'],
+bigeq:['After expanding brackets, each side can hold coefficients and constants up to 20.','Sau khi khai triển ngoặc, mỗi vế chỉ nhận hệ số và số hạng tự do có giá trị tuyệt đối tối đa 20.','Tras desarrollar los paréntesis, cada lado admite coeficientes y constantes de hasta 20.'],
+tryx:['Try x =','Thử x =','Probar x =','Sim x =','សាក x =','Subukan x =','x ਅਜ਼ਮਾਓ ='],
+simp:['Simplify','Rút gọn','Simplificar','Ua kom yooj yim','សម្រួល','Pasimplehin','ਸਰਲ ਕਰੋ'],
+divby:['Divide both sides by','Chia cả hai vế cho','Dividir ambos lados entre','Faib ob sab los ntawm','ចែកជ្រុងទាំងពីរនឹង','Hatiin ang magkabilang panig sa','ਦੋਵੇਂ ਪਾਸੇ ਭਾਗ ਦਿਓ'],
+div:['Divide','Chia','Dividir','Faib','ចែក','Hatiin','ਭਾਗ'],
+setx:['Set x = solution','Đặt x = nghiệm','Poner x = solución','Teeb x = cov lus teb','កំណត់ x = ចម្លើយ','Gawing x = sagot','x = ਹੱਲ ਕਰੋ'],
+newq:['New random equation','Phương trình ngẫu nhiên mới','Nueva ecuación aleatoria','Kab zauv tshiab','សមីការចៃដន្យថ្មី','Bagong random na equation','ਨਵਾਂ ਸਮੀਕਰਨ'],
+reset:['Start over','Làm lại','Reiniciar','Pib dua','ចាប់ផ្តើមឡើងវិញ','Ulitin','ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ'],
+aria:['Equation balance scale','Bàn cân phương trình','Balanza de ecuaciones'],
+none:['No solution (the two sides are never equal)','Phương trình vô nghiệm (hai vế không bao giờ bằng nhau)','Sin solución (los dos lados nunca son iguales)','Tsis muaj lus teb (ob sab yeej tsis sib npaug)','គ្មានចម្លើយ (ជ្រុងទាំងពីរមិនដែលស្មើគ្នា)','Walang sagot (hindi kailanman magiging pantay ang dalawang panig)','ਕੋਈ ਹੱਲ ਨਹੀਂ (ਦੋਵੇਂ ਪਾਸੇ ਕਦੇ ਬਰਾਬਰ ਨਹੀਂ ਹੁੰਦੇ)'],
+all:['Infinite solutions (both sides are always equal)','Vô số nghiệm (hai vế luôn bằng nhau)','Infinitas soluciones (ambos lados siempre son iguales)','Muaj lus teb ntau tsis kawg (ob sab sib npaug ib txwm)','ចម្លើយច្រើនរាប់មិនអស់ (ជ្រុងទាំងពីរស្មើគ្នាជានិច្ច)','Walang katapusang sagot (laging pantay ang dalawang panig)','ਅਨੰਤ ਹੱਲ (ਦੋਵੇਂ ਪਾਸੇ ਹਮੇਸ਼ਾ ਬਰਾਬਰ ਹਨ)'],
+sideL:['left','trái','izquierdo'],
+sideR:['right','phải','derecho'],
+tipDrag:['Hint: the {0} pan has only {1}s. Drag a {2} from the {3} pan to the {0} pan: the {3} pan loses a {2} and the {0} pan gains a {1}.','Gợi ý: đĩa {0} chỉ còn số {1}. Hãy kéo một số {2} từ đĩa {3} thả sang đĩa {0}: đĩa {3} mất một số {2} và đĩa {0} có thêm một số {1}.','Pista: el plato {0} solo tiene {1}. Arrastra un {2} del plato {3} al plato {0}: el plato {3} pierde un {2} y el plato {0} gana un {1}.'],
+unlockfirst:['Click the lock 🔒 to unlock it before dragging a piece to the other pan.','Hãy bấm ổ khóa 🔒 để mở khóa trước khi kéo khối sang đĩa cân bên kia.','Abre el candado 🔒 antes de arrastrar una pieza al otro plato.'],
+sol:['Solution:','Nghiệm:','Solución:','Cov lus teb:','ចម្លើយ៖','Sagot:','ਹੱਲ:'],
+when:['when x =','khi x =','cuando x =','thaum x =','ពេល x =','kapag x =','ਜਦੋਂ x ='],
+done:[' 🎉 You found x!',' 🎉 Đã tìm ra x!',' 🎉 ¡Encontraste x!',' 🎉 Koj pom x lawm!',' 🎉 អ្នករកឃើញ x ហើយ!',' 🎉 Nahanap mo na ang x!',' 🎉 ਤੁਹਾਨੂੰ x ਮਿਲ ਗਿਆ!'],
+max:['Each pan holds at most {0} pieces of the same kind.','Mỗi đĩa chỉ chứa tối đa {0} khối cùng loại.','Cada plato admite como máximo {0} piezas del mismo tipo.'],
+lockon:['Lock closed: both sides change together.','Khóa đóng: hai vế thay đổi cùng nhau.','Candado cerrado: ambos lados cambian juntos.'],
+lockoff:['Lock open: you can change each side on its own.','Khóa mở: bạn có thể thay đổi từng vế riêng.','Candado abierto: puedes cambiar cada lado por separado.'],
+simpd:['Simplified: x and −x, 1 and −1 cancel each other.','Đã rút gọn: x và −x, 1 và −1 triệt tiêu nhau.','Simplificado: x y −x, 1 y −1 se cancelan.'],
+k2:['Enter a divisor of 2 or more.','Nhập số chia từ 2 trở lên.','Escribe un divisor de 2 o más.'],
+divd:['Divided both sides by {0}.','Đã chia cả hai vế cho {0}.','Se dividieron ambos lados entre {0}.'],
+nodiv:['Not divisible by {0}. Try another number or simplify first.','Không chia hết cho {0}. Hãy thử số khác hoặc rút gọn trước.','No es divisible entre {0}. Prueba otro número o simplifica primero.'],
+balanced:['The scale balances when x equals the solution.','Cân thăng bằng khi x bằng nghiệm.','La balanza se equilibra cuando x es la solución.'],
+add:['Add','Thêm','Agregar','Ntxiv','បន្ថែម','Idagdag','ਜੋੜੋ'],
+lockt:['Lock: add or remove on both sides at once','Khóa: thêm hoặc bỏ cùng lúc ở cả hai vế','Candado: agregar o quitar en ambos lados a la vez'],
+kl:['Divisor','Số chia','Divisor'],
+expd:['Brackets expanded: {0}','Đã khai triển ngoặc: {0}','Paréntesis desarrollados: {0}'],
+tipClick:['Hint: the {0} pan has only {1}s. Tap a {2} on the {3} pan: the {3} pan loses a {2} and the {0} pan gains a {1}.','Gợi ý: đĩa {0} chỉ còn số {1}. Hãy bấm vào số {2} ở đĩa {3}: đĩa {3} bỏ đi một số {2}, còn đĩa {0} thêm một số {1}.','Pista: el plato {0} solo tiene {1}. Toca un {2} del plato {3}: el plato {3} pierde un {2} y el plato {0} gana un {1}.'],
+ask:['Want to check the solution?','Bạn muốn kiểm tra nghiệm không?','¿Quieres comprobar la solución?','Koj puas xav xyuas cov lus teb?','តើអ្នកចង់ពិនិត្យចម្លើយទេ?','Gusto mo bang tingnan ang sagot?','ਕੀ ਤੁਸੀਂ ਹੱਲ ਦੇਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?'],
+lk1:['CLOSED','ĐÓNG','CERRADO','KAW','បិទ','SARADO','ਬੰਦ'],
+lk0:['OPEN','MỞ','ABIERTO','QHIB','បើក','BUKAS','ਖੁੱਲ੍ਹਾ'],
+vscale:['Balance scale','Bàn cân','Balanza','Lub ntsuas hnyav','ជញ្ជីង','Timbangan','ਤੱਕੜੀ'],
+vhang:['Hanger','Hanger','Percha','Hanger','ព្យួរ','Hanger','ਹੈਂਗਰ'],
+guide:['Guide','Hướng dẫn','Guía','Qhia kev siv','ការណែនាំ','Gabay','ਹਦਾਇਤਾਂ'],
+gt:['How to use','Cách sử dụng','Cómo se usa','Yuav siv li cas','របៀបប្រើ','Paano gamitin','ਵਰਤੋਂ ਕਿਵੇਂ ਕਰੀਏ'],
+close:['Close','Đóng','Cerrar','Kaw','បិទ','Isara','ਬੰਦ ਕਰੋ'],
+g1:['Type an equation (for example 3(4+x) = 2x - 5) and press "Put on scale".','Nhập phương trình (ví dụ 3(4+x) = 2x - 5) rồi bấm "Đặt lên cân".','Escribe una ecuación (por ejemplo 3(4+x) = 2x - 5) y pulsa "Poner en la balanza".','Sau ib kab zauv (piv txwv 3(4+x) = 2x - 5) ces nias "Tso rau ntawm lub ntsuas hnyav".','វាយសមីការ (ឧ. 3(4+x) = 2x - 5) រួចចុច "ដាក់លើជញ្ជីង"។','Mag-type ng equation (hal. 3(4+x) = 2x - 5) at pindutin ang "Ilagay sa timbangan".','ਸਮੀਕਰਨ ਲਿਖੋ (ਜਿਵੇਂ 3(4+x) = 2x - 5) ਅਤੇ "ਤੱਕੜੀ ਉੱਤੇ ਰੱਖੋ" ਦਬਾਓ।'],
+g2:['Tap a piece in the tray to add it. Tap a piece on a pan to remove it.','Bấm một khối trong khay để thêm vào đĩa cân. Bấm khối trên đĩa cân để bỏ bớt.','Toca una pieza de la bandeja para agregarla. Toca una pieza del plato para quitarla.','Nias ib daim hauv lub tais kom ntxiv rau. Nias ib daim saum lub ntsuas kom muab tshem tawm.','ចុចដុំមួយក្នុងថាសដើម្បីបន្ថែម។ ចុចដុំនៅលើជញ្ជីងដើម្បីដកចេញ។','Pindutin ang isang piraso sa tray para idagdag ito. Pindutin ang piraso sa timbangan para alisin ito.','ਟ੍ਰੇ ਵਿੱਚੋਂ ਕੋਈ ਟੁਕੜਾ ਦਬਾ ਕੇ ਜੋੜੋ। ਤੱਕੜੀ ਉੱਤੇ ਟੁਕੜਾ ਦਬਾ ਕੇ ਹਟਾਓ।'],
+g3:['Lock closed (red): both sides change together. Lock open (green): only one side changes, and you can drag a piece to the other pan.','Khóa đóng (đỏ): hai vế thay đổi cùng nhau. Khóa mở (xanh): chỉ đổi một vế, và có thể kéo khối sang đĩa bên kia.','Candado cerrado (rojo): ambos lados cambian juntos. Candado abierto (verde): cambia un solo lado y puedes arrastrar una pieza al otro plato.','Xauv kaw (liab): ob sab hloov ua ke. Xauv qhib (ntsuab): hloov ib sab xwb; rub ib daim mus rau sab tod.','សោបិទ (ក្រហម)៖ ជ្រុងទាំងពីរប្តូរព្រមគ្នា។ សោបើក (បៃតង)៖ ប្តូរតែមួយជ្រុង ហើយអូសដុំទៅចានម្ខាងទៀតបាន។','Saradong kandado (pula): sabay na nagbabago ang dalawang panig. Bukas na kandado (berde): isang panig lang ang nagbabago; i-drag ang piraso sa kabilang panig.','ਬੰਦ ਤਾਲਾ (ਲਾਲ): ਦੋਵੇਂ ਪਾਸੇ ਇਕੱਠੇ ਬਦਲਦੇ ਹਨ। ਖੁੱਲ੍ਹਾ ਤਾਲਾ (ਹਰਾ): ਸਿਰਫ਼ ਇੱਕ ਪਾਸਾ ਬਦਲਦਾ ਹੈ; ਟੁਕੜੇ ਨੂੰ ਦੂਜੇ ਪਲੜੇ ਵਿੱਚ ਖਿੱਚੋ।'],
+g4:['Goal: get x alone (x = number). Use "Simplify" and "Divide".','Mục tiêu: để x đứng một mình (x = số). Dùng "Rút gọn" và "Chia".','Meta: dejar la x sola (x = número). Usa "Simplificar" y "Dividir".','Lub hom phiaj: ua kom x nyob ib leeg (x = tus lej). Siv "Ua kom yooj yim" thiab "Faib".','គោលដៅ៖ ធ្វើឱ្យ x នៅតែម្នាក់ឯង (x = ចំនួន)។ ប្រើ "សម្រួល" និង "ចែក"។','Layunin: ihiwalay ang x para maging x = numero. Gamitin ang "Pasimplehin" at "Hatiin".','ਟੀਚਾ: x ਨੂੰ ਇਕੱਲਾ ਕਰੋ (x = ਸੰਖਿਆ)। "ਸਰਲ ਕਰੋ" ਅਤੇ "ਭਾਗ" ਵਰਤੋ।'],
+g5:['Tap "Want to check the solution?" to reveal the solution and the "Try x" slider.','Bấm "Bạn muốn kiểm tra nghiệm không?" để hiện nghiệm và thanh trượt "Thử x".','Pulsa "¿Quieres comprobar la solución?" para ver la solución y el control "Probar x".','Nias "Koj puas xav xyuas cov lus teb?" kom pom cov lus teb thiab "Sim x".','ចុច "តើអ្នកចង់ពិនិត្យចម្លើយទេ?" ដើម្បីបង្ហាញចម្លើយ និង "សាក x"។','Pindutin ang "Gusto mo bang tingnan ang sagot?" para lumabas ang sagot at ang "Subukan x".','"ਕੀ ਤੁਸੀਂ ਹੱਲ ਦੇਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?" ਦਬਾਓ ਤਾਂ ਹੱਲ ਅਤੇ "x ਅਜ਼ਮਾਓ" ਦਿਖਾਈ ਦੇਣਗੇ।'],
+g6:['Switch between Balance scale and Hanger. Choose the language at the top right.','Chọn giao diện Bàn cân hoặc Hanger. Chọn ngôn ngữ ở góc trên bên phải.','Elige entre Balanza y Percha. Elige el idioma arriba a la derecha.','Xaiv ntawm Lub ntsuas hnyav lossis Hanger. Xaiv hom lus nyob sab xis saum toj.','ជ្រើសរវាងជញ្ជីង ឬ ព្យួរ។ ជ្រើសភាសានៅជ្រុងខាងលើស្តាំ។','Pumili sa pagitan ng Timbangan at Hanger. Piliin ang wika sa kanang itaas.','ਤੱਕੜੀ ਜਾਂ ਹੈਂਗਰ ਵਿੱਚੋਂ ਚੁਣੋ। ਭਾਸ਼ਾ ਉੱਪਰ ਸੱਜੇ ਪਾਸੇ ਤੋਂ ਚੁਣੋ।'],
+};
+let LG = 'en',
+  tipSide = null,
+  tipP = null,
+  tipT = null;
+const tr = (k, ...a) => (TXT[k][CODES.indexOf(LG)] ?? TXT[k][0]).replace(/\{(\d)\}/g, (_, i) => a[i]);
+const num = v => (+v.toFixed(2) + '').replace('.', ['en', 'tl', 'pa', 'hmn'].includes(LG) ? '.' : ',');
+function applyLang(l) {
+  LG = l;
+  try {
+    localStorage.setItem('lang', l);
+  } catch (e) {}
+  document.documentElement.lang = l;
+  document.title = tr('title');
+  langsel.value = l;
+  document.querySelectorAll('[data-i18n]').forEach(e => (e.textContent = tr(e.dataset.i18n)));
+  sc.setAttribute('aria-label', tr('aria'));
+  document.querySelector('h1').textContent = tr('sub').replace(/[.\u3002\u17d4\u0964]$/, '');
+  lock.title = tr('lockt');
+  setLock();
+  setView();
+  gd.innerHTML =
+    '<h2>' +
+    tr('gt') +
+    '</h2><ol>' +
+    [1, 2, 3, 4, 5, 6].map(i => '<li>' + tr('g' + i) + '</li>').join('') +
+    '</ol><button id="gx">' +
+    tr('close') +
+    '</button>';
+  document.getElementById('k').setAttribute('aria-label', tr('kl'));
+  palette(pl, 'L');
+  palette(pr, 'R');
+  msg('');
+  if (S) render();
+}
+const T = ['x', 'nx', 'o', 'no'],
+  LBL = { x: 'x', nx: '−x', o: '1', no: '−1' },
+  MAX = 20;
+let S,
+  locked = true,
+  cur = 0,
+  raf = 0,
+  view = 's',
+  showSol = false,
+  sync = true,
+  X0 = null,
+  steps = [],
+  rec = false;
+const mk = (a, b) => ({ x: Math.max(a, 0), nx: Math.max(-a, 0), o: Math.max(b, 0), no: Math.max(-b, 0) });
+const co = s => [s.x - s.nx, s.o - s.no];
+function load(l, r) {
+  steps = [];
+  wasDone = false;
+  S = { L: { ...l }, R: { ...r } };
+  rec = Object.values(l).concat(Object.values(r)).some(Boolean);
+  showSol = false;
+  sync = true;
+  X0 = Object.values(S.L).concat(Object.values(S.R)).some(Boolean) ? solve().v : null;
+  msg('');
+  render();
+}
+function fmt(s) {
+  const [a, b] = co(s);
+  let t = '';
+  if (a) {
+    t = (a == 1 ? '' : a == -1 ? '−' : a < 0 ? '−' + -a : a) + '<i>x</i>';
+  }
+  if (b || !a) {
+    const m = Math.abs(b);
+    t += !a ? (b < 0 ? '−' : '') + m : (b < 0 ? ' − ' : ' + ') + m;
+  }
+  return t;
+}
+const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+function solve() {
+  const [a1, b1] = co(S.L),
+    [a2, b2] = co(S.R),
+    d = a1 - a2,
+    e = b2 - b1;
+  if (!a1 && !b1 && !a2 && !b2) return { t: tr('sol') + ' <i>x</i> = 0', v: 0 };
+  if (!d) return { t: e ? tr('none') : tr('all'), v: null };
+  const g = gcd(e, d) || 1;
+  let n = e / g,
+    m = d / g;
+  if (m < 0) {
+    n = -n;
+    m = -m;
+  }
+  const v = e / d,
+    dec = num(v);
+  return {
+    t: tr('sol') + ' <i>x</i> = ' + (m == 1 ? n : n + '/' + m + (Math.abs(v * 100 - Math.round(v * 100)) > 1e-9 || m != 1 ? ' ≈ ' + dec : '')),
+    v,
+  };
+}
+function render() {
+  const s = solve(),
+    bx = X0 ?? s.v ?? 0,
+    tv = showSol && !sync ? +tx.value : bx,
+    [a1, b1] = co(S.L),
+    [a2, b2] = co(S.R),
+    dl = a1 * tv + b1,
+    dr = a2 * tv + b2,
+    df = dl - dr;
+  const sy = Math.abs(df) < 1e-9 ? '=' : df < 0 ? '&lt;' : '&gt;';
+  slc.hidden = !showSol;
+  if (sync) tx.value = Math.max(-15, Math.min(15, Math.round(bx * 10) / 10));
+  txv.textContent = num(tv);
+  const fin = (x, y) => x.x == 1 && !x.nx && !x.o && !x.no && !y.x && !y.nx && !(y.o && y.no);
+  const done = s.v !== null && (fin(S.L, S.R) || fin(S.R, S.L));
+  if (done && !wasDone) sfx('win');
+  wasDone = done;
+  eq.innerHTML =
+    '<div id="gn" class="gn" hidden></div><div class="ew">' +
+    sheet(sy, done) +
+    (showSol ? '<small>' + tr('when') + ' ' + num(tv) + '</small>' : '') +
+    '</div>';
+  eq.scrollTop = eq.scrollHeight;
+  if (document.activeElement !== eqin) eqin.value = (fmt(S.L) + ' = ' + fmt(S.R)).replace(/<\/?i>/g, '').replace(/−/g, '-');
+  const only = (p, q) => {
+    if (p.x || p.nx) return null;
+    const t = p.o > 0 && !p.no ? 'no' : p.no > 0 && !p.o ? 'o' : null;
+    return t && q.x + q.nx > 0 && q[t] > 0 ? t : null;
+  };
+  tipSide = tipP = tipT = null;
+  for (const [P, Q] of [
+    ['L', 'R'],
+    ['R', 'L'],
+  ]) {
+    const t = only(S[P], S[Q]);
+    if (t) {
+      tipP = P;
+      tipSide = Q;
+      tipT = t;
+      break;
+    }
+  }
+  tip.textContent = tipSide
+    ? tr(
+        locked ? 'tipClick' : 'tipDrag',
+        tr(tipP == 'L' ? 'sideL' : 'sideR'),
+        LBL[tipT == 'o' ? 'no' : 'o'],
+        LBL[tipT],
+        tr(tipSide == 'L' ? 'sideL' : 'sideR'),
+      )
+    : '';
+  tip.hidden = !tipSide;
+  lock.classList.remove('pulse');
+  sol.className = 'card' + (done ? ' done' : '');
+  sol.innerHTML = (showSol ? s.t : done ? '' : '<button id="chk">' + tr('ask') + '</button>') + (done ? tr('done') : '');
+  const nt = Math.abs(df) < 1e-9 ? 0 : Math.sign(df) * (6 + 9 * Math.tanh(Math.abs(df) / 6));
+  if (Math.abs(nt - target) > 1.5) sfx('tilt', nt - target);
+  target = nt;
+  loop();
+}
+let target = 0;
+let vel = 0;
+function loop() {
+  cancelAnimationFrame(raf);
+  const f = () => {
+    vel = (vel + (target - cur) * 0.06) * 0.86;
+    cur += vel;
+    draw();
+    if (Math.abs(target - cur) > 0.03 || Math.abs(vel) > 0.03) raf = requestAnimationFrame(f);
+    else {
+      cur = target;
+      vel = 0;
+      draw();
+    }
+  };
+  f();
+}
+function item(t, x, y, h) {
+  const id = `class="it${h ? ' hl' : ''}" data-t="${t}"`;
+  if (t == 'x' || t == 'nx')
+    return `<g ${id}><rect x="${x}" y="${y - 30}" width="30" height="30" class="r-${t}"/><text class="tx" x="${x + 15}" y="${y - 9}">${t == 'x' ? 'x' : '−x'}</text></g>`;
+  return `<g ${id}><circle cx="${x + 15}" cy="${y - 15}" r="14" class="c-${t}"/><text class="tn" x="${x + 15}" y="${y - 10}">${LBL[t]}</text></g>`;
+}
+function pan(s, cx, py, side, k, hang) {
+  let o = hang ? '' : `<ellipse cx="${cx}" cy="${py}" rx="${145 * k}" ry="14" fill="var(--pan)" stroke="var(--beam)" stroke-width="2"/>`;
+  const cols = [];
+  T.forEach(t => {
+    const n = s[t];
+    for (let c = 0; c < Math.ceil(n / 6); c++) cols.push([t, Math.min(6, n - c * 6)]);
+  });
+  const W = cols.length * 34,
+    x0 = cx - W / 2;
+  const sc2 = Math.min(1, (280 * k) / Math.max(W, 1));
+  o += `<g data-s="${side}"><g transform="translate(${cx} ${py}) scale(${sc2}) translate(${-cx} ${-py})">`;
+  cols.forEach(([t, n], i) => {
+    if (hang) o += `<line x1="${cx}" y1="${py}" x2="${x0 + i * 34 + 17}" y2="${py + 14}" stroke="var(--beam)" stroke-width="3"/>`;
+    for (let j = 0; j < n; j++) o += item(t, x0 + i * 34 + 2, hang ? py + 44 + j * 31 : py - 4 - j * 31, t == tipT && side == tipSide);
+  });
+  return o + '</g></g>';
+}
+function draw() {
+  const VW = innerWidth < 700 ? 560 : 900,
+    k = VW / 900,
+    P = [450, view == 'h' ? 135 : 400],
+    L = 290 * k,
+    r = (cur * Math.PI) / 180;
+  const vy = view == 'h' ? 0 : 56;
+  sc.setAttribute('viewBox', 450 - VW / 2 + ' ' + vy + ' ' + VW + ' ' + (520 - vy));
+  sc.parentElement.style.setProperty('--ar', VW + '/' + (520 - vy));
+  const lx = P[0] - L * Math.cos(r),
+    ly = P[1] + L * Math.sin(r),
+    rx = P[0] + L * Math.cos(r),
+    ry = P[1] - L * Math.sin(r);
+  const ax = P[0] - 95 * Math.sin(2 * r),
+    ay = P[1] - 95 * Math.cos(2 * r);
+  if (view == 'h') return drawH(lx, ly, rx, ry, k);
+  let h = `<path d="M425 470 L475 470 L462 400 L438 400Z" fill="var(--pan)" stroke="var(--beam)" stroke-width="2"/><rect x="330" y="468" width="240" height="46" rx="4" fill="var(--base)"/>`;
+  h += `<line x1="${lx}" y1="${ly}" x2="${lx}" y2="${ly - 60}" stroke="var(--beam)" stroke-width="7"/><line x1="${rx}" y1="${ry}" x2="${rx}" y2="${ry - 60}" stroke="var(--beam)" stroke-width="7"/>`;
+  h += `<line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="var(--beam)" stroke-width="12" stroke-linecap="round"/><circle cx="${lx}" cy="${ly}" r="9" fill="var(--pan)" stroke="var(--beam)" stroke-width="2"/><circle cx="${rx}" cy="${ry}" r="9" fill="var(--pan)" stroke="var(--beam)" stroke-width="2"/>`;
+  h += `<line x1="450" y1="400" x2="450" y2="300" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/><line x1="450" y1="400" x2="${ax}" y2="${ay}" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>`;
+  h += pan(S.L, lx, ly - 60, 'L', k) + pan(S.R, rx, ry - 60, 'R', k);
+  sc.innerHTML = h;
+}
+function drawH(lx, ly, rx, ry, k) {
+  const Py = 135,
+    st = 'stroke="var(--beam)"';
+  let h = `<rect x="360" y="6" width="180" height="14" rx="5" fill="var(--base)"/><line x1="450" y1="20" x2="450" y2="${Py}" ${st} stroke-width="9" stroke-linecap="round"/><line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" ${st} stroke-width="12" stroke-linecap="round"/>`;
+  for (const [x, y] of [
+    [lx, ly],
+    [rx, ry],
+  ])
+    h += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 30}" ${st} stroke-width="5"/><circle cx="${x}" cy="${y}" r="9" fill="var(--pan)" ${st} stroke-width="2"/>`;
+  h += `<circle cx="450" cy="${Py}" r="13" fill="var(--pan)" ${st} stroke-width="3"/>`;
+  sc.innerHTML = h + pan(S.L, lx, ly + 30, 'L', k, 1) + pan(S.R, rx, ry + 30, 'R', k, 1);
+}
+const CV = { x: [1, 0], nx: [-1, 0], o: [0, 1], no: [0, -1] },
+  nd = t => CV[t].map(v => 0 - v);
+const veq = (u, v) => u[0] == v[0] && u[1] == v[1],
+  isBal = st => st.k == 'a' && veq(st.dL, st.dR) && (st.dL[0] || st.dL[1]),
+  sdone = (st, L, R) => {
+    if (st.k != 'a') return true;
+    if (!isBal(st)) return false;
+    const i = st.dL[0] ? 0 : 1;
+    return L[i] == 0 || R[i] == 0;
+  },
+  mrg = (st, L, R) => st && st.k == 'a' && !sdone(st, L, R),
+  kindOf = t => (t == 'x' || t == 'nx' ? 'x' : 'c');
+const isoF = (L, R) => (L[0] && !L[1] && !R[0]) || (R[0] && !R[1] && !L[0]);
+function note(m) {
+  sfx('warn');
+  const g = document.getElementById('gn');
+  if (!g) {
+    msg(m);
+    return;
+  }
+  g.hidden = false;
+  g.textContent = m;
+  g.classList.remove('on');
+  void g.offsetWidth;
+  g.classList.add('on');
+}
+function guard(kind) {
+  if (!rec) return true;
+  const st = steps[steps.length - 1],
+    L = co(S.L),
+    R = co(S.R);
+  if (st && st.k == 'a' && !sdone(st, L, R)) {
+    const sk = st.dL[0] || st.dR[0] ? 'x' : 'c';
+    if (kind != sk) {
+      note(tr(sk == 'x' ? 'gX' : 'gC'));
+      return false;
+    }
+  } else if (kind == 'd') {
+    if (!isoF(L, R)) {
+      note(tr('gNeedD'));
+      return false;
+    }
+  } else {
+    if (isoF(L, R) && Math.abs(L[0] || R[0]) != 1) {
+      note(tr('gFinal'));
+      return false;
+    }
+    const i = kind == 'x' ? 0 : 1,
+      sp = n => !!L[n] != !!R[n];
+    if (sp(i) && !sp(1 - i)) {
+      note(tr(i ? 'gDoneC' : 'gDoneX'));
+      return false;
+    }
+  }
+  if (steps.length >= 4 && !(kind != 'd' && mrg(st, L, R))) {
+    note(tr('gMax'));
+    return false;
+  }
+  return true;
+}
+function logOp(dL, dR) {
+  if (!rec) return;
+  const L = co(S.L),
+    R = co(S.R),
+    z = [0, 0],
+    a = dL || z,
+    b = dR || z,
+    st = steps[steps.length - 1];
+  if (mrg(st, [L[0] - a[0], L[1] - a[1]], [R[0] - b[0], R[1] - b[1]])) {
+    st.dL = [st.dL[0] + a[0], st.dL[1] + a[1]];
+    st.dR = [st.dR[0] + b[0], st.dR[1] + b[1]];
+    if (!st.dL[0] && !st.dL[1] && !st.dR[0] && !st.dR[1]) steps.pop();
+    stepSnd();
+    return;
+  }
+  steps.push({ k: 'a', dL: a, dR: b, bL: [L[0] - a[0], L[1] - a[1]], bR: [R[0] - b[0], R[1] - b[1]] });
+  stepSnd();
+}
+const opT = (k, d) => (d < 0 ? '−' : '+') + (k == 'x' ? (Math.abs(d) == 1 ? '' : Math.abs(d)) + '<i>x</i>' : Math.abs(d));
+function terms(b) {
+  const [a, c] = b,
+    r = [];
+  if (a) r.push({ k: 'x', v: a, t: (a == 1 ? '' : a == -1 ? '−' : a < 0 ? '−' + -a : a) + '<i>x</i>' });
+  if (c || !a) r.push({ k: 'c', v: c, t: r.length ? (c < 0 ? '− ' : '+ ') + Math.abs(c) : (c < 0 ? '−' : '') + Math.abs(c) });
+  return r;
+}
+function sideH(b, d, bal) {
+  const dd = { x: d ? d[0] : 0, c: d ? d[1] : 0 },
+    u = {},
+    cell = (t, o, c) => `<span class="tc${c || ''}"><span class="tt">${t}</span><span class="to${o ? '' : ' e'}">${o || '&nbsp;'}</span></span>`;
+  let h = terms(b)
+    .map(t => {
+      const o = t.v && dd[t.k] && !u[t.k] ? ((u[t.k] = 1), dd[t.k]) : 0;
+      return cell(t.t, o ? opT(t.k, o) : '', o && bal ? (t.v + o ? ' bx' : ' cx') : '');
+    })
+    .join('');
+  ['x', 'c'].forEach(k => {
+    if (dd[k] && !u[k]) h += cell('&nbsp;', opT(k, dd[k]));
+  });
+  return h;
+}
+const row = (L, R, sy, dL, dR, bal) =>
+    `<div class="er"><span class="sd">${sideH(L, dL, bal)}</span><b>${sy}</b><span class="sd">${sideH(R, dR, bal)}</span></div>`,
+  wholeH = (b, n) =>
+    `<span class="tc bx"><span class="tt">${terms(b)
+      .map(t => t.t)
+      .join(' ')}</span><span class="to">÷${('' + n).replace('-', '−')}</span></span>`;
+function sheet(sy, done) {
+  if (!steps.length) return fmt(S.L) + '<b>' + sy + '</b>' + fmt(S.R);
+  const sb = st => st.k == 'd' || (st.dL[0] == st.dR[0] && st.dL[1] == st.dR[1] && (st.dL[0] || st.dL[1])),
+    lb = st => {
+      if (st.k == 'd') return tr('stDiv', ('' + st.n).replace('-', '−'));
+      if (!sb(st)) return tr('stNo');
+      const [p, q] = st.dL;
+      if (p && q) return tr('stMix');
+      const d = p || q;
+      return tr(d < 0 ? 'stSub' : 'stAdd', p ? (Math.abs(d) == 1 ? '' : Math.abs(d)) + '<i>x</i>' : Math.abs(d));
+    };
+  let h = '<div class="ws">';
+  steps.forEach((st, i) => {
+    const b = sb(st),
+      r =
+        st.k == 'd'
+          ? `<div class="er"><span class="sd">${wholeH(st.bL, st.n)}</span><b>=</b><span class="sd">${wholeH(st.bR, st.n)}</span></div>`
+          : row(st.bL, st.bR, '=', st.dL, st.dR, b);
+    h += `<div class="stp${i == steps.length - 1 ? ' nw' : ''}"><div class="sl2"><b>${tr('stp', i + 1)}</b> <mark${b ? '' : ' class="bad"'}>${lb(st)}</mark></div><div class="sr">${r}<hr></div></div>`;
+  });
+  if (sb(steps[steps.length - 1]))
+    h += `<div class="stp"><div class="sl2">${done ? '<b>' + tr('sol') + '</b>' : ''}</div><div class="sr">${row(co(S.L), co(S.R), sy)}</div></div>`;
+  return h + '</div>';
+}
+function msg(m) {
+  document.getElementById('msg').textContent = m;
+}
+function add(side, t) {
+  const sides = locked ? ['L', 'R'] : [side];
+  if (!guard(kindOf(t))) return;
+  for (const k of sides)
+    if (S[k][t] >= MAX) {
+      sfx('warn');
+      msg(tr('max', MAX));
+      return;
+    }
+  sides.forEach(k => S[k][t]++);
+  sfx('pick');
+  logOp(sides.includes('L') ? CV[t] : null, sides.includes('R') ? CV[t] : null);
+  msg('');
+  render();
+}
+function rem(side, t) {
+  const sides = locked ? ['L', 'R'] : [side];
+  if (!guard(kindOf(t))) return;
+  const op = OPPT[t];
+  for (const k of sides)
+    if (!S[k][t] && S[k][op] >= MAX) {
+      sfx('warn');
+      msg(tr('max', MAX));
+      return;
+    }
+  const R0 = {},
+    ad = [];
+  sides.forEach(k => (R0[k] = lr(k, t)));
+  sides.forEach(k => {
+    if (S[k][t]) S[k][t]--;
+    else {
+      S[k][op]++;
+      ad.push(k);
+    }
+  });
+  sfx('pick');
+  logOp(sides.includes('L') ? nd(t) : null, sides.includes('R') ? nd(t) : null);
+  msg('');
+  render();
+  sides.forEach(k => {
+    const r = ad.includes(k) ? lr(k, op) : R0[k];
+    if (r) pop(t, r);
+    if (!ad.includes(k) && R0[k]) fadeItem(t, R0[k]);
+  });
+}
+const PL = { x: '−x', nx: '+x', o: '−1', no: '+1' };
+const OPPT = { x: 'nx', nx: 'x', o: 'no', no: 'o' };
+const lr = (s, t) => {
+  const e = sc.querySelectorAll('[data-s="' + s + '"] [data-t="' + t + '"]');
+  return e.length ? e[e.length - 1].getBoundingClientRect() : null;
+};
+function fadeItem(t, r) {
+  const nw = performance.now();
+  if (!fadeItem.t || nw - fadeItem.t > 150) sfx('cross');
+  fadeItem.t = nw;
+  const d = document.createElement('div');
+  d.className = 'pi gh ' + t;
+  d.textContent = LBL[t];
+  Object.assign(d.style, {
+    position: 'fixed',
+    left: r.left + 'px',
+    top: r.top + 'px',
+    width: r.width + 'px',
+    height: r.height + 'px',
+    margin: '0',
+    fontSize: r.height * 0.55 + 'px',
+    pointerEvents: 'none',
+    zIndex: '15',
+  });
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 2050);
+}
+function pop(t, r) {
+  const d = document.createElement('div');
+  d.className = 'pop';
+  d.textContent = PL[t];
+  d.style.left = r.left + r.width / 2 + 'px';
+  d.style.top = r.top - 2 + 'px';
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 2000);
+}
+let drag = null,
+  ghost = null;
+sc.addEventListener('pointerdown', e => {
+  const g = e.target.closest('[data-t]');
+  if (!g) return;
+  drag = { side: g.closest('[data-s]').dataset.s, t: g.dataset.t, x: e.clientX, y: e.clientY, moved: false, rect: g.getBoundingClientRect() };
+  try {
+    sc.setPointerCapture(e.pointerId);
+  } catch (_) {}
+});
+sc.addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) {
+    drag.moved = true;
+    ghost = document.createElement('div');
+    ghost.className = 'pi ' + drag.t;
+    ghost.textContent = LBL[drag.t];
+    ghost.style.cssText = 'position:fixed;pointer-events:none;z-index:9;opacity:.9;width:38px;height:38px;margin:-19px 0 0 -19px';
+    document.body.appendChild(ghost);
+  }
+  if (ghost) {
+    ghost.style.left = e.clientX + 'px';
+    ghost.style.top = e.clientY + 'px';
+  }
+});
+sc.addEventListener(
+  'touchmove',
+  e => {
+    if (drag) e.preventDefault();
+  },
+  { passive: false },
+);
+function endDrag(e, cancel) {
+  if (!drag) return;
+  const d = drag;
+  drag = null;
+  if (ghost) {
+    ghost.remove();
+    ghost = null;
+  }
+  if (cancel) return;
+  if (!d.moved) {
+    if (!locked && d.t == tipT && d.side == tipSide) moveItem(d.side, tipP, d.t);
+    else rem(d.side, d.t);
+    return;
+  }
+  const r = sc.getBoundingClientRect(),
+    to = (e.clientX - r.left) / r.width < 0.5 ? 'L' : 'R';
+  if (to != d.side) moveItem(d.side, to, d.t);
+}
+sc.addEventListener('pointerup', e => endDrag(e));
+sc.addEventListener('pointercancel', e => endDrag(e, true));
+function moveItem(from, to, t) {
+  if (locked) {
+    msg(tr('unlockfirst'));
+    return;
+  }
+  const opp = OPPT[t];
+  if (!S[from][t]) return;
+  if (!guard(kindOf(t))) return;
+  if (S[to][opp] >= MAX) {
+    sfx('warn');
+    msg(tr('max', MAX));
+    return;
+  }
+  const r0 = lr(from, t);
+  S[from][t]--;
+  S[to][opp]++;
+  sfx('pick');
+  logOp(nd(t), nd(t));
+  msg('');
+  render();
+  if (r0) {
+    pop(t, r0);
+    fadeItem(t, r0);
+  }
+  const r1 = lr(to, opp);
+  if (r1) pop(t, r1);
+}
+function palette(el, side) {
+  el.innerHTML = T.map(t => `<button class="pi ${t}" data-t="${t}" aria-label="${tr('add')} ${LBL[t]}">${LBL[t]}</button>`).join('');
+  el.onclick = e => {
+    const b = e.target.closest('[data-t]');
+    if (b) add(side, b.dataset.t);
+  };
+}
+palette(pl, 'L');
+palette(pr, 'R');
+function lockIcon(on) {
+  const c = on ? '#e03131' : '#2f9e44',
+    sh = on ? 'M11 22V15a7 7 0 0 1 14 0v7' : 'M11 22V15a7 7 0 0 1 13.5-2.6';
+  return `<svg viewBox="0 0 36 44" aria-hidden="true"><path d="${sh}" fill="none" stroke="var(--beam)" stroke-width="4.5" stroke-linecap="round"/><rect x="5" y="22" width="26" height="20" rx="5" fill="${c}" stroke="var(--ink)" stroke-width="2"/><circle cx="18" cy="31" r="3" fill="#fff"/><rect x="16.7" y="32" width="2.6" height="6" rx="1" fill="#fff"/></svg><span>${tr(on ? 'lk1' : 'lk0')}</span>`;
+}
+function setLock() {
+  lock.innerHTML = lockIcon(locked);
+  lock.setAttribute('aria-pressed', locked);
+}
+const IC_S =
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6v20M9 27h14M5 9h22"/><path d="M5 9l-3 8M5 9l3 8M27 9l-3 8M27 9l3 8"/><path d="M1.5 17h7a3.5 3.5 0 0 1-7 0zM23.5 17h7a3.5 3.5 0 0 1-7 0z"/><circle cx="16" cy="5" r="1.6"/></svg>',
+  IC_H =
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14v-2c0-1.5 3-2 3-4.5A3 3 0 1 0 13 7.5"/><path d="M16 14L3 24h26z"/></svg>';
+function setView() {
+  const h = view == 'h';
+  vbtn.querySelector('.ic').innerHTML = h ? IC_H : IC_S;
+  vbtn.querySelector('.lb').textContent = tr(h ? 'vhang' : 'vscale');
+  vlist.querySelectorAll('[data-v]').forEach(li => {
+    li.querySelector('.ic').innerHTML = li.dataset.v == 'h' ? IC_H : IC_S;
+    li.setAttribute('aria-selected', li.dataset.v == view);
+  });
+  applyb.textContent = tr(h ? 'applyH' : 'apply');
+}
+lock.onclick = () => {
+  locked = !locked;
+  setLock();
+  sfx(locked ? 'lock' : 'unlock');
+  msg(tr(locked ? 'lockon' : 'lockoff'));
+  render();
+};
+sol.onclick = e => {
+  if (e.target.closest('#chk')) {
+    showSol = true;
+    sync = true;
+    render();
+  }
+};
+tx.oninput = () => {
+  sync = false;
+  render();
+};
+setx.onclick = () => {
+  sync = true;
+  msg(tr('balanced'));
+  render();
+};
+const closeDD = () => {
+  [
+    [vlist, vbtn],
+    [klist, kbtn],
+  ].forEach(([l, b]) => {
+    l.hidden = true;
+    b.setAttribute('aria-expanded', 'false');
+  });
+};
+vbtn.onclick = e => {
+  e.stopPropagation();
+  const o = vlist.hidden;
+  closeDD();
+  vlist.hidden = !o;
+  vbtn.setAttribute('aria-expanded', o);
+};
+vlist.onclick = e => {
+  e.stopPropagation();
+  const li = e.target.closest('[data-v]');
+  if (li) {
+    view = li.dataset.v;
+    closeDD();
+    setView();
+    draw();
+  }
+};
+vlist.onkeydown = e => {
+  if (e.key == 'Enter' || e.key == ' ') {
+    const li = e.target.closest('[data-v]');
+    if (li) {
+      e.preventDefault();
+      li.click();
+    }
+  }
+};
+document.addEventListener('click', closeDD);
+document.addEventListener('keydown', e => {
+  if (e.key == 'Escape') closeDD();
+});
+simp.onclick = () => {
+  S.L = mk(...co(S.L));
+  S.R = mk(...co(S.R));
+  msg(tr('simpd'));
+  render();
+};
+div.onclick = () => {
+  const k = +document.getElementById('k').value;
+  if (!k || k == 1) {
+    msg(tr('k2'));
+    return;
+  }
+  const c = [...co(S.L), ...co(S.R)];
+  if (rec && c.some(v => v)) {
+    if (!guard('d')) return;
+    const cf = c[0] || c[2];
+    if (k != cf) {
+      note(tr('gDivC'));
+      return;
+    }
+  }
+  if (c.every(v => v % k === 0) && c.some(v => v)) {
+    if (rec) steps.push({ k: 'd', n: k, bL: [c[0], c[1]], bR: [c[2], c[3]] });
+    S.L = mk(c[0] / k, c[1] / k);
+    S.R = mk(c[2] / k, c[3] / k);
+    msg(tr('divd', k));
+    render();
+  } else msg(tr('nodiv', k));
+};
 
-reset.onclick=()=>{locked=true;setLock();setK(2);eqin.value='';load(mk(0,0),mk(0,0))};
-newq.onclick=()=>{for(;;){const a1=1+Math.floor(Math.random()*8),a2=1+Math.floor(Math.random()*8),x0=Math.floor(Math.random()*13)-6,b1=Math.floor(Math.random()*19)-9,b2=(a1-a2)*x0+b1;
- if(a1!=a2&&Math.abs(b2)<=12){load(mk(a1,b1),mk(a2,b2));return}}};
-function side(s){
- s=s.replace(/\s+/g,'').replace(/[−–—]/g,'-').replace(/[×·]/g,'*').replace(/[\[{]/g,'(').replace(/[\]}]/g,')').toLowerCase();
- let i=0;
- const A=(p,q)=>[p[0]+q[0],p[1]+q[1]],N=p=>[-p[0]||0,-p[1]||0],
- M=(p,q)=>{if(p[0]&&q[0])throw 0;return[p[0]*q[1]+q[0]*p[1]||0,p[1]*q[1]||0]},
- isF=c=>c&&(c=='x'||c=='('||(c>='0'&&c<='9'));
- function fac(){const c=s[i];
-  if(c=='-'){i++;return N(fac())}
-  if(c=='+'){i++;return fac()}
-  if(c=='x'){i++;return[1,0]}
-  if(c=='('){i++;const r=ex();if(s[i]!=')')throw 0;i++;return r}
-  if(c>='0'&&c<='9'){const j=i;while(s[i]>='0'&&s[i]<='9')i++;return[0,+s.slice(j,i)]}
-  throw 0}
- function term(){let r=fac();for(;;){if(s[i]=='*'){i++;r=M(r,fac())}else if(isF(s[i]))r=M(r,fac());else return r}}
- function ex(){let r=term();while(s[i]=='+'||s[i]=='-'){const g=s[i++],t=term();r=A(r,g=='-'?N(t):t)}return r}
- try{const r=ex();return i==s.length?r:null}catch(_){return null}}
-function fromInput(){const v=eqin.value;if(!v.trim())return;const p=v.split('=');
- const l=p.length==2&&side(p[0]),r=l&&side(p[1]);
- if(!l||!r){msg(tr('badeq'));return}
- if([...l,...r].some(n=>!(Math.abs(n)<=MAX))){msg(tr('bigeq'));return}
- load(mk(...l),mk(...r));
- if(/\(/.test(v))msg(tr('expd',(fmt(S.L)+' = '+fmt(S.R)).replace(/<\/?i>/g,'')))}
-eqin.oninput=fromInput;applyb.onclick=fromInput;eqin.onkeydown=e=>{if(e.key=='Enter')fromInput()};
-langsel.onchange=()=>applyLang(langsel.value);gb.onclick=()=>gd.showModal();gd.onclick=e=>{if(e.target==gd||e.target.id=='gx')gd.close()};addEventListener('resize',()=>{if(S)draw();placeSlc()});
-let sv=null;try{sv=localStorage.getItem('lang')}catch(e){}
-if(!D[sv])sv='en';
-const fk=v=>v<0?'−'+(-v):''+v;
-function setK(v){document.getElementById('k').value=v;kv.textContent=fk(+v);klist.querySelectorAll('li').forEach(li=>li.setAttribute('aria-selected',li.dataset.k==v))}
-klist.innerHTML=[...Array(41).keys()].map(i=>i-20).filter(v=>v&&v!=1).map(v=>'<li role="option" data-k="'+v+'">'+fk(v)+'</li>').join('');setK(2);
-kbtn.onclick=e=>{e.stopPropagation();const o=klist.hidden;closeDD();klist.hidden=!o;kbtn.setAttribute('aria-expanded',o);if(o){const s=klist.querySelector('[aria-selected=true]');if(s)klist.scrollTop=s.offsetTop-klist.clientHeight/2+s.offsetHeight/2}};
-klist.onclick=e=>{e.stopPropagation();const li=e.target.closest('[data-k]');if(li){setK(li.dataset.k);closeDD()}};
-kbtn.onkeydown=e=>{if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();const vs=[...klist.children].map(li=>+li.dataset.k),i=vs.indexOf(+document.getElementById('k').value);setK(vs[Math.max(0,Math.min(vs.length-1,i+(e.key=='ArrowDown'?1:-1)))])}};
-let AC=null,wasDone=false,snd=(()=>{try{return localStorage.getItem('snd')!=='0'}catch(e){return true}})();
-function ac(){if(!snd)return null;if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state=='suspended')AC.resume();return AC}
-function tone(f,d,ty,v,t0,f2){const a=ac();if(!a)return;const t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.1,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}
-function noise(d,v,f0,f1,t0){const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime+(t0||0);s.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.value=v;s.connect(f);f.connect(g);g.connect(a.destination);s.start(t)}
-const SFX={pick:()=>tone(560,.08,'triangle',.12,0,400),cross:()=>{noise(.06,.14,5200,3600);noise(.06,.14,4400,3000,.07);noise(.06,.12,5000,3200,.14);tone(260,.14,'sine',.12,.2,120)},btn:()=>tone(740,.05,'triangle',.08,0,520),go:()=>{tone(520,.07,'triangle',.1);tone(780,.1,'triangle',.1,.06)},shuf:()=>[400,520,640,800].forEach((f,i)=>tone(f,.05,'square',.04,i*.04)),rst:()=>{tone(600,.09,'triangle',.1,0,400);tone(400,.12,'triangle',.1,.07,260)},op:()=>{tone(450,.06,'square',.05,0,380);tone(600,.08,'triangle',.08,.05)},open:()=>{tone(784,.12,'sine',.1);tone(1047,.18,'sine',.09,.08)},close:()=>{tone(1047,.08,'sine',.08);tone(784,.14,'sine',.08,.06)},tick:()=>tone(880,.03,'square',.04),sel:()=>tone(660,.05,'triangle',.09,0,880),reveal:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.14,'sine',.07,i*.06)),set:()=>{tone(500,.06,'triangle',.1);tone(750,.09,'triangle',.1,.05)},lock:()=>{tone(200,.1,'square',.07,0,110);tone(95,.14,'sine',.14,.04)},unlock:()=>{tone(640,.07,'square',.05);tone(960,.1,'triangle',.09,.06)},warn:()=>{tone(320,.13,'sawtooth',.06,0,240);tone(250,.18,'sawtooth',.06,.14,170)},tilt:d=>tone(d>0?170:210,.45,'sine',.08,0,d>0?250:150),step:()=>{tone(660,.14,'triangle',.1);tone(990,.22,'triangle',.1,.1)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.12,i*.09))};
-function sfx(n,a){if(!snd)return;try{SFX[n](a)}catch(e){}}
-function stepSnd(){const s=steps[steps.length-1];if(s&&s.k=='a'&&isBal(s)&&sdone(s,co(S.L),co(S.R)))setTimeout(()=>sfx('step'),600)}
-function setSnd(){snb.innerHTML=SimKit.icon(snd?'soundOn':'soundOff');snb.setAttribute('aria-pressed',snd)}
-const BS={applyb:'go',newq:'shuf',reset:'rst',simp:'op',simp2:'op',div:'op',gb:'open',gx:'close',chk:'reveal',setx:'set',vbtn:'tick',kbtn:'tick'};
-document.addEventListener('click',e=>{const el=e.target.closest('button,li[role=option]');if(!el||el.classList.contains('pi')||el.id=='lock'||el.id=='snb')return;sfx(BS[el.id]||(el.tagName=='LI'?'sel':'btn'))},true);
-langsel.addEventListener('change',()=>sfx('sel'));
-snb.onclick=()=>{snd=!snd;try{localStorage.setItem('snd',snd?'1':'0')}catch(e){}setSnd();sfx('pick')};
-addEventListener('pointerdown',()=>{if(snd)ac()},{passive:true});setSnd();
-function placeSlc(){const t=innerWidth>560?sol.parentElement:scw;if(slc.parentElement!==t)t.appendChild(slc)}placeSlc();
-simp2.onclick=()=>simp.onclick();
-load(mk(0,0),mk(0,0));applyLang(sv);
+reset.onclick = () => {
+  locked = true;
+  setLock();
+  setK(2);
+  eqin.value = '';
+  load(mk(0, 0), mk(0, 0));
+};
+newq.onclick = () => {
+  for (;;) {
+    const a1 = 1 + Math.floor(Math.random() * 8),
+      a2 = 1 + Math.floor(Math.random() * 8),
+      x0 = Math.floor(Math.random() * 13) - 6,
+      b1 = Math.floor(Math.random() * 19) - 9,
+      b2 = (a1 - a2) * x0 + b1;
+    if (a1 != a2 && Math.abs(b2) <= 12) {
+      load(mk(a1, b1), mk(a2, b2));
+      return;
+    }
+  }
+};
+function side(s) {
+  s = s.replace(/\s+/g, '').replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/[\[{]/g, '(').replace(/[\]}]/g, ')').toLowerCase();
+  let i = 0;
+  const A = (p, q) => [p[0] + q[0], p[1] + q[1]],
+    N = p => [-p[0] || 0, -p[1] || 0],
+    M = (p, q) => {
+      if (p[0] && q[0]) throw 0;
+      return [p[0] * q[1] + q[0] * p[1] || 0, p[1] * q[1] || 0];
+    },
+    isF = c => c && (c == 'x' || c == '(' || (c >= '0' && c <= '9'));
+  function fac() {
+    const c = s[i];
+    if (c == '-') {
+      i++;
+      return N(fac());
+    }
+    if (c == '+') {
+      i++;
+      return fac();
+    }
+    if (c == 'x') {
+      i++;
+      return [1, 0];
+    }
+    if (c == '(') {
+      i++;
+      const r = ex();
+      if (s[i] != ')') throw 0;
+      i++;
+      return r;
+    }
+    if (c >= '0' && c <= '9') {
+      const j = i;
+      while (s[i] >= '0' && s[i] <= '9') i++;
+      return [0, +s.slice(j, i)];
+    }
+    throw 0;
+  }
+  function term() {
+    let r = fac();
+    for (;;) {
+      if (s[i] == '*') {
+        i++;
+        r = M(r, fac());
+      } else if (isF(s[i])) r = M(r, fac());
+      else return r;
+    }
+  }
+  function ex() {
+    let r = term();
+    while (s[i] == '+' || s[i] == '-') {
+      const g = s[i++],
+        t = term();
+      r = A(r, g == '-' ? N(t) : t);
+    }
+    return r;
+  }
+  try {
+    const r = ex();
+    return i == s.length ? r : null;
+  } catch (_) {
+    return null;
+  }
+}
+function fromInput() {
+  const v = eqin.value;
+  if (!v.trim()) return;
+  const p = v.split('=');
+  const l = p.length == 2 && side(p[0]),
+    r = l && side(p[1]);
+  if (!l || !r) {
+    msg(tr('badeq'));
+    return;
+  }
+  if ([...l, ...r].some(n => !(Math.abs(n) <= MAX))) {
+    msg(tr('bigeq'));
+    return;
+  }
+  load(mk(...l), mk(...r));
+  if (/\(/.test(v)) msg(tr('expd', (fmt(S.L) + ' = ' + fmt(S.R)).replace(/<\/?i>/g, '')));
+}
+eqin.oninput = fromInput;
+applyb.onclick = fromInput;
+eqin.onkeydown = e => {
+  if (e.key == 'Enter') fromInput();
+};
+langsel.onchange = () => applyLang(langsel.value);
+gb.onclick = () => gd.showModal();
+gd.onclick = e => {
+  if (e.target == gd || e.target.id == 'gx') gd.close();
+};
+addEventListener('resize', () => {
+  if (S) draw();
+  placeSlc();
+});
+let sv = null;
+try {
+  sv = localStorage.getItem('lang');
+} catch (e) {}
+if (!CODES.includes(sv)) sv = 'en';
+const fk = v => (v < 0 ? '−' + -v : '' + v);
+function setK(v) {
+  document.getElementById('k').value = v;
+  kv.textContent = fk(+v);
+  klist.querySelectorAll('li').forEach(li => li.setAttribute('aria-selected', li.dataset.k == v));
+}
+klist.innerHTML = [...Array(41).keys()]
+  .map(i => i - 20)
+  .filter(v => v && v != 1)
+  .map(v => '<li role="option" data-k="' + v + '">' + fk(v) + '</li>')
+  .join('');
+setK(2);
+kbtn.onclick = e => {
+  e.stopPropagation();
+  const o = klist.hidden;
+  closeDD();
+  klist.hidden = !o;
+  kbtn.setAttribute('aria-expanded', o);
+  if (o) {
+    const s = klist.querySelector('[aria-selected=true]');
+    if (s) klist.scrollTop = s.offsetTop - klist.clientHeight / 2 + s.offsetHeight / 2;
+  }
+};
+klist.onclick = e => {
+  e.stopPropagation();
+  const li = e.target.closest('[data-k]');
+  if (li) {
+    setK(li.dataset.k);
+    closeDD();
+  }
+};
+kbtn.onkeydown = e => {
+  if (e.key == 'ArrowUp' || e.key == 'ArrowDown') {
+    e.preventDefault();
+    const vs = [...klist.children].map(li => +li.dataset.k),
+      i = vs.indexOf(+document.getElementById('k').value);
+    setK(vs[Math.max(0, Math.min(vs.length - 1, i + (e.key == 'ArrowDown' ? 1 : -1)))]);
+  }
+};
+let AC = null,
+  wasDone = false,
+  snd = (() => {
+    try {
+      return localStorage.getItem('snd') !== '0';
+    } catch (e) {
+      return true;
+    }
+  })();
+function ac() {
+  if (!snd) return null;
+  if (!AC) {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    try {
+      AC = new C();
+    } catch (e) {
+      return null;
+    }
+  }
+  if (AC.state == 'suspended') AC.resume();
+  return AC;
+}
+function tone(f, d, ty, v, t0, f2) {
+  const a = ac();
+  if (!a) return;
+  const t = a.currentTime + (t0 || 0),
+    o = a.createOscillator(),
+    g = a.createGain();
+  o.type = ty || 'sine';
+  o.frequency.setValueAtTime(f, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(v || 0.1, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g);
+  g.connect(a.destination);
+  o.start(t);
+  o.stop(t + d + 0.03);
+}
+function noise(d, v, f0, f1, t0) {
+  const a = ac();
+  if (!a) return;
+  const n = Math.floor(a.sampleRate * d),
+    b = a.createBuffer(1, n, a.sampleRate),
+    x = b.getChannelData(0);
+  for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = a.createBufferSource(),
+    f = a.createBiquadFilter(),
+    g = a.createGain(),
+    t = a.currentTime + (t0 || 0);
+  s.buffer = b;
+  f.type = 'bandpass';
+  f.frequency.setValueAtTime(f0, t);
+  f.frequency.exponentialRampToValueAtTime(f1, t + d);
+  g.gain.value = v;
+  s.connect(f);
+  f.connect(g);
+  g.connect(a.destination);
+  s.start(t);
+}
+const SFX = {
+  pick: () => tone(560, 0.08, 'triangle', 0.12, 0, 400),
+  cross: () => {
+    noise(0.06, 0.14, 5200, 3600);
+    noise(0.06, 0.14, 4400, 3000, 0.07);
+    noise(0.06, 0.12, 5000, 3200, 0.14);
+    tone(260, 0.14, 'sine', 0.12, 0.2, 120);
+  },
+  btn: () => tone(740, 0.05, 'triangle', 0.08, 0, 520),
+  go: () => {
+    tone(520, 0.07, 'triangle', 0.1);
+    tone(780, 0.1, 'triangle', 0.1, 0.06);
+  },
+  shuf: () => [400, 520, 640, 800].forEach((f, i) => tone(f, 0.05, 'square', 0.04, i * 0.04)),
+  rst: () => {
+    tone(600, 0.09, 'triangle', 0.1, 0, 400);
+    tone(400, 0.12, 'triangle', 0.1, 0.07, 260);
+  },
+  op: () => {
+    tone(450, 0.06, 'square', 0.05, 0, 380);
+    tone(600, 0.08, 'triangle', 0.08, 0.05);
+  },
+  open: () => {
+    tone(784, 0.12, 'sine', 0.1);
+    tone(1047, 0.18, 'sine', 0.09, 0.08);
+  },
+  close: () => {
+    tone(1047, 0.08, 'sine', 0.08);
+    tone(784, 0.14, 'sine', 0.08, 0.06);
+  },
+  tick: () => tone(880, 0.03, 'square', 0.04),
+  sel: () => tone(660, 0.05, 'triangle', 0.09, 0, 880),
+  reveal: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.14, 'sine', 0.07, i * 0.06)),
+  set: () => {
+    tone(500, 0.06, 'triangle', 0.1);
+    tone(750, 0.09, 'triangle', 0.1, 0.05);
+  },
+  lock: () => {
+    tone(200, 0.1, 'square', 0.07, 0, 110);
+    tone(95, 0.14, 'sine', 0.14, 0.04);
+  },
+  unlock: () => {
+    tone(640, 0.07, 'square', 0.05);
+    tone(960, 0.1, 'triangle', 0.09, 0.06);
+  },
+  warn: () => {
+    tone(320, 0.13, 'sawtooth', 0.06, 0, 240);
+    tone(250, 0.18, 'sawtooth', 0.06, 0.14, 170);
+  },
+  tilt: d => tone(d > 0 ? 170 : 210, 0.45, 'sine', 0.08, 0, d > 0 ? 250 : 150),
+  step: () => {
+    tone(660, 0.14, 'triangle', 0.1);
+    tone(990, 0.22, 'triangle', 0.1, 0.1);
+  },
+  win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.2, 'triangle', 0.12, i * 0.09)),
+};
+function sfx(n, a) {
+  if (!snd) return;
+  try {
+    SFX[n](a);
+  } catch (e) {}
+}
+function stepSnd() {
+  const s = steps[steps.length - 1];
+  if (s && s.k == 'a' && isBal(s) && sdone(s, co(S.L), co(S.R))) setTimeout(() => sfx('step'), 600);
+}
+function setSnd() {
+  snb.innerHTML = SimKit.icon(snd ? 'soundOn' : 'soundOff');
+  snb.setAttribute('aria-pressed', snd);
+}
+const BS = {
+  applyb: 'go',
+  newq: 'shuf',
+  reset: 'rst',
+  simp: 'op',
+  simp2: 'op',
+  div: 'op',
+  gb: 'open',
+  gx: 'close',
+  chk: 'reveal',
+  setx: 'set',
+  vbtn: 'tick',
+  kbtn: 'tick',
+};
+document.addEventListener(
+  'click',
+  e => {
+    const el = e.target.closest('button,li[role=option]');
+    if (!el || el.classList.contains('pi') || el.id == 'lock' || el.id == 'snb') return;
+    sfx(BS[el.id] || (el.tagName == 'LI' ? 'sel' : 'btn'));
+  },
+  true,
+);
+langsel.addEventListener('change', () => sfx('sel'));
+snb.onclick = () => {
+  snd = !snd;
+  try {
+    localStorage.setItem('snd', snd ? '1' : '0');
+  } catch (e) {}
+  setSnd();
+  sfx('pick');
+};
+addEventListener(
+  'pointerdown',
+  () => {
+    if (snd) ac();
+  },
+  { passive: true },
+);
+setSnd();
+function placeSlc() {
+  const t = innerWidth > 560 ? sol.parentElement : scw;
+  if (slc.parentElement !== t) t.appendChild(slc);
+}
+placeSlc();
+simp2.onclick = () => simp.onclick();
+load(mk(0, 0), mk(0, 0));
+applyLang(sv);
 </script>
 </body>
 </html>

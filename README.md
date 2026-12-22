@@ -24,7 +24,7 @@ Then put `<site-header></site-header>` right after `<body>` and `<site-footer></
 
 ### Buttons that look the same in every simulation
 
-`js/sim-kit.js` holds the icons every simulation shares (Lucide shapes) and reads English words aloud. Its styles are at the bottom of `css/app-shell.css`.
+`js/sim-kit.js` holds the icons every simulation shares (Lucide shapes) and reads English words aloud. It also plays the short notes for sound effects: `SimKit.note(pitch, length, wait)`. Its styles are at the bottom of `css/app-shell.css`.
 
 - Back link: `<a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>`. The words "to all simulations" hide on narrow screens.
 - Icons in HTML: `<i data-icon="help"></i>`. In JavaScript: `SimKit.icon("soundOn")`. The names are `back`, `prev`, `next`, `play`, `pause`, `replay`, `help`, `soundOn` and `soundOff`.
@@ -33,7 +33,7 @@ Then put `<site-header></site-header>` right after `<body>` and `<site-footer></
 
 The Proportional Relationships simulation uses the same icons from `lucide-react`, and the same classes.
 
-The menu and footer for all simulations are in `js/app-shell.js`. The five website pages have their own copy, so if you add or rename a page, change both.
+The menu and footer for all simulations are in `js/app-shell.js`. The six website pages have their own copy, so if you add or rename a page, change both.
 
 ## The Videos page
 
@@ -47,6 +47,8 @@ Then add 1 to the number after `data/videos.js?v=` in `videos.html`, so browsers
 - Their pictures: `assets/characters/`, drawn with the same code as the cartoons. Each file is a strip of 6 poses.
 
 The page doesn't embed the YouTube playlist itself, because YouTube often shows "Video unavailable" for a playlist of Shorts on another website.
+
+YouTube's player loads when a student first presses play. Until then the page shows the first episode's picture, so the page opens quickly.
 
 YouTube videos don't play when you open the file by double-clicking. To test this page, run `python3 -m http.server` in this folder and open `http://localhost:8000/videos.html`.
 
@@ -122,10 +124,10 @@ To update the site later, change the files, then run `git add .`, `git commit -m
 
 ### Link previews
 
-The preview picture for shared links uses the site's full address, in the `og:image` line near the top of all five pages. If the address changes, update that line.
+The preview picture for shared links uses the site's full address, in the `og:image` line near the top of all six pages. If the address changes, update that line.
 
 ## Pictures
 
 - `assets/logo.png` is the original logo.
-- `assets/logo-small.png` (page header) and `assets/favicon.png` (browser tab) are small copies made from it so pages load quickly. If you change the logo, replace these too.
+- `assets/logo-small.webp` (page header), `assets/favicon.png` (browser tab) and `assets/share.jpg` (preview picture for shared links) are small copies made from it so pages load quickly. If you change the logo, replace these too.
 - `assets/me.jpg` is the photo on the About page. If it is missing, the page shows the initials "MP".
