@@ -63,7 +63,7 @@ window.FILMS = [
     about: "No scale was strong enough to weigh an elephant. In 15th-century Vietnam, the story goes, Lương Thế Vinh did it with a boat, a line on the wood, and baskets of stones.",
     keywords: "Vietnamese Trạng Lường weight stones buffalo horse paper pomelo unit rate",
     picture: "assets/films/luong-the-vinh.webp",
-    premiere: "2027-01-21T08:00:00Z",
+    premiere: "2027-01-21T19:00:00Z",
     simulation: { title: "Proportional Relationships", path: "sims/proportional-relationships/index.html" }
   }
 ];
