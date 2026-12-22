@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Lessons | Math with Mr. Phan</title>
+<meta name="description" content="Quick math lessons from Mr. Phan. Each short video teaches one skill in less than a minute: percents, integers, slope, fractions and more.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math with Mr. Phan">
+<meta property="og:title" content="Quick Lessons | Math with Mr. Phan">
+<meta property="og:description" content="Quick math lessons from Mr. Phan. Each short video teaches one skill in less than a minute: percents, integers, slope, fractions and more.">
+<meta property="og:image" content="https://phungphan151.github.io/math-with-mr-phan/assets/share.jpg">
+<meta property="og:image:alt" content="Math with Mr. Phan logo">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="css/style.css?v=11">
+<script src="data/holidays.js?v=2"></script>
+<script src="js/holidays.js?v=3"></script>
+<script src="data/lessons.js?v=1" defer></script>
+<script src="js/main.js?v=7" defer></script>
+<script src="data/cast-lines.js?v=2" defer></script>
+<script src="js/cast.js?v=3" defer></script>
+<script src="js/videos.js?v=8" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-small.webp" alt="" width="135" height="90">
+      <span><span class="brand-name">Math with Mr.&nbsp;Phan</span><span class="brand-tag">Learn · Practice · Grow</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="simulations.html">Simulations</a></li>
+        <li>
+          <details class="submenu">
+            <summary class="is-current">Learn Math by Videos</summary>
+            <ul>
+              <li><a href="quick-lessons.html" aria-current="page">Quick Lessons<small>One skill in under a minute</small></a></li>
+              <li><a href="videos.html">Everyday Math Adventures<small>Short, funny episodes</small></a></li>
+              <li><a href="torch-of-numbers.html">Torch of Numbers<small>Films about great mathematicians</small></a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="about.html">About me</a></li>
+        <li><a href="contact.html">Contact me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="wrap series-tabs" aria-label="Video series">
+    <a href="quick-lessons.html" aria-current="page">Quick Lessons</a>
+    <a href="videos.html">Everyday Math Adventures</a>
+    <a href="torch-of-numbers.html">Torch of Numbers</a>
+  </nav>
+  <div class="scene">
+    <div class="scene-math" aria-hidden="true"><span>π</span><span>½</span><span>×</span><span>%</span><span>÷</span><span>+</span><span>=</span></div>
+    <svg class="scene-hills" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q180 5 400 55T820 50T1200 30V120H0Z" fill="#B4EBD0"/><path d="M0 100Q300 45 620 85T1200 70V120H0Z" fill="#7FDCB0"/></svg>
+    <div class="wrap scene-in">
+      <div class="scene-text">
+        <h1>Quick Lessons</h1>
+        <p class="lead">Learn one math skill in less than a minute. Watch the video, then practice it with a free simulation.</p>
+      </div>
+      <div class="cast" id="cast">
+        <div class="bubble-row">
+          <p class="bubble" id="bubble" role="status">Hi! Tap one of us!</p>
+          <button class="cast-sound" type="button" id="cast-sound" aria-pressed="true" aria-label="Character voices">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          </button>
+        </div>
+        <ul>
+        <li><button type="button" class="toon" data-toon="mr-phan" aria-label="Talk to Mr. Phan"><span class="toon-art" style="background-image:url(assets/characters/mr-phan.webp)"></span><span class="toon-name is-phan">Mr. Phan</span></button></li>
+        <li><button type="button" class="toon" data-toon="math-monster" aria-label="Talk to Math Monster"><span class="toon-art" style="background-image:url(assets/characters/math-monster.webp)"></span><span class="toon-name is-monster">Math Monster</span></button></li>
+        <li><button type="button" class="toon" data-toon="mr-calculator" aria-label="Talk to Mr. Calculator"><span class="toon-art" style="background-image:url(assets/characters/mr-calculator.webp)"></span><span class="toon-name is-calc">Mr. Calculator</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <section class="section" aria-label="Video lessons">
+    <div class="wrap watch">
+      <div class="card player-box" id="player-box"></div>
+      <div class="watch-side">
+        <div class="now">
+          <p class="episode-num" id="episode-label"></p>
+          <h2 id="episode-title" aria-live="polite"></h2>
+          <p id="episode-lesson"></p>
+          <p class="note" id="player-error" hidden>The video can't play here. <span id="player-error-code"></span> <a id="player-error-link" href="https://www.youtube.com/playlist?list=PLcLcXPHjnjAI" target="_blank" rel="noopener">Watch it on YouTube</a>.</p>
+          <div class="now-actions">
+            <button class="btn" type="button" id="prev-episode">Previous</button>
+            <button class="btn btn-primary" type="button" id="next-episode">Next lesson</button>
+            <a class="btn" id="episode-sim" hidden></a>
+          </div>
+        </div>
+        <div class="episodes-head"><h3>All lessons</h3><span id="episode-count" role="status"></span></div>
+        <label class="find"><span class="sr-only">Search lessons</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+          <input type="search" id="episode-search" placeholder="Search by number or word" autocomplete="off">
+        </label>
+        <ol class="episodes" id="episodes" data-word="lesson"></ol>
+        <div class="pager" id="pager">
+          <button class="btn" type="button" id="page-prev" aria-label="Earlier lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <input type="range" id="page-slider" min="1" value="1" aria-label="Move through the lessons">
+          <button class="btn" type="button" id="page-next" aria-label="Later lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <noscript><p>Turn on JavaScript to watch here, or use the YouTube link below.</p></noscript>
+        <a class="btn btn-youtube" href="https://www.youtube.com/playlist?list=PLcLcXPHjnjAI" target="_blank" rel="noopener">Open playlist on YouTube</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span class="year">2026</span> Math with Mr. Phan · Free for all students</p>
+    <nav aria-label="Footer"><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="simulations.html">Simulations</a></li>
+      <li><a href="videos.html">Learn Math by Videos</a></li>
+      <li><a href="about.html">About me</a></li>
+      <li><a href="contact.html">Contact me</a></li>
+    </ul></nav>
+  </div>
+</footer>
+</body>
+</html>

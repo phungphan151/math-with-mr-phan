@@ -1,5 +1,5 @@
 /*
-  WHAT THE CHARACTERS SAY on the Learn Math by Videos page.
+  WHAT THE CHARACTERS SAY on the Quick Lessons and Everyday Math Adventures pages.
 
   text:   the words in the bubble. Two lines in [brackets] are a riddle and its answer: the next tap gives the answer.
   speak:  how to read it aloud, when that differs from the text (numbers and signs as words).
@@ -46,4 +46,12 @@ window.CAST_LINES = {
 window.CAST_EVENTS = {
   notFound: { who: "math-monster", how: "wow", id: "monster-oops", text: "Oops. Did I eat that episode?" },
   lastEpisode: { who: "mr-phan", how: "wave", id: "phan-last", text: "That was the last episode. Which one was your favorite?" }
+};
+// The Quick Lessons page says these instead of the lines named on the left.
+window.CAST_LESSON_LINES = {
+  "phan-welcome": { who: "mr-phan", id: "phan-lesson-welcome", text: "Welcome! Pick a lesson. Each one takes less than a minute." },
+  "phan-mistakes": { who: "mr-phan", id: "phan-lesson-mistakes", text: "Mistakes are fine. They show you what to practice next." },
+  "phan-last": { who: "mr-phan", id: "phan-lesson-last", text: "That was the last lesson. Now try a simulation!" },
+  "calc-math": { who: "mr-calculator", id: "calc-lesson-math", text: "I did the math. You have time for one more lesson." },
+  "monster-oops": { who: "math-monster", id: "monster-lesson-oops", text: "Oops. Did I eat that lesson?" }
 };

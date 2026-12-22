@@ -1,5 +1,5 @@
 /*
-  The three characters at the top of the Learn Math by Videos page.
+  The three characters at the top of the Quick Lessons and Everyday Math Adventures pages.
   Each picture in assets/characters is a strip of 6 poses: stand, blink, wave, wave, talk, surprised.
   What they say is in data/cast-lines.js, and their voices are in assets/voices.
 */
@@ -11,6 +11,9 @@ window.Cast = (() => {
   const soundButton = document.getElementById("cast-sound");
   const voice = new Audio(); // one player, so a new line always stops the old one
   const listeners = [];
+  // The Quick Lessons page has its own words for some lines.
+  const lessons = document.getElementById("episodes").dataset.word === "lesson";
+  const forPage = (line) => (lessons && window.CAST_LESSON_LINES[line.id]) || line;
   const find = (name) => toons.find((t) => t.name === name);
   const pose = (toon, frame) => toon.button.style.setProperty("--frame", frame);
 
@@ -89,7 +92,7 @@ window.Cast = (() => {
   const wave = () => toons.forEach((toon) => { replay(toon.button, "hop"); act(toon, WAVE); });
 
   toons.forEach((toon) => {
-    const script = window.CAST_LINES[toon.name].flat();
+    const script = window.CAST_LINES[toon.name].flat().map(forPage);
     toon.button.addEventListener("click", () => {
       const line = script[toon.turn % script.length];
       toon.turn += 1;
@@ -105,7 +108,7 @@ window.Cast = (() => {
 
   return {
     wave,
-    event: (name) => { const { who, how, ...line } = window.CAST_EVENTS[name]; say(who, line, how); },
+    event: (name) => { const { who, how, ...line } = window.CAST_EVENTS[name]; say(who, forPage(line), how); },
     onSpeaking: (listener) => listeners.push(listener) // called with true when a voice starts, false when it stops
   };
 })();

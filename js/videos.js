@@ -1,5 +1,7 @@
 /*
-  The Learn Math by Videos page: one YouTube player, with the episodes listed next to it.
+  The Quick Lessons and Everyday Math Adventures pages: one YouTube player, with the videos listed next to it.
+  Each page has its own list (data/lessons.js or data/videos.js) and its own word for a video:
+  data-word="lesson" or data-word="episode" on the list. The notes below say "episode" for both.
   The player loads when a student first presses play. Until then the page shows the episode's picture.
   It loads one video at a time. Don't embed the whole playlist: YouTube's player for Shorts
   often answers "Video unavailable" (error 2 or 150) to that, even when every video is fine.
@@ -10,6 +12,8 @@
   let videos = all.filter((v) => v.title); // the ones that can be shown (see loadTitles)
   const $ = (id) => document.getElementById(id);
   const list = $("episodes");
+  const word = list.dataset.word;
+  const Word = word[0].toUpperCase() + word.slice(1);
   const prev = $("prev-episode");
   const next = $("next-episode");
   const message = $("player-error");
@@ -65,14 +69,14 @@
     const shown = found.slice(first, first + PER_PAGE);
     list.className = "episodes" + (page > from ? " from-right" : page < from ? " from-left" : "");
     list.replaceChildren(...(shown.length ? shown.map(card)
-      : [el("li", { className: "no-episodes" }, "No episode matches. Try another word, like “percent”.")]));
+      : [el("li", { className: "no-episodes" }, `No ${word} matches. Try another word, like “percent”.`)]));
     const range = shown.length > 1 ? `${first + 1}–${first + shown.length}` : `${first + 1}`;
     $("episode-count").textContent = !found.length ? "0 found"
-      : pages > 1 ? `${range} of ${found.length}` : `${found.length} ${found.length === 1 ? "episode" : "episodes"}`;
+      : pages > 1 ? `${range} of ${found.length}` : `${found.length} ${word}${found.length === 1 ? "" : "s"}`;
     $("pager").hidden = pages === 1;
     slider.max = pages;
     slider.value = page + 1;
-    slider.setAttribute("aria-valuetext", `Episodes ${range} of ${found.length}`);
+    slider.setAttribute("aria-valuetext", `${Word}s ${range} of ${found.length}`);
     $("page-prev").disabled = page === 0;
     $("page-next").disabled = page === pages - 1;
     markCurrent();
@@ -82,7 +86,7 @@
   function matches() {
     const query = plain(search.value).trim();
     if (!query) return videos;
-    const number = query.match(/^(?:ep|episode)?\s*0*(\d+)$/);
+    const number = query.match(/^(?:ep|episode|lesson)?\s*0*(\d+)$/);
     const exact = number ? videos.filter((v) => (v.label.match(/\d+/) || [])[0] === number[1]) : [];
     const words = query.split(/\s+/);
     const others = videos.filter((v) => {
@@ -104,7 +108,7 @@
   $("page-prev").addEventListener("click", () => showPage(page - 1));
   $("page-next").addEventListener("click", () => showPage(page + 1));
 
-  // Asks YouTube for the titles that data/videos.js leaves out. Private videos get no answer, so they stay hidden.
+  // Asks YouTube for the titles that the list leaves out. Private videos get no answer, so they stay hidden.
   async function loadTitles() {
     const missing = all.filter((v) => !v.title);
     await Promise.all(missing.map(async (v) => {
@@ -115,7 +119,7 @@
         // "EP03: The Birdhouse Ladder! #shorts" -> Episode 3, The Birdhouse Ladder!
         const text = (await res.json()).title.replace(/(^|\s)#[^\s#]+/g, "").trim();
         const ep = text.match(/^EP(?:ISODE)?\.?\s*0*(\d+)\s*[:.–—-]*\s*/i);
-        v.label ||= `Episode ${ep ? ep[1] : all.indexOf(v) + 1}`;
+        v.label ||= `${Word} ${ep ? ep[1] : all.indexOf(v) + 1}`;
         v.title = (ep && text.slice(ep[0].length)) || text || v.label;
       } catch { /* no connection: the episode stays hidden */ }
     }));

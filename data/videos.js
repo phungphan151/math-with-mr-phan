@@ -1,5 +1,5 @@
 /*
-  THE LIST OF EPISODES on the Learn Math by Videos page, in the order they play.
+  THE LIST OF EPISODES on the Everyday Math Adventures page (videos.html), in the order they play.
 
   To add a new episode, copy one { ... } block, paste it after the last one, and edit it.
   Keep the comma between blocks. Only the id is required:

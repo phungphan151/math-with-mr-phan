@@ -23,7 +23,7 @@ const VOICES = {
 const window = {};
 new Function("window", readFileSync(join(site, "data/cast-lines.js"), "utf8"))(window);
 const lines = Object.entries(window.CAST_LINES).flatMap(([who, list]) => list.flat().map((line) => ({ who, ...line })))
-  .concat(Object.values(window.CAST_EVENTS));
+  .concat(Object.values(window.CAST_EVENTS), Object.values(window.CAST_LESSON_LINES));
 const only = process.argv.slice(2);
 
 const out = join(site, "assets/voices");

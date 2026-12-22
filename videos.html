@@ -20,9 +20,9 @@
 <script src="js/holidays.js?v=3"></script>
 <script src="data/videos.js?v=5" defer></script>
 <script src="js/main.js?v=7" defer></script>
-<script src="data/cast-lines.js?v=1" defer></script>
-<script src="js/cast.js?v=2" defer></script>
-<script src="js/videos.js?v=7" defer></script>
+<script src="data/cast-lines.js?v=2" defer></script>
+<script src="js/cast.js?v=3" defer></script>
+<script src="js/videos.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +43,7 @@
           <details class="submenu">
             <summary class="is-current">Learn Math by Videos</summary>
             <ul>
+              <li><a href="quick-lessons.html">Quick Lessons<small>One skill in under a minute</small></a></li>
               <li><a href="videos.html" aria-current="page">Everyday Math Adventures<small>Short, funny episodes</small></a></li>
               <li><a href="torch-of-numbers.html">Torch of Numbers<small>Films about great mathematicians</small></a></li>
             </ul>
@@ -57,6 +58,7 @@
 
 <main id="main">
   <nav class="wrap series-tabs" aria-label="Video series">
+    <a href="quick-lessons.html">Quick Lessons</a>
     <a href="videos.html" aria-current="page">Everyday Math Adventures</a>
     <a href="torch-of-numbers.html">Torch of Numbers</a>
   </nav>
@@ -103,7 +105,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
           <input type="search" id="episode-search" placeholder="Search by number or word" autocomplete="off">
         </label>
-        <ol class="episodes" id="episodes"></ol>
+        <ol class="episodes" id="episodes" data-word="episode"></ol>
         <div class="pager" id="pager">
           <button class="btn" type="button" id="page-prev" aria-label="Earlier episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <input type="range" id="page-slider" min="1" value="1" aria-label="Move through the episodes">

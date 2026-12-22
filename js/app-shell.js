@@ -12,7 +12,7 @@
 
   const root = new URL("../", document.currentScript.src).href;
   const links = [["index.html", "Home"], ["simulations.html", "Simulations"], ["videos.html", "Learn Math by Videos"], ["about.html", "About me"], ["contact.html", "Contact me"]];
-  const series = [["videos.html", "Everyday Math Adventures", "Short, funny episodes"], ["torch-of-numbers.html", "Torch of Numbers", "Films about great mathematicians"]];
+  const series = [["quick-lessons.html", "Quick Lessons", "One skill in under a minute"], ["videos.html", "Everyday Math Adventures", "Short, funny episodes"], ["torch-of-numbers.html", "Torch of Numbers", "Films about great mathematicians"]];
   const videoMenu = `<li><details class="submenu"><summary>Learn Math by Videos</summary><ul>${series.map(([href, text, note]) =>
     `<li><a href="${root}${href}">${text}<small>${note}</small></a></li>`).join("")}</ul></details></li>`;
 

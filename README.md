@@ -33,16 +33,18 @@ Then put `<site-header></site-header>` right after `<body>` and `<site-footer></
 
 The Proportional Relationships simulation uses the same icons from `lucide-react`, and the same classes.
 
-The menu and footer for all simulations are in `js/app-shell.js`. The six website pages have their own copy, so if you add or rename a page, change both.
+The menu and footer for all simulations are in `js/app-shell.js`. The seven website pages have their own copy, so if you add or rename a page, change both.
 
-## The Videos page
+## The Quick Lessons and Everyday Math Adventures pages
+
+Both pages use the same player, `js/videos.js`. Quick Lessons is `quick-lessons.html`, and its list is `data/lessons.js`. To add a lesson, follow the steps below with those two files.
 
 To add an episode, open `data/videos.js` and add a line like `{ id: "ZTVlih_yDI4" }` after the last one. The page gets the title from YouTube. A private video stays hidden and appears by itself when you make it public. You can also write a title, a lesson summary and a practice link; the notes in that file show how. The page plays the episodes in that order.
 
 Then add 1 to the number after `data/videos.js?v=` in `videos.html`, so browsers load the new list instead of an old saved copy.
 
 - The list shows 3 episodes at a time. To change that, edit `PER_PAGE` in `js/videos.js`.
-- What Mr. Phan, Math Monster and Mr. Calculator say when you tap them: `data/cast-lines.js`. Their voices are in `assets/voices/`.
+- What Mr. Phan, Math Monster and Mr. Calculator say when you tap them: `data/cast-lines.js`. A few lines are different on the Quick Lessons page. Their voices are in `assets/voices/`.
 - Character voices: after changing words, run `node apps-src/character-voices/make-voices.mjs` in this folder. It makes the sounds with the cartoon voices and needs the `videos/mrphan-promo-reel` project and ffmpeg. Then add 1 to `?v=` after `.mp3` in `js/cast.js`.
 - Their pictures: `assets/characters/`, drawn with the same code as the cartoons. Each file is a strip of 6 poses.
 
@@ -85,7 +87,7 @@ It is plain HTML, CSS and JavaScript in `sims/percentage/`, so there is nothing 
 
 ## Holiday decorations
 
-The six website pages decorate themselves for 10 holidays: New Year, Lunar New Year, Valentine's Day, Easter, Mother's Day, Father's Day, July 4th, Halloween, Thanksgiving and Christmas. The simulations stay plain, so students can focus.
+The seven website pages decorate themselves for 10 holidays: New Year, Lunar New Year, Valentine's Day, Easter, Mother's Day, Father's Day, July 4th, Halloween, Thanksgiving and Christmas. The simulations stay plain, so students can focus.
 
 The decorations start 7 days before the holiday and end at midnight at the end of the holiday, every year, by the date on the visitor's device. When two holidays are close, the page shows the earlier one first. Christmas, for example, ends on December 25, and New Year starts on December 26.
 
@@ -94,7 +96,7 @@ The decorations start 7 days before the holiday and end at midnight at the end o
 - **What falls, fireworks, and how it all works:** `js/holidays.js`. **Colors and the snow on the buttons:** `css/holidays.css`.
 - **The logo:** it is decorated differently on each holiday, for example with a Santa hat at Christmas. These are the `-logo.svg` pictures, which lie on top of `logo-small.webp`. If you change the logo, move the decorations in `make-art.mjs` too.
 - **Pictures:** `assets/holidays/`. They are drawn by code: edit `apps-src/holiday-art/make-art.mjs`, then run `node apps-src/holiday-art/make-art.mjs` in this folder.
-- After a change to the colors or pictures, add 1 to `VERSION` in `js/holidays.js`. After a change to either `holidays.js` file, add 1 to its `?v=` in all six pages.
+- After a change to the colors or pictures, add 1 to `VERSION` in `js/holidays.js`. After a change to either `holidays.js` file, add 1 to its `?v=` in all seven pages.
 
 Visitors can press "Turn off holiday effects" at the bottom of the page, and the website remembers it. Nothing moves for people who ask their device for less motion.
 
@@ -139,7 +141,7 @@ To update the site later, change the files, then run `git add .`, `git commit -m
 
 ### Link previews
 
-The preview picture for shared links uses the site's full address, in the `og:image` line near the top of all six pages. If the address changes, update that line.
+The preview picture for shared links uses the site's full address, in the `og:image` line near the top of all seven pages. If the address changes, update that line.
 
 ## Pictures
 
