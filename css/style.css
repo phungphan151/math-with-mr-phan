@@ -275,7 +275,15 @@ button:hover>.play-badge{scale:1.08}
 .torch .lead{margin:12px auto 0;color:#FFF3D6;text-wrap:balance}
 .thinkers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 10px;list-style:none;margin:8px 0 0;padding:0 0 20px}
 .thinkers li{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;line-height:1.3}
-.thinkers img{width:100%;max-width:190px;height:auto;margin-bottom:8px}
+.thinkers-box{position:relative}
+.thinker{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;width:100%;padding:0;border:0;border-radius:var(--r);background:none;color:inherit;font:inherit;line-height:1.3;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.thinker-art{position:relative;display:block;width:100%;max-width:190px;margin-bottom:8px;transform-origin:50% 100%;transition:transform .15s ease}
+.thinker:hover .thinker-art,.thinker.talking .thinker-art{transform:scale(1.05)}
+.thinker-art img{display:block;width:100%;height:auto}
+.thinker.awake img{visibility:hidden}
+.thinker-poses{position:absolute;inset:0;background-size:600% 100%;background-position:calc(var(--frame,0)*20%) 0}
+.thinker-says{position:absolute;z-index:2;width:min(330px,100%);margin:0;padding:12px 16px;border:var(--line);border-radius:var(--r);background:#fff;color:var(--navy);font-weight:800;line-height:1.35;pointer-events:none;animation:bubble-pop .28s cubic-bezier(.3,1.6,.5,1)}
+.thinker-says::before{content:"";position:absolute;bottom:100%;left:clamp(22px,var(--tail),calc(100% - 22px));width:18px;height:18px;margin:0 0 -10px -12px;border:solid var(--navy);border-width:3px 0 0 3px;background:#fff;transform:rotate(45deg)}
 .thinkers strong{font:800 1.15rem/1.2 var(--body);color:#fff} /* not Fredoka: it has no Vietnamese letters */
 .thinkers span{font-size:.95rem}
 .film .actions{justify-content:flex-start;margin:0}
@@ -306,6 +314,11 @@ button.film-screen{cursor:pointer}
 
 /* About */
 .about{display:grid;grid-template-columns:300px 1fr;gap:clamp(28px,5vw,64px);align-items:start;padding-block:clamp(36px,6vw,72px) 48px}
+/* The cartoon Mr. Phan stands behind the photo and waves: a strip of 5 poses, assets/characters/peek.webp */
+.portrait{position:relative;isolation:isolate;--size:300px;width:var(--size);padding-top:calc(var(--size)*.58)}
+.peek{position:absolute;z-index:-1;top:0;left:3.5%;width:93%;aspect-ratio:1;margin-top:calc(var(--size)*-.13);background-size:500% 100%;background-position:50% 0;animation:peek-rise .7s cubic-bezier(.3,1.5,.5,1) .3s both,peek-wave 5s step-end 1s infinite}
+@keyframes peek-rise{from{transform:translateY(70%)}}
+@keyframes peek-wave{12%,28%,44%{background-position-x:0%}10%,14%,26%,30%,42%,46%{background-position-x:25%}0%,8%,16%,24%,32%,40%,48%,to{background-position-x:50%}2%,6%,18%,22%,34%,38%{background-position-x:75%}4%,20%,36%{background-position-x:100%}}
 .photo{position:relative;width:100%;max-width:300px;aspect-ratio:1;border:var(--line);border-radius:50%;box-shadow:6px 6px 0 var(--navy);background:var(--yellow);overflow:hidden;display:grid;place-items:center;font:700 6rem/1 var(--head)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .prose{display:grid;gap:18px;justify-items:start}
@@ -371,12 +384,14 @@ button.film-screen{cursor:pointer}
 @media (max-width:860px){
   .three{grid-template-columns:1fr}
   .about{grid-template-columns:1fr}
-  .photo{max-width:220px;font-size:4.5rem}
+  .portrait{--size:220px;margin-inline:auto}
+  .photo{font-size:4.5rem}
 }
 @media (max-width:719px){
   .film{grid-template-columns:minmax(0,1fr)}
   .thinkers{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .thinkers img{max-width:130px}
+  .thinker-art{max-width:130px}
+  .thinker-says{padding:9px 13px;font-size:.95rem;line-height:1.3}
   .thinkers strong{font-size:.92rem}
   .thinkers span{font-size:.85rem}
   .series-tabs a{flex:1 1 auto;justify-content:center}

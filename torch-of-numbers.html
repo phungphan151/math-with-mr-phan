@@ -15,12 +15,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 <script src="data/holidays.js?v=2"></script>
-<script src="js/holidays.js?v=3"></script>
+<script src="js/holidays.js?v=4"></script>
 <script src="js/main.js?v=7" defer></script>
 <script src="data/films.js?v=4" defer></script>
 <script src="js/films.js?v=5" defer></script>
+<script src="data/mathematicians.js?v=1" defer></script>
+<script src="js/mathematicians.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,15 +65,18 @@
   <div class="torch">
     <div class="wrap">
       <h1>Torch of Numbers</h1>
-      <p class="lead">Meet the great mathematicians of the world. Each animated film tells the story of one person and the idea they passed on to us.</p>
+      <p class="lead">Meet the great mathematicians of the world. Each animated film tells the story of one person and the idea they passed on to us. Tap a person to say hi!</p>
+      <div class="thinkers-box">
       <ul class="thinkers" aria-label="Mathematicians in this series">
-        <li><img src="assets/mathematicians/pythagoras.webp" alt="" width="400" height="698"><strong>Pythagoras</strong><span>Greece</span><span>Right triangles</span></li>
-        <li><img src="assets/mathematicians/archimedes.webp" alt="" width="400" height="698"><strong>Archimedes</strong><span>Syracuse</span><span>Closing in on π</span></li>
-        <li><img src="assets/mathematicians/eratosthenes.webp" alt="" width="400" height="698"><strong>Eratosthenes</strong><span>Alexandria</span><span>The size of the Earth</span></li>
-        <li><img src="assets/mathematicians/hypatia.webp" alt="" width="400" height="698"><strong>Hypatia</strong><span>Alexandria</span><span>Math and the stars</span></li>
-        <li><img src="assets/mathematicians/brahmagupta.webp" alt="" width="400" height="698"><strong>Brahmagupta</strong><span>India</span><span>Rules for zero</span></li>
-        <li><img src="assets/mathematicians/luong-the-vinh.webp" alt="" width="400" height="698"><strong>Lương Thế Vinh</strong><span>Vietnam</span><span>Practical math</span></li>
+        <li><button type="button" class="thinker" data-name="pythagoras"><span class="thinker-art"><img src="assets/mathematicians/pythagoras.webp" alt="" width="400" height="698"></span><strong>Pythagoras</strong><span>Greece</span><span>Right triangles</span></button></li>
+        <li><button type="button" class="thinker" data-name="archimedes"><span class="thinker-art"><img src="assets/mathematicians/archimedes.webp" alt="" width="400" height="698"></span><strong>Archimedes</strong><span>Syracuse</span><span>Closing in on π</span></button></li>
+        <li><button type="button" class="thinker" data-name="eratosthenes"><span class="thinker-art"><img src="assets/mathematicians/eratosthenes.webp" alt="" width="400" height="698"></span><strong>Eratosthenes</strong><span>Alexandria</span><span>The size of the Earth</span></button></li>
+        <li><button type="button" class="thinker" data-name="hypatia"><span class="thinker-art"><img src="assets/mathematicians/hypatia.webp" alt="" width="400" height="698"></span><strong>Hypatia</strong><span>Alexandria</span><span>Math and the stars</span></button></li>
+        <li><button type="button" class="thinker" data-name="brahmagupta"><span class="thinker-art"><img src="assets/mathematicians/brahmagupta.webp" alt="" width="400" height="698"></span><strong>Brahmagupta</strong><span>India</span><span>Rules for zero</span></button></li>
+        <li><button type="button" class="thinker" data-name="luong-the-vinh"><span class="thinker-art"><img src="assets/mathematicians/luong-the-vinh.webp" alt="" width="400" height="698"></span><strong>Lương Thế Vinh</strong><span>Vietnam</span><span>Practical math</span></button></li>
       </ul>
+      <p class="thinker-says" id="thinker-says" role="status" hidden></p>
+      </div>
     </div>
   </div>
   <section class="section" aria-label="Films">

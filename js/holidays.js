@@ -1,12 +1,12 @@
 /*
-  Holiday decorations for the website pages: an outfit for the logo, things that fall behind the page, a garland under the header,
+  Holiday decorations for the website pages: an outfit for the logo and for the characters, things that fall behind the page, a garland under the header,
   a visitor that crosses the sky, two friends in the corners, and a scene above the footer.
   Which holiday, and when: data/holidays.js. Colors: css/holidays.css. Pictures: assets/holidays/.
   This file runs before the page is drawn, so the page never jumps when the decorations arrive.
 */
 (() => {
   const KEY = "holiday-effects"; // "off" when the visitor turned the decorations off
-  const VERSION = 3; // add 1 after changing css/holidays.css or a picture
+  const VERSION = 4; // add 1 after changing css/holidays.css or a picture
   const root = document.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   let choice = null; // "on", "off", or null when the visitor never pressed the button
@@ -231,6 +231,13 @@
     logo.before(dressed);
     dressed.append(logo, picture(id, "logo", ""));
     added.push(() => dressed.replaceWith(logo));
+
+    // The characters change clothes: assets/characters/<holiday>/<character>.webp instead of assets/characters/<character>.webp
+    document.querySelectorAll("[data-dress]").forEach((toon) => {
+      const everyday = toon.style.backgroundImage;
+      toon.style.backgroundImage = `url(assets/characters/${id}/${toon.dataset.dress}.webp?v=${VERSION})`;
+      added.push(() => { toon.style.backgroundImage = everyday; });
+    });
 
     const garland = make("div", "holiday-garland");
     put(document.querySelector(".site-header"), "after", garland);

@@ -47,13 +47,22 @@ Then add 1 to the number after `data/videos.js?v=` in `videos.html`, so browsers
 - The list shows 3 episodes at a time. To change that, edit `PER_PAGE` in `js/videos.js`.
 - What Mr. Phan, Math Monster and Mr. Calculator say when you tap them: `data/cast-lines.js`. A few lines are different on the Quick Lessons page. Their voices are in `assets/voices/`.
 - Character voices: after changing words, run `node apps-src/character-voices/make-voices.mjs` in this folder. It makes the sounds with the cartoon voices and needs the `videos/mrphan-promo-reel` project and ffmpeg. Then add 1 to `?v=` after `.mp3` in `js/cast.js`.
-- Their pictures: `assets/characters/`, drawn with the same code as the cartoons. Each file is a strip of 6 poses.
+- Their pictures: `assets/characters/`, drawn with the same code as the cartoons. Each file is a strip of 6 poses. `peek.webp` is Mr. Phan waving behind his photo on the About me page.
+- Their holiday clothes: `assets/characters/<holiday>/`. To change them, edit `apps-src/character-art/costumes.js`, then run `node apps-src/character-art/make-characters.mjs` in this folder. It needs the `videos/everyday-math-adventures` project, Google Chrome and ffmpeg. Then add 1 to `VERSION` in `js/holidays.js`, and add 1 to its `?v=` in all seven pages.
 
 The page doesn't embed the YouTube playlist itself, because YouTube often shows "Video unavailable" for a playlist of Shorts on another website.
 
 YouTube's player loads when a student first presses play. Until then the page shows the first episode's picture, so the page opens quickly.
 
 YouTube videos don't play when you open the file by double-clicking. To test this page, run `python3 -m http.server` in this folder and open `http://localhost:8000/videos.html`.
+
+## The mathematicians on the Torch of Numbers page
+
+Tap one, and they introduce themselves. The words are in `data/mathematicians.js`, and the code is `js/mathematicians.js`.
+
+- After changing words, make the voice again: `node apps-src/character-voices/make-mathematician-voices.mjs hypatia` (with the name you changed). It uses the voices of the films.
+- Their pictures: `node apps-src/mathematician-art/make-poses.mjs`. It needs the `videos/torch-of-numbers` project.
+- Then add 1 to `VERSION` in `js/mathematicians.js`, and add 1 to the `?v=` of the files you changed in `torch-of-numbers.html`.
 
 ## Change the Proportional Relationships simulation
 
@@ -109,6 +118,7 @@ The decorations start 7 days before the holiday and end at midnight at the end o
 - **The logo:** it is decorated differently on each holiday, for example with a Santa hat at Christmas. These are the `-logo.svg` pictures, which lie on top of `logo-small.webp`. If you change the logo, move the decorations in `make-art.mjs` too.
 - **Pictures:** `assets/holidays/`. They are drawn by code: edit `apps-src/holiday-art/make-art.mjs`, then run `node apps-src/holiday-art/make-art.mjs` in this folder.
 - After a change to the colors or pictures, add 1 to `VERSION` in `js/holidays.js`. After a change to either `holidays.js` file, add 1 to its `?v=` in all seven pages.
+- **The characters:** Mr. Phan, Math Monster and Mr. Calculator change clothes too. See "Their holiday clothes" above.
 
 Visitors can press "Turn off holiday effects" at the bottom of the page, and the website remembers it. Nothing moves for people who ask their device for less motion.
 
