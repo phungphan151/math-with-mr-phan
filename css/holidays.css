@@ -1,0 +1,102 @@
+/* Holiday decorations. js/holidays.js loads this file only while a holiday is on. */
+
+/* The page background and the ground of each holiday */
+[data-holiday=christmas]{--cream:#D3E6F9;--grid:#C2DAF2;--ground:#fff;--ground-2:#EAF4FE}
+[data-holiday=new-year]{--cream:#ECE8FF;--grid:#DFD8FA;--ground:#8F7BEA;--ground-2:#BBAEF5}
+[data-holiday=lunar-new-year]{--cream:#FFECE2;--grid:#FADCCE;--ground:#D9272E;--ground-2:#F2B84B}
+[data-holiday=valentines-day]{--cream:#FFE9EE;--grid:#F9D8E0;--ground:#F48FAE;--ground-2:#FBC1D1}
+[data-holiday=easter]{--cream:#EAF6FB;--grid:#D8EAF2;--ground:#8FD07A;--ground-2:#BDE6A8}
+[data-holiday=mothers-day]{--cream:#FFF0F0;--grid:#F8DFE0;--ground:#9BD38A;--ground-2:#C7E9B6}
+[data-holiday=fathers-day]{--cream:#E6F2FA;--grid:#D3E5F1;--ground:#7CC48A;--ground-2:#B3DFB4}
+[data-holiday=july-4th]{--cream:#EAF0FC;--grid:#D9E2F5;--ground:#7DBF72;--ground-2:#B2DCA0}
+[data-holiday=thanksgiving]{--cream:#FFF1DA;--grid:#F6E2C1;--ground:#E2A03F;--ground-2:#F2C879}
+
+/* Behind the page: what falls, and the visitor that crosses the sky */
+.holiday-canvas{position:fixed;inset:0;z-index:-1;width:100%;height:100%;opacity:.8;pointer-events:none}
+[data-holiday=christmas] .holiday-canvas{opacity:1}
+.scene,.torch{position:relative;isolation:isolate}
+.holiday-copy{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.holiday-flight{position:absolute;inset:0 0 auto;z-index:-1;height:240px;overflow:hidden;pointer-events:none}
+.holiday-garland .holiday-flight{top:30px}
+.holiday-flyer{position:absolute;top:8px;left:0;height:clamp(84px,10vw,128px);width:auto;max-width:none;animation:holiday-fly 26s linear 1.5s infinite both}
+/* On the video pages it flies inside the colored banner, so the title moves down a little. */
+:is(.scene,.torch) .holiday-flyer{height:clamp(62px,7vw,86px)}
+[data-holiday] .torch h1{padding-top:clamp(82px,9vw,116px)}
+@media (max-width:900px){[data-holiday] .scene-in{padding-top:72px}}
+/* Only the home page has room for a big one above its title. */
+.holiday-garland:not(:has(+main .hero)) .holiday-flyer{top:12px;height:clamp(56px,7vw,78px)}
+@keyframes holiday-fly{0%{transform:translateX(-110%)}72%,100%{transform:translateX(100vw)}}
+
+/* Under the header */
+.holiday-garland{position:relative;height:46px;background-repeat:repeat-x;background-position:50% 0;background-size:auto 46px;pointer-events:none}
+[data-holiday=christmas] .holiday-garland{background-image:url(../assets/holidays/christmas-garland.svg)}
+[data-holiday=new-year] .holiday-garland{background-image:url(../assets/holidays/new-year-garland.svg)}
+[data-holiday=lunar-new-year] .holiday-garland{background-image:url(../assets/holidays/lunar-new-year-garland.svg)}
+[data-holiday=valentines-day] .holiday-garland{background-image:url(../assets/holidays/valentines-day-garland.svg)}
+[data-holiday=easter] .holiday-garland{background-image:url(../assets/holidays/easter-garland.svg)}
+[data-holiday=mothers-day] .holiday-garland{background-image:url(../assets/holidays/mothers-day-garland.svg)}
+[data-holiday=fathers-day] .holiday-garland{background-image:url(../assets/holidays/fathers-day-garland.svg)}
+[data-holiday=july-4th] .holiday-garland{background-image:url(../assets/holidays/july-4th-garland.svg)}
+[data-holiday=thanksgiving] .holiday-garland{background-image:url(../assets/holidays/thanksgiving-garland.svg)}
+
+/* Two friends in the empty sides of wide screens (the page itself is 1080px wide) */
+.holiday-sides{display:none}
+@media (min-width:1260px) and (min-height:560px){
+  .holiday-sides{display:block;transition:opacity .3s ease}
+  .holiday-sides.away{opacity:0}
+  .holiday-sides img{position:fixed;bottom:10px;z-index:-1;width:min(calc((100vw - 1080px)/2 - 14px),230px);height:auto;pointer-events:none}
+  .holiday-sides img:first-child{left:7px}
+  .holiday-sides img:last-child{right:7px}
+  [data-holiday] .d-line{display:none} /* the number line on the home page is in the same corner */
+}
+
+/* The scene above the footer */
+.holiday-scene{position:relative;overflow:hidden;pointer-events:none}
+.holiday-scene .wrap{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:220px;padding-bottom:22px}
+.holiday-left,.holiday-right{flex:none;height:clamp(150px,20vw,230px);width:auto}
+.holiday-ground::before,.holiday-ground::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-70px;height:150px;border:var(--line)}
+.holiday-ground::before{background:var(--ground-2);border-radius:60% 40% 0 0/100% 70% 0 0;bottom:-46px}
+.holiday-ground::after{background:var(--ground);border-radius:45% 55% 0 0/60% 100% 0 0}
+.holiday-sign{
+  position:relative;display:grid;gap:2px;margin-bottom:26px;padding:14px 26px;border:var(--line);border-radius:var(--r);background:#fff;
+  box-shadow:4px 4px 0 var(--navy);font:800 1.1rem/1.3 var(--body);text-align:center;
+}
+.holiday-sign strong{font:700 clamp(1.35rem,1rem + 1.4vw,2rem)/1.15 var(--head)}
+.holiday-sign::before,.holiday-sign::after{content:"";position:absolute;top:100%;width:12px;height:40px;border:var(--line);border-top:0;background:#C98B52}
+.holiday-sign::before{left:22%}.holiday-sign::after{right:22%}
+@media (max-width:760px){
+  .holiday-scene .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;padding-block:20px 14px}
+  .holiday-sign{order:-1;grid-column:1/-1;justify-self:center;margin:0}
+  .holiday-sign::before,.holiday-sign::after{display:none}
+  .holiday-left,.holiday-right{width:100%;height:min(170px,42vw);object-fit:contain;object-position:0 100%}
+  .holiday-right{object-position:100% 100%}
+}
+
+.holiday-switch{min-height:44px;padding:8px 16px;border:2px solid #fff;border-radius:999px;background:none;color:#fff;font:800 1rem/1.2 var(--body);cursor:pointer}
+.holiday-switch:hover{background:#fff;color:var(--navy)}
+
+/* Christmas: snow piles up on the buttons and the text boxes */
+[data-holiday=christmas] :is(.btn,.chip,.nav>ul>li>a,.series-tabs a){position:relative}
+[data-holiday=christmas] :is(.btn,.chip,.nav>ul>li>a,.submenu summary,.series-tabs a,.find)::before,
+[data-holiday=christmas] .field::after{
+  content:"";height:20px;border:solid transparent;border-width:0 34px;pointer-events:none;
+  border-image:url(../assets/holidays/christmas-snow.svg) 0 34 fill/0 34px round;
+  transform-origin:50% 60%;animation:holiday-pile 9s ease-out both;
+}
+[data-holiday=christmas] :is(.btn,.chip,.nav>ul>li>a,.submenu summary,.series-tabs a,.find)::before{position:absolute;z-index:1;top:-12px;left:4px;right:4px}
+[data-holiday=christmas] :is(.chip,.nav>ul>li>a,.submenu summary,.series-tabs a,.find)::before{left:12px;right:12px}
+[data-holiday=christmas] .submenu summary{position:relative}
+[data-holiday=christmas] :is(.slider-controls,.pager) .btn::before{border-width:0 17px;border-image-width:0 17px}
+/* A text box can't hold decorations itself, so its row in the form does. */
+[data-holiday=christmas] .field>label{grid-area:1/1}
+[data-holiday=christmas] .field>:is(input,select,textarea){grid-area:2/1}
+[data-holiday=christmas] .field::after{grid-area:2/1;position:relative;z-index:1;align-self:start;margin:-9px 5px 0}
+@keyframes holiday-pile{from{transform:scaleY(0);opacity:0}15%{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  .holiday-flight{display:none}
+  [data-holiday] .torch h1{padding-top:clamp(28px,4vw,44px)}
+}
+@media print{
+  .holiday-canvas,.holiday-garland,.holiday-sides,.holiday-scene{display:none}
+}
