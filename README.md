@@ -95,6 +95,17 @@ It is plain JavaScript in `sims/ratios/`:
 
 After a change, add 1 to that file's `?v=` in `sims/ratios/index.html`. The version number is in the footer of the same file.
 
+## Change the Subtracting Integers simulation
+
+It is plain JavaScript in `sims/integer-subtraction/`:
+
+- Words in five languages: `words.js`
+- The math, the practice questions and which hint a wrong answer gets: `math.js`. The number line goes from −8 to 8; to change that, edit `MAX` there.
+- The number line with its two points and arrow: `line.js`
+- The page, the steps and the solutions: `integers.js`.- Colors: the top of `integers.css`
+
+After a change, add 1 to that file's `?v=` in `sims/integer-subtraction/index.html`. The version number is in the footer of the same file.
+
 ## Change the Percentage simulation
 
 It is plain HTML, CSS and JavaScript in `sims/percentage/`, so there is nothing to build: edit and refresh.

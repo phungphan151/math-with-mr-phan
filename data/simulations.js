@@ -58,6 +58,16 @@ window.SIMULATIONS = [
     featured: true
   },
   {
+    title: "Subtracting Integers: Distance and Direction",
+    description: "Drag two numbers on a number line to see subtraction as an arrow, compare difference and distance, and find subtractions with the same difference. Five languages.",
+    topic: "Number Sense",
+    grades: "Grades 6–8",
+    path: "sims/integer-subtraction/index.html",
+    thumbnail: "assets/thumbs/integer-subtraction.svg",
+    thumbnailAlt: "A green arrow above a number line from negative 2 to 3, with the equation 3 minus negative 2 equals 5",
+    featured: true
+  },
+  {
     title: "Slope Calculator: Rise Over Run",
     description: "Enter two points and watch the rise, the run and the slope of the line build up step by step.",
     topic: "Expressions & Equations",

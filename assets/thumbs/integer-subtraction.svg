@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+  <rect width="400" height="220" fill="#FFE3D3"/>
+  <g stroke="#1E2140" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M24 146H376M38 134L24 146l14 12M362 134l14 12l-14 12"/>
+    <path d="M80 136v20M120 136v20M160 136v20M240 136v20M280 136v20M320 136v20" stroke-width="4"/>
+    <path d="M200 128v36" stroke-width="7"/>
+    <g stroke="#22B573" stroke-width="13"><path d="M120 104H306M288 84l20 20l-20 20"/></g>
+    <circle cx="120" cy="104" r="11" fill="#22B573"/>
+    <path d="M120 146v28M320 146V62" stroke-width="4"/>
+    <circle cx="120" cy="146" r="10" fill="#FF8A3D"/><circle cx="320" cy="146" r="10" fill="#3B82F6"/>
+    <circle cx="120" cy="188" r="22" fill="#FF8A3D"/><circle cx="320" cy="42" r="22" fill="#3B82F6"/>
+  </g>
+  <g font-family="Fredoka,Nunito,sans-serif" font-weight="700" text-anchor="middle">
+    <text x="120" y="196" font-size="24" fill="#fff">−2</text><text x="320" y="51" font-size="25" fill="#fff">3</text>
+    <text x="158" y="60" font-size="37" fill="#1E2140">3 − (−2) = 5</text>
+  </g>
+</svg>
