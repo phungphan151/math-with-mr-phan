@@ -10,6 +10,7 @@
   const t = I.t, tx = I.tx;
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
   const randint = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+  const shuffle = (list) => { for (let i = list.length - 1; i > 0; i--) { const j = randint(0, i); [list[i], list[j]] = [list[j], list[i]]; } return list; };
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const num = (v) => `<b class="num">${v}</b>`;
   const cash = (v) => "$" + fmt(v).replace(/\.\d$/, (m) => m + "0"); // $37.50, not $37.5
@@ -910,7 +911,8 @@
           t("cw2", { p: w.pct, t: fmt(w.total) }),
           t("cw3", { p: w.pct, n: $d(w.total) }),
         ];
-        mcq($(".q4", li), { q: "", options: opts, answer: 0, why }, () => {
+        const order = shuffle([0, 1, 2, 3]); // the right choice is number 0 in both lists
+        mcq($(".q4", li), { q: "", options: order.map((o) => opts[o]), answer: order.indexOf(0), why: order.map((o) => why[o]) }, () => {
           complete(li);
           li.insertAdjacentHTML("beforeend", `<table class="ptable" style="margin:4px 0 0"><tr><th>${t("percent")}</th><th>${w.money ? t("money") : t("amount")}</th></tr><tr><td>100%</td><td class="num">${$d(w.total)}</td></tr><tr><td><b class="pct">${w.pct}%</b></td><td class="q">${$d(part)}</td></tr></table>`);
           setTimeout(() => go(4), W.motion() ? 700 : 0);
