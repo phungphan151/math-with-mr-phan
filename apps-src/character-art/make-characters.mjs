@@ -2,7 +2,7 @@
 //   node apps-src/character-art/make-characters.mjs              every holiday, and the everyday "peek" picture
 //   node apps-src/character-art/make-characters.mjs christmas    only the ones named
 // Saves assets/characters/<holiday>/<character>.webp, a strip of 6 poses (see js/cast.js), and peek.webp,
-// Mr. Phan waving behind his photo on the About me page, a strip of 5 poses. The everyday peek.webp is in assets/characters.
+// Mr. Phan beside his photo on the About me page, a strip of 10 poses. The everyday peek.webp is in assets/characters.
 // Needs ffmpeg, Google Chrome (or CHROME=path) and the cartoon project with the drawing tools (or TOONS=path).
 import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
@@ -47,12 +47,15 @@ new FontFace("Bungee", "url(${pathToFileURL(join(toons, "engine/fonts/Bungee-Reg
       const o = { x: x + 200, y: 580, s: 1, t: .5, ...(name === "math-monster" ? monster : people)[i] };
       G.setTime(o.t); drawToon(c, name, o, holiday);
     });
-    // Both arms open wide behind the photo; his left hand waves the most.
-    pictures[folder + "peek"] = strip(5, 480, 480, 1.1, (c, i, x) => {
-      const turn = i / 2 - 1, reach = (a) => [Math.cos(a) * 160, -306 + Math.sin(a) * 160];
-      const right = reach(-.98 + turn * .26), left = reach(Math.PI + .5 - turn * .1);
-      G.setTime(.5);
-      drawToon(c, "mr-phan", { x: x + 240, y: 588, s: 1, t: .5, eyes: "happy", mouth: "grin", brows: "up", shadow: false, handL: [left[0] - 70, left[1]], handR: [right[0] + 70, right[1]] }, holiday);
+    // He looks out (1 pose), walks (4 poses) and waves with the hand on the left of the picture (5 poses).
+    pictures[folder + "peek"] = strip(10, 460, 600, .84, (c, i, x) => {
+      const o = { x: x + 250, y: 580, s: 1, t: .5, eyes: "normal", mouth: "smile", look: -.8 };
+      if (i > 0 && i < 5) Object.assign(o, { pose: "walk", walk: (i - 1) / 4, mouth: "grin" });
+      if (i > 4) {
+        const angle = Math.PI + .52 + (i - 5) * .15;
+        Object.assign(o, { look: 0, eyes: "happy", mouth: "grin", brows: "up", handL: [-70 + Math.cos(angle) * 160, -306 + Math.sin(angle) * 160] });
+      }
+      G.setTime(.5); drawToon(c, "mr-phan", o, holiday);
     });
   }
   const pre = document.createElement("pre"); pre.id = "out"; pre.textContent = JSON.stringify(pictures); document.body.append(pre);

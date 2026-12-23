@@ -6,7 +6,7 @@
 */
 (() => {
   const KEY = "holiday-effects"; // "off" when the visitor turned the decorations off
-  const VERSION = 4; // add 1 after changing css/holidays.css or a picture
+  const VERSION = 5; // add 1 after changing css/holidays.css or a picture
   const root = document.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   let choice = null; // "on", "off", or null when the visitor never pressed the button
