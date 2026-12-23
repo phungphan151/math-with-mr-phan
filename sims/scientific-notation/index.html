@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scientific Notation: Hop the Decimal Point | Math with Mr. Phan</title>
+<meta name="description" content="Watch the decimal point hop to change numbers between standard form and scientific notation, see why the exponent is positive, negative or 0, and practice with 10 questions. Grade 8, five languages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Kantumruy+Pro:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="notation.css?v=1">
+<link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/sim-kit.js?v=2"></script>
+<script src="../../js/app-shell.js" defer></script>
+<script src="numbers.js?v=1" defer></script>
+<script src="words.js?v=1" defer></script>
+<script src="strip.js?v=1" defer></script>
+<script src="notation.js?v=1" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+  <h1>Scientific Notation</h1>
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-sci" data-t="sci" data-i="toSci" aria-controls="sci" aria-selected="true"></button>
+      <button class="tab" role="tab" id="t-std" data-t="std" data-i="toStd" aria-controls="std" aria-selected="false"></button>
+      <button class="tab" role="tab" id="t-prac" data-t="prac" data-i="prac" aria-controls="prac" aria-selected="false"></button>
+    </div>
+    <div class="tools">
+      <a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>
+      <button id="guide" data-ia="guide"><i data-icon="help"></i><span data-i="guide"></span></button>
+      <button id="snd" class="ico-only" aria-pressed="true"></button>
+      <select id="lang" data-ia="lang"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="es" lang="es">Español</option><option value="km" lang="km">ខ្មែរ</option><option value="hmn" lang="hmn">Hmoob</option></select>
+    </div>
+  </div>
+
+  <!-- The two lesson tabs have the same parts, so notation.js fills them in. -->
+  <section id="sci" role="tabpanel" aria-labelledby="t-sci"></section>
+  <section id="std" role="tabpanel" aria-labelledby="t-std" hidden></section>
+  <section id="prac" role="tabpanel" aria-labelledby="t-prac" hidden><div class="card" id="pcard"></div></section>
+  <footer>Scientific Notation · v1.0.0<br>Copyright <span class="year">2026</span> Phung Phan. All rights reserved</footer>
+</main>
+<dialog id="gd" aria-labelledby="gh"><h2 id="gh" data-i="gTitle"></h2><ol id="gl"></ol><div class="row"><button class="primary" id="gx" data-i="gClose"></button></div></dialog>
+<site-footer></site-footer>
+</body>
+</html>

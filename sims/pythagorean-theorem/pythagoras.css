@@ -1,0 +1,160 @@
+/* Blue is leg a, orange is leg b, purple is the hypotenuse c. */
+:root{color-scheme:light;--bg:#fffdf7;--grid:#ebe6f7;--card:#fff;--ink:#1f2340;--mut:#5b5f80;--line:#d9d4ee;
+  --a:#1d4ed8;--b:#b34700;--r:#0b7a5c;--l:#b8186c;--d:#6a3df0;--as:#e3edff;--bs:#ffeadb;--rs:#d9f5ea;--ls:#fde6f1;--ds:#e6deff;
+  --P:#6a3df0;--Pb:#6a3df0;--soft:#f3efff;--warn:#b4232c;--head:Fredoka,"Kantumruy Pro","Khmer OS",Nunito,sans-serif}
+:root:lang(vi){--head:"Baloo 2",Nunito,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#15162b;--grid:#1f2040;--card:#1d1f3a;--ink:#f1efff;--mut:#aeb1d4;--line:#4a4e80;
+  --a:#8fb4ff;--b:#ffb27a;--r:#45d9ae;--l:#ff8cc4;--d:#c3b0ff;--as:#1f2f5c;--bs:#4d2f1c;--rs:#1a453c;--ls:#4a2038;--ds:#3a2f70;--P:#b199ff;--soft:#26284d;--warn:#ff8a90}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:700 16px/1.5 Nunito,"Kantumruy Pro","Khmer OS",system-ui,sans-serif;background:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+body>main{max-width:1180px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) 20px max(16px,env(safe-area-inset-left))}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.2}
+h1{font-size:clamp(27px,4.4vw,46px)}
+h2{font-size:23px}h3{font-size:19px}
+h3 small{font:700 14px/1.2 Nunito,"Kantumruy Pro","Khmer OS",sans-serif;color:var(--mut)}
+.a{color:var(--a)}.b{color:var(--b)}.r{color:var(--r)}.l{color:var(--l)}.d{color:var(--d)}
+.nb{white-space:nowrap}
+.sub{color:var(--mut);margin-top:4px}
+.mid{text-align:center}
+.gap{margin-top:20px}
+.card{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:18px;scroll-margin:10px}
+.card+.card,.card+.duo{margin-top:20px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.duo .card{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center}
+
+button,input,select{font:inherit;color:inherit}
+.card{padding:18px}
+.duo{align-items:start}
+.duo.wide{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer;border:2.5px solid var(--ink);background:var(--card);border-radius:14px;padding:8px 14px;min-height:46px;font-weight:800;touch-action:manipulation}
+button:hover{background:var(--soft)}
+button:disabled{opacity:.4;cursor:default}
+:is(button,input,select):focus-visible{outline:3px solid var(--P);outline-offset:2px}
+.primary,.primary:hover,.tab[aria-selected=true],.pick[aria-pressed=true],.pick[aria-pressed=true]:hover{background:var(--Pb);color:#fff}
+.primary{font-size:18px;padding:8px 22px;min-height:52px}
+.primary:hover:enabled{filter:brightness(1.1)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0 16px}
+.tabs,.tools{display:flex;flex-wrap:wrap;gap:8px}
+#guide,.player button{display:inline-flex;align-items:center;justify-content:center;gap:.4em}
+
+.big{font:600 clamp(27px,5.4vw,42px)/1.3 Fredoka,Nunito,"Kantumruy Pro","Khmer OS",sans-serif;text-align:center}
+.big.sm{font-size:clamp(17px,3.4vw,23px);color:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:0 .6em}
+.big b,.m b,.root{font-weight:600}
+.big.sm i{font-style:normal;color:var(--mut)}
+/* The bar of the root sign reaches over the whole number. */
+.root{white-space:nowrap}
+.root>span{display:inline-block;line-height:1;border-top:.075em solid currentColor;padding:.07em .1em 0 .04em;margin-left:-.03em}
+
+/* The triangle with its three squares. Sizes come from figure.js, so words stay readable on every screen. */
+#stage{margin:8px 0 4px;user-select:none;-webkit-user-select:none}
+#stage svg{display:block;width:100%;overflow:visible}
+#stage .a{--c:var(--a);--s:var(--as)}#stage .b{--c:var(--b);--s:var(--bs)}#stage .d{--c:var(--d);--s:var(--ds)}
+#stage .home{fill:var(--card);stroke:var(--c);stroke-width:2;stroke-dasharray:5 5}
+#stage .home.d{fill:var(--s);stroke-dasharray:none;stroke-width:3}
+#stage .unit{stroke:var(--c);stroke-width:1;opacity:.35;fill:none}
+#stage .face,.tri-svg .face{fill:var(--soft)}
+#stage .skin{fill:var(--s)}
+#stage .edge{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linejoin:round}
+#stage .knife{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;fill:none}
+#stage .line,.tri-svg .line{stroke:var(--c);stroke-width:5;stroke-linecap:round;fill:none}
+#stage .right,.tri-svg .right{stroke:var(--ink);stroke-width:3;fill:none}
+#stage .opp{stroke:var(--mut);stroke-width:2.5;stroke-dasharray:4 5;stroke-linecap:round;fill:none}
+#stage text{font:800 16px Nunito,"Kantumruy Pro","Khmer OS",sans-serif;text-anchor:middle;dominant-baseline:central}
+#stage .name{fill:var(--c);stroke:var(--s);stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+#stage .pill rect{fill:var(--card);stroke:var(--c);stroke-width:2.5}
+#stage .pill text{fill:var(--c);font-size:17px}
+#stage .pill.full rect{fill:var(--c)}#stage .pill.full text{fill:var(--card)}
+#stage .grip{cursor:grab;touch-action:none;outline:none}
+#stage .grip:active{cursor:grabbing}
+#stage .grip .knob{fill:var(--card);stroke:var(--c);stroke-width:4}
+#stage .grip path{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#stage .grip .ring{fill:none}
+#stage .grip:hover .knob{fill:var(--s)}
+#stage .grip:focus-visible .ring{stroke:var(--P);stroke-width:3}
+
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:center;margin-top:12px}
+.stepn{display:flex;align-items:center;gap:8px}
+.stepn button{width:46px;padding:0;font-size:22px;color:var(--ink)}
+.lab{font:600 23px/1 Fredoka,sans-serif;white-space:nowrap}
+.stepn .lab{min-width:74px;text-align:center}
+#cap{display:none;text-align:center;font:600 18px/1.3 var(--head);margin-top:6px}
+.player{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.steps{list-style:none;display:grid;gap:10px;margin-top:12px}
+.steps li{border:2px solid var(--line);border-radius:14px;padding:9px 13px;line-height:1.4}
+.steps li.now{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.steps li.wait{opacity:.5}
+.steps li.last{background:var(--rs)}
+.steps .t{display:block;font-family:var(--head);font-weight:600;font-size:18px}
+.m{display:block;font:600 23px/1.45 Fredoka,sans-serif;margin:2px 0}
+.steps .why{display:block;font-size:16px}
+.steps li:last-child:not(.wait){animation:rv .35s ease-out both}
+@keyframes rv{from{opacity:0;transform:translateY(8px)}}
+
+/* Find a side */
+.kinds{margin-top:12px}
+.tri-svg{display:block;width:min(100%,360px);margin:8px auto 0;overflow:visible}
+.tri-svg .a{--c:var(--a)}.tri-svg .b{--c:var(--b)}.tri-svg .d{--c:var(--d)}
+.plain .tri-svg :is(.a,.b,.d){--c:var(--ink)}                    /* no color hints when the question is which side is which */
+.tri-svg text{font:800 17px Nunito,"Kantumruy Pro","Khmer OS",sans-serif;fill:var(--c)}
+.tri-svg .wall{stroke:var(--mut);stroke-width:9;fill:none;opacity:.45}
+.off .tri-svg{opacity:.35}
+#given label{display:flex;align-items:center;gap:8px}
+input[type=text]{width:112px;height:54px;padding:0 4px;text-align:center;font:800 23px Nunito,"Kantumruy Pro","Khmer OS",sans-serif;background:var(--bg);border:3px solid currentColor;border-radius:14px}
+input[aria-invalid=true]{outline:3px dashed var(--warn);outline-offset:2px}
+.msg{color:var(--warn);margin-top:12px}
+.msg:empty{display:none}
+
+/* Practice */
+#pcard{max-width:720px;margin:0 auto}
+.topline{display:flex;justify-content:space-between;gap:12px;color:var(--mut)}
+.dots{display:flex;gap:6px;margin:10px 0 0}
+.dots i{flex:1;height:12px;border-radius:9px;background:var(--line)}
+.dots i.y{background:var(--r)}.dots i.n{background:var(--l)}.dots i.at{outline:2.5px solid var(--ink);outline-offset:1px}
+#ask{text-align:center;font:600 22px/1.4 var(--head);margin:18px 0 6px;outline:none}
+#ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+#ans.one{grid-template-columns:minmax(0,1fr)}
+.opt{min-height:56px;font-size:20px;line-height:1.25}
+.opt:disabled{opacity:.55}
+.opt.good{background:var(--rs);border-color:var(--r);color:var(--r);opacity:1}
+.opt.bad{background:var(--ls);border-color:var(--l);color:var(--l);opacity:1}
+.note{background:var(--soft);border-radius:14px;padding:11px 15px;margin-top:12px}
+.note.ok{background:var(--rs)}.note.no{background:var(--ls)}
+.note .m{text-align:center;font-size:21px}
+#fb .row{margin-top:14px}
+.score{text-align:center;display:grid;gap:14px;justify-items:center;padding:14px 0}
+.say{font:500 21px/1.4 var(--head)}
+.stars svg{width:62px;height:62px;stroke:#1f2340;stroke-width:1.4;stroke-linejoin:round;fill:var(--line)}
+.stars svg.on{fill:#ffc93c}
+.bit{position:fixed;z-index:9;width:11px;height:15px;border-radius:3px;pointer-events:none;animation:bit 1.1s ease-out forwards}
+@keyframes bit{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+dialog{border:2.5px solid var(--ink);border-radius:20px;background:var(--card);color:var(--ink);padding:20px;width:min(560px,calc(100vw - 32px));box-shadow:6px 6px 0 var(--ink)}
+dialog::backdrop{background:rgba(20,18,50,.55)}
+dialog ol{padding-left:1.4em;margin:12px 0 18px;display:grid;gap:9px}
+main>footer{text-align:center;font-size:14px;color:var(--mut);margin-top:24px}
+
+@media(max-width:900px){#cap{display:block}.duo,.duo.wide{grid-template-columns:minmax(0,1fr)}.bar,.tabs,.tools{justify-content:center}}
+@media(max-width:600px){
+  .card{padding:14px}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .tab{padding:6px 4px;line-height:1.2}
+  .tools{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:6px;width:100%}
+  .tools>*{padding:6px 8px;font-size:15px}
+  #stage{margin-inline:-8px}
+  .ctrl{gap:10px}.stepn{gap:3px}.stepn button{width:42px}.stepn .lab{min-width:58px;font-size:20px}
+  .player{gap:6px}.player button{padding:8px 10px;font-size:15px}
+  #find .player{flex-wrap:wrap}#find .player button{white-space:nowrap;flex:none}#find .player .ico{display:none}
+  .kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kinds button{padding:6px 2px;font-size:15px}
+  #given input{width:88px}
+  #ask{font-size:19px}.opt{font-size:18px;padding:6px}
+}
+/* The word "Guide" makes room for the name of the language. */
+@media(min-width:360px) and (max-width:430px){#guide span{display:none}#guide{min-width:46px}}
+@media(max-width:359px){.player{flex-wrap:wrap}.player button{flex:none;padding:8px}.tools{grid-template-columns:repeat(3,auto)}.tools select{grid-column:1/-1;justify-self:center;padding-inline:14px}.ctrl .stepn .lab{min-width:54px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

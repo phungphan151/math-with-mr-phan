@@ -1,0 +1,150 @@
+/* Blue is the first factor, orange is the power of 10, purple is the number itself. Green means done. */
+:root{color-scheme:light;--bg:#fffdf7;--grid:#ebe6f7;--card:#fff;--ink:#1f2340;--mut:#5b5f80;--line:#d9d4ee;
+  --f:#1d4ed8;--p:#b34700;--v:#6a3df0;--r:#0b7a5c;--l:#b8186c;--fs:#e3edff;--ps:#ffeadb;--vs:#e6deff;--rs:#d9f5ea;--ls:#fde6f1;
+  --P:#6a3df0;--Pb:#6a3df0;--soft:#f3efff;--warn:#b4232c;--head:Fredoka,"Kantumruy Pro","Khmer OS",Nunito,sans-serif}
+:root:lang(vi){--head:"Baloo 2",Nunito,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#15162b;--grid:#1f2040;--card:#1d1f3a;--ink:#f1efff;--mut:#aeb1d4;--line:#4a4e80;
+  --f:#8fb4ff;--p:#ffb27a;--v:#c3b0ff;--r:#45d9ae;--l:#ff8cc4;--fs:#1f2f5c;--ps:#4d2f1c;--vs:#3a2f70;--rs:#1a453c;--ls:#4a2038;--P:#b199ff;--soft:#26284d;--warn:#ff8a90}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:700 16px/1.5 Nunito,"Kantumruy Pro","Khmer OS",system-ui,sans-serif;background:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+body>main{max-width:1180px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) 20px max(16px,env(safe-area-inset-left))}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.2}
+h1{font-family:Fredoka,Nunito,sans-serif;font-size:clamp(27px,4.4vw,46px)}
+h2{font-size:23px}h3{font-size:19px}
+.nb{white-space:nowrap}
+.sub{color:var(--mut);margin-top:4px}
+.gap{margin-top:20px}
+.card{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:18px;scroll-margin:10px}
+.card+.card,.card+.duo{margin-top:20px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.duo .card{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center}
+
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer;border:2.5px solid var(--ink);background:var(--card);border-radius:14px;padding:8px 14px;min-height:46px;font-weight:800;touch-action:manipulation}
+button:hover{background:var(--soft)}
+button:disabled{opacity:.4;cursor:default}
+:is(button,input,select):focus-visible{outline:3px solid var(--P);outline-offset:2px}
+.primary,.primary:hover,.tab[aria-selected=true]{background:var(--Pb);color:#fff}
+.primary{font-size:19px;padding:10px 28px;min-height:52px}
+.primary:hover{filter:brightness(1.1)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0 16px}
+.tabs,.tools{display:flex;flex-wrap:wrap;gap:8px}
+#guide,.ctrl button{display:inline-flex;align-items:center;justify-content:center;gap:.4em}
+.f{color:var(--f)}.p{color:var(--p)}.v{color:var(--v)}
+sup{font-size:.62em;line-height:0;vertical-align:.62em}
+.note{background:var(--soft);border-radius:14px;padding:11px 15px;margin-top:14px}
+.note.ok{background:var(--rs)}.note.no{background:var(--ls)}
+.note .t{font:600 19px/1.4 var(--head)}
+.note p+p{margin-top:4px}
+.hint{color:var(--mut);font-size:15px;line-height:1.4;margin-top:8px}
+.enter+.hint{text-align:center}
+.msg{color:var(--warn);text-align:center;margin-top:6px}
+.msg:empty{display:none}
+
+/* The student's number */
+input[type=text]{width:120px;height:54px;padding:0 8px;text-align:center;font:600 25px Fredoka,Nunito,sans-serif;background:var(--bg);color:var(--f);border:3px solid currentColor;border-radius:14px}
+input.wide{width:min(270px,100%);color:var(--v)}
+input[aria-invalid=true]{outline:3px dashed var(--warn);outline-offset:2px}
+.enter{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;justify-content:center;margin-top:14px}
+.enter label,.expo{display:grid;gap:4px;justify-items:center;text-align:center}
+.enter .x{font:600 25px/54px Fredoka,sans-serif;white-space:nowrap}
+.expo>div{display:flex;align-items:center;gap:4px;color:var(--p)}
+.expo button{width:46px;min-height:54px;padding:0;font:600 25px/1 Fredoka,sans-serif}
+.expo output{width:46px;text-align:center;font:600 27px/1 Fredoka,sans-serif}
+
+.big{font:600 clamp(24px,5.4vw,44px)/1.3 Fredoka,Nunito,sans-serif;text-align:center}
+.big b,.math b,.pick b,.chips b{font-weight:600}
+.eq{width:fit-content;max-width:100%;margin:14px auto 0;padding:4px 18px;border-radius:18px;border:2.5px solid transparent}
+.eq.done{background:var(--rs);border-color:var(--r);animation:done .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes done{from{transform:scale(.92)}}
+
+/* The digit tiles. Sizes come from strip.js, so a long number fits on every screen. */
+.strip{margin:6px 0 0;user-select:none;-webkit-user-select:none}
+.strip svg{display:block;width:100%;overflow:visible}
+.strip text{font-family:Fredoka,Nunito,sans-serif;font-weight:600;fill:var(--ink);text-anchor:middle}
+.tile rect{fill:var(--fs);stroke:var(--ink);stroke-width:2.5}
+.tile.zero rect{fill:var(--soft)}
+.tile.faint{opacity:.3}
+.tile.blank rect{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:5 5}
+.hop path{fill:none;stroke:var(--p);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hop text{fill:var(--p);font-size:17px}
+.hop.new path:first-child{stroke-dasharray:1;animation:draw .42s ease-in-out both}
+.hop.new :is(text,.tip){animation:show .2s .3s both}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes show{from{opacity:0}}
+.was{fill:none;stroke:var(--mut);stroke-width:2}
+.dot{fill:var(--v);stroke:var(--card);stroke-width:2}
+.stem{stroke:var(--v);stroke-width:3;fill:none}
+.knob{cursor:grab;touch-action:none;outline:none}
+.knob:active{cursor:grabbing}
+.knob .hit{fill:transparent}
+.knob .face{fill:var(--v);stroke:var(--card);stroke-width:2}
+.knob path{fill:none;stroke:var(--card);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.knob:hover .face{r:19px}
+.knob:focus-visible .hit{stroke:var(--P);stroke-width:3}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;margin-top:10px}
+.playb{min-width:140px}
+
+.zones{display:grid;gap:8px;margin-top:12px}
+.zones>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:9px 13px;line-height:1.3}
+.zones .on{border-color:var(--ink);background:var(--ps);box-shadow:3px 3px 0 var(--ink)}
+.math{font:600 21px/1.5 Fredoka,Nunito,sans-serif;margin-top:6px}
+.why>p:first-child{margin-top:4px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.chips button{font:600 20px/1.25 Fredoka,sans-serif;padding:9px 6px;display:grid;gap:3px;justify-items:center;align-content:center}
+.chips small{font:700 14px/1.3 Nunito,"Kantumruy Pro","Khmer OS",sans-serif;color:var(--mut)}
+.chips button[aria-pressed=true]{background:var(--vs);border-color:var(--v);box-shadow:0 0 0 2px var(--v)}
+
+/* Practice */
+#prac>.card{max-width:780px;margin:0 auto}
+#ask{text-align:center;font:500 23px/1.45 var(--head);margin:20px 0 14px;outline:none}
+#ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;margin:0 auto}
+#ans.long{grid-template-columns:minmax(0,1fr)}
+#ans .pick{font:600 21px/1.3 Fredoka,Nunito,sans-serif;min-height:58px;padding:8px 10px}
+#ans.long .pick{font:800 17px/1.35 Nunito,"Kantumruy Pro","Khmer OS",sans-serif}
+#ans .pick:disabled{opacity:.55}
+#ans .pick.good{background:var(--rs);border-color:var(--r);opacity:1}
+#ans .pick.bad{background:var(--ls);border-color:var(--l);opacity:1}
+#fb .row{margin-top:14px}
+.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.dots{display:flex;gap:6px;margin:10px 0 0}
+.dots i{flex:1;height:12px;border-radius:9px;background:var(--line)}
+.dots i.y{background:var(--r)}.dots i.n{background:var(--l)}.dots i.at{outline:2.5px solid var(--ink);outline-offset:1px}
+.topline{display:flex;justify-content:space-between;gap:12px;color:var(--mut)}
+.score{text-align:center;display:grid;gap:14px;justify-items:center;padding:14px 0}
+.say{font:500 21px/1.4 var(--head)}
+.stars svg{width:62px;height:62px;stroke:#1f2340;stroke-width:1.4;stroke-linejoin:round;fill:var(--line)}
+.stars svg.on{fill:#ffc93c}
+.bit{position:fixed;z-index:9;width:11px;height:15px;border-radius:3px;pointer-events:none;animation:bit 1.1s ease-out forwards}
+@keyframes bit{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+dialog{border:2.5px solid var(--ink);border-radius:20px;background:var(--card);color:var(--ink);padding:20px;width:min(560px,calc(100vw - 32px));box-shadow:6px 6px 0 var(--ink)}
+dialog::backdrop{background:rgba(20,18,50,.55)}
+dialog ol{padding-left:1.4em;margin:12px 0 18px;display:grid;gap:9px}
+main>footer{text-align:center;font-size:14px;color:var(--mut);margin-top:24px}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}.bar,.tabs,.tools{justify-content:center}}
+@media(max-width:600px){
+  .card{padding:14px}
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .tab{padding:6px 4px;line-height:1.2}.tab:last-child{grid-column:1/-1}
+  .tools{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:6px;width:100%}
+  .tools>*{padding:6px 8px;font-size:15px}
+  h2{font-size:21px}
+  .strip{margin-inline:-8px}
+  .eq{padding:4px 10px}
+  .enter{gap:8px}.enter label:has([name=num]:not(.wide)){max-width:96px;line-height:1.25}.enter label input:not(.wide){width:96px}.expo button,.expo output{width:42px}
+  .ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctrl button{padding:8px 6px;min-width:0}.playb{grid-row:2}.again{grid-row:2}
+  .playb.primary{font-size:17px;min-height:46px}
+  .chips button{font-size:18px}
+  #ask{font-size:20px}#ans{gap:9px}#ans .pick{font-size:18px;padding:8px 5px}
+  .math{font-size:19px}
+}
+@media(min-width:360px) and (max-width:430px){#guide span{display:none}#guide{min-width:46px}}
+@media(max-width:359px){.tools{grid-template-columns:repeat(3,auto)}.tools select{grid-column:1/-1;justify-self:center;padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

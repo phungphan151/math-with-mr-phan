@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Angle Relationships | Math with Mr. Phan</title>
+<meta name="description" content="Turn a line and see why angles are equal or add up to 90° or 180°: alternate interior, same-side interior, corresponding, vertical, complementary and supplementary angles. Grades 7–8, five languages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Kantumruy+Pro:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="angles.css?v=3">
+<link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/sim-kit.js?v=2"></script>
+<script src="../../js/app-shell.js" defer></script>
+<script src="math.js?v=2" defer></script>
+<script src="words.js?v=2" defer></script>
+<script src="figure.js?v=2" defer></script>
+<script src="angles.js?v=2" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+  <h1 data-i="title"></h1>
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-explore" data-t="explore" data-i="explore" aria-controls="explore" aria-selected="true"></button>
+      <button class="tab" role="tab" id="t-find" data-t="find" data-i="find" aria-controls="find" aria-selected="false"></button>
+      <button class="tab" role="tab" id="t-prac" data-t="prac" data-i="prac" aria-controls="prac" aria-selected="false"></button>
+    </div>
+    <div class="tools">
+      <a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>
+      <button id="guide" data-ia="guide"><i data-icon="help"></i><span data-i="guide"></span></button>
+      <button id="snd" class="ico-only" aria-pressed="true"></button>
+      <select id="lang" data-ia="lang"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="es" lang="es">Español</option><option value="km" lang="km">ខ្មែរ</option><option value="hmn" lang="hmn">Hmoob</option></select>
+    </div>
+  </div>
+
+  <section id="explore" role="tabpanel" aria-labelledby="t-explore">
+    <div class="picks" id="picks" role="group" data-ia="pickOne"></div>
+    <div class="card split">
+      <div class="draw"><div id="fig1"></div><p class="sub mid" data-i="drag"></p></div>
+      <div class="side">
+        <h2 class="vterm" id="xname"></h2>
+        <p class="sub" id="xalso"></p>
+        <p id="xdef"></p>
+        <div class="rule" id="xrule"></div>
+        <div class="row"><button class="primary" id="why"></button><button id="par" role="switch" aria-checked="true" data-quiet><i class="knob"></i><span data-i="par"></span></button></div>
+        <p class="note" id="xsay" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="find" role="tabpanel" aria-labelledby="t-find" hidden>
+    <div class="card split">
+      <div class="draw"><div id="fig2"></div></div>
+      <div class="side">
+        <h2 data-i="findT"></h2>
+        <label class="field"><span data-i="rel"></span><select id="frel"></select></label>
+        <div class="field"><label for="fa" id="fal"></label><div class="slide"><button id="fless" data-ia="less" data-quiet>−</button><input type="range" id="fa" step="1"><button id="fmore" data-ia="more" data-quiet>+</button></div></div>
+        <ol class="steps" id="steps" aria-live="polite"></ol>
+        <div class="row"><button id="prev" data-quiet><i data-icon="prev"></i><span data-i="prev"></span></button><button class="primary" id="next" data-quiet><span data-i="next"></span><i data-icon="next"></i></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prac" role="tabpanel" aria-labelledby="t-prac" hidden><div class="card" id="pcard"></div></section>
+  <footer>Angle Relationships · v1.0.0<br>Copyright <span class="year">2026</span> Phung Phan. All rights reserved</footer>
+</main>
+<dialog id="gd" aria-labelledby="gh"><h2 id="gh" data-i="gT"></h2><ol id="gl"></ol><div class="row"><button class="primary" id="gx" data-i="gX"></button></div></dialog>
+<site-footer></site-footer>
+</body>
+</html>

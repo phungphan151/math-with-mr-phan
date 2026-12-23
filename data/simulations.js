@@ -96,5 +96,45 @@ window.SIMULATIONS = [
     thumbnail: "assets/thumbs/percentage.svg",
     thumbnailAlt: "A 100-grid with 35 squares shaded yellow next to a large percent sign",
     featured: true
+  },
+  {
+    title: "Pythagorean Theorem: See Why It Works",
+    description: "Drag a right triangle and watch the squares on its legs slide together to fill the square on the hypotenuse, then find a missing side step by step. Five languages.",
+    topic: "Geometry",
+    grades: "Grade 8",
+    path: "sims/pythagorean-theorem/index.html",
+    thumbnail: "assets/thumbs/pythagorean-theorem.svg",
+    thumbnailAlt: "A right triangle with a square drawn on each of its three sides",
+    featured: true
+  },
+  {
+    title: "Scientific Notation: Hop the Decimal Point",
+    description: "Hop the decimal point to change numbers between standard form and scientific notation, and see why the exponent is positive, negative or 0. Five languages.",
+    topic: "Expressions & Equations",
+    grades: "Grade 8",
+    path: "sims/scientific-notation/index.html",
+    thumbnail: "assets/thumbs/scientific-notation.svg",
+    thumbnailAlt: "Digit tiles 4, 5, 0, 0, 0 with four orange hops moving the decimal point left, above the equation 45,000 equals 4.5 times 10 to the 4th power",
+    featured: true
+  },
+  {
+    title: "Triangle Angle Sum: Why 180°?",
+    description: "Drag any triangle, tear off its three corners and watch them form a straight line, then see why, find missing angles and practice. Five languages.",
+    topic: "Geometry",
+    grades: "Grades 7–8",
+    path: "sims/triangle-angle-sum/index.html",
+    thumbnail: "assets/thumbs/triangle-angle-sum.svg",
+    thumbnailAlt: "A triangle with three colored corners next to the same three corners forming a straight line",
+    featured: true
+  },
+  {
+    title: "Angle Relationships",
+    description: "Turn a line and see why angles are equal or add up to 90° or 180°, then find missing angles step by step. Five languages.",
+    topic: "Geometry",
+    grades: "Grades 7–8",
+    path: "sims/angle-relationships/index.html",
+    thumbnail: "assets/thumbs/angle-relationships.svg",
+    thumbnailAlt: "A slanted line crossing two parallel lines with colored angles",
+    featured: true
   }
 ];
