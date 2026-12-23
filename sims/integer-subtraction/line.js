@@ -55,6 +55,7 @@
       g.setAttribute("aria-valuemax", MAX);
       let off = 0;
       const at = (e) => (e.clientX - this.svg.getBoundingClientRect().left - PAD) / this.unit - MAX;
+      g.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });      // touch-action has no effect on a <g>, so without this the page scrolls instead
       g.addEventListener("pointerdown", (e) => {
         if (e.button) return;
         this.draw();                                     // the width must be known before measuring a drag

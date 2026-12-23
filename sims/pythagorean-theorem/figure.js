@@ -49,6 +49,7 @@
       this.svg.append(g);
       const at = (e) => k === "a" ? e.clientX : -e.clientY, to = (v, starts) => { const x = Math.max(1, Math.min(M.MAX, v)); if (x !== this[k]) this.move(k, x, starts); };
       let start;
+      g.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });      // touch-action has no effect on a <g>, so without this the page scrolls instead
       g.addEventListener("pointerdown", (e) => {
         if (e.button || this.held) return;
         g.setPointerCapture(e.pointerId);

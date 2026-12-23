@@ -28,6 +28,7 @@ window.HopStrip = class {
     k.setAttribute("tabindex", "0");
     k.setAttribute("role", "slider");
     const go = (p) => { const q = Math.min(this.s.text.length, Math.max(this.min(), p)); if (q !== this.s.at) this.move(q); };
+    k.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });      // touch-action has no effect on a <g>, so without this the page scrolls instead
     k.onpointerdown = (e) => { if (e.button) return; k.setPointerCapture(e.pointerId); this.drag = true; k.focus({ preventScroll: true }); e.preventDefault(); };
     k.onpointermove = (e) => { if (this.drag) go(Math.round((e.clientX - this.svg.getBoundingClientRect().left - this.left) / this.step)); };
     k.onpointerup = k.onpointercancel = () => { this.drag = false; };

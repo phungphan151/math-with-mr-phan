@@ -227,6 +227,8 @@ function moveCorner(i, to, near = true) {
 }
 pins.forEach((g, i) => {
   let grab = null;
+  // touch-action has no effect on a <g>, so without this the page scrolls instead of the corner moving
+  g.addEventListener("touchstart", (e) => { if (S.at <= 2) e.preventDefault(); }, { passive: false });
   g.onpointerdown = (e) => {
     if (S.at > 2 || e.button) return;
     stop();

@@ -724,6 +724,7 @@ function movePoint(i, x, y) {
 }
 ["pa", "pb"].forEach((id, n) => {
   const el = $("#" + id), i = n * 2;
+  el.addEventListener("touchstart", e => e.preventDefault(), { passive: false });      // touch-action has no effect on a <g>, so without this the page scrolls instead
   el.addEventListener("pointerdown", e => { if (e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); el.focus({ preventScroll: true }); drag = id; });
   el.addEventListener("pointermove", e => {
     if (drag !== id) return;
