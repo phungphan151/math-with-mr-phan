@@ -12,6 +12,7 @@
   const randint = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const num = (v) => `<b class="num">${v}</b>`;
+  const cash = (v) => "$" + fmt(v).replace(/\.\d$/, (m) => m + "0"); // $37.50, not $37.5
   const OP = (o) => `<span class="op">${o}</span>`;
 
   // ================= saved progress =================
@@ -19,10 +20,10 @@
   const blank = () => ({ lessons: [false, false, false, false], answered: 0, correct: 0, levels: [0, 0, 0], words: [false, false, false, false, false], sound: true, motion: null });
   let state = blank();
   const store = {
-    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode: nothing is kept */ } },
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: nothing is kept */ } },
   };
-  try { const s = JSON.parse(store.get(KEY)); if (s && Array.isArray(s.lessons)) state = Object.assign(blank(), s); } catch (e) { /* ignore */ }
+  try { const s = JSON.parse(store.get(KEY)); if (s && Array.isArray(s.lessons)) state = Object.assign(blank(), s); } catch { /* ignore */ }
   const save = () => store.set(KEY, JSON.stringify(state));
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -363,7 +364,7 @@
       <p class="big-note" style="margin-top:14px">${tx(L.bigNote)}</p>`);
     const watch = part("watch");
     watch.innerHTML = `<h3>${t("l2Watch")}</h3>
-      <div class="row" style="margin:10px 0 14px" role="group" aria-label="${t("chooseEx")}">${C.conversions.map((c, i) => `<button class="chip" data-i="${i}" aria-pressed="${i === 0}">${t("exampleN", { l: c.label, p: c.pct })}</button>`).join("")}</div>
+      <div class="row" style="margin:10px 0 14px" role="group" aria-label="${t("chooseEx")}">${C.conversions.map((c, i) => `<button class="chip" data-ex="${i}" aria-pressed="${i === 0}">${t("exampleN", { l: c.label, p: c.pct })}</button>`).join("")}</div>
       <p class="tip ex-note" hidden></p><div class="pl" style="margin-top:12px"></div>`;
     let pl;
     function load(i) {
@@ -374,7 +375,7 @@
       pl = W.player($(".pl", watch), { steps: conversionSteps(c.pct), reset: resetStage });
       lessonPlayers.push(pl);
     }
-    watch.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) load(+b.dataset.i); });
+    watch.addEventListener("click", (e) => { const b = e.target.closest("[data-ex]"); if (b) load(+b.dataset.ex); });
     load(0);
 
     const tryEl = part("try");
@@ -724,7 +725,7 @@
     else if (k === 5) { total = rnd([20, 30, 40, 45, 60, 80, 24, 50]); p = rnd([10, 15, 20, 18]); part = M.str(M.shift(M.mul(P2(total), P2(p)), 2)); key = "w3tip"; ans = part; money = true; partLabel = t("lbTip"); alts = [[M.str(M.add(P2(total), P2(part))), t("a3plus")]]; }
     else { [total, p, part] = pickWhole([200, 300, 400, 500, 250, 120], [15, 20, 25, 40, 45, 60, 75, 80]); key = "w3tank"; ans = part; unit = t("uL"); partLabel = t("lbWater"); alts = [[total - part, t("a3empty")]]; }
     const A = P2(ans), T = P2(total), Pp = P2(p), partD = P2(part);
-    const d = (v) => (money ? "$" : "") + fmt(String(v));
+    const d = (v) => (money ? cash : fmt)(String(v));
     const steps = [
       t("s3whole", { n: num(d(total)), p: pct(p) }),
       `${cap(partLabel)}: ${pct(p)} ${t("ofW")} ${d(total)} ${EQ} ${frac(p, 100)} ${OP("×")} ${fmt(total)} ${EQ} <b class="${rest ? "num" : "okc"}">${d(part)}</b>`,
@@ -867,7 +868,7 @@
     const partL = tx(w.part), restL = tx(w.rest), unit = tx(w.unit);
     $$("#wordNav button").forEach((b, j) => b.setAttribute("aria-current", String(j === k)));
     const T = P2(w.total), P = P2(w.pct), part = M.shift(M.mul(T, P), 2), ans = w.wantsRest ? M.sub(T, part) : part;
-    const $d = (v) => (w.money ? "$" : "") + fmt(typeof v === "object" ? M.str(v) : v);
+    const $d = (v) => (w.money ? cash : fmt)(typeof v === "object" ? M.str(v) : v);
     const storyHTML = tx(w.story).replace(/\[([^\]]+)\]/g, (_, s) => `<button class="tok" data-tok="${s.includes("%") ? "pct" : "total"}">${s}</button>`);
     wordEl.innerHTML = `
       <header class="lesson-head"><p class="kicker">${t("wpOf", { n: k + 1, m: C.wordProblems.length })}</p><h2>${tx(w.title)}</h2></header>

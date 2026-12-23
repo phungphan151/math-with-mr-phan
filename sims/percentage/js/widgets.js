@@ -320,7 +320,7 @@
   const person = `<svg class="person" viewBox="0 0 24 32" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M2 31v-5a10 10 0 0 1 20 0v5z"/></svg>`;
   W.classroom = (host, total) => {
     const per = total / 10;
-    host.innerHTML = `<div class="class">${Array.from({ length: 10 }, (_, c) => `<div class="col">${person.repeat(per)}<span class="lab">10%</span></div>`).join("")}</div>
+    host.innerHTML = `<div class="class">${`<div class="col">${person.repeat(per)}<span class="lab">10%</span></div>`.repeat(10)}</div>
       <div class="tally"><span><i style="background:var(--yellow);border:1.5px solid #8a6400"></i>${t("girls")} <b class="g">0</b></span><span><i style="background:var(--blue)"></i>${t("boys")} <b class="b">0</b></span></div>`;
     // count column by column so 60% = 6 whole columns
     const order = [];
@@ -356,20 +356,20 @@
     const msg = W.$(".msg", host), how = W.$(".fdp-how", host);
 
     // Everything goes through an exact fraction num/den.
-    function fromFrac(t) {
-      const m = t.trim().match(/^(-?\d+)\s*\/\s*(\d+)$/) || t.trim().match(/^(-?\d+)$/) && [null, t.trim(), "1"];
+    function fromFrac(text) {
+      const m = text.trim().match(/^(-?\d+)(?:\s*\/\s*(\d+))?$/);
       if (!m) return { err: t("eFrac") };
-      const num = BigInt(m[1]), den = BigInt(m[2]);
+      const num = BigInt(m[1]), den = BigInt(m[2] || 1);
       if (den === 0n) return { err: t("eZero") };
       return { num, den };
     }
-    function fromDec(t) {
-      const d = M.parse(t);
+    function fromDec(text) {
+      const d = M.parse(text);
       if (!d) return { err: t("eDec") };
       return { num: d.n, den: M.pow10(d.s), dec: d };
     }
-    function fromPct(t) {
-      const d = M.parse(t.replace("%", ""));
+    function fromPct(text) {
+      const d = M.parse(text.replace("%", ""));
       if (!d) return { err: t("ePct2") };
       return { num: d.n, den: M.pow10(d.s) * 100n, pctDec: d };
     }

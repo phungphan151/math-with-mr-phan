@@ -327,7 +327,7 @@ function applyLang(l) {
   LG = l;
   try {
     localStorage.setItem('lang', l);
-  } catch (e) {}
+  } catch {}
   document.documentElement.lang = l;
   document.title = tr('title');
   langsel.value = l;
@@ -769,7 +769,7 @@ sc.addEventListener('pointerdown', e => {
   drag = { side: g.closest('[data-s]').dataset.s, t: g.dataset.t, x: e.clientX, y: e.clientY, moved: false, rect: g.getBoundingClientRect() };
   try {
     sc.setPointerCapture(e.pointerId);
-  } catch (_) {}
+  } catch {}
 });
 sc.addEventListener('pointermove', e => {
   if (!drag) return;
@@ -985,7 +985,7 @@ newq.onclick = () => {
   }
 };
 function side(s) {
-  s = s.replace(/\s+/g, '').replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/[\[{]/g, '(').replace(/[\]}]/g, ')').toLowerCase();
+  s = s.replace(/\s+/g, '').replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/[[{]/g, '(').replace(/[\]}]/g, ')').toLowerCase();
   let i = 0;
   const A = (p, q) => [p[0] + q[0], p[1] + q[1]],
     N = p => [-p[0] || 0, -p[1] || 0],
@@ -1044,7 +1044,7 @@ function side(s) {
   try {
     const r = ex();
     return i == s.length ? r : null;
-  } catch (_) {
+  } catch {
     return null;
   }
 }
@@ -1082,7 +1082,7 @@ addEventListener('resize', () => {
 let sv = null;
 try {
   sv = localStorage.getItem('lang');
-} catch (e) {}
+} catch {}
 if (!CODES.includes(sv)) sv = 'en';
 const fk = v => (v < 0 ? '−' + -v : '' + v);
 function setK(v) {
@@ -1128,7 +1128,7 @@ let AC = null,
   snd = (() => {
     try {
       return localStorage.getItem('snd') !== '0';
-    } catch (e) {
+    } catch {
       return true;
     }
   })();
@@ -1139,7 +1139,7 @@ function ac() {
     if (!C) return null;
     try {
       AC = new C();
-    } catch (e) {
+    } catch {
       return null;
     }
   }
@@ -1244,7 +1244,7 @@ function sfx(n, a) {
   if (!snd) return;
   try {
     SFX[n](a);
-  } catch (e) {}
+  } catch {}
 }
 function stepSnd() {
   const s = steps[steps.length - 1];
@@ -1282,7 +1282,7 @@ snb.onclick = () => {
   snd = !snd;
   try {
     localStorage.setItem('snd', snd ? '1' : '0');
-  } catch (e) {}
+  } catch {}
   setSnd();
   sfx('pick');
 };

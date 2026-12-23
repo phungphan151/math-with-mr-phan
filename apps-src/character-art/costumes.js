@@ -260,7 +260,7 @@
             [[48, "#D3263B"], [34, WHITE], [20, "#2B4BA8"]].forEach(([r, f]) => { const p = Array.from({ length: 13 }, (_, i) => [x + Math.cos(i / 12 * Math.PI) * r, y - 12 + Math.sin(i / 12 * Math.PI) * r * .9]); poly(c, p, f, 3, 30); });
           });
         },
-        front(c) { [[-20, -14, "#D3263B"], [22, 14, "#2B4BA8"]].forEach(([x, k, f]) => line(c, [[x * .5, -294], [x, -330]], INK, 5)); star(c, -22, -340, 1.7, "#D3263B", -.2); star(c, 24, -340, 1.7, WHITE, .2); }
+        front(c) { [-20, 22].forEach((x) => line(c, [[x * .5, -294], [x, -330]], INK, 5)); star(c, -22, -340, 1.7, "#D3263B", -.2); star(c, 24, -340, 1.7, WHITE, .2); }
       }
     },
     "halloween": {

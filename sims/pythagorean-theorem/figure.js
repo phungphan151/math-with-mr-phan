@@ -143,7 +143,7 @@
       }
 
       // Names on the sides: a word when there is room, a letter when there is not
-      const mids = { a: [a / 2, 0], b: [0, b / 2], c: [a / 2, b / 2] }, long = { a, b, c }, turn = { a: 0, b: -90, c: Math.atan2(b, a) * 180 / Math.PI }, size = 16;
+      const mids = { a: [a / 2, 0], b: [0, b / 2], c: [a / 2, b / 2] }, long = { a, b, c }, turn = { a: 0, b: -90, c: Math.atan2(b, a) * 180 / Math.PI };
       for (const k of ["a", "b", "c"]) {
         const room = long[k] * s, word = cut ? k : n[k], fits = room > word.length * 8.4 + (k === "c" ? 34 : 24), str = fits ? word : k, dist = 14;
         if (room < 34) continue;

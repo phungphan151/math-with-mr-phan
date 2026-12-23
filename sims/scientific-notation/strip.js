@@ -5,7 +5,7 @@
   digits are before it), "blank" or "faint" for zeros the number doesn't need there, and words for screen readers.
 */
 {
-const NS = "http://www.w3.org/2000/svg", calm = matchMedia("(prefers-reduced-motion:reduce)");
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
 const HOP = 420;   // how long one hop takes, in milliseconds
 
 window.HopStrip = class {

@@ -93,5 +93,5 @@
     return [["name", n[0]], ["name", n[1]], ["point", p[0]], ["move", w[0]], ["rule", z[0]], ["name", n[2]], ["point", p[1]], ["move", w[1]], ["point", p[2]], ["rule", z[1]]].map((q) => question(...q));
   }
 
-  (typeof window === "undefined" ? globalThis : window).MoveMath = { MAX, STARTS, apply, along, swaps, same, room, fit, reach, flat, ccw, wrongs, question, round };
+  (typeof window === "undefined" ? globalThis : window).MoveMath = { MAX, STARTS, apply, along, swaps, same, room, fit, reach, flat, ccw, question, round };
 })();

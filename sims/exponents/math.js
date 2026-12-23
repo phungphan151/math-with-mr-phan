@@ -22,7 +22,7 @@ const RULES = {
   neg: { range: { a: [2, 10], x: [1, 4] }, start: { a: 2, x: 3 } },
   root: { range: { r: [2, 5], x: [1, 3], y: [2, 3] }, start: { r: 3, x: 1, y: 2 } },
 };
-/* The next number for a − or + button, or null at the end. a and b are never equal, so the two colors stay two different numbers. */
+/* The next number for an arrow button, or null at the end. a and b are never equal, so the two colors stay two different numbers. */
 function step(rule, p, k, by) {
   const [lo, hi] = RULES[rule].range[k], other = k === "a" ? p.b : k === "b" ? p.a : undefined;
   let v = p[k] + by;

@@ -5,7 +5,7 @@
   Buttons, hints and other short sentences are in i18n.js.
 */
 window.CONTENT = {
-  version: "2.0.4",
+  version: "2.0.5",
 
   praise: [
     ["Excellent work!", "Làm rất tốt!", "¡Excelente trabajo!", "ធ្វើបានល្អណាស់!", "Ua tau zoo heev!"],
@@ -233,7 +233,6 @@ window.CONTENT = {
           "Ua ntej, sau feem pua ua feem lossis lej kaum. Ces muab sib npaug.",
         ],
       ],
-      formula: true,
       checks: [
         {
           q: ["In “<b class='pct'>20%</b> of 50”, what does the word <b>of</b> tell you to do?", "Trong “<b class='pct'>20%</b> của 50”, chữ <b>của</b> bảo bạn làm gì?", "En “<b class='pct'>20%</b> de 50”, ¿qué te dice que hagas la palabra <b>de</b>?", "ក្នុង “<b class='pct'>20%</b> នៃ 50” តើពាក្យ <b>នៃ</b> ប្រាប់អ្នកឲ្យធ្វើអ្វី?", "Hauv “<b class='pct'>20%</b> ntawm 50”, lo lus <b>ntawm</b> hais kom koj ua dab tsi?"],

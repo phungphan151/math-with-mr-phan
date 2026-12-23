@@ -1080,7 +1080,7 @@ function setLang(l) {
   $('#lang').value = LG;
   try {
     localStorage.setItem('negatives-lang', LG);
-  } catch (e) {}
+  } catch {}
   labels();
   sndText();
   upd();
@@ -1094,7 +1094,7 @@ small.addEventListener('change', redraw);
 let saved = 'en';
 try {
   saved = localStorage.getItem('negatives-lang') || 'en';
-} catch (e) {}
+} catch {}
 setLang(saved);
 </script>
 </body>

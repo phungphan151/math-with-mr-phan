@@ -2,7 +2,7 @@
    No page code here, so Node can test it: require("./math.js"). */
 (() => {
   /* ---------- The shapes ----------
-     dims: the measurements, in order. min, max: what the + and − buttons in "See it" allow. start: the first example.
+     dims: the measurements, in order. min, max: what the arrow buttons in "See it" allow. start: the first example.
      tri: b is the base of the triangle, t the height of the triangle, h the height of the prism. */
   const SHAPES = {
     box: { dims: ["l", "w", "h"], min: [1, 1, 1], max: [6, 6, 6], start: [4, 3, 3], steps: 4 },
@@ -103,6 +103,6 @@
     return done("sph", [a], w(4 * a ** 3, 3), { sqr: w(4 * a * a, 3), four: w(4 * a ** 3), x3: w(4 * a) }, { n: a, x: "r" });
   }
 
-  const api = { SHAPES, KEYS, TYPES, LIMIT, Q, mul, val, decimal, group, round, measure, size, filled, level, parse, problem };
+  const api = { SHAPES, KEYS, TYPES, LIMIT, val, decimal, group, round, measure, size, filled, level, parse, problem };
   if (typeof module !== "undefined") module.exports = api; else window.VolumeMath = api;
 })();

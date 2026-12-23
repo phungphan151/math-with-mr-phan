@@ -28,7 +28,7 @@ Then put `<site-header></site-header>` right after `<body>` and `<site-footer></
 `js/sim-kit.js` holds the icons every simulation shares (Lucide shapes) and reads English words aloud. It also plays the short notes for sound effects: `SimKit.note(pitch, length, wait)`. Its styles are at the bottom of `css/app-shell.css`.
 
 - Back link: `<a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>`. The words "to all simulations" hide on narrow screens.
-- Icons in HTML: `<i data-icon="help"></i>`. In JavaScript: `SimKit.icon("soundOn")`. The names are `back`, `prev`, `next`, `play`, `pause`, `replay`, `help`, `soundOn` and `soundOff`.
+- Icons in HTML: `<i data-icon="help"></i>`. In JavaScript: `SimKit.icon("soundOn")`. The names are `back`, `prev`, `next`, `up`, `down`, `play`, `pause`, `replay`, `help`, `soundOn` and `soundOff`.
 - Put the buttons above the lesson in this order: tabs, Back, Guide, sound, language. Give the sound button `class="ico-only"`.
 - Speaker button for a word in Vocabulary: `SimKit.sayButton("Numerator", "Hear “Numerator”")`. It reads the English word with the device's own voice. Put it in `<h3 class="vterm"><span>word</span>…</h3>` to place it on the right.
 
@@ -102,7 +102,8 @@ It is plain JavaScript in `sims/integer-subtraction/`:
 - Words in five languages: `words.js`
 - The math, the practice questions and which hint a wrong answer gets: `math.js`. The number line goes from −8 to 8; to change that, edit `MAX` there.
 - The number line with its two points and arrow: `line.js`
-- The page, the steps and the solutions: `integers.js`.- Colors: the top of `integers.css`
+- The page, the steps and the solutions: `integers.js`
+- Colors: the top of `integers.css`
 
 After a change, add 1 to that file's `?v=` in `sims/integer-subtraction/index.html`. The version number is in the footer of the same file.
 

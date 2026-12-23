@@ -170,6 +170,7 @@ button:hover>.play-badge{scale:1.08}
 .episodes-head{display:flex;align-items:baseline;gap:12px;color:var(--muted)}
 .episodes-head h3{color:var(--navy)}
 .episodes{list-style:none;margin:0;padding:0 4px 4px 0;width:100%;display:grid;gap:12px;align-content:start}
+main{overflow-x:clip} /* the page must not scroll sideways while a card slides in */
 .episodes.from-right>li{animation:from-right .3s ease-out}
 .episodes.from-left>li{animation:from-left .3s ease-out}
 @keyframes from-right{from{transform:translateX(36px);opacity:0}}

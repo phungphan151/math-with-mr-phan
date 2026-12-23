@@ -76,5 +76,5 @@
   const fill = () => document.querySelectorAll("i[data-icon]").forEach((e) => { e.outerHTML = icon(e.dataset.icon); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill); else fill();
 
-  window.SimKit = { icon, speak, sayButton, canSpeak, note };
+  window.SimKit = { icon, sayButton, note };
 })();

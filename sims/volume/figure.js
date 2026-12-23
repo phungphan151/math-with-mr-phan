@@ -78,7 +78,7 @@ function fit(points, W, H, pad, most) {
   return to;
 }
 const edges = (to, list, cls) => (list.length ? `<path class="${cls}" d="${list.map((e) => path(e.map(to))).join("")}"/>` : "");
-const back = (to, s) => edges(to, s.back, "hid"), front = (to, s, cls = "vis") => edges(to, s.front, cls);
+const front = (to, s, cls = "vis") => edges(to, s.front, cls);
 // Joins short pieces that touch, so a dashed curve looks dashed. (Pieces of a hidden curve come in order.)
 function dashes(to, list) {
   const runs = [];

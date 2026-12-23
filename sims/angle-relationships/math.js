@@ -45,5 +45,5 @@
     return shuffle(five).flatMap((k, i) => [nameQuestion(names[i]), findQuestion(k)]);
   }
 
-  (typeof window === "undefined" ? globalThis : window).AngleMath = { TILT, RELS, KEYS, angles, turnFor, other, round, nameQuestion, findQuestion, mistake };
+  (typeof window === "undefined" ? globalThis : window).AngleMath = { TILT, RELS, KEYS, angles, turnFor, other, round, mistake };
 })();

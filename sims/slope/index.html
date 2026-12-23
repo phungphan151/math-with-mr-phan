@@ -352,7 +352,7 @@ g5:["Open Practice to try problems with hints, and Vocabulary for the words and 
 };
 let LG = "en";
 const t = (k, v = {}) => (TXT[k][CODES.indexOf(LG)] || TXT[k][0]).replace(/\{(\w+)\}/g, (_, n) => v[n]);
-const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 
 /* ===== Sound ===== */
 let soundOn = store("slope-sound") !== "0", rang = false;

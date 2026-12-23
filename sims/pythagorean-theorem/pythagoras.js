@@ -108,7 +108,7 @@ function drawGiven() {
 }
 $$("[data-kind]").forEach((b) => b.onclick = () => { F.kind = b.dataset.kind; F.at = 0; drawGiven(); drawFind(); });
 function findSteps(x, y, r) {
-  const X = a_(x), leg = F.kind === "leg", Y = leg ? c_(y) : b_(y), unknown = leg ? b_("b") : c_("c"), sq = leg ? b_("b²") : c_("c²"), tick = leg ? b_ : c_;
+  const leg = F.kind === "leg", Y = leg ? c_(y) : b_(y), unknown = leg ? b_("b") : c_("c"), sq = leg ? b_("b²") : c_("c²"), tick = leg ? b_ : c_;
   const line = (p, q) => nb(leg ? `${p} + ${b_("b²")} = ${q}` : `${p} + ${q} = ${c_("c²")}`);
   return [
     { t: t("f1"), m: FORMULA, why: t("f1w", { c: c_("c") }) },
