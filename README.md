@@ -134,8 +134,16 @@ The decorations start 7 days before the holiday and end at midnight at the end o
 
 Visitors can press "Turn off holiday effects" at the bottom of the page, and the website remembers it. Nothing moves for people who ask their device for less motion.
 
+## Seasons on the video banners
+
+The banner on Quick Lessons and Everyday Math Adventures changes with the season: snow and a snowman in winter (December to February), pink trees in spring (March to May), sun and sunflowers in summer (June to August), and orange leaves in fall (September to November). It is on all year, and the holiday decorations go on top of it.
+
+- **See a season now:** add `?season=winter`, `spring`, `summer` or `fall` to the address, for example `quick-lessons.html?season=fall`.
+- **Pictures and what falls:** `js/seasons.js`. **Colors:** `css/style.css`, under "Seasons". After a change to `js/seasons.js`, add 1 to its `?v=` in `quick-lessons.html` and `videos.html`.
+
 ## Numbers that update by themselves
 
+- The number of simulations, on Home, on Simulations and on the topic buttons, comes from `data/simulations.js`.
 - The copyright year goes up every January 1. In a new simulation, write it as `<span class="year">2026</span>`.
 - "8 years teaching" on the About page goes up every July 1 (9 from July 1, 2027).
 

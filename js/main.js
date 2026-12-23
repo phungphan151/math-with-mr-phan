@@ -35,6 +35,8 @@ for (const e of document.querySelectorAll(".teaching-years")) e.textContent = te
 /* ---------- Simulation cards ---------- */
 const sims = window.SIMULATIONS || [];
 const topics = [...new Set(sims.map((s) => s.topic))];
+// How many simulations there are: it goes up by itself when one is added to data/simulations.js.
+if (sims.length) for (const e of document.querySelectorAll(".sim-count")) e.textContent = sims.length;
 
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -142,12 +144,16 @@ function startSlider(track, controls) {
 const allSims = document.querySelector("#all-sims");
 const chips = document.querySelector("#chips");
 if (allSims && chips) {
+  const inTopic = (topic) => sims.filter((s) => topic === "All" || s.topic === topic);
   const show = (topic) => {
-    allSims.replaceChildren(...sims.filter((s) => topic === "All" || s.topic === topic).map(simCard));
-    for (const c of chips.children) c.setAttribute("aria-pressed", c.textContent === topic);
+    allSims.replaceChildren(...inTopic(topic).map(simCard));
+    for (const c of chips.children) c.setAttribute("aria-pressed", c.dataset.topic === topic);
   };
-  chips.append(...["All", ...topics].map((topic) =>
-    el("button", { type: "button", className: "chip", onclick: () => show(topic) }, topic)));
+  chips.append(...["All", ...topics].map((topic) => {
+    const chip = el("button", { type: "button", className: "chip", onclick: () => show(topic) }, `${topic} (${inTopic(topic).length})`);
+    chip.dataset.topic = topic;
+    return chip;
+  }));
   show("All");
 }
 

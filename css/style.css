@@ -29,6 +29,9 @@ a{color:var(--purple-dark)}
 :focus-visible{outline:4px solid var(--purple);outline-offset:3px}
 :where(:focus-visible){border-radius:8px} /* only for elements without their own corners */
 .wrap{width:min(100% - 40px,1080px);margin-inline:auto}
+.sim-total{justify-self:start;padding:6px 18px;border:var(--line);border-radius:999px;background:var(--yellow);font-weight:800;line-height:1.3}
+.hero .sim-total{justify-self:center}
+.sim-count{font:700 1.45em/1 var(--head)}
 .lead{font-size:clamp(1.1rem,1rem + .5vw,1.3rem);color:var(--muted);max-width:60ch}
 
 .skip{position:absolute;left:12px;top:-80px;z-index:20;padding:12px 18px;background:#fff;border:var(--line);border-radius:12px}
@@ -187,11 +190,32 @@ button:hover>.play-badge{scale:1.08}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Videos: the cartoon scene at the top. Each character is a strip of 6 pictures (see js/cast.js). */
-.scene{position:relative;overflow:hidden;margin-bottom:clamp(28px,4vw,44px);border-bottom:var(--line);background:linear-gradient(#CFE2FF,#ECE9FC)}
+.scene{position:relative;overflow:hidden;margin-bottom:clamp(28px,4vw,44px);border-bottom:var(--line);background:linear-gradient(var(--sky,#CFE2FF),var(--sky-low,#ECE9FC))}
 .scene-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding-top:24px}
 .scene-text{display:grid;gap:12px;align-self:center;padding-block:12px 64px}
 .scene-text .lead{color:var(--navy)}
 .scene-hills{position:absolute;inset:auto 0 0;width:100%;height:110px}
+.hill-back{fill:var(--hill-back,#B4EBD0)}.hill-front{fill:var(--hill-front,#7FDCB0)}
+/* Seasons: js/seasons.js chooses one and adds the trees and what falls */
+.scene[data-season=winter]{--sky:#BFD9F5;--sky-low:#E9F1FC;--hill-back:#DCEAF8;--hill-front:#fff}
+.scene[data-season=spring]{--sky:#CDE9FF;--sky-low:#FDEBF3;--hill-back:#C4EDB4;--hill-front:#93D97F}
+.scene[data-season=summer]{--sky:#A6DBFF;--sky-low:#FFF3CF;--hill-back:#97DD9C;--hill-front:#5CC47C}
+.scene[data-season=fall]{--sky:#FFDDB0;--sky-low:#FFF3DC;--hill-back:#F3C777;--hill-front:#DE9A45}
+.scene-props,.scene-fall{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.scene-props span{position:absolute;bottom:var(--up)}
+.scene-props .high{bottom:auto;top:14px}
+.scene-props svg{display:block;width:auto;height:100%}
+.scene-props .drifts{animation:drift 24s ease-in-out infinite alternate}
+.scene-props .flies{animation:flutter 7s ease-in-out infinite alternate}
+.scene-props .late{animation-delay:-9s}
+@keyframes drift{to{transform:translateX(90px)}}
+@keyframes flutter{30%{transform:translate(26px,-18px) rotate(12deg)}65%{transform:translate(60px,8px) rotate(-10deg)}to{transform:translate(96px,-14px) rotate(8deg)}}
+@media (max-width:1200px){.scene-props .high{display:none}} /* they would touch the title */
+@media (min-width:901px) and (max-width:1200px){.scene-props span:not(.middle){display:none}} /* the words start at the edge */
+.scene-fall i{position:absolute;top:-24px;animation:scene-fall linear infinite}
+.scene-fall svg{display:block;width:100%}
+@keyframes scene-fall{50%{transform:translate(26px,260px) rotate(170deg)}to{transform:translate(-8px,560px) rotate(350deg)}}
+[data-holiday] .scene-fall{display:none} /* the holiday brings its own */
 .scene-math{position:absolute;inset:0;font:700 4rem/1 var(--head);color:var(--purple)}
 .scene-math span{position:absolute;opacity:.2;animation:float 7s ease-in-out infinite alternate}
 .scene-math span:nth-child(1){left:3%;top:12%}
@@ -230,7 +254,9 @@ button:hover>.play-badge{scale:1.08}
   .scene-in{grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center}
   .scene-text{padding-block:12px;justify-self:start}
   .scene-math span:nth-child(-n+3){display:none} /* they would sit behind the words */
+  .scene-props .middle{display:none} /* behind the characters */
 }
+@media (max-width:700px){.scene-props span{display:none}} /* the characters need the whole width */
 @media (max-width:480px){
   .cast{--w:calc((100vw - 40px)/3);max-width:100%}
   .toon{font-size:.8rem}
