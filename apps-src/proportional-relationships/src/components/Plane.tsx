@@ -29,6 +29,10 @@ interface Props {
 }
 
 const COLOR = { g: "#5b47e0", k: "#b84500", no: "#b3261e" };
+// Keeps the page from scrolling while a finger drags a dot. touch-action alone doesn't do it inside an SVG,
+// and React's own onTouchStart is passive, so it can't stop the scroll.
+const hold = (e: TouchEvent) => e.preventDefault();
+const noScroll = (el: SVGCircleElement | null) => el?.addEventListener("touchstart", hold, { passive: false });
 const tick = (v: number) => String(Number(v.toFixed(4))).replace("-", "−");
 
 export function Plane({ w, dots = [], line, drawKey, glowOrigin, unitRate, guide, onDrag, onHold, small, title }: Props) {
@@ -147,6 +151,7 @@ export function Plane({ w, dots = [], line, drawKey, glowOrigin, unitRate, guide
             )}
             {onDrag && !isOrigin && (
               <circle
+                ref={noScroll}
                 cx={px(d.x)} cy={py(d.y)} r={20} fill="transparent"
                 style={{ cursor: "ns-resize", touchAction: "none" }}
                 onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); onHold?.(true); }}
