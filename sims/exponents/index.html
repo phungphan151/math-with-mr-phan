@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exponents: See the Rules in Tiles | Math with Mr. Phan</title>
+<meta name="description" content="See a power as a row of equal tiles, then build all eight exponent rules by joining, canceling and counting tiles, and practice with 10 questions. Grade 8, five languages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Kantumruy+Pro:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="exponents.css?v=1">
+<link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/sim-kit.js?v=2"></script>
+<script src="../../js/app-shell.js" defer></script>
+<script src="math.js?v=2" defer></script>
+<script src="words.js?v=2" defer></script>
+<script src="exponents.js?v=1" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+  <h1>Exponents</h1>
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-what" data-t="what" data-i="what" aria-controls="what" aria-selected="true"></button>
+      <button class="tab" role="tab" id="t-rules" data-t="rules" data-i="rules" aria-controls="rules" aria-selected="false"></button>
+      <button class="tab" role="tab" id="t-prac" data-t="prac" data-i="prac" aria-controls="prac" aria-selected="false"></button>
+      <button class="tab" role="tab" id="t-vocab" data-t="vocab" data-i="vocab" aria-controls="vocab" aria-selected="false"></button>
+    </div>
+    <div class="tools">
+      <a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>
+      <button id="guide" data-ia="guide"><i data-icon="help"></i><span data-i="guide"></span></button>
+      <button id="snd" class="ico-only" aria-pressed="true"></button>
+      <select id="lang" data-ia="lang"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="es" lang="es">Español</option><option value="km" lang="km">ខ្មែរ</option><option value="hmn" lang="hmn">Hmoob</option></select>
+    </div>
+  </div>
+
+  <!-- exponents.js fills in the tabs. -->
+  <section id="what" role="tabpanel" aria-labelledby="t-what"></section>
+  <section id="rules" role="tabpanel" aria-labelledby="t-rules" hidden></section>
+  <section id="prac" role="tabpanel" aria-labelledby="t-prac" hidden><div class="card" id="pcard"></div></section>
+  <section id="vocab" role="tabpanel" aria-labelledby="t-vocab" hidden></section>
+  <footer>Exponents · v1.0.0<br>Copyright <span class="year">2026</span> Phung Phan. All rights reserved</footer>
+</main>
+<dialog id="gd" aria-labelledby="gh"><h2 id="gh" data-i="gTitle"></h2><ol id="gl"></ol><div class="row"><button class="primary" id="gx" data-i="gClose"></button></div></dialog>
+<site-footer></site-footer>
+</body>
+</html>

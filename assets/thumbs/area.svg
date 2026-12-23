@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+  <rect width="400" height="220" fill="#D5F3E6"/>
+  <g stroke="#1E2140" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M104 40h160v96h-160z" fill="#8B5CF6"/>
+    <path d="M136 40v96M168 40v96M200 40v96M232 40v96M104 72h160M104 104h160" stroke="#fff" stroke-width="2" opacity=".6"/>
+    <path d="M40 136l64 -96v96z" fill="#fff" stroke-dasharray="1 10"/>
+    <path d="M264 136l64 -96v96z" fill="#FF8A3D"/>
+    <path d="M104 40h160v96h-160z" fill="none"/>
+    <path d="M72 158h196M256 146l13 12l-13 12" fill="none" stroke-width="5"/>
+  </g>
+  <text x="200" y="205" font-family="Fredoka,Nunito,sans-serif" font-weight="700" text-anchor="middle" font-size="33" fill="#1E2140">A = b × h</text>
+</svg>

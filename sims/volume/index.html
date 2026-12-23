@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Volume of 3D Shapes: Fill, Stack and Pour | Math with Mr. Phan</title>
+<meta name="description" content="Fill 3D shapes with unit cubes, stack the layers, and pour cones, pyramids and spheres to see how volume formulas work. Then find volumes step by step, practice and learn the words. Grades 6–8, five languages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Kantumruy+Pro:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="volume.css?v=1">
+<link rel="stylesheet" href="../../css/app-shell.css">
+<script src="../../js/sim-kit.js?v=2"></script>
+<script src="../../js/app-shell.js" defer></script>
+<script src="math.js?v=1" defer></script>
+<script src="words.js?v=1" defer></script>
+<script src="figure.js?v=1" defer></script>
+<script src="volume.js?v=1" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+  <h1 data-i="title"></h1>
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-see" data-t="see" data-i="see" aria-controls="see" aria-selected="true"></button>
+      <button class="tab" role="tab" id="t-find" data-t="find" data-i="find" aria-controls="find" aria-selected="false"></button>
+      <button class="tab" role="tab" id="t-prac" data-t="prac" data-i="prac" aria-controls="prac" aria-selected="false"></button>
+      <button class="tab" role="tab" id="t-vocab" data-t="vocab" data-i="vocab" aria-controls="vocab" aria-selected="false"></button>
+    </div>
+    <div class="tools">
+      <a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>
+      <button id="guide" data-ia="guide"><i data-icon="help"></i><span data-i="guide"></span></button>
+      <button id="snd" class="ico-only" aria-pressed="true"></button>
+      <select id="lang" data-ia="lang"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="es" lang="es">Español</option><option value="km" lang="km">ខ្មែរ</option><option value="hmn" lang="hmn">Hmoob</option></select>
+    </div>
+  </div>
+
+  <section id="see" role="tabpanel" aria-labelledby="t-see">
+    <div class="picks" role="group" data-ia="pickOne"></div>
+    <div class="duo wide">
+      <div class="card">
+        <p class="big" id="eq"></p>
+        <p class="big sm" id="eq2"></p>
+        <div id="stage"></div>
+        <p id="cap" aria-hidden="true"></p>
+        <div class="player"><button id="prev"><i data-icon="prev"></i><span data-i="prev"></span></button><button id="play" class="primary"></button><button id="next"><span data-i="next"></span><i data-icon="next"></i></button></div>
+        <div class="ctrl" id="sizes" data-ia="meas" role="group"></div>
+      </div>
+      <div class="card side">
+        <h2 data-i="how"></h2>
+        <ol class="steps" id="list" aria-live="polite"></ol>
+        <p class="note" id="honest" data-i="honest"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="find" role="tabpanel" aria-labelledby="t-find" hidden>
+    <div class="picks" role="group" data-ia="pickOne"></div>
+    <div class="duo">
+      <div class="card">
+        <h2 data-i="meas"></h2>
+        <div class="ctrl" id="given"></div>
+        <p class="msg" id="fmsg" role="alert"></p>
+        <div class="tri" id="tri"></div>
+        <p class="sub mid" data-i="scale"></p>
+      </div>
+      <div class="card side">
+        <h2 data-i="steps"></h2>
+        <div class="player"><button id="fprev"><i data-icon="prev"></i><span data-i="prev"></span></button><button id="fnext" class="primary"><span data-i="nextStep"></span><i data-icon="next"></i></button><button id="fall" data-i="showAll"></button></div>
+        <ol class="steps" id="flist" aria-live="polite"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="prac" role="tabpanel" aria-labelledby="t-prac" hidden><div class="card" id="pcard"></div></section>
+  <section id="vocab" role="tabpanel" aria-labelledby="t-vocab" hidden></section>
+  <footer><span data-i="title"></span> · v1.0.0<br>Copyright <span class="year">2026</span> Phung Phan. All rights reserved</footer>
+</main>
+<dialog id="gd" aria-labelledby="gh"><h2 id="gh" data-i="gTitle"></h2><ol id="gl"></ol><div class="row"><button class="primary" id="gx" data-i="gClose"></button></div></dialog>
+<site-footer></site-footer>
+</body>
+</html>

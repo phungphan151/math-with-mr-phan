@@ -136,5 +136,45 @@ window.SIMULATIONS = [
     thumbnail: "assets/thumbs/angle-relationships.svg",
     thumbnailAlt: "A slanted line crossing two parallel lines with colored angles",
     featured: true
+  },
+  {
+    title: "Exponents: See the Rules in Tiles",
+    description: "See a power as a row of equal tiles, then join, cancel and count tiles to build all eight exponent rules, practice and learn the words. Five languages.",
+    topic: "Expressions & Equations",
+    grades: "Grade 8",
+    path: "sims/exponents/index.html",
+    thumbnail: "assets/thumbs/exponents.svg",
+    thumbnailAlt: "Three tiles and two tiles, each with the number 2, above the equation 2 to the 3rd times 2 to the 2nd equals 2 to the 5th",
+    featured: true
+  },
+  {
+    title: "Transformations: Slide, Turn, Flip",
+    description: "Slide, turn and flip a triangle on the coordinate plane, see the rule for every move, then practice and learn the vocabulary. Five languages.",
+    topic: "Geometry",
+    grades: "Grade 8",
+    path: "sims/transformations/index.html",
+    thumbnail: "assets/thumbs/transformations.svg",
+    thumbnailAlt: "A dashed triangle on a coordinate plane with its three images: flipped across each axis and turned 180 degrees around the origin",
+    featured: true
+  },
+  {
+    title: "Area of 2D Shapes",
+    description: "Cut, turn and slide shapes to see where every area formula comes from, then find areas step by step, practice and learn the words. Five languages.",
+    topic: "Geometry",
+    grades: "Grades 6–7",
+    path: "sims/area/index.html",
+    thumbnail: "assets/thumbs/area.svg",
+    thumbnailAlt: "A parallelogram with a right triangle cut off one side and moved to the other, making a rectangle, with the formula A = b × h",
+    featured: true
+  },
+  {
+    title: "Volume of 3D Shapes: Fill, Stack and Pour",
+    description: "Fill shapes with unit cubes, stack the layers, and pour cones, pyramids and spheres to see how volume formulas work, then find volumes step by step, practice and learn the words. Five languages.",
+    topic: "Geometry",
+    grades: "Grades 6–8",
+    path: "sims/volume/index.html",
+    thumbnail: "assets/thumbs/volume.svg",
+    thumbnailAlt: "A box built from three layers of unit cubes with a green bottom layer, next to a cylinder, a triangular prism and the formula V equals B h",
+    featured: true
   }
 ];
