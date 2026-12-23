@@ -110,10 +110,7 @@ path.right{stroke:var(--ink);stroke-width:2.5;fill:none}
 .grip:focus-visible .ring{stroke:var(--P);stroke-width:3}
 
 .ctrl{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:center;margin-top:12px}
-.stepn{display:flex;align-items:center;gap:8px}
-.stepn button{width:46px;padding:0;font-size:22px;color:var(--ink)}
 .lab{font:600 23px/1 Pi,Fredoka,sans-serif;white-space:nowrap}
-.stepn .lab{min-width:74px;text-align:center}
 #cap{display:none;text-align:center;font:600 18px/1.3 var(--head);margin-top:6px}
 .player{display:flex;gap:8px;justify-content:center;margin-top:14px}
 .steps{list-style:none;display:grid;gap:10px;margin-top:12px}
@@ -130,7 +127,7 @@ path.right{stroke:var(--ink);stroke-width:2.5;fill:none}
 
 /* Find the area */
 #given label{display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 8px}
-#given small,.stepn small{font:700 14px/1.2 Pi,Nunito,"Kantumruy Pro","Khmer OS",sans-serif;color:var(--mut)}
+#given small{font:700 14px/1.2 Pi,Nunito,"Kantumruy Pro","Khmer OS",sans-serif;color:var(--mut)}
 #given small{grid-column:1/-1;text-align:center}
 input[type=text]{width:112px;height:54px;padding:0 4px;text-align:center;font:800 23px Pi,Nunito,"Kantumruy Pro","Khmer OS",sans-serif;background:var(--bg);border:3px solid currentColor;border-radius:14px}
 input[aria-invalid=true]{outline:3px dashed var(--warn);outline-offset:2px}
@@ -186,7 +183,7 @@ main>footer{text-align:center;font-size:14px;color:var(--mut);margin-top:24px}
   .tools>*{padding:6px 8px;font-size:15px}
   .kinds{gap:6px}.kinds .pick{padding:6px 10px;font-size:15px}
   #stage{margin-inline:-8px}
-  .ctrl{gap:10px 14px}.stepn{gap:3px}.stepn button{width:44px}.stepn .lab{min-width:62px;font-size:20px}
+  .ctrl{gap:10px 14px}
   .player{gap:5px}.player button{padding:8px;font-size:15px}
   #find .player{flex-wrap:wrap}#find .player button{white-space:nowrap;flex:none}#find .player .ico{display:none}
   #given input{width:88px}

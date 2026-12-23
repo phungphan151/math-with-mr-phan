@@ -88,9 +88,6 @@ input[type=text]{width:74px;height:54px;padding:0 4px;text-align:center;font:800
 .shapes .row{gap:8px}
 
 .ctrl{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;margin:14px 0}
-.stepn{display:flex;align-items:center;gap:6px}
-.stepn label{font:600 20px/1 var(--head);margin-right:4px}
-.stepn button{width:46px;min-height:54px;padding:0;font-size:24px;color:var(--ink)}
 input[aria-invalid=true]{outline:3px dashed var(--warn);outline-offset:2px}
 .steps{list-style:none;display:grid;gap:10px}
 .steps li{border:2px solid var(--line);border-radius:14px;padding:10px 14px;line-height:1.4}

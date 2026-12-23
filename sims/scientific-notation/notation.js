@@ -55,7 +55,7 @@ class Lesson {
     const n = this.toSci ? 1 : 2, box = (name, label, cls = "", max = 20) => `<label><span data-i="${label}"></span><input type="text" name="${name}" class="${cls}" inputmode="decimal" maxlength="${max}" autocomplete="off" spellcheck="false" aria-describedby="${id}-lim ${id}-msg"></label>`;
     this.el.innerHTML = `<div class="card">
   <h2 data-i="h${n}"></h2><p class="sub" data-i="p${n}"></p>
-  <form class="enter" novalidate>${this.toSci ? box("num", "in1", "wide") : `${box("num", "in2", "", 8)}<span class="x">× 10</span><div class="expo"><span data-i="inE"></span><div><button type="button" data-e="-1" data-ia="less">−</button><output name="exp"></output><button type="button" data-e="1" data-ia="more">+</button></div></div>`}</form>
+  <form class="enter" novalidate>${this.toSci ? box("num", "in1", "wide") : `${box("num", "in2", "", 8)}<span class="x">× 10</span><div class="stepbox p"><span class="name" data-i="inE"></span><button type="button" data-e="-1" data-ia="less">${SimKit.icon("down")}</button><output class="num" name="exp"></output><button type="button" data-e="1" data-ia="more">${SimKit.icon("up")}</button></div>`}</form>
   <p class="hint" id="${id}-lim"></p><p class="msg" id="${id}-msg" role="alert"></p>
   <p class="big eq"></p>
   <div class="tilebox"></div>

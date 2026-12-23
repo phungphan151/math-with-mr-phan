@@ -50,10 +50,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--Pb);cursor:
 .note.ok{background:var(--ws)}
 
 /* Paint cups and the bucket */
-.stepn{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.stepn .lab{font-weight:800}
-.stepn button{width:46px;padding:0;font-size:22px;line-height:1;border-color:currentColor}
-.stepn output{min-width:1.5em;text-align:center;font:600 30px/1 Fredoka,sans-serif}
+.paint .stepbox{justify-self:start;min-width:168px}
 .cups{display:flex;flex-wrap:wrap;gap:4px 5px;min-height:48px;align-content:flex-start;transition:opacity .2s}
 .cup{width:38px;height:43px;flex:none;stroke:#1f2340;stroke-width:2.5;stroke-linejoin:round}
 .cup.a path{fill:var(--af)}.cup.a ellipse{fill:var(--al)}

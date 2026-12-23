@@ -67,11 +67,11 @@ function bucket(box, a, b, level = .7, note = true) {
 }
 const pail = (a, b, level, note) => { const d = document.createElement("div"); d.className = "bucket"; bucket(d, a, b, level, note); return d; };
 
-/* ---------- Plus and minus buttons ---------- */
+/* ---------- Buttons that change a number ---------- */
 const state = { learn: { a: 3, b: 2, cmp: "ab" }, equiv: { a: 1, b: 3, k: 4, n: 3 } };
 const drawSteppers = () => $$("[data-step]").forEach((box) => {
   const [tab, key] = box.dataset.step.split("."), v = state[tab][key], x = t(box.dataset.name), held = box.contains(document.activeElement) && document.activeElement.dataset.by;
-  box.innerHTML = `<span class="lab">${x}</span><button data-by="-1" aria-label="${t("less", { x })}"${v <= +box.dataset.min ? " disabled" : ""}>−</button><output>${v}</output><button data-by="1" aria-label="${t("more", { x })}"${v >= +box.dataset.max ? " disabled" : ""}>+</button>`;
+  box.innerHTML = `<span class="name">${x}</span><button data-by="-1" aria-label="${t("less", { x })}"${v <= +box.dataset.min ? " disabled" : ""}>${SimKit.icon("down")}</button><output class="num">${v}</output><button data-by="1" aria-label="${t("more", { x })}"${v >= +box.dataset.max ? " disabled" : ""}>${SimKit.icon("up")}</button>`;
   if (held) (box.querySelector(`[data-by="${held}"]:enabled`) || box.querySelector("button:enabled")).focus();
 });
 $$("[data-step]").forEach((box) => box.addEventListener("click", (e) => {

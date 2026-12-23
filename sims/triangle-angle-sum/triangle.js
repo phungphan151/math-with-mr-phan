@@ -326,7 +326,7 @@ function drawFind() {
 }
 const setAngle = (k, v) => { F[k] = v; F.step = 0; drawFind(); };
 function drawInputs() {
-  $("#inputs").innerHTML = ["b", "c"].map((k) => { const v = k.toUpperCase(); return `<div class="stepn ${k}"><label for="in-${k}">${t("angle", { v })}</label><button data-go="${k}" data-d="-1" aria-label="${t("less", { v })}">−</button><input type="text" inputmode="numeric" maxlength="3" autocomplete="off" id="in-${k}" data-in="${k}" aria-describedby="fmsg"><button data-go="${k}" data-d="1" aria-label="${t("more", { v })}">+</button></div>`; }).join("");
+  $("#inputs").innerHTML = ["b", "c"].map((k) => { const v = k.toUpperCase(); return `<div class="stepbox ${k}"><label class="name" for="in-${k}">${t("angle", { v })}</label><button data-go="${k}" data-d="-1" aria-label="${t("less", { v })}">${SimKit.icon("down")}</button><input type="text" inputmode="numeric" maxlength="3" autocomplete="off" id="in-${k}" data-in="${k}" aria-describedby="fmsg"><button data-go="${k}" data-d="1" aria-label="${t("more", { v })}">${SimKit.icon("up")}</button></div>`; }).join("");
   $$("#inputs input").forEach((e) => {
     e.oninput = () => setAngle(e.dataset.in, /^\s*\d+\s*$/.test(e.value) ? +e.value : NaN);
     e.onfocus = () => e.select();

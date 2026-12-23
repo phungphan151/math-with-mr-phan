@@ -19,3 +19,16 @@ site-header{min-height:var(--site-header-h)}
 .say-btn.talk{animation:say-pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes say-pop{40%{transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.say-btn.talk{animation:none}}
+
+/* A number students can change: its name on top, then arrow down, the number, arrow up.
+   Arrows, because "− 3 +" looks like math. The color class (a, b, p...) uses the page's own --a and --as. */
+.stepbox{display:inline-grid;grid-template-columns:auto 1fr auto;align-items:center;justify-items:center;gap:3px 4px;box-sizing:border-box;padding:7px 8px 8px;border:2.5px solid var(--tone);border-radius:18px;background:var(--tint);color:var(--tone)}
+.stepbox.a{--tone:var(--a);--tint:var(--as)}.stepbox.b{--tone:var(--b);--tint:var(--bs)}.stepbox.c{--tone:var(--c);--tint:var(--cs)}.stepbox.d{--tone:var(--d);--tint:var(--ds)}
+.stepbox.f{--tone:var(--f);--tint:var(--fs)}.stepbox.l{--tone:var(--l);--tint:var(--ls)}.stepbox.p{--tone:var(--p);--tint:var(--ps)}.stepbox.r{--tone:var(--r);--tint:var(--rs)}
+.stepbox>.name{grid-column:1/-1;font-weight:800;font-size:16px;line-height:1.25;text-align:center}
+.stepbox>.num{min-width:1.9em;text-align:center;white-space:nowrap;font:600 30px/1 Fredoka,sans-serif}
+.stepbox button{display:grid;place-items:center;width:46px;height:46px;min-height:0;padding:0;border:0;border-radius:12px;background:var(--card);color:var(--tone)}
+.stepbox button:hover:not(:disabled){background:var(--tone);color:var(--card)}
+.stepbox button:disabled{background:none;opacity:.35}
+.stepbox .ico{width:26px;height:26px;stroke-width:3.5}
+@media (max-width:600px){.stepbox{gap:2px;padding:6px}.stepbox button{width:44px;height:44px}.stepbox>.num{min-width:1.25em;font-size:28px}}

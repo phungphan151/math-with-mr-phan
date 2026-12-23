@@ -71,14 +71,15 @@ function paint(box, html, move = true) {
 }
 
 /* ---------- Parts both lesson tabs use ---------- */
-/* − number +. next(by) gives the new number or null at the end; set(value) uses it. */
+/* A colored box with the name on top, then arrow down, number, arrow up. Arrows, because − 3 + looks like math.
+   next(by) gives the new number or null at the end; set(value) uses it. */
 class Stepper {
   constructor(box, { label, color, value, next, set, show = S }) {
     Object.assign(this, { label, value, next, show });
     this.el = document.createElement("div");
-    this.el.className = "expo";
+    this.el.className = `stepbox ${color}`;
     this.el.setAttribute("role", "group");
-    this.el.innerHTML = `<span></span><div><button type="button">−</button><output class="${color}" aria-live="polite"></output><button type="button">+</button></div>`;
+    this.el.innerHTML = `<span class="name"></span><button type="button">${SimKit.icon("down")}</button><output class="num" aria-live="polite"></output><button type="button">${SimKit.icon("up")}</button>`;
     this.b = [...this.el.querySelectorAll("button")];
     this.b.forEach((b, i) => b.onclick = () => {
       set(this.next(i ? 1 : -1));

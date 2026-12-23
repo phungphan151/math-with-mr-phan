@@ -110,11 +110,11 @@ function setDims(d) {
   stage.set(S.key, d, S.n);
   drawSee();
 }
-const stepper = (n, color) => `<div class="stepn" data-n="${n}" role="group"><button type="button">−</button><span class="lab ${color}"></span><button type="button">+</button></div>`;
+const stepper = (n, color) => `<div class="stepbox ${color}" data-n="${n}" role="group"><span class="name"></span><button type="button">${SimKit.icon("down")}</button><span class="num"></span><button type="button">${SimKit.icon("up")}</button></div>`;
 function drawDims() {
   const cls = (n) => colorOf(S.key, n)("").match(/class="(\w)"/)[1];
   $("#dims").innerHTML = NAMES[S.key].map((n) => stepper(n, cls(n))).join("") + (S.key === "circle" ? stepper("slices", "d") : "");
-  $$("#dims .stepn").forEach((box) => box.querySelectorAll("button").forEach((b, i) => { b.onclick = () => {
+  $$("#dims .stepbox").forEach((box) => box.querySelectorAll("button").forEach((b, i) => { b.onclick = () => {
     const n = box.dataset.n, by = i ? 1 : -1, d = dims();
     if (n === "slices") {
       S.n = M.SLICES[M.SLICES.indexOf(S.n) + by];
@@ -153,9 +153,10 @@ function drawSee() {
   if ($("#list").innerHTML !== html) $("#list").innerHTML = html;
   $("#same").innerHTML = S.group === "tri" ? t("same", { f: nb(FORMULA.tri) }) : "";
   $("#same").hidden = S.group !== "tri";
-  $$("#dims .stepn").forEach((box) => {
+  $$("#dims .stepbox").forEach((box) => {
     const n = box.dataset.n, sl = n === "slices", [less, more] = box.querySelectorAll("button"), v = sl ? S.n : d[n], [lo, hi] = sl ? [8, 64] : M.limits(key, d, n), word = sl ? t("sliceN") : `${wordOf(key, n)} ${letter(n)}`;
-    box.querySelector(".lab").innerHTML = sl ? `${v} <small>${t("sliceN")}</small>` : `${letter(n)} = ${show(n, v)}`;
+    box.querySelector(".name").textContent = word;
+    box.querySelector(".num").textContent = sl ? v : show(n, v);
     box.setAttribute("aria-label", word);
     less.setAttribute("aria-label", t("less", { x: word }));
     more.setAttribute("aria-label", t("more", { x: word }));

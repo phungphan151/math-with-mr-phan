@@ -88,10 +88,10 @@ const stage = new F3.VolumeStage($("#stage"), {
 });
 function drawSizes() {
   const { dims, min, max } = M.SHAPES[S.shape];
-  $("#sizes").innerHTML = dims.map((k, i) => { const x = t(NAMES[S.shape][k]); return `<div class="stepn ${tone(k)}"><span class="name">${x}</span><button type="button" data-quiet aria-label="${t("less", { x })}">−</button><span class="lab">${k} = <span>${now()[i]}</span></span><button type="button" data-quiet aria-label="${t("more", { x })}">+</button></div>`; }).join("");
-  $$("#sizes .stepn").forEach((box, i) => {
+  $("#sizes").innerHTML = dims.map((k, i) => { const x = t(NAMES[S.shape][k]); return `<div class="stepbox ${tone(k)}"><span class="name">${x} ${k}</span><button type="button" data-quiet aria-label="${t("less", { x })}">${SimKit.icon("down")}</button><span class="num">${now()[i]}</span><button type="button" data-quiet aria-label="${t("more", { x })}">${SimKit.icon("up")}</button></div>`; }).join("");
+  $$("#sizes .stepbox").forEach((box, i) => {
     const [less, more] = box.querySelectorAll("button"), k = S.shape;
-    const update = () => { box.querySelector(".lab span").textContent = S.v[k][i]; less.disabled = S.v[k][i] <= min[i]; more.disabled = S.v[k][i] >= max[i]; };
+    const update = () => { box.querySelector(".num").textContent = S.v[k][i]; less.disabled = S.v[k][i] <= min[i]; more.disabled = S.v[k][i] >= max[i]; };
     [less, more].forEach((b, j) => {
       b.onclick = () => {
         if (S.playing) stopPlay();

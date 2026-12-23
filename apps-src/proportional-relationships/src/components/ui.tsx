@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, useReducedMotion } from "framer-motion";
 import * as motion from "framer-motion/m";
-import { ChevronLeft, ChevronRight, Minus, Pause, Play, Plus, Pointer, RotateCcw } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Pause, Play, Pointer, RotateCcw } from "lucide-react";
 import { fmt, num, parseRat, rat, type Rat } from "../lib/rational.ts";
 import { play } from "../lib/sound.ts";
 import type { Steps } from "../lib/useSteps.ts";
@@ -127,9 +127,9 @@ export function KControl({ k, onChange }: { k: Rat; onChange: (k: Rat) => void }
   return (
     <div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 rounded-2xl border-3 border-vk bg-vk-soft px-3 py-2">
           <span className="font-head text-2xl font-semibold"><span className="text-vk">k</span> =</span>
-          <Btn aria-label={t("Make k smaller")} className="px-2.5" disabled={num(k) <= 0.5} onClick={() => nudge(-0.5)}><Minus size={20} strokeWidth={3.5} /></Btn>
+          <button type="button" aria-label={t("Make k smaller")} className="grid size-12 place-items-center rounded-xl bg-white text-vk hover:bg-vk hover:text-white disabled:bg-transparent disabled:text-vk disabled:opacity-40" disabled={num(k) <= 0.5} onClick={() => nudge(-0.5)}><ChevronDown size={26} strokeWidth={3.5} /></button>
           <NumInput
             tone="k"
             label={t("Value of {v}", { v: "k" })}
@@ -142,7 +142,7 @@ export function KControl({ k, onChange }: { k: Rat; onChange: (k: Rat) => void }
               if (v && v.n > 0 && num(v) <= K_MAX) onChange(v);
             }}
           />
-          <Btn aria-label={t("Make k larger")} className="px-2.5" disabled={num(k) >= K_MAX} onClick={() => nudge(0.5)}><Plus size={20} strokeWidth={3.5} /></Btn>
+          <button type="button" aria-label={t("Make k larger")} className="grid size-12 place-items-center rounded-xl bg-white text-vk hover:bg-vk hover:text-white disabled:bg-transparent disabled:text-vk disabled:opacity-40" disabled={num(k) >= K_MAX} onClick={() => nudge(0.5)}><ChevronUp size={26} strokeWidth={3.5} /></button>
         </div>
         <input
           type="range"

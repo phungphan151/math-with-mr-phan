@@ -49,7 +49,7 @@ function setLeg(k, v) {
 }
 $$("[data-leg]").forEach((box) => {
   const k = box.dataset.leg;
-  box.innerHTML = `<button type="button">−</button><span class="lab">${k} = <span></span></span><button type="button">+</button>`;
+  box.innerHTML = `<span class="name">${k}</span><button type="button">${SimKit.icon("down")}</button><span class="num"></span><button type="button">${SimKit.icon("up")}</button>`;
   box.querySelectorAll("button").forEach((b, i) => { b.onclick = () => { setLeg(k, S[k] + (i ? 1 : -1)); keepFocus(box, b); }; });
 });
 function drawSee() {
@@ -66,7 +66,7 @@ function drawSee() {
   if ($("#list").innerHTML !== html) $("#list").innerHTML = html;
   $$("[data-leg]").forEach((box) => {
     const k = box.dataset.leg, [less, more] = box.querySelectorAll("button");
-    box.querySelector(".lab span").textContent = S[k];
+    box.querySelector(".num").textContent = S[k];
     less.setAttribute("aria-label", t("less", { x: k }));
     more.setAttribute("aria-label", t("more", { x: k }));
     less.disabled = S[k] === 1;
