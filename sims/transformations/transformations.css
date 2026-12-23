@@ -72,6 +72,11 @@ tspan{fill:currentColor}
 .hand{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}.tick{fill:var(--ink)}
 .pic .pre{stroke-dasharray:6 5;stroke-width:3}.pic .img{stroke-width:3.5}.pic .arr,.pic .mir{stroke-width:5}
 .pic .hot{fill:var(--soft);stroke-width:4.5}.faint{opacity:.4}.pic .v{stroke-width:0}
+/* A, B, C and the center can be dragged */
+.tags{pointer-events:none}
+.dot{cursor:grab;outline:none;touch-action:none}.dot:active{cursor:grabbing}.dot[hidden]{display:none}
+.hit{fill:transparent}.knob{fill:var(--card);stroke:var(--ink);stroke-width:5}.dot:is(.mid,.at) .knob{stroke:var(--or)}
+.dot:hover .knob{fill:var(--soft)}.dot:focus-visible .knob{stroke:var(--P);stroke-width:8}
 .im{outline:none}
 .im.grab{cursor:grab;touch-action:none}.im.grab *{touch-action:none}.im.grab:active{cursor:grabbing}
 .im:focus-visible path{stroke:var(--ink);stroke-width:7}
@@ -82,6 +87,9 @@ tspan{fill:currentColor}
 /* Controls */
 h2 small,h3 small{font:700 15px Nunito,sans-serif;color:var(--mut)}
 #ctrl{display:grid;gap:8px}
+#ctrl .cap{margin-top:4px;line-height:1.35}.cap .sub{font-size:15px}.o{color:var(--b)}
+#ctrl .seg[data-g=vCtr] button{padding:6px 2px}
+#hint{margin-bottom:8px;line-height:1.35}#hint+.row{margin-bottom:8px}
 #ctrl .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 #ctrl .seg button{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 8px;line-height:1.2}
 #ctrl .seg button[aria-pressed=true]{background:var(--soft);border-color:var(--P);box-shadow:0 0 0 2px var(--P)}

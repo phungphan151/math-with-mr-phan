@@ -16,7 +16,7 @@ nt:["Slide","Trượt","Deslizar","រំកិល","Txav"],
 nr:["Turn","Xoay","Girar","បង្វិល","Tig"],
 nf:["Flip","Lật","Voltear","ត្រឡប់","Ntxeev"],
 sayt:["Every point moves the same distance in the same direction.","Mọi điểm di chuyển cùng một khoảng cách theo cùng một hướng.","Todos los puntos se mueven la misma distancia en la misma dirección.","ចំណុចទាំងអស់ផ្លាស់ទីចម្ងាយដូចគ្នា ទៅទិសដូចគ្នា។","Txhua lub point txav deb ib yam, mus tib txoj kev."],
-sayr:["Every point turns the same angle around the origin.","Mọi điểm quay cùng một góc quanh gốc tọa độ.","Todos los puntos giran el mismo ángulo alrededor del origen.","ចំណុចទាំងអស់វិលជុំវិញគល់តម្រុយដោយមុំដូចគ្នា។","Txhua lub point tig puag ncig lub origin tib lub ces kaum."],
+sayr:["Every point turns the same angle around the center of rotation.","Mọi điểm quay cùng một góc quanh tâm quay.","Todos los puntos giran el mismo ángulo alrededor del centro de rotación.","ចំណុចទាំងអស់វិលជុំវិញផ្ចិតបម្លែងវិលដោយមុំដូចគ្នា។","Txhua lub point tig puag ncig lub center of rotation tib lub ces kaum."],
 sayf:["Each point and its image are the same distance from the line.","Mỗi điểm và ảnh của nó cách đều đường thẳng.","Cada punto y su imagen están a la misma distancia de la recta.","ចំណុចនីមួយៗ និងរូបភាពរបស់វា នៅចម្ងាយស្មើគ្នាពីបន្ទាត់។","Txhua lub point thiab nws daim image nyob deb ib yam ntawm txoj kab."],
 drag:["Use the arrows, or drag the purple triangle.","Dùng các mũi tên, hoặc kéo tam giác tím.","Usa las flechas o arrastra el triángulo morado.","ប្រើព្រួញ ឬអូសត្រីកោណពណ៌ស្វាយ។","Siv cov xub, los sis rub daim duab peb ceg xim ntshav."],
 dragName:["Purple triangle. Move it with the arrow keys","Tam giác tím. Di chuyển bằng các phím mũi tên","Triángulo morado. Muévelo con las flechas del teclado","ត្រីកោណពណ៌ស្វាយ។ រំកិលវាដោយគ្រាប់ចុចព្រួញ","Daim duab peb ceg xim ntshav. Siv cov xub hauv keyboard los txav nws"],
@@ -39,6 +39,12 @@ chr:["Position, and the way it faces","Vị trí và hướng của hình","La p
 chf:["Position. It is now a mirror image: A → B → C goes the other way around","Vị trí. Hình bị lật như trong gương: A → B → C đi theo chiều ngược lại","La posición. Ahora es como en un espejo: A → B → C va en sentido contrario","ទីតាំង។ រូបត្រឡប់ដូចក្នុងកញ្ចក់៖ A → B → C ទៅទិសផ្ទុយ","Qhov chaw. Nws ntxeev zoo li hauv daim iav: A → B → C mus rov qab"],
 chNone:["Nothing yet","Chưa có gì","Nada todavía","មិនទាន់មានអ្វីទេ","Tseem tsis tau muaj dab tsi"],
 play:["Play again","Xem lại","Ver otra vez","មើលម្តងទៀត","Saib dua"],
+start:["Start","Bắt đầu","Empezar","ចាប់ផ្តើម","Pib"],
+hint:["Drag A, B or C anywhere. Then press Start.","Kéo A, B hoặc C đến chỗ bạn muốn. Rồi bấm Bắt đầu.","Arrastra A, B o C a donde quieras. Luego pulsa Empezar.","អូស A, B ឬ C ទៅកន្លែងណាក៏បាន។ បន្ទាប់មកចុច “ចាប់ផ្តើម”។","Rub A, B los sis C mus rau qhov koj xav tau. Ces nias Pib."],
+hint2:["Drag A, B or C to try again.","Kéo A, B hoặc C để thử lại.","Arrastra A, B o C para probar otra vez.","អូស A, B ឬ C ដើម្បីសាកម្តងទៀត។","Rub A, B los sis C kom sim dua."],
+dotName:["Point {n}","Điểm {n}","Punto {n}","ចំណុច {n}","Point {n}"],
+other:["Other","Khác","Otro","ផ្សេង","Lwm qhov"],
+dragC:["Pick a point, or drag the orange dot.","Chọn một điểm, hoặc kéo chấm cam.","Elige un punto o arrastra el punto naranja.","ជ្រើសរើសចំណុចមួយ ឬអូសចំណុចពណ៌ទឹកក្រូច។","Xaiv ib lub point, los sis rub lub teev xim txiv kab ntxwv."],
 newTri:["Another triangle","Tam giác khác","Otro triángulo","ត្រីកោណផ្សេង","Lwm daim duab peb ceg"],
 
 /* A move in words */
@@ -63,6 +69,7 @@ w0:["No slide yet, so nothing is added.","Chưa trượt nên không cộng thê
 w90:["x and y trade places. Then the first number changes its sign.","x và y đổi chỗ. Sau đó số thứ nhất đổi dấu.","x e y cambian de lugar. Luego el primer número cambia de signo.","x និង y ប្តូរកន្លែងគ្នា។ បន្ទាប់មក លេខទីមួយប្តូរសញ្ញា។","x thiab y sib pauv chaw. Ces thawj tus lej hloov nws lub cim (+/−)."],
 w180:["Both numbers change their sign.","Cả hai số đều đổi dấu.","Los dos números cambian de signo.","លេខទាំងពីរប្តូរសញ្ញា។","Ob tus lej hloov lawv lub cim (+/−)."],
 w270:["x and y trade places. Then the second number changes its sign.","x và y đổi chỗ. Sau đó số thứ hai đổi dấu.","x e y cambian de lugar. Luego el segundo número cambia de signo.","x និង y ប្តូរកន្លែងគ្នា។ បន្ទាប់មក លេខទីពីរប្តូរសញ្ញា។","x thiab y sib pauv chaw. Ces tus lej thib ob hloov nws lub cim (+/−)."],
+wCtr:["The center is {c}. Subtract it, turn as if around (0, 0), then add it back.","Tâm quay là {c}. Trừ tọa độ tâm, quay như quanh (0, 0), rồi cộng lại.","El centro es {c}. Réstalo, gira como si fuera alrededor de (0, 0) y vuelve a sumarlo.","ផ្ចិតគឺ {c}។ ដកវាចេញ វិលដូចជុំវិញ (0, 0) រួចបូកវាចូលវិញ។","Lub center yog {c}. Rho nws tawm, tig ib yam li puag ncig (0, 0), ces ntxiv nws rov qab."],
 wx:["x stays the same. y changes its sign.","x giữ nguyên. y đổi dấu.","x no cambia. y cambia de signo.","x នៅដដែល។ y ប្តូរសញ្ញា។","x tsis hloov. y hloov nws lub cim (+/−)."],
 wy:["y stays the same. x changes its sign.","y giữ nguyên. x đổi dấu.","y no cambia. x cambia de signo.","y នៅដដែល។ x ប្តូរសញ្ញា។","y tsis hloov. x hloov nws lub cim (+/−)."],
 wd:["x and y trade places.","x và y đổi chỗ cho nhau.","x e y cambian de lugar.","x និង y ប្តូរកន្លែងគ្នា។","x thiab y sib pauv chaw."],
@@ -130,7 +137,7 @@ vOrgD:["The point (0, 0), where the x-axis and the y-axis meet.","Điểm (0, 0)
 
 /* Guide */
 gT:["How it works","Cách dùng","Cómo usar esta página","របៀបប្រើទំព័រនេះ","Siv nplooj no li cas"],
-g1:["<b>Explore:</b> pick slide, turn or flip, then change the move.","<b>Khám phá:</b> chọn trượt, xoay hoặc lật, rồi thay đổi phép đó.","<b>Explorar:</b> elige deslizar, girar o voltear y cambia el movimiento.","<b>ស្វែងយល់៖</b> ជ្រើសរើសរំកិល បង្វិល ឬត្រឡប់ រួចផ្លាស់ប្តូរបម្លែង។","<b>Tshawb:</b> xaiv txav, tig los sis ntxeev, ces hloov qhov kev txav."],
+g1:["<b>Explore:</b> pick slide, turn or flip. Drag A, B and C, change the move, then press Start.","<b>Khám phá:</b> chọn trượt, xoay hoặc lật. Kéo A, B, C, thay đổi phép đó, rồi bấm Bắt đầu.","<b>Explorar:</b> elige deslizar, girar o voltear. Arrastra A, B y C, cambia el movimiento y pulsa Empezar.","<b>ស្វែងយល់៖</b> ជ្រើសរើសរំកិល បង្វិល ឬត្រឡប់។ អូស A, B, C ផ្លាស់ប្តូរបម្លែង រួចចុច “ចាប់ផ្តើម”។","<b>Tshawb:</b> xaiv txav, tig los sis ntxeev. Rub A, B thiab C, hloov qhov kev txav, ces nias Pib."],
 g2:["<b>Dashed</b> is where the shape starts. <b>Purple</b> is where it lands.","<b>Nét đứt</b> là hình lúc đầu. <b>Màu tím</b> là hình sau khi di chuyển.","<b>La línea punteada</b> es donde empieza la figura. <b>El morado</b> es donde termina.","<b>បន្ទាត់ដាច់ៗ</b> គឺកន្លែងដែលរូបចាប់ផ្តើម។ <b>ពណ៌ស្វាយ</b> គឺកន្លែងដែលវាទៅដល់។","<b>Kab tu</b> yog qhov uas daim duab pib. <b>Xim ntshav</b> yog qhov uas nws mus poob."],
 g3:["In the rule, <b class=\"x\">x is blue</b> and <b class=\"y\">y is green</b>, so you can see when they trade places.","Trong quy tắc, <b class=\"x\">x màu xanh dương</b> và <b class=\"y\">y màu xanh lá</b>, nên bạn thấy được khi chúng đổi chỗ.","En la regla, <b class=\"x\">x es azul</b> y <b class=\"y\">y es verde</b>, para que veas cuándo cambian de lugar.","ក្នុងវិធាន <b class=\"x\">x ពណ៌ខៀវ</b> និង <b class=\"y\">y ពណ៌បៃតង</b> ដើម្បីឱ្យអ្នកឃើញពេលវាប្តូរកន្លែងគ្នា។","Hauv txoj cai, <b class=\"x\">x yog xim xiav</b> thiab <b class=\"y\">y yog xim ntsuab</b>, koj thiaj pom thaum nkawd sib pauv chaw."],
 g4:["<b>Practice:</b> 10 questions, with the reason after each answer.","<b>Luyện tập:</b> 10 câu hỏi, có giải thích sau mỗi câu.","<b>Práctica:</b> 10 preguntas, con la razón después de cada respuesta.","<b>លំហាត់៖</b> 10 សំណួរ ដោយមានការពន្យល់ក្រោយចម្លើយនីមួយៗ។","<b>Xyaum:</b> 10 lo lus nug, muaj lus piav tom qab txhua lo lus teb."],

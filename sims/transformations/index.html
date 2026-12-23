@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Kantumruy+Pro:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="transformations.css?v=1">
-<link rel="stylesheet" href="../../css/app-shell.css">
-<script src="../../js/sim-kit.js?v=2"></script>
+<link rel="stylesheet" href="transformations.css?v=2">
+<link rel="stylesheet" href="../../css/app-shell.css?v=2">
+<script src="../../js/sim-kit.js?v=3"></script>
 <script src="../../js/app-shell.js" defer></script>
-<script src="math.js?v=1" defer></script>
-<script src="words.js?v=1" defer></script>
-<script src="figure.js?v=1" defer></script>
-<script src="transformations.js?v=1" defer></script>
+<script src="math.js?v=2" defer></script>
+<script src="words.js?v=2" defer></script>
+<script src="figure.js?v=2" defer></script>
+<script src="transformations.js?v=2" defer></script>
 </head>
 <body>
 <site-header></site-header>
@@ -39,7 +39,7 @@
   <section id="explore" role="tabpanel" aria-labelledby="t-explore">
     <div class="picks" id="picks" role="group" data-ia="pickOne"></div>
     <div class="card split">
-      <div class="draw"><div id="fig1"></div><p class="key"><span><i class="k old"></i><span data-i="vPre"></span></span><span><i class="k new"></i><span data-i="vImg"></span></span></p></div>
+      <div class="draw"><p class="mid" id="hint"></p><div class="row"><button class="primary" id="play" data-quiet></button><button id="newtri"><span data-i="newTri"></span></button></div><div id="fig1"></div><p class="key"><span><i class="k old"></i><span data-i="vPre"></span></span><span><i class="k new"></i><span data-i="vImg"></span></span></p></div>
       <div class="side">
         <h2 class="vterm" id="xname"></h2>
         <p id="xsay"></p>
@@ -47,14 +47,13 @@
         <div class="rule"><span id="xrule"></span><p class="sub" id="xwhy" aria-live="polite"></p></div>
         <table class="pts" id="xtab"></table>
         <dl class="keep"><div class="same"><dt data-i="stays"></dt><dd data-i="staysX"></dd></div><div class="diff"><dt data-i="changes"></dt><dd id="xdiff"></dd></div></dl>
-        <div class="row"><button class="primary" id="play" data-quiet><i data-icon="replay"></i><span data-i="play"></span></button><button id="newtri"><span data-i="newTri"></span></button></div>
-      </div>
+        </div>
     </div>
   </section>
 
   <section id="prac" role="tabpanel" aria-labelledby="t-prac" hidden><div class="card" id="pcard"></div></section>
   <section id="vocab" role="tabpanel" aria-labelledby="t-vocab" hidden></section>
-  <footer>Transformations · v1.0.0<br>Copyright <span class="year">2026</span> Phung Phan. All rights reserved</footer>
+  <footer>Transformations · v2.0.3<br>Copyright <span class="year">2026</span> Phung Phan. All rights reserved</footer>
 </main>
 <dialog id="gd" aria-labelledby="gh"><h2 id="gh" data-i="gT"></h2><ol id="gl"></ol><div class="row"><button class="primary" id="gx" data-i="gX"></button></div></dialog>
 <site-footer></site-footer>

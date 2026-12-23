@@ -1,7 +1,7 @@
 /* The three rigid transformations and the practice questions. Everything uses whole numbers.
    A move is one of:
      { k: "t", a, b }       translation: a right, b up (negative = left, down)
-     { k: "r", deg, cw }    rotation about the origin: 90, 180 or 270 degrees
+     { k: "r", deg, cw, c } rotation about the point c (the origin if there is no c): 90, 180 or 270 degrees
      { k: "f", line }       reflection across "x" (the x-axis), "y" (the y-axis) or "d" (the line y = x) */
 (() => {
   const MAX = 7;                                            // the grid goes from -7 to 7
@@ -17,6 +17,7 @@
   // How many degrees counterclockwise: 90 clockwise is 270 counterclockwise.
   const ccw = (m) => (m.cw ? 360 - m.deg : m.deg) % 360;
   function apply(m, [x, y]) {
+    if (m.c) { const [h, k] = m.c, [u, v] = apply({ ...m, c: null }, [x - h, y - k]); return [u + h, v + k].map(plus0); }
     let p;
     if (m.k === "t") p = [x + m.a, y + m.b];
     else if (m.k === "r") p = { 90: [-y, x], 180: [-x, -y], 270: [y, -x] }[ccw(m)];
@@ -26,8 +27,8 @@
   // Where a point is part of the way through the move (e goes from 0 to 1).
   function along(m, [x, y], e) {
     if (m.k === "r") {
-      const w = (m.cw ? -1 : 1) * m.deg * e * Math.PI / 180, c = Math.cos(w), s = Math.sin(w);
-      return [x * c - y * s, x * s + y * c];
+      const w = (m.cw ? -1 : 1) * m.deg * e * Math.PI / 180, c = Math.cos(w), s = Math.sin(w), [h, k] = m.c || [0, 0], u = x - h, v = y - k;
+      return [h + u * c - v * s, k + u * s + v * c];
     }
     const [u, v] = apply(m, [x, y]);
     return [x + (u - x) * e, y + (v - y) * e];
@@ -36,8 +37,19 @@
   const swaps = (m) => m.k === "r" ? m.deg !== 180 : m.line === "d";
   const same = (m, n) => [[2, 1], [-1, 3]].every((p) => String(apply(m, p)) === String(apply(n, p)));
   // The biggest slides that keep a shape on the grid.
-  const room = (pts) => { const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]); return { a: [-6 - Math.min(...xs), 6 - Math.max(...xs)], b: [-6 - Math.min(...ys), 6 - Math.max(...ys)] }; };
-  const fit = (pts, a, b) => { const r = room(pts), c = (v, [lo, hi]) => plus0(Math.max(lo, Math.min(hi, v))); return { k: "t", a: c(a, r.a), b: c(b, r.b) }; };
+  const room = (pts, lim = 6) => { const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]); return { a: [-lim - Math.min(...xs), lim - Math.max(...xs)], b: [-lim - Math.min(...ys), lim - Math.max(...ys)] }; };
+  const fit = (pts, a, b, lim) => { const r = room(pts, lim), c = (v, [lo, hi]) => plus0(Math.max(lo, Math.min(hi, v))); return { k: "t", a: c(a, r.a), b: c(b, r.b) }; };
+
+  // How far the grid must reach to show the whole move, also on the way. ready: the move has not started yet.
+  const VIEWS = [MAX, 10, 14, 18, 24];
+  function reach(m, pts, ready) {
+    const all = [...pts, ...(m.c ? [m.c] : [])];
+    if (!ready || m.k === "t") for (let i = 1; i <= 24; i += 1) for (const p of pts) all.push(along(m, p, i / 24));
+    const far = Math.max(...all.flat().map(Math.abs));
+    return VIEWS.find((v) => v >= far - .01) ?? VIEWS.at(-1);
+  }
+  // Three corners in one line are not a triangle.
+  const flat = ([a, b, c]) => (b[0] - a[0]) * (c[1] - a[1]) === (c[0] - a[0]) * (b[1] - a[1]);
 
   const rnd = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
   const one = (list) => list[rnd(0, list.length - 1)];
@@ -81,5 +93,5 @@
     return [["name", n[0]], ["name", n[1]], ["point", p[0]], ["move", w[0]], ["rule", z[0]], ["name", n[2]], ["point", p[1]], ["move", w[1]], ["point", p[2]], ["rule", z[1]]].map((q) => question(...q));
   }
 
-  (typeof window === "undefined" ? globalThis : window).MoveMath = { MAX, STARTS, apply, along, swaps, same, room, fit, ccw, wrongs, question, round };
+  (typeof window === "undefined" ? globalThis : window).MoveMath = { MAX, STARTS, apply, along, swaps, same, room, fit, reach, flat, ccw, wrongs, question, round };
 })();
