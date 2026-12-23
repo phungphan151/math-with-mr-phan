@@ -143,7 +143,7 @@ The banner on Quick Lessons and Everyday Math Adventures changes with the season
 
 ## Numbers that update by themselves
 
-- The number of simulations, on Home, on Simulations and on the topic buttons, comes from `data/simulations.js`.
+- The number of simulations, next to "Featured simulations" on Home and on the topic buttons on Simulations, comes from `data/simulations.js`.
 - The copyright year goes up every January 1. In a new simulation, write it as `<span class="year">2026</span>`.
 - "8 years teaching" on the About page goes up every July 1 (9 from July 1, 2027).
 
