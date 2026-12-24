@@ -192,6 +192,49 @@ if (photo) {
   else photo.addEventListener("error", drop);
 }
 
+/* ---------- About: the cartoon Mr. Phan says his words aloud ---------- */
+const peekSays = document.querySelector(".peek-says");
+if (peekSays) {
+  const button = peekSays.querySelector("button"), toon = document.querySelector(".peek");
+  const voice = new Audio("assets/voices/phan-about.mp3?v=1");
+  // The same choice as the character voices on the video pages.
+  let soundOn = true;
+  try { soundOn = localStorage.getItem("cast-sound") !== "off"; } catch { /* private browsing */ }
+  const setSound = (on) => {
+    soundOn = on;
+    try { localStorage.setItem("cast-sound", on ? "on" : "off"); } catch { /* private browsing */ }
+    show();
+  };
+  const show = () => {
+    button.setAttribute("aria-pressed", soundOn);
+    button.classList.toggle("off", !soundOn);
+  };
+  const speak = () => { voice.currentTime = 0; return voice.play(); };
+  show();
+
+  // Browsers often block sound until the visitor clicks something. Then he speaks at the first click.
+  const firstClick = (e) => {
+    document.removeEventListener("click", firstClick);
+    if (soundOn && !e.target.closest("a, button, summary, .peek")) speak().catch(() => {});
+  };
+  peekSays.addEventListener("animationstart", () => {
+    if (!soundOn || document.hidden) return;
+    speak().catch((error) => { if (error.name === "NotAllowedError") document.addEventListener("click", firstClick); });
+  });
+
+  // The speaker button stops him while he talks. At any other time it makes him talk.
+  button.addEventListener("click", () => {
+    document.removeEventListener("click", firstClick);
+    if (!voice.paused) { voice.pause(); setSound(false); return; }
+    setSound(true);
+    speak().catch(() => {});
+  });
+  toon.addEventListener("click", () => {
+    document.removeEventListener("click", firstClick);
+    speak().catch(() => {});
+  });
+}
+
 /* ---------- Contact form ---------- */
 const form = document.querySelector("#contact-form");
 if (form) {

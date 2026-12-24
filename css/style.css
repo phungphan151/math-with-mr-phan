@@ -351,7 +351,7 @@ button.film-screen{cursor:pointer}
 .portrait{--photo:250px;position:relative;isolation:isolate;width:calc(var(--photo)*1.48);padding-left:calc(var(--photo)*.48)}
 .peek{
   position:absolute;z-index:-1;top:calc(var(--photo)*.16);left:calc(var(--photo)*-.02);width:calc(var(--photo)*.644);aspect-ratio:460/600;
-  background-size:1000% 100%;background-position:77.778% 0;transform-origin:54% 97%;
+  background-size:1000% 100%;background-position:77.778% 0;cursor:pointer;transform-origin:54% 97%;
   animation:peek-out 3.4s linear .5s both,peek-walk 3.4s step-end .5s both,peek-wave 5s step-end 3.9s infinite;
 }
 @keyframes peek-out{
@@ -366,14 +366,21 @@ button.film-screen{cursor:pointer}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* With room beside the page, he stands outside it and the photo keeps its place. */
 @media (min-width:1380px){.portrait{--photo:300px;width:var(--photo);padding-left:0}.peek{left:calc(var(--photo)*-.5)}}
-/* His words, under his feet so they never cover the photo. They pop up when he starts to wave. */
+/* His words, above his head, to the left of the photo. They pop up when he starts to wave. */
+.portrait{--head:calc(var(--photo)*.33);--says-left:max(var(--head) - 95px,-24px)}
 .peek-says{
-  position:relative;width:max-content;max-width:calc(100% + var(--photo)*.4);margin:22px 0 0 calc(var(--photo)*-.4);padding:12px 16px;
-  border:var(--line);border-radius:var(--r);background:#fff;font-weight:800;line-height:1.35;transform-origin:var(--tail) 0;
-  --tail:calc(var(--photo)*.22);animation:peek-says .35s cubic-bezier(.3,1.6,.5,1) 3.9s both;
+  position:absolute;z-index:1;left:var(--says-left);top:calc(var(--photo)*.1);width:max-content;padding:8px 14px;translate:0 -100%;
+  border:var(--line);border-radius:18px;background:#fff;font-size:.88rem;font-weight:800;line-height:1.3;transform-origin:var(--tail) 100%;
+  --tail:calc(var(--head) - var(--says-left));animation:peek-says .35s cubic-bezier(.3,1.6,.5,1) 3.9s both;
 }
-.peek-says::before{content:"";position:absolute;bottom:100%;left:var(--tail);width:18px;height:18px;margin:0 0 -10px -9px;border:solid var(--navy);border-width:3px 0 0 3px;background:#fff;transform:rotate(45deg)}
+.peek-says p{margin:0}
+.peek-says::after{content:"";position:absolute;top:100%;left:var(--tail);width:14px;height:14px;margin:-7px 0 0 -10px;border:solid var(--navy);border-width:0 3px 3px 0;background:#fff;transform:rotate(45deg)}
+.peek-says .cast-sound{right:-18px;top:-18px;width:36px;height:36px}
+.peek-says .cast-sound svg{width:18px;height:18px}
+.peek-says .cast-sound::after{content:"";position:absolute;inset:-7px} /* easy to tap */
 @keyframes peek-says{from{visibility:hidden;opacity:0;transform:scale(.6)}}
+@media (min-width:1380px){.portrait{--head:calc(var(--photo)*-.14);--says-left:calc(var(--head) - 95px)}}
+@media (max-width:860px){.portrait{margin-top:44px}} /* room for his words */
 .about .prose{grid-area:1/2/span 2}
 .prose{display:grid;gap:18px;justify-items:start}
 .prose h1{margin-bottom:6px}

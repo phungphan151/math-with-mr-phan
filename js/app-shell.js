@@ -31,7 +31,7 @@
     const shadow = host.attachShadow({ mode: "open" });
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = root + "css/style.css?v=22";
+    css.href = root + "css/style.css?v=23";
     host.style.visibility = "hidden";
     css.onload = css.onerror = () => { host.style.visibility = ""; };
     shadow.innerHTML = html;

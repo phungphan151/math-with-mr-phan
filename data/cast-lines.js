@@ -45,7 +45,9 @@ window.CAST_LINES = {
 // Lines the page itself starts.
 window.CAST_EVENTS = {
   notFound: { who: "math-monster", how: "wow", id: "monster-oops", text: "Oops. Did I eat that episode?" },
-  lastEpisode: { who: "mr-phan", how: "wave", id: "phan-last", text: "That was the last episode. Which one was your favorite?" }
+  lastEpisode: { who: "mr-phan", how: "wave", id: "phan-last", text: "That was the last episode. Which one was your favorite?" },
+  // The cartoon Mr. Phan on the About me page. The words in the bubble are in about.html.
+  aboutHello: { who: "mr-phan", how: "wave", id: "phan-about", text: "Hi, I'm Mr. Phan too! See you in Learn Math by Videos!", speak: "Hi, I'm Mr. Fahn too! See you in, Learn Math by Videos!" }
 };
 // The Quick Lessons page says these instead of the lines named on the left.
 window.CAST_LESSON_LINES = {
