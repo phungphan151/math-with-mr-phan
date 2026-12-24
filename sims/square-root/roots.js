@@ -9,7 +9,7 @@ const S = { n: CUBE ? 27 : 36 };
 const vocabEx = CUBE ? { Root: `${R(8)} = 2`, Perf: `${E(3)} = 27`, Sign: R(""), Inside: `${R('<b class="a">64</b>')}`, Power: `${E(4)} = 64`, Irr: `${R(10)} = 2.1544…`, Est: `${R(20)} ≈ 2.71` }
   : { Root: `${R(9)} = 3`, Perf: `${E(5)} = 25`, Sign: R(""), Inside: `${R('<b class="a">49</b>')}`, Power: `${E(7)} = 49`, Irr: `${R(2)} = 1.41421…`, Est: `${R(20)} ≈ 4.47` };
 const L = SimLesson({
-  id: CUBE ? "cube-root" : "square-root", version: "1.0.0", words: window.ROOT_WORDS.pick(p), tabs: ["see", "near"], guide: 4,
+  id: CUBE ? "cube-root" : "square-root", version: CUBE ? "1.1.0" : "1.0.0", words: window.ROOT_WORDS.pick(p), tabs: ["see", "near"], guide: 4,
   draw: () => { drawBuild(B.at); drawNear(Z.at); }, round: () => M.round(p, R, E), vocab: Object.entries(vocabEx),
 });
 const { t } = L, size = () => Math.abs(S.n), sign = (x) => (S.n < 0 ? `−${x}` : String(x)), N = () => minus(S.n);
@@ -28,28 +28,49 @@ function squarePic(k) {
   if (k) s += `<path class="dim" d="M${x0 + 2} ${y0 + side + 8}h${side - 4}M${x0 - 8} ${y0 + 2}v${side - 4}"/><text class="lab" x="${x0 + side / 2}" y="${y0 + side + 26}">${k}</text><text class="lab" x="${x0 - 26}" y="${y0 + side / 2}">${k}</text>`;
   return `<svg class="fig" viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="${k} × ${k}">${s}</svg>`;
 }
+// The view of the cube: yaw is how far it is turned, pitch how far we look down. clear: see through it.
+const VIEW = { yaw: 32, pitch: 24 }, view = { ...VIEW };
+let clear = false;
 function cubePic(k) {
-  const n = size(), big = last(), short = k ** 3 > n, W = 400, u = Math.min(64, 170 / big), H = Math.max(130, u * big * 2 + 46);
-  // Corner (x, y, z) of the cube, seen from a corner of the room. The front bottom corner stays in place.
-  const at = (x, y, z) => [W / 2 + (x - y) * u * .87, H - 32 - (x + y) * u * .5 - z * u].map((v) => v.toFixed(1)).join(" "), poly = (pts, cls) => `<path class="${cls}" d="M${pts.map((q) => at(...q)).join("L")}Z"/>`;
-  // A box m long, m wide and h high. x, y and z move it.
-  const shape = (m, h, { ghost, x = 0, y = 0, z = 0 } = {}) => {
-    const faces = [[[[0, 0, 0], [m, 0, 0], [m, 0, h], [0, 0, h]], "right"], [[[0, 0, 0], [0, m, 0], [0, m, h], [0, 0, h]], "left"], [[[0, 0, h], [m, 0, h], [m, m, h], [0, m, h]], "top"]].map(([f, c]) => [f.map((q) => [q[0] + x, q[1] + y, q[2] + z]), c]);
-    if (ghost) return faces.map(([f]) => poly(f, "gone")).join("");
-    let d = "";
-    const line = (...l) => { d += `M${l.map((q) => at(...q)).join("L")}`; };
-    for (let i = 1; i < m; i += 1) { line([i, 0, 0], [i, 0, h], [i, m, h]); line([0, i, 0], [0, i, h], [m, i, h]); }
-    for (let i = 1; i < h; i += 1) line([m, 0, i], [0, 0, i], [0, m, i]);
-    return faces.map(([f, c]) => poly(f, c)).join("") + (d ? `<path class="line" d="${d}"/>` : "") + faces.map(([f]) => poly(f, m > 1 ? "out" : "line")).join("");
+  const n = size(), big = last(), short = k ** 3 > n, W = 400, H = Math.max(170, Math.min(350, 112 * big + 60));
+  const yaw = view.yaw * Math.PI / 180, tilt = view.pitch * Math.PI / 180, cT = Math.cos(yaw), sT = Math.sin(yaw), cE = Math.cos(tilt), sE = Math.sin(tilt);
+  // The size depends on the tilt only, so the cube keeps its size while it turns.
+  const u = Math.min(64, (W - 92) / (big * 1.415), (H - 70) / (big * (cE + 1.415 * Math.abs(sE)))), mid = k / 2;
+  const at = ([x, y, z]) => { x -= mid; y -= mid; z -= mid; return [W / 2 + (x * cT - y * sT) * u, H / 2 - (z * cE + (x * sT + y * cT) * sE) * u]; };
+  const poly = (pts) => `M${pts.map((q) => at(q).map((v) => v.toFixed(1)).join(" ")).join("L")}Z`;
+  // For each direction: do we see the far side (1) or the near side (0)?
+  const near = [-cE * sT, -cE * cT, sE].map((v) => (v > 0 ? 1 : 0));
+  // The face of a box at `from`, `long` units long, that looks along one direction. side: 0 or 1.
+  const face = (from, long, axis, side) => { const [i, j] = [0, 1, 2].filter((v) => v !== axis); return [[0, 0], [1, 0], [1, 1], [0, 1]].map(([a, b]) => { const q = [...from]; q[axis] += side * long[axis]; q[i] += a * long[i]; q[j] += b * long[j]; return q; }); };
+  const frame = (long, cls, back) => `<path class="${cls}" d="${[0, 1, 2].map((axis) => poly(face([0, 0, 0], long, axis, back ? 1 - near[axis] : near[axis]))).join("")}"/>`;
+  // Small cubes. Cubes in one group never hide each other, so each group is one drawing, from the far groups to the near ones.
+  const blocks = (list) => {
+    const has = new Set(list.map(String)), groups = [], gap = clear && k > 1 ? .17 : 0;
+    list.forEach((q) => { const g = q.reduce((a, v, i) => a + (near[i] ? v : k - 1 - v), 0); (groups[g] ||= []).push(q); });
+    return groups.map((g) => ["right", "left", "top"].map((cls, i) => {
+      const axis = [1, 0, 2][i], step = near[axis] || -1;
+      const d = g.filter((q) => gap || !has.has(String(q.map((v, w) => v + (w === axis ? step : 0))))).map((q) => poly(face(q.map((v) => v + gap), Array(3).fill(1 - 2 * gap), axis, near[axis]))).join("");
+      return d && `<path class="${cls} small" d="${d}"/>`;
+    }).join("")).join("");
   };
-  // Not enough small cubes: fill whole layers first, then start the next layer from the back corner.
-  const pile = () => {
-    const h = Math.floor(n / (k * k)), spots = [];
-    for (let i = 0; i < k * k; i += 1) spots.push([i % k, Math.floor(i / k)]);
-    return (h ? shape(k, h) : "") + spots.sort((q, w) => w[0] + w[1] - q[0] - q[1]).slice(0, n % (k * k)).map(([q, w]) => shape(1, 1, { x: q, y: w, z: h })).join("");
+  // Not enough small cubes: fill whole layers first, then start the next layer from one corner.
+  const h = short ? Math.floor(n / (k * k)) : k, spots = [], layers = [];
+  for (let i = 0; i < k * k; i += 1) spots.push([i % k, Math.floor(i / k)]);
+  for (let z = 0; z < h; z += 1) spots.forEach(([x, y]) => layers.push([x, y, z]));
+  const rest = short ? spots.sort((q, w) => w[0] + w[1] - q[0] - q[1]).slice(0, n % (k * k)).map(([x, y]) => [x, y, h]) : [];
+  const box = [k, k, k], parts = clear ? [blocks([...layers, ...rest])] : [h ? blocks(layers) + frame([k, k, h], "out") : "", blocks(rest)];
+  if (!near[2]) parts.reverse();
+  // One number for each direction, next to an edge on the outline: the lowest one, or the one farthest right for the height
+  const label = (axis) => {
+    const [i, j] = [0, 1, 2].filter((v) => v !== axis), edges = [];
+    for (const a of [0, 1]) for (const b of [0, 1]) if ((a === near[i]) !== (b === near[j])) { const q = [0, 0, 0]; q[i] = a * k; q[j] = b * k; const w = [...q]; w[axis] = k; edges.push([at(q), at(w)]); }
+    const best = edges.map(([q, w]) => ({ q, w, m: [(q[0] + w[0]) / 2, (q[1] + w[1]) / 2] })).reduce((a, b) => (b.m[axis === 2 ? 0 : 1] > a.m[axis === 2 ? 0 : 1] + .01 ? b : a));
+    const dx = best.w[0] - best.q[0], dy = best.w[1] - best.q[1], l = Math.hypot(dx, dy);
+    if (l < 12) return "";                                                     // the edge points at us
+    const way = -dy * (best.m[0] - W / 2) + dx * (best.m[1] - H / 2) < 0 ? -1 : 1;
+    return `<text class="lab" x="${(best.m[0] - dy / l * way * 22).toFixed(1)}" y="${(best.m[1] + dx / l * way * 20).toFixed(1)}">${k}</text>`;
   };
-  const [x, y] = at(k / 2, 0, 0).split(" ").map(Number), [a, b] = at(0, k / 2, 0).split(" ").map(Number), [c, d] = at(k, 0, k / 2).split(" ").map(Number);
-  return `<svg class="fig" viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="${k} × ${k} × ${k}">${k ? (short ? pile() + shape(k, k, { ghost: true }) : shape(k, k)) + `<text class="lab" x="${x + 15}" y="${y + 18}">${k}</text><text class="lab" x="${a - 15}" y="${b + 18}">${k}</text><text class="lab" x="${c + 20}" y="${d}">${k}</text>` : ""}</svg>`;
+  return `<svg class="fig${clear ? " clear" : ""}" viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="${k} × ${k} × ${k}">${short || clear ? frame(box, "gone", true) : ""}${parts.join("")}${short ? frame(box, "gone") : clear ? frame(box, "out") : ""}${[0, 1, 2].map(label).join("")}</svg>`;
 }
 const factors = (k) => Array(p).fill(sign(k)).join(" × ");
 function drawBuild(k) {
@@ -61,6 +82,12 @@ function drawBuild(k) {
   $("#tries").innerHTML = Array.from({ length: k }, (_, i) => i + 1).slice(-5).map((i) => { const v = i ** p; return `<li class="${v === n ? "yes" : v > n ? "over" : ""}"><span>${factors(i)} = ${sign(v)}</span><span>${v === n ? "✓" : v > n ? "↑" : "↓"}</span></li>`; }).join("");
   $("#res").innerHTML = k && end && fits ? `<p class="big">${x} = <b class="d">${sign(k)}</b></p>${CUBE ? "" : `<p class="sub">${t("twoRoots", { k, n })}</p>`}` : "";
   $("#goNear").hidden = !(k && end && !fits);
+}
+if (CUBE) {
+  const again = () => { $("#pic").innerHTML = cubePic(B.at || 1); };
+  SimTurn($("#pic"), view, again);
+  $("#clear").onclick = () => { clear = !clear; $("#clear").setAttribute("aria-pressed", clear); again(); };
+  $("#home").onclick = () => { Object.assign(view, VIEW); again(); };
 }
 const B = L.player($("#play"), { count: () => last() + 1, draw: drawBuild, time: 1100 });
 

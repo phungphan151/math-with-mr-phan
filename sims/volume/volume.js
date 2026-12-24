@@ -192,7 +192,7 @@ function drawShape() {
   $("#tri").classList.toggle("off", !ok);
   $("#tri").innerHTML = F3.picture(shape, ok ? v : start, { view: F.view, alt: ok ? plain(shape, v) : t(shape), labels: Object.fromEntries(dims.map((k, i) => [k, `${k} = ${typeof v[i] === "number" ? v[i] : "…"}`])) });
 }
-F3.turnable($("#tri"), F.view, drawShape);
+SimTurn($("#tri"), F.view, drawShape);
 $("#fhome").onclick = () => { Object.assign(F.view, F3.VIEW); drawShape(); };
 function drawFind() {
   const { shape } = S, v = F.v[shape].map(M.parse), wrong = v.find((x) => typeof x === "string"), ok = v.every((x) => typeof x === "number");

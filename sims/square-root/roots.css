@@ -11,7 +11,14 @@ sup{font-size:.62em;line-height:0}
 .fig .tile{fill:#7fdcbc;stroke:#1f2340;stroke-width:1.6}
 .fig .gone{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 4}
 .fig .top{fill:#c3f0df}.fig .left{fill:#7fdcbc}.fig .right{fill:#4fb795}
-.fig .line{fill:none;stroke:#1f2340;stroke-width:1.4}
+.fig .small{stroke:#1f2340;stroke-width:1.4;stroke-linejoin:round}
+.fig.clear .small{fill-opacity:.42;stroke-width:.9;stroke-opacity:.6}.fig.clear .out{stroke-width:2}
+/* The cube can turn */
+.turn{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:16px}
+.turn.held{cursor:grabbing}
+.turn:focus-visible{outline:3px solid var(--P);outline-offset:2px}
+.turnrow{margin-top:6px}.turnrow .sub{margin:0;flex-basis:100%;text-align:center}.turnrow button{min-height:40px;padding:4px 12px;font-size:15px}
+.turnrow button[aria-pressed=true]{background:var(--soft);border-color:var(--P);box-shadow:0 0 0 2px var(--P)}
 .fig .out{fill:none;stroke:#1f2340;stroke-width:2.8;stroke-linejoin:round}
 .fig .lab{fill:var(--d);font-size:26px;text-anchor:middle;dominant-baseline:central}
 .fig .dim{stroke:var(--d);stroke-width:3.5;stroke-linecap:round}

@@ -212,7 +212,7 @@ window.SIMULATIONS = [
   },
   {
     title: "Cube Root",
-    description: "Build cubes from small blocks to see what a cube root means. Find perfect cubes, estimate the ones in between, try negative numbers, and practice. Five languages.",
+    description: "Build cubes from small blocks, turn them and see through them to learn what a cube root means. Find perfect cubes, estimate the ones in between, try negative numbers, and practice. Five languages.",
     topic: "Number Sense",
     grades: "Grade 8",
     path: "sims/cube-root/index.html",

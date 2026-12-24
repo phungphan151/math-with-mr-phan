@@ -221,26 +221,11 @@ function pair(shape, alt) {
   return `<div class="pair" role="img" aria-label="${alt}">${pic(dashes(to, tall.back) + liquid(to, tall.pts, at(poly, h)) + front(to, tall))}${pic(whole(to, pointed(poly, 0, h), "body"))}</div>`;
 }
 
-/* ---------- Turning ----------
-   Drag, or use the arrow keys, to turn what is inside el. view changes in place, then draw() runs. */
-function turnable(el, view, draw) {
-  let held = null;
-  const turn = (x, y) => { view.yaw = (view.yaw + x) % 360; view.pitch = Math.max(-89, Math.min(89, view.pitch + y)); draw(); };
-  el.classList.add("turn");
-  el.tabIndex = 0;
-  el.setAttribute("role", "group");
-  el.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
-  el.addEventListener("pointerdown", (e) => { if (held || e.button) return; held = { id: e.pointerId, x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); el.classList.add("held"); });
-  el.addEventListener("pointermove", (e) => { if (!held || e.pointerId !== held.id) return; const x = e.clientX - held.x, y = e.clientY - held.y; held.x = e.clientX; held.y = e.clientY; turn(x * .55, y * .55); });
-  ["pointerup", "pointercancel", "lostpointercapture"].forEach((n) => el.addEventListener(n, (e) => { if (held && e.pointerId === held.id) { held = null; el.classList.remove("held"); } }));
-  el.addEventListener("keydown", (e) => { const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key]; if (d) { e.preventDefault(); turn(...d); } });
-}
-
 /* ---------- The stage of "See it" ----------
    draw(step, p): the picture of a step, p of the way through its animation (0 to 1). */
 const ease = (x) => 1 - (1 - x) ** 3;
 class VolumeStage {
-  constructor(el, { land, words }) { this.el = el; this.land = land; this.words = words; this.step = 0; this.p = 1; this.count = 0; this.view = { ...VIEW }; turnable(el, this.view, () => { if (this.p === 1) this.draw(); }); }     // a running animation draws the next frame itself
+  constructor(el, { land, words }) { this.el = el; this.land = land; this.words = words; this.step = 0; this.p = 1; this.count = 0; this.view = { ...VIEW }; SimTurn(el, this.view, () => { if (this.p === 1) this.draw(); }); }     // a running animation draws the next frame itself
   set(shape, v) { cancelAnimationFrame(this.raf); this.shape = shape; this.v = v; this.p = 1; this.count = -1; this.draw(); }
   // Shows a step and returns how long its animation takes, in milliseconds.
   show(step, still) {
@@ -356,5 +341,5 @@ function vocabPicture(k) {
 }
 const labelSpot = (to, p, q, by) => { const a = to(p), b = to(q), m = mid(a, b), [x, y] = lift(a, b, by); return [m[0] + x, m[1] + y]; };
 
-window.VolumeFigure = { VIEW, turnable, VolumeStage, picture, pair, vocabPicture };
+window.VolumeFigure = { VIEW, VolumeStage, picture, pair, vocabPicture };
 })();
