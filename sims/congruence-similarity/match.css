@@ -5,9 +5,11 @@
 .fig text.v{font-size:23px;text-anchor:middle;dominant-baseline:central}.fig text.v.o{fill:var(--a)}.fig text.v.c{fill:var(--r)}
 .fig text.len{font-size:22px;text-anchor:middle;dominant-baseline:central;stroke:var(--card);stroke-width:5;paint-order:stroke}.fig text.len.o{fill:var(--a)}.fig text.len.c{fill:var(--r)}
 .toggle{min-height:52px}.toggle[aria-pressed=true]{background:var(--soft);border-color:var(--P);box-shadow:0 0 0 2px var(--P)}
-#verdict .note{margin:0;text-align:center}#verdict .big{display:block}
+#verdict .note{margin:0;text-align:center}#verdict .big{display:block;font-size:clamp(20px,2.4vw,29px)}
+.probe{display:grid;visibility:hidden}.probe>div{grid-area:1/1}
 .note.cong{background:var(--ds)}.note.sim{background:var(--rs)}.note.neither{background:var(--ls)}
-.val{border-collapse:collapse;margin:14px auto 0;width:100%;font:600 19px/1.35 Fredoka,"Kantumruy Pro","Khmer OS",sans-serif}
+#table{margin-top:14px}
+.val{border-collapse:collapse;margin:0 auto;width:100%;font:600 19px/1.35 Fredoka,"Kantumruy Pro","Khmer OS",sans-serif}
 .val th,.val td{border:2px solid var(--line);padding:4px 3px;text-align:center}
 .val th{font-size:15px}.val .a{background:var(--as)}.val .r{background:var(--rs)}.val .y{color:var(--r)}.val .n{color:var(--l)}
 .val tr.gap td{border:0;padding:5px}

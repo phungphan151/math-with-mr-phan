@@ -2,7 +2,7 @@
 {
 const M = window.MatchMath, { $, nb, tint, frac, calm } = SimLesson, { SHAPES, TESTS } = M;
 const svg = (w, h, s, alt = "", role = "img") => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="${role}" aria-label="${alt}">${s}</svg>`;
-const num = (x, d = 1) => String(+x.toFixed(d)), KS = [.5, .75, 1, 1.25, 1.5, 2], STR = [1, 1.25, 1.5];
+const num = (x, d = 1) => String(+x.toFixed(d)), KS = [.5, .75, 1, 1.25, 1.5, 2, 3], STR = [1, 1.25, 1.5];
 const S = { shape: "tri", k: 1, s: 1, turn: 45, flip: false, on: 0 }, T = { name: "SSS" }, G = { h: 5, w: 4, k: 3 };
 
 /* ---------- Drawing ---------- */
@@ -65,27 +65,47 @@ const vocab = [
   ["Rigid", twin(1, 35)],
   ["Sign", nb(`△ABC ${tint("d", '<span class="cs">≅</span>')} △DEF`)],
 ];
-const L = SimLesson({ id: "match", version: "1.0.0", words: window.MATCH_WORDS, tabs: ["compare", "tests", "tall"], guide: 4, vocab, draw: () => { drawPair(); drawTest(); drawSun(P.at); }, round: () => M.round({ tri: triPic, rects: rectPic, test: testPic }) });
+const L = SimLesson({ id: "match", version: "1.1.0", words: window.MATCH_WORDS, tabs: ["compare", "tests", "tall"], guide: 4, vocab, draw: () => { drawPair(); holdPair(); drawTest(); drawSun(P.at); }, round: () => M.round({ tri: triPic, rects: rectPic, test: testPic }) });
 const { t } = L;
 
 /* ---------- Compare ---------- */
 let frame = 0;
 function drawShapes() {
-  // on goes from 0 (apart) to 1 (the copy lies on the original): it slides, turns back and flips back.
-  const pts = SHAPES[S.shape], two = M.copy(pts, S.k, S.s), e = S.on, u = 26, turn = S.turn > 180 ? S.turn - 360 : S.turn;
+  // × 3 needs more room, so both shapes are drawn on a smaller scale. on goes from 0 (apart) to 1 (the copy lies on the original): it slides, turns back and flips back.
+  const pts = SHAPES[S.shape], two = M.copy(pts, S.k, S.s), e = S.on, u = S.k > 2 ? 16 : 24, turn = S.turn > 180 ? S.turn - 360 : S.turn;
   const a = place(pts, 130, 200, u), b = place(two, 540 + (130 + 50 - 540) * e, 200, u, turn * (1 - e), S.flip ? -1 + 2 * e : 1);
   const move = 50 * e, o = a.map(([x, y]) => [x + move, y]);
   $("#pair").innerHTML = svg(740, 400, path(o, "orig") + path(b, "copy") + (e > 0 ? "" : names(o, "o") + names(b, "c")), `${t("orig")}, ${t("copy")}`);
 }
+const verdictHtml = (v, shape, k) => `<div class="note ${v}"><span class="big">${t("o_" + v)}</span>${t(v === "neither" && shape === "rect" ? "whyRect" : "why_" + v, { k: tint("b", num(k, 2)) })}</div>`;
+function tableHtml(one, two) {
+  const a = M.sides(one), b = M.sides(two), A = M.angles(one), B = M.angles(two), n = one.length;
+  const row = (name, x, y, how) => `<tr><th>${name}</th><td class="a">${x}</td><td class="r">${y}</td><td>${how}</td></tr>`;
+  return `<table class="val"><tr><th></th><th class="a">${t("orig")}</th><th class="r">${t("copy")}</th><th>${t("ratio")}</th></tr>${a.map((x, i) => row("ABCD"[i] + "ABCD"[(i + 1) % n], num(x), num(b[i]), `<span class="b">× ${num(b[i] / x, 2)}</span>`)).join("")}<tr class="gap"><td colspan="4"></td></tr>${A.map((x, i) => { const same = Math.abs(x - B[i]) < 1e-6; return row("∠" + "ABCD"[i], `${Math.round(x)}°`, `${Math.round(B[i])}°`, `<span class="${same ? "y" : "n"}">${same ? "✓ " + t("same") : "✗"}</span>`); }).join("")}</table>`;
+}
+// Keeps a box as tall as the tallest thing it will show, so the page never jumps
+function hold(el, all) {
+  if (!el.clientWidth) return;
+  const box = document.createElement("div");
+  box.className = "probe";
+  box.innerHTML = all.map((x) => `<div>${x}</div>`).join("");
+  el.append(box);
+  const h = Math.ceil(box.getBoundingClientRect().height);
+  box.remove();
+  el.style.minHeight = `${h}px`;
+}
+function holdPair() {
+  hold($("#verdict"), [verdictHtml("cong", "tri", 1), verdictHtml("sim", "tri", 1.25), verdictHtml("neither", "tri", 1), verdictHtml("neither", "rect", 1)]);
+  hold($("#table"), Object.values(SHAPES).map((p) => tableHtml(p, p)));
+}
 function drawPair() {
-  const one = SHAPES[S.shape], two = M.copy(one, S.k, S.s), v = M.verdict(one, two), a = M.sides(one), b = M.sides(two), A = M.angles(one), B = M.angles(two), n = one.length;
+  const one = SHAPES[S.shape], two = M.copy(one, S.k, S.s);
   drawShapes();
   $("#kinds").innerHTML = Object.keys(SHAPES).map((s) => `<button class="wide" data-shape="${s}" aria-pressed="${s === S.shape}">${t(s)}</button>`).join("");
   $("#top").textContent = t(S.on > .5 ? "apart" : "onTop");
   $("#flip").textContent = t("flip"); $("#flip").setAttribute("aria-pressed", S.flip);
-  $("#verdict").innerHTML = `<div class="note ${v}"><span class="big">${t("o_" + v)}</span>${t(v === "neither" && S.shape === "rect" ? "whyRect" : "why_" + v, { k: tint("b", num(S.k, 2)) })}</div>`;
-  const row = (name, x, y, how) => `<tr><th>${name}</th><td class="a">${x}</td><td class="r">${y}</td><td>${how}</td></tr>`;
-  $("#table").innerHTML = `<table class="val"><tr><th></th><th class="a">${t("orig")}</th><th class="r">${t("copy")}</th><th>${t("ratio")}</th></tr>${a.map((x, i) => row("ABCD"[i] + "ABCD"[(i + 1) % n], num(x), num(b[i]), `<span class="b">× ${num(b[i] / x, 2)}</span>`)).join("")}<tr class="gap"><td colspan="4"></td></tr>${A.map((x, i) => { const same = Math.abs(x - B[i]) < 1e-6; return row("∠" + "ABCD"[i], `${Math.round(x)}°`, `${Math.round(B[i])}°`, `<span class="${same ? "y" : "n"}">${same ? "✓ " + t("same") : "✗"}</span>`); }).join("")}</table>`;
+  $("#verdict").innerHTML = verdictHtml(M.verdict(one, two), S.shape, S.k);
+  $("#table").innerHTML = tableHtml(one, two);
 }
 function change(o) { cancelAnimationFrame(frame); S.on = 0; Object.assign(S, o); L.refresh(); drawPair(); }
 $("#kinds").onclick = (e) => { const b = e.target.closest("button"); if (b) { change({ shape: b.dataset.shape }); $(`#kinds [data-shape="${S.shape}"]`).focus(); } };
@@ -107,6 +127,10 @@ $("#top").onclick = () => {
   };
   frame = requestAnimationFrame(go);
 };
+
+let wide = 0;
+new ResizeObserver(() => { const w = $("#verdict").clientWidth; if (!w || w === wide) return; wide = w; setTimeout(holdPair); }).observe($("#verdict"));
+document.fonts?.ready.then(holdPair);
 
 /* ---------- Triangle tests ---------- */
 function drawTest() {
