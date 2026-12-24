@@ -2,7 +2,7 @@
 {
 const M = window.GcdMath, { $, nb, tint } = SimLesson;
 const svg = (w, h, s, alt = "", role = "img") => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="${role}" aria-label="${alt}">${s}</svg>`;
-const S = { a: 16, b: 36 }, Q = { a: 12, b: 8, side: 3 }, J = { a: 4, b: 6 };
+const S = { a: 16, b: 36 }, Q = { a: 18, b: 12, side: 4 }, J = { a: 4, b: 6 };
 
 /* ---------- The Venn diagram ----------
    stage 0: each circle has its own prime factors. 1: the shared ones turn purple. 2: they move to the middle. 3: GCD. 4: LCM. */
@@ -35,14 +35,27 @@ function vennPic(a, b, stage, move) {
   return svg(760, 404, s, `A = ${a}: ${M.primeFactors(a).join(" × ")}. B = ${b}: ${M.primeFactors(b).join(" × ")}.`);
 }
 
-/* ---------- Squares and jumps, also used in Vocabulary ---------- */
-function floorPic(a, b, q) {
-  const u = Math.min(30, 620 / a, 420 / b), W = a * u + 60, H = b * u + 44, x0 = 48, y0 = 8, across = Math.floor(a / q), down = Math.floor(b / q), ok = a % q === 0 && b % q === 0;
-  let s = `<rect class="left" x="${x0}" y="${y0}" width="${a * u}" height="${b * u}"/>`, d = "";
-  for (let i = 0; i < across; i += 1) for (let j = 0; j < down; j += 1) s += `<rect class="tile${ok ? "" : " no"}" x="${x0 + i * q * u}" y="${y0 + j * q * u}" width="${q * u}" height="${q * u}"/>`;
+/* ---------- Keep the page still: a box is as tall as the tallest thing it will show ---------- */
+function hold(el, all) {
+  if (!el.clientWidth) return;
+  const box = document.createElement("div");
+  box.className = "probe";
+  box.innerHTML = all.map((x) => `<div>${x}</div>`).join("");
+  el.append(box);
+  const h = Math.ceil(box.getBoundingClientRect().height);
+  box.remove();
+  el.style.minHeight = `${h}px`;
+}
+
+/* ---------- Squares and jumps ---------- */
+// The floor, W wide and always equally high (less on a phone). q = 0: no squares yet. fresh: the squares land one by one, then the gap blinks.
+function floorPic(a, b, q, W, fresh) {
+  const FLOOR = W < 420 ? 236 : 320, u = Math.min(28, (W - 60) / a, (FLOOR - 42) / b), x0 = (W - a * u) / 2 + (W - a * u < 100 ? 20 : 0), y0 = (FLOOR - 34 - b * u) / 2, across = q ? Math.floor(a / q) : 0, down = q ? Math.floor(b / q) : 0, ok = q && a % q === 0 && b % q === 0, wait = Math.min(120, 900 / (across * down || 1));
+  let tiles = "", d = "";
+  for (let j = 0; j < down; j += 1) for (let i = 0; i < across; i += 1) tiles += `<rect class="tile${ok ? "" : " no"}${fresh ? " land" : ""}"${fresh ? ` style="animation-delay:${Math.round((j * across + i) * wait)}ms"` : ""} x="${x0 + i * q * u}" y="${y0 + j * q * u}" width="${q * u}" height="${q * u}"/>`;
   for (let i = 0; i <= a; i += 1) d += `M${x0 + i * u} ${y0}V${y0 + b * u}`;
   for (let i = 0; i <= b; i += 1) d += `M${x0} ${y0 + i * u}H${x0 + a * u}`;
-  return svg(W, H, `${s}<path class="cell" d="${d}"/><rect class="frame" x="${x0}" y="${y0}" width="${a * u}" height="${b * u}"/><text class="head a" x="${x0 + a * u / 2}" y="${y0 + b * u + 28}">${a}</text><text class="head r" x="22" y="${y0 + b * u / 2 + 8}">${b}</text>`, `${a} × ${b}, ${q}`);
+  return svg(W, FLOOR, `<rect class="${q && !ok ? "left" : "bare"}${fresh && q && !ok ? " blink" : ""}" x="${x0}" y="${y0}" width="${a * u}" height="${b * u}"/>${tiles}<path class="cell" d="${d}"/><rect class="frame" x="${x0}" y="${y0}" width="${a * u}" height="${b * u}"/><text class="head a" x="${x0 + a * u / 2}" y="${y0 + b * u + 28}">${a}</text><text class="head r" x="${x0 - 22}" y="${y0 + b * u / 2 + 8}">${b}</text>`, q ? `${a} × ${b}, ${q}` : `${a} × ${b}`);
 }
 function linePic(a, b, at, fresh) {
   const path = M.jumps(a, b), [x, y] = path[at], end = M.lcm(a, b), W = 800, X = (v) => 36 + v * (W - 72) / end, Y = 118, met = at === path.length - 1;
@@ -73,7 +86,7 @@ const vocab = [
   ["Rp", () => nb(`GCD(8, 15) = ${tint("d", 1)}`)],
   ["Venn", () => small([2, 3], 5)],
 ];
-const L = SimLesson({ id: "gcd", version: "1.0.0", words: window.GCD_WORDS, tabs: ["venn", "squares", "jumps"], guide: 4, vocab, draw: () => { drawVenn(P.at); drawFloor(); drawLine(P3.at); }, round: () => M.round({ venn: (a, b) => vennPic(a, b, 2) }) });
+const L = SimLesson({ id: "gcd", version: "1.1.0", words: window.GCD_WORDS, tabs: ["venn", "squares", "jumps"], guide: 4, vocab, draw: () => { drawVenn(P.at); drawFloor(); holdFloor(); drawLine(P3.at); }, round: () => M.round({ venn: (a, b) => vennPic(a, b, 2) }) });
 const { t } = L;
 
 /* ---------- Venn tab ---------- */
@@ -102,20 +115,41 @@ L.stepper($("#b1"), { tone: "r", name: "numB", get: () => S.b, set: (b) => setS(
 $("#sa").oninput = (e) => setS({ a: +e.target.value });
 $("#sb").oninput = (e) => setS({ b: +e.target.value });
 
-/* ---------- Squares tab ---------- */
-function drawFloor() {
-  const { a, b, side: q } = Q, g = M.gcd(a, b), okA = a % q === 0, okB = b % q === 0;
-  $("#floor").innerHTML = floorPic(a, b, q);
-  const say = okA && okB ? (q === g ? "best" : "fit") : okA ? "gapB" : okB ? "gapA" : "gapAB";
-  $("#fits").innerHTML = `<div class="note ${okA && okB ? "ok" : "no"}">${t(say, { q, a, b, x: a % q, y: b % q })}${q === g ? `<span class="m">GCD(${tint("a", a)}, ${tint("r", b)}) = ${tint("d", g)}</span>` : ""}</div>`;
-  // The lists show the shared factors only after the student has found the biggest square
-  const row = (n, c, name) => `<div class="flist"><span class="${c}">${t("fOf", { n })}</span>${M.factors(n).map((f) => `<i class="${q !== g ? "" : f === g ? "top" : g % f === 0 ? "both" : ""}">${f}</i>`).join("")}</div>`;
-  $("#common").innerHTML = row(a, "a") + row(b, "r");
+/* ---------- Squares tab ----------
+   Play tries the factors of the smaller number, from the biggest, until a square fits: that one is the GCD.
+   P2.at is -1 while the student chooses the square, 0 for the question and then one step for each square. */
+const tries = (a, b) => { const g = M.gcd(a, b); return [...M.factors(Math.min(a, b))].sort((x, y) => y - x).filter((f) => f >= g); };
+function fitsHtml(a, b, q) {
+  if (!q) return `<div class="note">${t("tryF", { n: tint(a < b ? "a" : "r", Math.min(a, b)) })}</div>`;
+  const g = M.gcd(a, b), okA = a % q === 0, okB = b % q === 0, say = okA && okB ? (q === g ? "best" : "fit") : okA ? "gapB" : okB ? "gapA" : "gapAB";
+  return `<div class="note ${okA && okB ? "ok" : "no"}">${t(say, { q, a, b, x: a % q, y: b % q })}${q === g ? `<span class="m">GCD(${tint("a", a)}, ${tint("r", b)}) = ${tint("d", g)}</span>` : ""}</div>`;
 }
-const setQ = (o) => { Object.assign(Q, o); Q.side = Math.min(Q.side, Q.a, Q.b); L.refresh(); drawFloor(); };
+// The shared factors show only after the biggest square is found. While Play runs, the squares that failed are crossed out.
+function factorHtml(a, b, q, playing) {
+  const g = M.gcd(a, b), tone = (f, n) => (q === g ? (f === g ? "top" : g % f === 0 ? "both" : "") : "") || (playing && q && n === Math.min(a, b) && f >= q && f !== g ? "tried" : "");
+  const row = (n, c) => `<div class="flist"><span class="${c}">${t("fOf", { n })}</span>${M.factors(n).map((f) => `<i class="${tone(f, n)}">${f}</i>`).join("")}</div>`;
+  return row(a, "a") + row(b, "r");
+}
+function drawFloor(fresh) {
+  const { a, b } = Q, playing = P2.at >= 0, q = P2.at === 0 ? 0 : Q.side;
+  $("#floor").innerHTML = floorPic(a, b, q, $("#floor").clientWidth || 600, fresh === true);
+  $("#fits").innerHTML = fitsHtml(a, b, q);
+  $("#common").innerHTML = factorHtml(a, b, q, playing);
+}
+const P2 = L.player($("#play2"), { count: () => tries(Q.a, Q.b).length + 1, time: 2600, draw: (i) => { Q.side = tries(Q.a, Q.b)[Math.max(0, i - 1)]; L.refresh(); drawFloor(true); } });
+const setQ = (o) => { P2.stop(); P2.at = -1; P2.words(); Object.assign(Q, o); Q.side = Math.min(Q.side, Q.a, Q.b); L.refresh(); drawFloor(); };
 L.stepper($("#a2"), { tone: "a", name: "length", get: () => Q.a, set: (a) => setQ({ a }), min: 2, max: 24 });
 L.stepper($("#b2"), { tone: "r", name: "width", get: () => Q.b, set: (b) => setQ({ b }), min: 2, max: 16 });
 L.stepper($("#side"), { tone: "d", name: "side", get: () => Q.side, set: (side) => { setQ({ side }); if (Q.side === M.gcd(Q.a, Q.b) && Q.side > 1) L.win(); }, min: 1, max: 16 });
+P2.at = -1;
+function holdFloor() {
+  hold($("#fits"), [fitsHtml(24, 16, 0), ...[8, 4, 16, 12, 11].map((q) => fitsHtml(24, 16, q)), fitsHtml(23, 12, 12), fitsHtml(23, 16, 13), fitsHtml(12, 16, 12), fitsHtml(16, 16, 16)]);
+  hold($("#common"), Array.from({ length: 15 }, (_, i) => factorHtml(24, i + 2, 1)));
+}
+let wide = 0;
+// Runs when the tab opens and when the width changes
+new ResizeObserver(() => { const w = $("#floor").clientWidth; if (!w || w === wide) return; wide = w; setTimeout(() => { drawFloor(); holdFloor(); }); }).observe($("#floor"));
+document.fonts?.ready.then(holdFloor);
 
 /* ---------- Jumps tab ---------- */
 let seen = 0;

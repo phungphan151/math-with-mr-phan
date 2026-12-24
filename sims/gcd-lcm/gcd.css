@@ -19,7 +19,13 @@
 #now{max-width:800px;margin-inline:auto}
 .sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:800px;margin:16px auto 0}
 .ctrl.top{margin-top:0}
-#floor{margin-top:14px}
+.probe{display:grid;visibility:hidden}.probe>div{grid-area:1/1}
+#floor{margin-top:14px;min-height:236px}
+.bare{fill:var(--soft)}
+.land{animation:land .35s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes land{from{opacity:0;transform:scale(.5)}}
+.left.blink{animation:blink .5s ease-in-out 1.1s 2 alternate}
+@keyframes blink{to{fill:var(--l)}}
 .tile{fill:var(--ds);stroke:var(--d);stroke-width:2.5}.tile.no{fill:var(--as);stroke:var(--a)}
 .cell{stroke:var(--line);stroke-width:1.2;fill:none}
 .left{fill:var(--ls);stroke:none}
@@ -29,6 +35,7 @@
 .flist>span{flex-basis:100%;font-size:17px}
 .flist i{font-style:normal;padding:2px 9px;border-radius:10px;background:var(--soft)}
 .flist i.both{background:var(--ds);color:var(--d)}.flist i.top{background:var(--d);color:var(--card)}
+.flist i.tried{color:var(--l);background:var(--ls);text-decoration:line-through;text-decoration-thickness:2px}
 .flist i.meet{background:var(--b);color:var(--card)}
 #line{margin-top:12px;overflow-x:auto}
 .axis{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
