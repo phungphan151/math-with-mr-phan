@@ -69,6 +69,8 @@ function setShape(k) {
   Object.assign(S, { shape: k, step: 0 });
   F.at = 0;
   stage.step = 0;
+  Object.assign(stage.view, F3.VIEW);
+  Object.assign(F.view, F3.VIEW);
   stage.set(k, S.v[k]);
   drawPicks();
   drawSizes();
@@ -167,10 +169,11 @@ $("#play").onclick = () => {
 };
 $("#prev").onclick = () => { stopPlay(); goStep(Math.max(0, S.step - 1)); keepFocus($("#see .player"), $("#prev")); };
 $("#next").onclick = () => { stopPlay(); goStep(Math.min(last(), S.step + 1)); keepFocus($("#see .player"), $("#next")); };
+$("#home").onclick = () => { Object.assign(stage.view, F3.VIEW); if (stage.p === 1) stage.draw(); };
 window.addEventListener("resize", () => { if (!$("#see").hidden && !S.playing) stage.draw(); });
 
 /* ---------- Find the volume ---------- */
-const F = { at: 0, v: Object.fromEntries(M.KEYS.map((k) => [k, M.SHAPES[k].start.map(String)])) }, END = 3;
+const F = { at: 0, view: { ...F3.VIEW }, v: Object.fromEntries(M.KEYS.map((k) => [k, M.SHAPES[k].start.map(String)])) }, END = 3;
 function drawGiven() {
   const { shape } = S;
   $("#given").innerHTML = M.SHAPES[shape].dims.map((k, i) => `<label class="${tone(k)}"><span class="name">${t(NAMES[shape][k])}</span><span class="lab">${k} =</span><input type="text" inputmode="decimal" maxlength="7" autocomplete="off" value="${F.v[shape][i].replace(/[&<>"]/g, "")}" aria-describedby="fmsg"></label>`).join("");
@@ -184,13 +187,19 @@ function findSteps(shape, v) {
     { t: t("f3"), m: w.sub },
     { t: t("f4"), m: w.ans, why: `${t("f4w")}${w.m.pi ? ` ${t("f4pi", { x: nb(M.round(M.val(w.m.V) * 3.14)) })}` : ""}` }];
 }
+function drawShape() {
+  const { shape } = S, { dims, start } = M.SHAPES[shape], v = F.v[shape].map(M.parse), ok = v.every((x) => typeof x === "number");
+  $("#tri").classList.toggle("off", !ok);
+  $("#tri").innerHTML = F3.picture(shape, ok ? v : start, { view: F.view, alt: ok ? plain(shape, v) : t(shape), labels: Object.fromEntries(dims.map((k, i) => [k, `${k} = ${typeof v[i] === "number" ? v[i] : "…"}`])) });
+}
+F3.turnable($("#tri"), F.view, drawShape);
+$("#fhome").onclick = () => { Object.assign(F.view, F3.VIEW); drawShape(); };
 function drawFind() {
-  const { shape } = S, { dims, start } = M.SHAPES[shape], v = F.v[shape].map(M.parse), wrong = v.find((x) => typeof x === "string"), ok = v.every((x) => typeof x === "number");
+  const { shape } = S, v = F.v[shape].map(M.parse), wrong = v.find((x) => typeof x === "string"), ok = v.every((x) => typeof x === "number");
   $$("#given input").forEach((e, i) => e.setAttribute("aria-invalid", typeof v[i] === "string"));
   const msg = wrong ? t(wrong, { m: M.LIMIT }) : "";
   if ($("#fmsg").textContent !== msg) $("#fmsg").textContent = msg;
-  $("#tri").classList.toggle("off", !ok);
-  $("#tri").innerHTML = F3.picture(shape, ok ? v : start, { alt: ok ? plain(shape, v) : t(shape), labels: Object.fromEntries(dims.map((k, i) => [k, `${k} = ${typeof v[i] === "number" ? v[i] : "…"}`])) });
+  drawShape();
   $("#flist").innerHTML = ok ? findSteps(shape, v).slice(0, F.at + 1).map((s, i) => stepHTML(s, i, i === END ? "last" : i === F.at ? "now" : "")).join("") : msg ? "" : `<li>${t("eEmpty")}</li>`;
   $("#fprev").disabled = !ok || F.at === 0;
   $("#fnext").disabled = $("#fall").disabled = !ok || F.at === END;

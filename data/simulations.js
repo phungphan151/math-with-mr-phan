@@ -170,7 +170,7 @@ window.SIMULATIONS = [
   },
   {
     title: "Volume of 3D Shapes: Fill, Stack and Pour",
-    description: "Fill shapes with unit cubes, stack the layers, and pour cones, pyramids and spheres to see how volume formulas work, then find volumes step by step, practice and learn the words. Five languages.",
+    description: "Turn 3D shapes any way you like, fill them with unit cubes, stack the layers, and pour cones, pyramids and spheres to see how volume formulas work, then find volumes step by step, practice and learn the words. Five languages.",
     topic: "Geometry",
     grades: "Grades 6–8",
     path: "sims/volume/index.html",

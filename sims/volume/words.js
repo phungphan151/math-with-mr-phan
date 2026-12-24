@@ -41,6 +41,8 @@ su:["square units","đơn vị vuông","unidades cuadradas","ឯកតាកា�
 cubes:["cubes","khối","cubos","គូប","lub cube"],
 
 how:["How it works","Cách tính","Cómo funciona","របៀបគណនា","Ua li cas"],
+drag:["Drag the shape to turn it.","Kéo để xoay hình.","Arrastra el cuerpo para girarlo.","អូសរូបដើម្បីបង្វិលវា។","Rub daim duab kom tig nws."],
+home:["Reset view","Góc nhìn ban đầu","Vista inicial","ទិដ្ឋភាពដើម","Rov qab saib thawj zaug"],
 s0:["Meet the shape","Làm quen với hình","Conoce el cuerpo","ស្គាល់រូប","Paub daim duab"],
 w0:["How many unit cubes fill it? That number is the volume.","Cần bao nhiêu khối đơn vị để lấp đầy hình? Số đó là thể tích.","¿Cuántos cubos unitarios lo llenan? Ese número es el volumen.","តើត្រូវការគូបឯកតាប៉ុន្មានដើម្បីបំពេញវា? ចំនួននោះគឺមាឌ។","Siv pes tsawg lub unit cube thiaj puv? Tus lej ntawd yog volume."],
 sRow:["Fill one row","Xếp một hàng","Llena una fila","បំពេញមួយជួរ","Sau kom puv ib kab"],
@@ -196,7 +198,7 @@ dPi:["The distance around a circle divided by its diameter: a little more than 3
 
 gTitle:["How to use this page","Cách dùng trang này","Cómo usar esta página","របៀបប្រើទំព័រនេះ","Siv nplooj no li cas"],
 gClose:["Got it","Đã hiểu","Entendido","យល់ហើយ","To taub lawm"],
-g1:["<b>See it</b>: choose a shape, press ▼ or ▲ to change it, and press Play.","<b>Quan sát</b>: chọn một hình, bấm ▼ hoặc ▲ để đổi kích thước, rồi bấm Chạy.","<b>Observar</b>: elige un cuerpo, presiona ▼ o ▲ para cambiarlo y presiona Iniciar.","<b>មើល</b>៖ ជ្រើសរើសរូបមួយ ចុច ▼ ឬ ▲ ដើម្បីប្តូរវា រួចចុច “ចាក់”។","<b>Saib</b>: xaiv ib daim duab, nias ▼ lossis ▲ kom hloov nws, ces nias Pib."],
+g1:["<b>See it</b>: choose a shape, press ▼ or ▲ to change it, and press Play. Drag it to turn it.","<b>Quan sát</b>: chọn một hình, bấm ▼ hoặc ▲ để đổi kích thước, rồi bấm Chạy. Kéo hình để xoay.","<b>Observar</b>: elige un cuerpo, presiona ▼ o ▲ para cambiarlo y presiona Iniciar. Arrástralo para girarlo.","<b>មើល</b>៖ ជ្រើសរើសរូបមួយ ចុច ▼ ឬ ▲ ដើម្បីប្តូរវា រួចចុច “ចាក់”។ អូសរូបដើម្បីបង្វិលវា។","<b>Saib</b>: xaiv ib daim duab, nias ▼ lossis ▲ kom hloov nws, ces nias Pib. Rub nws kom tig."],
 g2:["<b>Find the volume</b>: type the measurements and open the steps one at a time.","<b>Tính thể tích</b>: nhập các số đo rồi mở từng bước.","<b>Hallar el volumen</b>: escribe las medidas y abre los pasos uno por uno.","<b>រកមាឌ</b>៖ វាយរង្វាស់ រួចបើកជំហានម្តងមួយ។","<b>Nrhiav volume</b>: ntaus cov kev ntsuas thiab qhib cov kauj ruam ib qho zuj zus."],
 g3:["<b>Practice</b>: 10 questions. After each answer you see why.","<b>Luyện tập</b>: 10 câu hỏi. Sau mỗi câu, em sẽ biết vì sao.","<b>Práctica</b>: 10 preguntas. Después de cada respuesta ves por qué.","<b>លំហាត់</b>៖ 10 សំណួរ។ បន្ទាប់ពីចម្លើយនីមួយៗ អ្នកនឹងឃើញមូលហេតុ។","<b>Xyaum</b>: 10 lo lus nug. Tom qab teb ib los twg, koj pom tias yog vim li cas."],
 g4:["<b>Vocabulary</b>: tap a speaker to hear the English word.","<b>Từ vựng</b>: chạm vào loa để nghe từ tiếng Anh.","<b>Vocabulario</b>: toca el altavoz para oír la palabra en inglés.","<b>វាក្យសព្ទ</b>៖ ចុចឧបករណ៍បំពងសំឡេងដើម្បីស្តាប់ពាក្យអង់គ្លេស។","<b>Lo lus</b>: nias lub cuab yeej suab mloog lo lus Askiv."],

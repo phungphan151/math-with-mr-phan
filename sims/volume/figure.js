@@ -1,12 +1,23 @@
-/* The 3D drawings of the Volume simulation. One fixed view for every shape, drawn straight as SVG.
+/* The 3D drawings of the Volume simulation, drawn straight as SVG. See it and Find the volume can turn the shape.
    A point is [x, y, z]: x and y lie on the floor, z goes up. Hidden edges are dashed. */
 (() => {
 const M = window.VolumeMath;
-const TILT = 24 * Math.PI / 180, TURN = 32 * Math.PI / 180;       // how far we look down, and how far the shape is turned
-const cE = Math.cos(TILT), sE = Math.sin(TILT), cT = Math.cos(TURN), sT = Math.sin(TURN);
+/* ---------- The view ----------
+   yaw: how far the shape is turned. pitch: how far we look down (below 0, we look up from under the floor). In degrees. */
+const VIEW = { yaw: 32, pitch: 24 };
+let cE, sE, cT, sT, EYE, RIGHT, UP, above;                         // EYE points from the shape to the student
+function look({ yaw, pitch }) {
+  const turn = yaw * Math.PI / 180, tilt = pitch * Math.PI / 180;
+  cE = Math.cos(tilt); sE = Math.sin(tilt); cT = Math.cos(turn); sT = Math.sin(turn);
+  EYE = [-cE * sT, -cE * cT, sE];
+  RIGHT = [cT, -sT, 0];
+  UP = [sE * sT, sE * cT, cE];
+  above = sE > 0;
+}
+look(VIEW);
+// Draws with another view, then goes back to the usual one.
+function from(view, draw) { look(view); try { return draw(); } finally { look(VIEW); } }
 const flat = ([x, y, z]) => [x * cT - y * sT, -(z * cE + (x * sT + y * cT) * sE)];
-const EYE = [-cE * sT, -cE * cT, sE];                              // points from the shape to the student
-const RIGHT = [cT, -sT, 0], UP = [sE * sT, sE * cT, cE];
 
 const APEX = .75;                                                 // where the top of the triangle sits above its base, so it never hides behind an edge
 
@@ -28,36 +39,43 @@ function hull(points) {
 
 /* ---------- Solids ----------
    Each has corners (for size), faces we can see, and edges split into front (solid) and back (dashed).
+   rims are the edges of the base and top, posts the upright edges. on: it lies on the outline, so a label fits beside it.
    Round shapes are polygons with 72 sides, whose side edges are left out. */
 function prism(poly, z0, z1) {
   const n = poly.length, round = n > 8, lo = at(poly, z0), hi = at(poly, z1);
   const seen = poly.map((p, i) => { const q = poly[(i + 1) % n]; return (q[1] - p[1]) * EYE[0] - (q[0] - p[0]) * EYE[1] > 1e-9; });
-  const front = hi.map((p, i) => [p, hi[(i + 1) % n]]), back = [], faces = [];
+  const front = [], back = [], faces = [], rims = [], posts = [];
+  for (const [ring, shows] of [[hi, above], [lo, !above]]) ring.forEach((p, i) => {
+    const e = [p, ring[(i + 1) % n]];
+    (shows || seen[i] ? front : back).push(e);
+    rims.push({ i, e, on: shows !== seen[i] });
+  });
   poly.forEach((_, i) => {
     const before = seen[(i + n - 1) % n], j = (i + 1) % n;
-    (seen[i] ? front : back).push([lo[i], lo[j]]);
+    posts.push({ i, e: [lo[i], hi[i]], on: before !== seen[i] });
     if (seen[i] && !round) faces.push([`side s${i}`, [lo[i], lo[j], hi[j], hi[i]]]);
     if (round ? before !== seen[i] : before || seen[i]) front.push([lo[i], hi[i]]); else if (!round) back.push([lo[i], hi[i]]);
   });
-  return { pts: [...lo, ...hi], round, faces: [...faces, ["top", hi]], front, back };
+  return { pts: [...lo, ...hi], round, faces: [...faces, ["top", above ? hi : lo]], front, back, rims, posts };
 }
 // Cone or pyramid. down: it stands on its point, like a cup.
 function pointed(poly, zBase, zTip, tip = [0, 0]) {
-  const n = poly.length, round = n > 8, base = at(poly, zBase), top = [...tip, zTip], H = Math.abs(zTip - zBase), down = zTip < zBase;
+  const n = poly.length, round = n > 8, base = at(poly, zBase), top = [...tip, zTip], H = Math.abs(zTip - zBase), down = zTip < zBase, open = down === above;    // open: we see the base
   const seen = poly.map((p, i) => {
     const q = poly[(i + 1) % n], len = Math.hypot(q[0] - p[0], q[1] - p[1]), nx = (q[1] - p[1]) / len, ny = (p[0] - q[0]) / len;
     const far = (p[0] - tip[0]) * nx + (p[1] - tip[1]) * ny;
     return (nx * EYE[0] + ny * EYE[1]) * H + (down ? -far : far) * EYE[2] > 1e-9;
   });
-  const front = [], back = [], faces = [];
+  const front = [], back = [], faces = [], rims = [];
   poly.forEach((_, i) => {
     const before = seen[(i + n - 1) % n], j = (i + 1) % n;
-    (down || seen[i] ? front : back).push([base[i], base[j]]);
+    rims.push({ i, e: [base[i], base[j]], on: open !== seen[i] });
+    (open || seen[i] ? front : back).push([base[i], base[j]]);
     if (seen[i] && !round) faces.push([`side s${i}`, [base[i], base[j], top]]);
     if (round ? before !== seen[i] : before || seen[i]) front.push([base[i], top]); else if (!round) back.push([base[i], top]);
   });
-  if (down) faces.push(["top", base]);
-  return { pts: [...base, top], round, faces, front, back };
+  if (open) faces.push(["top", base]);
+  return { pts: [...base, top], round, faces, front, back, rims };
 }
 const ballRim = (c, r, test = () => true) => Array.from({ length: 96 }, (_, i) => { const a = i * Math.PI / 48, u = Math.cos(a) * r, v = Math.sin(a) * r; return [0, 1, 2].map((k) => (k === 2 ? c : 0) + u * RIGHT[k] + v * UP[k]); }).filter((p) => test(p[2]));
 function ball(c, r) {
@@ -77,6 +95,16 @@ function fit(points, W, H, pad, most) {
   to.k = k;
   return to;
 }
+// The same, but the size doesn't jump while the shape turns: there is room for every turn at this tilt.
+function fitTurn(points, W, H, pad, most) {
+  const c = [0, 1, 2].map((k) => { const v = points.map((p) => p[k]); return (Math.min(...v) + Math.max(...v)) / 2; });
+  const R = Math.max(...points.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))), tall = 2 * Math.max(...points.map((p) => Math.abs(p[2] - c[2])));
+  const k = Math.min((W - pad[1] - pad[3]) / (2 * R), (H - pad[0] - pad[2]) / (tall * cE + 2 * R * Math.abs(sE)), most), m = flat(c);
+  const dx = (W + pad[3] - pad[1]) / 2 - m[0] * k, dy = (H + pad[0] - pad[2]) / 2 - m[1] * k;
+  const to = (p) => { const q = flat(p); return [q[0] * k + dx, q[1] * k + dy]; };
+  to.k = k;
+  return to;
+}
 const edges = (to, list, cls) => (list.length ? `<path class="${cls}" d="${list.map((e) => path(e.map(to))).join("")}"/>` : "");
 const front = (to, s, cls = "vis") => edges(to, s.front, cls);
 // Joins short pieces that touch, so a dashed curve looks dashed. (Pieces of a hidden curve come in order.)
@@ -88,7 +116,7 @@ function dashes(to, list) {
 }
 const skin = (to, s, cls = "") => `<g class="${cls}">${s.round || !s.faces.length ? fill("side s0", hull(s.pts.map(to))) : ""}${s.faces.map(([c, p]) => fill(c, p.map(to))).join("")}</g>`;
 const whole = (to, s, cls) => dashes(to, s.back) + skin(to, s, cls) + front(to, s);
-const liquid = (to, pts, top) => fill("liq", hull(pts.map(to))) + fill("liqtop", top.map(to));
+const liquid = (to, pts, top) => { const parts = [fill("liq", hull(pts.map(to))), fill("liqtop", top.map(to))]; return (above ? parts : parts.reverse()).join(""); };
 const text = (x, y, s, cls = "", anchor = "middle") => `<text class="${cls}" x="${n1(x)}" y="${n1(y)}" text-anchor="${anchor}">${s}</text>`;
 const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
 
@@ -104,17 +132,21 @@ function grid(to, poly, z) {
 
 // Unit cubes. has(x, y, z) says which ones are there. Only faces that show are drawn, from the back to the front.
 function cubes(to, [l, w, h], has, lift = 0, only = null) {
+  const near = EYE.map((e) => (e > 0 ? 1 : 0)), size = [l, w, h], is = (p) => p.every((v, i) => v >= 0 && v < size[i]) && has(...p);
+  const order = size.map((n, i) => Array.from({ length: n }, (_, v) => (near[i] ? v : n - 1 - v)));
   let s = "";
-  for (let z = 0; z < h; z += 1) {
+  for (const z of order[2]) {
     if (only !== null && z !== only) continue;
-    for (let y = w - 1; y >= 0; y -= 1) for (let x = l - 1; x >= 0; x -= 1) {
-      if (!has(x, y, z)) continue;
-      const u = z + lift, g = (X, Y, Z) => to([X, Y, Z]);
-      const c = z ? (z % 2 ? "c1" : "c2") : "c0", part = [];
-      if (x === 0 || !has(x - 1, y, z)) part.push(fill("side s3", [g(x, y, u), g(x, y + 1, u), g(x, y + 1, u + 1), g(x, y, u + 1)]));
-      if (y === 0 || !has(x, y - 1, z)) part.push(fill("side s0", [g(x, y, u), g(x + 1, y, u), g(x + 1, y, u + 1), g(x, y, u + 1)]));
-      if (only !== null || z === h - 1 || !has(x, y, z + 1)) part.push(fill("top", [g(x, y, u + 1), g(x + 1, y, u + 1), g(x + 1, y + 1, u + 1), g(x, y + 1, u + 1)]));
-      if (part.length) s += `<g class="cubie ${c}">${part.join("")}</g>`;
+    for (const y of order[1]) for (const x of order[0]) {
+      const p = [x, y, z], part = [];
+      if (!is(p)) continue;
+      [["side s3", 0, 1, 2], ["side s0", 1, 0, 2], ["top", 2, 0, 1]].forEach(([cls, axis, i, j]) => {
+        const next = [...p];
+        next[axis] += near[axis] || -1;
+        if (is(next) && !(axis === 2 && only !== null)) return;
+        part.push(fill(cls, [[0, 0], [1, 0], [1, 1], [0, 1]].map(([u, v]) => { const q = [...p]; q[axis] += near[axis]; q[i] += u; q[j] += v; q[2] += lift; return to(q); })));
+      });
+      if (part.length) s += `<g class="cubie ${z ? (z % 2 ? "c1" : "c2") : "c0"}">${part.join("")}</g>`;
     }
   }
   return s;
@@ -122,10 +154,19 @@ function cubes(to, [l, w, h], has, lift = 0, only = null) {
 
 /* ---------- Measurements next to the shape ---------- */
 const lift = (p, q, by) => { const dx = q[0] - p[0], dy = q[1] - p[1], n = Math.hypot(dx, dy) || 1; return [-dy / n * by, dx / n * by]; };
-// A colored edge with its label beside it. by: how far, and on which side.
-function edgeLabel(to, p, q, s, cls, by) {
-  const a = to(p), b = to(q), [dx, dy] = lift(a, b, by), m = mid(a, b), [ox, oy] = lift(a, b, Math.sign(by) * 7);
-  return `<g class="${cls}">${line("dim", [[a[0] + ox, a[1] + oy], [b[0] + ox, b[1] + oy]])}${text(m[0] + dx, m[1] + dy, s, "tag", dx < 0 ? "end" : by > 20 ? "start" : "middle")}</g>`;
+// A colored line along an edge on the outline of solid s, with its label on the outside. Edges pointing at us are left out.
+function outside(to, s, [p, q], label, cls) {
+  const a = to(p), b = to(q), m = mid(a, b), f = s.pts.map(to), c = [0, 1].map((k) => { const v = f.map((e) => e[k]); return (Math.min(...v) + Math.max(...v)) / 2; });
+  if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 12) return "";
+  let [x, y] = lift(a, b, 1);
+  if (x * (m[0] - c[0]) + y * (m[1] - c[1]) < 0) { x = -x; y = -y; }
+  const far = 17 + Math.abs(x) * label.length * 4.5 + Math.abs(y) * 5;
+  return `<g class="${cls}">${line("dim", [a, b].map((e) => [e[0] + x * 7, e[1] + y * 7]))}${text(m[0] + x * far, m[1] + y * far, label, "tag")}</g>`;
+}
+// Of the edges with these numbers, the lowest one on the outline (or the one farthest right)
+function beside(to, s, list, numbers, label, cls, axis = 1) {
+  const all = list.filter((r) => r.on && numbers.includes(r.i)).map((r) => ({ e: r.e, far: mid(...r.e.map(to))[axis] }));
+  return all.length ? outside(to, s, all.reduce((a, b) => (b.far > a.far + .01 ? b : a)).e, label, cls) : "";
 }
 function innerLabel(to, p, q, s, cls, dy = -13) {
   const a = to(p), b = to(q), m = mid(a, b);
@@ -134,6 +175,7 @@ function innerLabel(to, p, q, s, cls, dy = -13) {
 // A height, as a line with two ends to the right of the shape
 function sideLabel(to, [x, X, Y], z0, z1, s, cls) {
   const a = to([X, Y, z0])[1], b = to([X, Y, z1])[1];
+  if (Math.abs(a - b) < 14) return "";                              // seen from straight above, a height has no length
   return `<g class="${cls}"><path class="dim" d="M${n1(x - 5)} ${n1(a)}h10M${n1(x)} ${n1(a)}V${n1(b)}m-5 0h10"/>${text(x + 11, (a + b) / 2, s, "tag", "start")}</g>`;
 }
 const rightOf = (to, s) => { const p = s.pts.reduce((a, b) => (to(b)[0] > to(a)[0] + 1e-6 ? b : a)); return [to(p)[0] + 16, p[0], p[1]]; };
@@ -153,22 +195,22 @@ function solidOf(shape, v) {
     default: return { s: ball(x, x), r: x, h: 2 * x };
   }
 }
-function measures(to, shape, o, lab) {
-  const { s } = o, L = (k) => lab[k];
-  if (shape === "box") return edgeLabel(to, [0, 0, 0], [o.l, 0, 0], L("l"), "a", 25) + edgeLabel(to, [0, o.w, 0], [0, 0, 0], L("w"), "a", 18) + sideEdge(to, o.l, o.h, L("h"));
-  if (shape === "cube") return edgeLabel(to, [0, 0, 0], [o.l, 0, 0], L("s"), "a", 25) + edgeLabel(to, [0, o.w, 0], [0, 0, 0], L("s"), "a", 18) + sideEdge(to, o.l, o.h, L("s"), "a");
-  if (shape === "tri") return edgeLabel(to, [0, 0, 0], [o.l, 0, 0], L("b"), "a", 25) + innerLabel(to, [o.l * APEX, 0, o.h], [o.l * APEX, o.t, o.h], "", "a") + tagAt(to, [o.l * APEX, o.t, o.h], L("t"), "a", -13) + sideLabel(to, rightOf(to, s), 0, o.h, L("h"), "b");
-  if (shape === "cyl") return innerLabel(to, [0, 0, o.h], [o.r * cT, -o.r * sT, o.h], L("d") ? "" : L("r"), "a") + (L("d") ? innerLabel(to, [-o.r * cT, o.r * sT, o.h], [o.r * cT, -o.r * sT, o.h], L("d"), "a") : "") + sideLabel(to, rightOf(to, s), 0, o.h, L("h"), "b");
-  if (shape === "cone") return innerLabel(to, [0, 0, 0], [o.r * cT, -o.r * sT, 0], L("r"), "a", 15) + innerLabel(to, [0, 0, 0], [0, 0, o.h], "", "b") + sideLabel(to, rightOf(to, s), 0, o.h, L("h"), "b");
-  if (shape === "pyr") return edgeLabel(to, [-o.l / 2, -o.l / 2, 0], [o.l / 2, -o.l / 2, 0], L("s"), "a", 25) + edgeLabel(to, [-o.l / 2, o.l / 2, 0], [-o.l / 2, -o.l / 2, 0], L("s"), "a", 18) + innerLabel(to, [0, 0, 0], [0, 0, o.h], "", "b") + sideLabel(to, rightOf(to, s), 0, o.h, L("h"), "b");
-  return innerLabel(to, [0, 0, o.r], [o.r * cT, -o.r * sT, o.r], L("r"), "a");
+// face: how high the face is that carries the radius, or the height of the triangle
+function measures(to, shape, o, lab, face = above ? o.h : 0) {
+  const { s } = o, L = (k) => lab[k], out = [o.r * cT, -o.r * sT], tall = () => sideLabel(to, rightOf(to, s), 0, o.h, L("h"), "b");
+  if (shape === "box" || shape === "cube") { const [l, w, h] = shape === "box" ? ["l", "w", "h"] : ["s", "s", "s"]; return beside(to, s, s.rims, [0, 2], L(l), "a") + beside(to, s, s.rims, [1, 3], L(w), "a") + beside(to, s, s.posts, [0, 1, 2, 3], L(h), shape === "box" ? "b" : "a", 0); }
+  if (shape === "tri") return beside(to, s, s.rims, [0], L("b"), "a") + innerLabel(to, [o.l * APEX, 0, face], [o.l * APEX, o.t, face], "", "a") + tagAt(to, [o.l * APEX, o.t, face], L("t"), "a", -13) + tall();
+  if (shape === "cyl") return (L("d") ? innerLabel(to, [-out[0], -out[1], face], [...out, face], L("d"), "a") : innerLabel(to, [0, 0, face], [...out, face], L("r"), "a")) + tall();
+  if (shape === "cone") return innerLabel(to, [0, 0, 0], [...out, 0], L("r"), "a", 15) + innerLabel(to, [0, 0, 0], [0, 0, o.h], "", "b") + tall();
+  if (shape === "pyr") return beside(to, s, s.rims, [0, 2], L("s"), "a") + beside(to, s, s.rims, [1, 3], L("s"), "a") + innerLabel(to, [0, 0, 0], [0, 0, o.h], "", "b") + tall();
+  return innerLabel(to, [0, 0, o.r], [...out, o.r], L("r"), "a");
 }
 const tagAt = (to, p, s, cls, dy) => { const [x, y] = to(p); return `<g class="${cls}">${text(x, y + dy, s, "tag")}</g>`; };
-const sideEdge = (to, l, h, s, cls = "b") => { const a = to([l, 0, 0]), b = to([l, 0, h]); return `<g class="${cls}">${line("dim", [[a[0] + 7, a[1]], [b[0] + 7, b[1]]])}${text(a[0] + 15, (a[1] + b[1]) / 2, s, "tag", "start")}</g>`; };
 
-function picture(shape, v, { W = 320, H = 230, labels = null, alt = "", mini = false, fillCubes = false, cls = "" } = {}) {
+function picture(shape, v, { W = 320, H = 230, labels = null, alt = "", mini = false, fillCubes = false, cls = "", view = null, turn = false } = {}) {
+  if (view) return from(view, () => picture(shape, v, { W, H, labels, alt, mini, fillCubes, cls, turn: true }));
   const side = Math.max(74, ...Object.values(labels || {}).map((s) => 30 + 9.5 * s.length));   // room for long labels
-  const o = solidOf(shape, v), to = fit(o.s.pts, W, H, mini ? [4, 4, 4, 4] : [30, side, 34, side], 999);
+  const o = solidOf(shape, v), to = (turn ? fitTurn : fit)(o.s.pts, W, H, mini ? [4, 4, 4, 4] : [30, side, 34, side], 999);
   const body = fillCubes ? cubes(to, v, () => true) : whole(to, o.s, "body");
   return wrap(W, H, body + (labels ? measures(to, shape, o, labels) : ""), alt, mini ? `mini ${cls}` : cls);
 }
@@ -179,11 +221,26 @@ function pair(shape, alt) {
   return `<div class="pair" role="img" aria-label="${alt}">${pic(dashes(to, tall.back) + liquid(to, tall.pts, at(poly, h)) + front(to, tall))}${pic(whole(to, pointed(poly, 0, h), "body"))}</div>`;
 }
 
+/* ---------- Turning ----------
+   Drag, or use the arrow keys, to turn what is inside el. view changes in place, then draw() runs. */
+function turnable(el, view, draw) {
+  let held = null;
+  const turn = (x, y) => { view.yaw = (view.yaw + x) % 360; view.pitch = Math.max(-89, Math.min(89, view.pitch + y)); draw(); };
+  el.classList.add("turn");
+  el.tabIndex = 0;
+  el.setAttribute("role", "group");
+  el.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
+  el.addEventListener("pointerdown", (e) => { if (held || e.button) return; held = { id: e.pointerId, x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); el.classList.add("held"); });
+  el.addEventListener("pointermove", (e) => { if (!held || e.pointerId !== held.id) return; const x = e.clientX - held.x, y = e.clientY - held.y; held.x = e.clientX; held.y = e.clientY; turn(x * .55, y * .55); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((n) => el.addEventListener(n, (e) => { if (held && e.pointerId === held.id) { held = null; el.classList.remove("held"); } }));
+  el.addEventListener("keydown", (e) => { const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key]; if (d) { e.preventDefault(); turn(...d); } });
+}
+
 /* ---------- The stage of "See it" ----------
    draw(step, p): the picture of a step, p of the way through its animation (0 to 1). */
 const ease = (x) => 1 - (1 - x) ** 3;
 class VolumeStage {
-  constructor(el, { land, words }) { this.el = el; this.land = land; this.words = words; this.step = 0; this.p = 1; this.count = 0; }
+  constructor(el, { land, words }) { this.el = el; this.land = land; this.words = words; this.step = 0; this.p = 1; this.count = 0; this.view = { ...VIEW }; turnable(el, this.view, () => { if (this.p === 1) this.draw(); }); }     // a running animation draws the next frame itself
   set(shape, v) { cancelAnimationFrame(this.raf); this.shape = shape; this.v = v; this.p = 1; this.count = -1; this.draw(); }
   // Shows a step and returns how long its animation takes, in milliseconds.
   show(step, still) {
@@ -210,38 +267,35 @@ class VolumeStage {
   tick(n) { if (this.count >= 0 && n > this.count) this.land(n); this.count = n; }
   draw(moving) {
     const W = Math.max(280, this.el.clientWidth || 560), H = W < 480 ? 350 : 410;
-    this.el.innerHTML = wrap(W, H, M.SHAPES[this.shape].pour ? this.pour(W, H, moving) : this.stack(W, H, moving), this.words.alt());
+    this.el.innerHTML = wrap(W, H, from(this.view, () => (M.SHAPES[this.shape].pour ? this.pour(W, H, moving) : this.stack(W, H, moving))), this.words.alt());
   }
   // Rows, a layer, then layers on top of each other
   stack(W, H, moving) {
     const { shape, v, step, p } = this, box = shape === "box" || shape === "cube", dims = shape === "cube" ? [v[0], v[0], v[0]] : v;
-    const o = solidOf2(shape, dims), h = o.h, to = fit(o.s.pts, W, H, [34, 78, 40, 66], 78), poly = o.poly;
+    const o = solidOf2(shape, dims), h = o.h, to = fitTurn(o.s.pts, W, H, [34, 78, 40, 66], 78), poly = o.poly;
     let layers = step === 3 ? 1 + p * (h - 1) : step === 2 && !box ? 1 : 0, body = "";
     const whole1 = Math.min(h, Math.floor(layers + 1e-9)), part = layers - whole1, drop = part > 0 ? (1 - ease(part)) * Math.min(1.2, 34 / to.k) : 0;
+    const pile = (list) => (above ? list : list.reverse()).join("");  // from the far one to the near one
     if (box) {
       const [l, w] = dims, row = step === 1 ? Math.min(l, Math.floor(p * l) + (p < 1 ? 1 : 0)) : l, rows = step === 2 ? 1 + Math.floor(p * (w - 1) + 1e-9) : w;
       if (moving) this.tick(step === 1 ? row : step === 2 ? rows : whole1 + (part > 0 ? 1 : 0));
       if (step === 1 || step === 2) body = cubes(to, [l, w, 1], (x, y) => y >= w - rows && (step === 1 ? y === w - 1 && x < row : true));
-      if (step === 3) body = cubes(to, [l, w, whole1], () => true) + (part > 0 ? `<g opacity="${n1(Math.min(1, part * 3))}">${cubes(to, [l, w, h], () => true, drop, whole1)}</g>` : "");
+      if (step === 3) body = pile([cubes(to, [l, w, whole1], () => true), part > 0 ? `<g opacity="${n1(Math.min(1, part * 3))}">${cubes(to, [l, w, h], () => true, drop, whole1)}</g>` : ""]);
     } else {
       if (moving) this.tick(step === 3 ? whole1 + (part > 0 ? 1 : 0) : step === 2 ? 1 : 0);
-      const layer = (z, up = 0) => `<g class="cubie ${z ? (z % 2 ? "c1" : "c2") : "c0"}">${(() => { const s = prism(poly, z + up, z + up + 1); return skin(to, s) + front(to, s, "seam") + grid(to, poly, z + up + 1); })()}</g>`;
+      const layer = (z, up = 0) => `<g class="cubie ${z ? (z % 2 ? "c1" : "c2") : "c0"}">${(() => { const s = prism(poly, z + up, z + up + 1); return skin(to, s) + front(to, s, "seam") + grid(to, poly, z + up + (above ? 1 : 0)); })()}</g>`;
       if (step === 1) body = `<g opacity="${n1(p)}">${shape === "tri" ? `<path class="hid" d="${path(at(rect(0, 0, dims[0], dims[1]), 0).map(to), true)}"/>` : ""}${fill("ground", at(poly, 0).map(to))}${grid(to, poly, 0)}${line("rim", [...at(poly, 0), [...poly[0], 0]].map(to))}</g>`;
       if (step === 2) body = layer(0, (1 - ease(p)) * .6);
-      if (step === 3) { for (let z = 0; z < whole1; z += 1) body += layer(z); if (part > 0) body += `<g opacity="${n1(Math.min(1, part * 3))}">${layer(whole1, drop)}</g>`; }
+      if (step === 3) { const all = Array.from({ length: whole1 }, (_, z) => layer(z)); if (part > 0) all.push(`<g opacity="${n1(Math.min(1, part * 3))}">${layer(whole1, drop)}</g>`); body = pile(all); }
     }
-    const top = step === 3 ? whole1 : step === 2 ? 1 : 0, L = this.words.labels();
-    let marks;
-    if (box) marks = measures(to, shape, o, L);
-    else if (shape === "tri") marks = edgeLabel(to, [0, 0, 0], [o.l, 0, 0], L.b, "a", 25) + innerLabel(to, [o.l * APEX, 0, top], [o.l * APEX, o.t, top], "", "a") + tagAt(to, [o.l * APEX, o.t, top], L.t, "a", -13) + sideLabel(to, rightOf(to, o.s), 0, h, L.h, "b");
-    else marks = innerLabel(to, [0, 0, top], [o.r * cT, -o.r * sT, top], L.r, "a") + sideLabel(to, rightOf(to, o.s), 0, h, L.h, "b");
+    const marks = measures(to, shape, o, this.words.labels(), above ? (step === 3 ? whole1 : step === 2 ? 1 : 0) : 0);
     return dashes(to, o.s.back) + body + front(to, o.s, step ? "vis thin" : "vis") + marks;
   }
   // A cup on top pours into the cylinder or prism below it.
   pour(W, H, moving) {
     const { shape, v, step, p } = this, sph = shape === "sph", r = v[0], h = sph ? 2 * r : v[1], half = shape === "pyr" ? r * .7 : r;
     const poly = shape === "pyr" ? square(r) : circle(r), gap = sph ? .55 * r : .3 * half + .2, z0 = h + gap;
-    const low = prism(poly, 0, h), cup = sph ? ball(z0 + r, r) : pointed(poly, z0 + h, z0), to = fit([...low.pts, ...cup.pts], W, H, [30, 74, 14, 66], 78);
+    const low = prism(poly, 0, h), cup = sph ? ball(z0 + r, r) : pointed(poly, z0 + h, z0), to = fitTurn([...low.pts, ...cup.pts], W, H, [37, 74, 14, 66], 78);
     const pours = Math.min(step, M.SHAPES[shape].pour), run = moving && step && step <= pours && p < 1;
     // The first part of the animation fills the cup, the rest pours it out.
     const fillUp = run ? Math.min(1, p / .22) : 0, flow = run ? Math.max(0, Math.min(1, (p - .28) / .68)) : 1;
@@ -256,13 +310,14 @@ class VolumeStage {
       if (sph) { const z = z0 + 2 * r * u, a = Math.sqrt(Math.max(0, r * r - (z - z0 - r) ** 2)), top = at(circle(a), z); cupWater = liquid(to, [...ballRim(z0 + r, r, (q) => q <= z), ...top], top); }
       else { const top = at(poly.map(([x, y]) => [x * u, y * u]), z0 + h * u); cupWater = liquid(to, [[0, 0, z0], ...top], top); }
     }
-    const L = this.words.labels(), xs = low.pts.map((q) => to(q)), left = Math.min(...xs.map((q) => q[0])), right = Math.max(...xs.map((q) => q[0]));
-    const west = low.pts.reduce((a, b) => (to(b)[0] < to(a)[0] - 1e-6 ? b : a)), ys = (z) => to([west[0], west[1], z])[1], x = rightOf(to, low);
-    const guides = `<path class="guide" d="M${n1(left)} ${n1(ys(sph ? z0 + r : z0 + h))}V${n1(ys(h))}M${n1(right)} ${n1(ys(sph ? z0 + r : z0 + h))}V${n1(ys(h))}"/>`;
-    const marks = [1, 2, 3].map((n) => `<g class="d"><path class="dim" d="M${n1(left - 14)} ${n1(ys(h * n / 3))}h9"/>${text(left - 19, ys(h * n / 3), n === 3 ? "1" : `${n}/3`, `tag small${Math.abs(inLow - n / 3) < 1e-6 ? " hit" : ""}`, "end")}</g>`).join("");
-    const rTop = sph ? z0 + r : z0 + h;
-    const across = shape === "pyr" ? edgeLabel(to, [r / 2, r / 2, rTop], [-r / 2, r / 2, rTop], L.s, "a", 18) : innerLabel(to, [0, 0, rTop], [r * cT, -r * sT, rTop], L.r, "a");
-    return guides + dashes(to, low.back) + water + stream + front(to, low) + dashes(to, cup.back) + cupWater + front(to, cup) + marks + across + sideLabel(to, x, 0, h, L.h, "b") + (sph ? "" : sideLabel(to, x, z0, z0 + h, L.h, "b"));
+    // Three heights to compare: the left and right ends of the shape below, up to the widest part of the cup
+    const L = this.words.labels(), end = (way) => low.pts.reduce((a, b) => (way * (to(b)[0] - to(a)[0]) > 1e-6 ? b : a)), west = end(-1), east = end(1), rTop = sph ? z0 + r : z0 + h;
+    const on = (q, z) => { const [x, y] = to([q[0], q[1], z]); return `${n1(x)} ${n1(y)}`; }, left = to(west)[0], ys = (z) => to([west[0], west[1], z])[1], x = rightOf(to, low);
+    const guides = `<path class="guide" d="${[west, east].map((q) => `M${on(q, rTop)}L${on(q, h)}`).join("")}"/>`;
+    const marks = Math.abs(ys(0) - ys(h)) < 54 ? "" : [1, 2, 3].map((n) => `<g class="d"><path class="dim" d="M${n1(left - 14)} ${n1(ys(h * n / 3))}h9"/>${text(left - 19, ys(h * n / 3), n === 3 ? "1" : `${n}/3`, `tag small${Math.abs(inLow - n / 3) < 1e-6 ? " hit" : ""}`, "end")}</g>`).join("");
+    const across = shape === "pyr" ? beside(to, cup, cup.rims, [0, 2], L.s, "a") : innerLabel(to, [0, 0, rTop], [r * cT, -r * sT, rTop], L.r, "a");
+    const parts = [dashes(to, low.back) + water + (above ? stream : "") + front(to, low), (above ? "" : stream) + dashes(to, cup.back) + cupWater + front(to, cup)];
+    return guides + (above ? parts : parts.reverse()).join("") + marks + across + sideLabel(to, x, 0, h, L.h, "b") + (sph ? "" : sideLabel(to, x, z0, z0 + h, L.h, "b"));
   }
 }
 // The true proportions, for the stage
@@ -301,5 +356,5 @@ function vocabPicture(k) {
 }
 const labelSpot = (to, p, q, by) => { const a = to(p), b = to(q), m = mid(a, b), [x, y] = lift(a, b, by); return [m[0] + x, m[1] + y]; };
 
-window.VolumeFigure = { VolumeStage, picture, pair, vocabPicture };
+window.VolumeFigure = { VIEW, turnable, VolumeStage, picture, pair, vocabPicture };
 })();

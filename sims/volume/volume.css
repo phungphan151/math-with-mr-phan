@@ -88,6 +88,12 @@ button:disabled{opacity:.4;cursor:default}
 .fig.mini .vis{stroke-width:2.2}.fig.mini .hid{stroke-width:1.6;stroke-dasharray:3 4}
 #stage{margin:8px 0 4px;user-select:none;-webkit-user-select:none}
 
+/* A shape you can turn */
+.turn{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:16px}
+.turn.held{cursor:grabbing}
+.turn:focus-visible{outline:3px solid var(--P);outline-offset:2px}
+.turnrow .sub{margin:0}.turnrow button{min-height:40px;padding:4px 12px;font-size:15px}
+
 .ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end;justify-content:center;margin-top:12px}
 #given .name{flex-basis:100%;text-align:center;font-size:15px;line-height:1.2}
 .lab{font:600 23px/1 Fredoka,sans-serif;white-space:nowrap}
