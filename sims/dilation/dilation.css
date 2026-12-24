@@ -1,4 +1,5 @@
 /* Blue is the original, green is the image, orange is the center and the scale factor, purple is the target. */
+.probe{display:grid;visibility:hidden}.probe>div{grid-area:1/1}#list{align-content:start}#list .probe .steps{margin:0}
 .ctrl.top,.ctrl .chips{margin-top:0}
 .plane .pre{fill:var(--a);fill-opacity:.2;stroke:var(--a);stroke-width:4.5;stroke-linejoin:round}
 .plane .img{fill:var(--r);fill-opacity:.18;stroke:var(--r);stroke-width:4.5;stroke-linejoin:round}
@@ -10,11 +11,19 @@
 .plane .pop{animation:pop .7s cubic-bezier(.3,0,.2,1) both}
 @keyframes pop{from{transform:translate(var(--x),var(--y))}}
 #board .plane,#board2 .plane,#board3 .plane{max-width:560px}
+/* These planes go to 14, so the squares are small: thinner lines and smaller dots */
+:is(#board,#board2,#board3) :is(.pre,.img,.goal){stroke-width:3.5}
+:is(#board,#board2,#board3) .pt{r:6.5px;stroke-width:2}:is(#board,#board2,#board3) .halo{r:13px}
 #kind .note{margin:0;text-align:center}#kind .big{display:block}
-.val{border-collapse:collapse;margin:14px auto 0;width:100%;font:600 19px/1.35 Fredoka,"Kantumruy Pro","Khmer OS",sans-serif}
+#far{margin-top:14px}
+.val{border-collapse:collapse;margin:0 auto;width:100%;font:600 19px/1.35 Fredoka,"Kantumruy Pro","Khmer OS",sans-serif}
 .val th,.val td{border:2px solid var(--line);padding:6px 3px;text-align:center}
 .val th{font-size:15px}.val :is(th,td).a{background:var(--as)}.val :is(th,td).r{background:var(--rs)}.val td{white-space:nowrap}
 .row.gap{margin-top:16px}
 .toggle-on{background:var(--soft);border-color:var(--P);box-shadow:0 0 0 2px var(--P)}
 .words .plane.mini{max-width:200px}
 @media(max-width:600px){.val{font-size:16px}.val th{font-size:13px}.val td{white-space:normal}}
+@media(max-width:600px){:is(#board,#board2,#board3) text:not(.tag,.ax,.ay){font-size:19px}:is(#board,#board2,#board3) text.tag{font-size:25px}}
+:is(#k,#k3)>.num{display:grid;place-items:center;height:54px}
+/* On a phone: columns of a fixed width, and a bigger place for the finger around each point */
+@media(max-width:600px){.val{table-layout:fixed}.val th:nth-child(1){width:29%}.val th:nth-child(2){width:32%}:is(#board,#board3) .grab{r:32px}}

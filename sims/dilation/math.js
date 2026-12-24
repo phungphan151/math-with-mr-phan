@@ -10,19 +10,19 @@
   // True when no corner is very sharp, so the triangle is easy to see
   const wide = (p) => 2 * area(p) >= .4 * Math.max(...[0, 1, 2].map((i) => dist(p[i], p[(i + 1) % 3]))) ** 2;
 
-  // A triangle for "The rule": the numbers stay whole and on a plane from -8 to 8
+  // A triangle for "The rule": the numbers stay whole and on a plane from -14 to 14
   function triangle(k, random = Math.random) {
-    const [n, d] = k, max = Math.floor(8 * Math.min(1, d / n) / d), r = () => d * (Math.floor(random() * (2 * max + 1)) - max);
+    const [n, d] = k, max = Math.floor(14 * Math.min(1, d / n) / d), r = () => d * (Math.floor(random() * (2 * max + 1)) - max);
     let p;
-    do p = [0, 1, 2].map(() => [r(), r()]); while (area(p) < d * d * (max > 2 ? 3 : 1.5) || !wide(p) || p.some(([x, y]) => !x && !y));
+    do p = [0, 1, 2].map(() => [r(), r()]); while (area(p) < d * d * (max > 3 ? 6 : 3) || !wide(p) || p.some(([x, y]) => !x && !y));
     return p;
   }
   // A task for "Match it": a triangle, a center and a scale factor. Every point stays on the plane and on the grid.
   function task(random = Math.random) {
     const r = (a, b) => a + Math.floor(random() * (b - a + 1));
     for (;;) {
-      const k = [[1, 2], [2, 1], [3, 1], [3, 2]][r(0, 3)], c = [r(-5, 5), r(-5, 5)], d = k[1], p = [0, 1, 2].map(() => [c[0] + d * r(-3, 3), c[1] + d * r(-3, 3)]), q = p.map((v) => move(v, k, c));
-      if (area(p) >= 3 && area(p) <= 16 && wide(p) && [...p, ...q].every((v) => v.every((x) => Math.abs(x) <= 7)) && p.every((v) => dist(v, c) > 0)) return { k, c, p, q };
+      const k = [[1, 2], [2, 1], [3, 1], [3, 2]][r(0, 3)], c = [r(-9, 9), r(-9, 9)], d = k[1], p = [0, 1, 2].map(() => [c[0] + d * r(-4, 4), c[1] + d * r(-4, 4)]), q = p.map((v) => move(v, k, c));
+      if (area(p) >= 5 && area(p) <= 30 && wide(p) && [...p, ...q].every((v) => v.every((x) => Math.abs(x) <= 12)) && p.every((v) => dist(v, c) > 0)) return { k, c, p, q };
     }
   }
 
