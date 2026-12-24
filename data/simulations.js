@@ -264,5 +264,60 @@ window.SIMULATIONS = [
     thumbnailAlt: "Two lines on a graph that cross at the point (1, 2)",
     keywords: "simultaneous equations, substitution, elimination, intersection, no solution, infinitely many solutions, two variables",
     featured: true
+  },
+  {
+    title: "Prime Number Explorer",
+    description: "Build rectangles to see what a prime number is, cross out multiples to find every prime up to 100, grow factor trees, and practice. Five languages.",
+    topic: "Number Sense",
+    grades: "Grades 4–6",
+    path: "sims/prime-number-explorer/index.html",
+    thumbnail: "assets/thumbs/prime-number-explorer.svg",
+    thumbnailAlt: "The numbers 1 to 30 in a grid with the prime numbers colored purple",
+    keywords: "composite, factors, multiples, factor tree, sieve of Eratosthenes, prime factorization, divisibility",
+    featured: true
+  },
+  {
+    title: "Greatest Common Divisor and LCM",
+    description: "Sort prime factors in a Venn diagram, cover a rectangle with the biggest squares, and watch a frog and a rabbit meet on a number line. Then practice. Five languages.",
+    topic: "Number Sense",
+    grades: "Grade 6",
+    path: "sims/gcd-lcm/index.html",
+    thumbnail: "assets/thumbs/gcd-lcm.svg",
+    thumbnailAlt: "A Venn diagram of the prime factors of 12 and 18 with 2 and 3 in the middle",
+    keywords: "GCF, greatest common factor, least common multiple, highest common factor, HCF, prime factorization, relatively prime, Venn diagram",
+    featured: true
+  },
+  {
+    title: "Congruence vs Similarity",
+    description: "Turn, flip, resize and stretch a shape, then lay it on top of the original. Learn SSS, SAS, ASA, AAS, HL and AA, find a tree's height from its shadow, and practice. Five languages.",
+    topic: "Geometry",
+    grades: "Grades 8–10",
+    path: "sims/congruence-similarity/index.html",
+    thumbnail: "assets/thumbs/congruence-similarity.svg",
+    thumbnailAlt: "Two triangles of the same size with the congruent sign, next to a small and a big triangle with the similar sign",
+    keywords: "congruent, similar triangles, SSS, SAS, ASA, AAS, HL, AA, proportional sides, corresponding angles, scale factor, shadow",
+    featured: true
+  },
+  {
+    title: "Dilation",
+    description: "Drag a triangle and the center of dilation, change the scale factor and watch every point move along its ray. Learn the rule (x, y) → (kx, ky), solve matching puzzles, and practice. Five languages.",
+    topic: "Geometry",
+    grades: "Grade 8",
+    path: "sims/dilation/index.html",
+    thumbnail: "assets/thumbs/dilation.svg",
+    thumbnailAlt: "A small blue triangle and a green one twice as big, joined by rays from the center of dilation",
+    keywords: "transformation, scale factor, center of dilation, enlargement, reduction, similar figures, coordinate plane",
+    featured: true
+  },
+  {
+    title: "Radians",
+    description: "Unroll the arc of a circle onto a ruler to see what a radian is. Change degrees to radians and back, find arc length and sector area, and practice. Five languages.",
+    topic: "Geometry",
+    grades: "Grades 9–12",
+    path: "sims/radians/index.html",
+    thumbnail: "assets/thumbs/radians.svg",
+    thumbnailAlt: "A circle under a ruler with an arc as long as the radius, marked 1 radian",
+    keywords: "radian, degrees, pi, arc length, sector area, unit circle, central angle, trigonometry",
+    featured: true
   }
 ];

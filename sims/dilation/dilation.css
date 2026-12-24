@@ -1,0 +1,20 @@
+/* Blue is the original, green is the image, orange is the center and the scale factor, purple is the target. */
+.ctrl.top,.ctrl .chips{margin-top:0}
+.plane .pre{fill:var(--a);fill-opacity:.2;stroke:var(--a);stroke-width:4.5;stroke-linejoin:round}
+.plane .img{fill:var(--r);fill-opacity:.18;stroke:var(--r);stroke-width:4.5;stroke-linejoin:round}
+.plane .goal{fill:var(--d);fill-opacity:.12;stroke:var(--d);stroke-width:5;stroke-dasharray:10 8;stroke-linejoin:round}
+.plane .ray{stroke:var(--b);stroke-width:2.5;stroke-dasharray:7 6;stroke-linecap:round;fill:none}
+.plane .pt.o{fill:var(--a)}.plane .pt.i{fill:var(--r)}.plane .pt.c{fill:var(--b)}.plane .pt.g{fill:var(--d)}
+.plane .halo.o{fill:var(--a)}.plane .halo.c{fill:var(--b)}
+.plane text.tag.o{fill:var(--a)}.plane text.tag.i{fill:var(--r)}.plane text.tag.c{fill:var(--b)}.plane text.tag.g{fill:var(--d)}
+.plane .pop{animation:pop .7s cubic-bezier(.3,0,.2,1) both}
+@keyframes pop{from{transform:translate(var(--x),var(--y))}}
+#board .plane,#board2 .plane,#board3 .plane{max-width:560px}
+#kind .note{margin:0;text-align:center}#kind .big{display:block}
+.val{border-collapse:collapse;margin:14px auto 0;width:100%;font:600 19px/1.35 Fredoka,"Kantumruy Pro","Khmer OS",sans-serif}
+.val th,.val td{border:2px solid var(--line);padding:6px 3px;text-align:center}
+.val th{font-size:15px}.val :is(th,td).a{background:var(--as)}.val :is(th,td).r{background:var(--rs)}.val td{white-space:nowrap}
+.row.gap{margin-top:16px}
+.toggle-on{background:var(--soft);border-color:var(--P);box-shadow:0 0 0 2px var(--P)}
+.words .plane.mini{max-width:200px}
+@media(max-width:600px){.val{font-size:16px}.val th{font-size:13px}.val td{white-space:normal}}

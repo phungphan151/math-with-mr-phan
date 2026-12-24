@@ -1,0 +1,43 @@
+/* Blue is A, green is B, purple is what they share (the GCD), orange is the LCM. */
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.four>div{border-radius:16px;padding:10px 14px;background:var(--soft);font-size:15px;line-height:1.35}
+.four b{display:block;font:600 27px/1.3 Fredoka,"Kantumruy Pro","Khmer OS",sans-serif}
+.four .g{background:var(--ds)}.four .g b{color:var(--d)}.four .m1{background:var(--bs)}.four .m1 b{color:var(--b)}
+.four .small{font-size:20px;line-height:1.75}
+#circles{max-width:800px;margin:10px auto 0}
+.ring{stroke-width:5;fill-opacity:.55}.ring.a{fill:var(--as);stroke:var(--a)}.ring.r{fill:var(--rs);stroke:var(--r)}
+.edge{fill:none;stroke:var(--a);stroke-width:5}
+.lens{fill:var(--ds)}
+.fig text.head{font-size:25px;text-anchor:middle}.fig text.a{fill:var(--a)}.fig text.r{fill:var(--r)}.fig text.d{fill:var(--d)}
+.chip circle{fill:var(--c)}.chip text{fill:var(--card);font-size:24px;text-anchor:middle;dominant-baseline:central}
+.chip.a{--c:var(--a)}.chip.r{--c:var(--r)}.chip.d{--c:var(--d)}
+.chip.one circle{fill:none;stroke:var(--d);stroke-width:3;stroke-dasharray:6 5}.chip.one text{fill:var(--d)}
+.chip.go{animation:go 1s cubic-bezier(.4,0,.2,1) both}
+@keyframes go{from{transform:translate(var(--x),var(--y))}}
+.chip.beat{animation:beat .7s ease-in-out both;transform-box:fill-box;transform-origin:center}
+@keyframes beat{40%{transform:scale(1.25)}}
+#now{max-width:800px;margin-inline:auto}
+.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:800px;margin:16px auto 0}
+.ctrl.top{margin-top:0}
+#floor{margin-top:14px}
+.tile{fill:var(--ds);stroke:var(--d);stroke-width:2.5}.tile.no{fill:var(--as);stroke:var(--a)}
+.cell{stroke:var(--line);stroke-width:1.2;fill:none}
+.left{fill:var(--ls);stroke:none}
+.frame{fill:none;stroke:var(--ink);stroke-width:4}
+#fits .note{text-align:center}
+.flist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font:600 19px/1.4 Fredoka,"Kantumruy Pro","Khmer OS",sans-serif}
+.flist>span{flex-basis:100%;font-size:17px}
+.flist i{font-style:normal;padding:2px 9px;border-radius:10px;background:var(--soft)}
+.flist i.both{background:var(--ds);color:var(--d)}.flist i.top{background:var(--d);color:var(--card)}
+.flist i.meet{background:var(--b);color:var(--card)}
+#line{margin-top:12px;overflow-x:auto}
+.axis{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.hop{fill:none;stroke-width:4;stroke-linecap:round}.hop.a{stroke:var(--a)}.hop.r{stroke:var(--r)}
+.hop.new{stroke-dasharray:1;animation:hop .45s ease-out both}
+@keyframes hop{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.fig text.n{font-size:18px;text-anchor:middle}.fig text.n.meet{font-size:28px;fill:var(--b)}
+.fig text.em{font-size:34px;text-anchor:middle}
+.meet-dot{fill:var(--b);stroke:var(--card);stroke-width:3}
+#lists{max-width:800px;margin:0 auto}
+.pic{max-width:460px}.words .fig{max-width:230px}
+@media(max-width:600px){.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.four b{font-size:23px}.four .small{font-size:16px;line-height:1.5}.sliders{gap:10px}#line .fig{min-width:620px}}

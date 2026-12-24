@@ -1,0 +1,31 @@
+/* Blue is the original, green is the copy, orange is the scale factor and the marks, purple is the result. */
+.chips.top{margin-top:0}
+#pair{margin:8px auto;max-width:760px}
+.orig{fill:var(--as);stroke:var(--a);stroke-width:5;stroke-linejoin:round;fill-opacity:.8}.copy{fill:var(--rs);stroke:var(--r);stroke-width:5;stroke-linejoin:round;fill-opacity:.65}
+.fig text.v{font-size:23px;text-anchor:middle;dominant-baseline:central}.fig text.v.o{fill:var(--a)}.fig text.v.c{fill:var(--r)}
+.fig text.len{font-size:22px;text-anchor:middle;dominant-baseline:central;stroke:var(--card);stroke-width:5;paint-order:stroke}.fig text.len.o{fill:var(--a)}.fig text.len.c{fill:var(--r)}
+.toggle{min-height:52px}.toggle[aria-pressed=true]{background:var(--soft);border-color:var(--P);box-shadow:0 0 0 2px var(--P)}
+#verdict .note{margin:0;text-align:center}#verdict .big{display:block}
+.note.cong{background:var(--ds)}.note.sim{background:var(--rs)}.note.neither{background:var(--ls)}
+.val{border-collapse:collapse;margin:14px auto 0;width:100%;font:600 19px/1.35 Fredoka,"Kantumruy Pro","Khmer OS",sans-serif}
+.val th,.val td{border:2px solid var(--line);padding:4px 3px;text-align:center}
+.val th{font-size:15px}.val .a{background:var(--as)}.val .r{background:var(--rs)}.val .y{color:var(--r)}.val .n{color:var(--l)}
+.val tr.gap td{border:0;padding:5px}
+.groups{display:grid;gap:10px}
+.groups>div{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:8px 14px;border-radius:14px;background:var(--soft)}
+.groups b{font-size:19px}
+.groups .chips{margin:0;gap:6px}
+.groups .cong{background:var(--ds)}.groups .sim{background:var(--rs)}.groups .none{background:var(--ls)}
+.chips button[aria-pressed=true]{background:var(--card)}
+.mark{fill:none;stroke:var(--b);stroke-width:4;stroke-linecap:round}
+#two{max-width:720px;margin:12px auto 0}
+#about .big{margin-bottom:6px}#about p+p{margin-top:10px}
+.sky{fill:var(--as)}.ground{fill:var(--rs)}
+.shade{stroke:var(--mut);stroke-width:9;stroke-linecap:round;opacity:.65}
+.ray{stroke:#e8a400;stroke-width:4;stroke-dasharray:10 8;stroke-linecap:round}
+.trunk{fill:#a9713f}.leaf{fill:#2fa36b;stroke:var(--r);stroke-width:3}.body{fill:none;stroke:var(--a);stroke-linecap:round;stroke-linejoin:round}.face{fill:var(--a)}
+.fig text.t{font-size:23px;text-anchor:middle;fill:var(--ink);stroke:var(--card);stroke-width:5;paint-order:stroke}.fig text.t.k{fill:var(--d)}
+.pic .fig{max-width:400px;margin:0 auto}.pic{max-width:440px}
+.words .fig{max-width:230px}
+@media(max-width:600px){.fig text.len,.fig text.v,.fig text.t{font-size:29px}.val{font-size:17px}}
+.cs{font-family:"STIX Two Math","Cambria Math","Noto Sans Math","Times New Roman",serif;font-size:1.45em;line-height:.7;vertical-align:-.06em}

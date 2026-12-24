@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prime Number Explorer | Math with Mr. Phan</title>
+<meta name="description" content="Build rectangles to see what a prime number is, cross out multiples to find every prime up to 100, and grow factor trees. Grades 4 to 6, five languages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Kantumruy+Pro:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../../css/lesson.css?v=3">
+<link rel="stylesheet" href="primes.css?v=1">
+<link rel="stylesheet" href="../../css/app-shell.css?v=2">
+<script src="../../js/sim-kit.js?v=5"></script>
+<script src="../../js/app-shell.js" defer></script>
+<script src="../../js/lesson.js?v=4" defer></script>
+<script src="math.js?v=1" defer></script>
+<script src="words.js?v=1" defer></script>
+<script src="primes.js?v=1" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+  <h1 data-i="title">Prime Number Explorer</h1>
+  <div id="bar"></div>
+
+  <section id="tiles">
+    <div class="duo wide">
+      <div class="card">
+        <div class="ctrl"><div id="num"></div></div>
+        <input type="range" id="slide" min="1" max="60">
+        <div id="rects"></div>
+      </div>
+      <div class="card">
+        <div id="verdict" aria-live="polite"></div>
+        <h3 id="fh" data-i="factors"></h3>
+        <div class="facts" id="facts"></div>
+        <div id="pairs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sieve">
+    <div class="duo wide">
+      <div class="card"><div id="grid"></div></div>
+      <div class="card">
+        <div id="play"></div>
+        <ol class="steps" id="list" aria-live="polite"></ol>
+        <p class="note" id="picked" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tree">
+    <div class="duo wide">
+      <div class="card">
+        <div class="ctrl"><div id="root"></div><button id="other" data-i="other"></button></div>
+        <div id="pic"></div>
+      </div>
+      <div class="card">
+        <div id="split" aria-live="polite"></div>
+        <div class="row gap"><button id="over" data-i="over"></button></div>
+        <p class="sub" data-i="same"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<site-footer></site-footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radians | Math with Mr. Phan</title>
+<meta name="description" content="Unroll the arc of a circle onto a ruler to see what a radian is, change degrees to radians and back, and find arc length and sector area. High school, five languages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Kantumruy+Pro:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../../css/lesson.css?v=3">
+<link rel="stylesheet" href="radians.css?v=1">
+<link rel="stylesheet" href="../../css/app-shell.css?v=2">
+<script src="../../js/sim-kit.js?v=5"></script>
+<script src="../../js/app-shell.js" defer></script>
+<script src="../../js/lesson.js?v=4" defer></script>
+<script src="math.js?v=1" defer></script>
+<script src="words.js?v=1" defer></script>
+<script src="radians.js?v=1" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+  <h1 data-i="title">Radians</h1>
+  <div id="bar"></div>
+
+  <section id="wrap">
+    <div class="duo wide">
+      <div class="card">
+        <div class="chips top" id="picks"></div>
+        <div id="ruler"></div>
+        <input type="range" id="slide" min="0" max="628">
+        <div class="row"><button class="primary" id="roll" data-quiet></button></div>
+      </div>
+      <div class="card">
+        <div class="four" id="facts" aria-live="polite"></div>
+        <p class="note" id="say"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="convert">
+    <div class="duo wide">
+      <div class="card">
+        <div class="ctrl top"><div id="deg"></div></div>
+        <div id="wheel"></div>
+        <p class="sub mid" data-i="drag"></p>
+      </div>
+      <div class="card">
+        <div class="row"><button id="dir"></button></div>
+        <ol class="steps" id="how" aria-live="polite"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="arc">
+    <div class="duo wide">
+      <div class="card">
+        <div class="ctrl top"><div id="rad"></div><div id="ang"></div></div>
+        <div id="slice"></div>
+      </div>
+      <div class="card">
+        <div id="play"></div>
+        <ol class="steps" id="list" aria-live="polite"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+<site-footer></site-footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* Blue is the radius, pink and orange are the arc (a new color for every radius), purple is the angle and the result. */
+.chips.top,.ctrl.top{margin-top:0}
+.chips button.wide{min-width:0}
+#ruler{margin-top:12px}#slide{margin-top:4px}
+.bar-r{fill:#ffe9a8;stroke:var(--ink);stroke-width:3}
+.tick{stroke:#1f2340;stroke-width:2.2}.fig text.rn{font-size:20px;text-anchor:middle;fill:#1f2340}.fig text.rp{font-size:20px;text-anchor:middle;fill:#6a3df0}
+.pi-line{stroke:var(--d);stroke-width:3;stroke-dasharray:6 5}
+.ring{fill:var(--card);stroke:var(--mut);stroke-width:2.5}
+.wedge{fill:var(--ds);stroke:none}
+.rad{stroke:var(--a);stroke-width:5;stroke-linecap:round;fill:none}
+.arc{fill:none;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round}.arc.s0{stroke:var(--l)}.arc.s1{stroke:var(--b)}
+.fig text.lab{font-size:25px;text-anchor:middle;dominant-baseline:central}.fig text.lab.a{fill:var(--a)}.fig text.lab.d{fill:var(--d)}.fig text.lab.l{fill:var(--l)}
+.hub{fill:var(--ink)}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.four>div{border-radius:16px;padding:9px 13px;background:var(--soft);font-size:15px;line-height:1.35}
+.four b{display:block;font:600 27px/1.35 Fredoka,"Kantumruy Pro","Khmer OS",sans-serif}
+.four .p{background:var(--ds)}.four .p b{color:var(--d)}.four .k{background:var(--ls)}.four .k b{color:var(--l)}.four .u{background:var(--as)}.four .u b{color:var(--a)}
+#wheel{max-width:520px;margin:6px auto 0}
+.spoke{stroke:var(--line);stroke-width:2}
+.axis{stroke:var(--mut);stroke-width:2.2}
+.mk text{font-size:20px;text-anchor:middle;dominant-baseline:central;fill:var(--mut)}.mk path{stroke:var(--mut);stroke-width:2}
+.mk.on text{fill:var(--d);font-size:25px}.mk.on path{stroke:var(--d);stroke-width:3}
+.grab{fill:transparent;cursor:grab}.halo{fill:var(--d);opacity:.25}.knob{fill:var(--d);stroke:var(--card);stroke-width:3}
+.grab:focus{outline:none}.grab:focus-visible{stroke:var(--P);stroke-width:4}
+#slice{max-width:480px;margin:8px auto 0}
+.steps s{opacity:.6}
+.pic{max-width:300px}.words .fig{max-width:170px}
+@media(max-width:600px){.fig text.rn,.fig text.rp{font-size:23px}.four b{font-size:23px}}
