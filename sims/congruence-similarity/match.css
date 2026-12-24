@@ -31,3 +31,6 @@
 .words .fig{max-width:230px}
 @media(max-width:600px){.fig text.len,.fig text.v,.fig text.t{font-size:29px}.val{font-size:17px}}
 .cs{font-family:"STIX Two Math","Cambria Math","Noto Sans Math","Times New Roman",serif;font-size:1.45em;line-height:.7;vertical-align:-.06em}
+#list{align-content:start}#list .probe .steps{margin:0}
+#tall .stepbox>.num{min-width:2.35em}#tall .ctrl{gap:10px}
+#st{accent-color:var(--r);margin-top:8px}

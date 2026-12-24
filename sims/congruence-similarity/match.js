@@ -3,7 +3,7 @@
 const M = window.MatchMath, { $, nb, tint, frac, calm } = SimLesson, { SHAPES, TESTS } = M;
 const svg = (w, h, s, alt = "", role = "img") => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="${role}" aria-label="${alt}">${s}</svg>`;
 const num = (x, d = 1) => String(+x.toFixed(d)), KS = [.5, .75, 1, 1.25, 1.5, 2, 3], STR = [1, 1.25, 1.5];
-const S = { shape: "tri", k: 1, s: 1, turn: 45, flip: false, on: 0 }, T = { name: "SSS" }, G = { h: 5, w: 4, k: 3 };
+const S = { shape: "tri", k: 1, s: 1, turn: 45, flip: false, on: 0 }, T = { name: "SSS" }, G = { h: 5, w: 4, tree: 12 };
 
 /* ---------- Drawing ---------- */
 // Moves a shape to (cx, cy), turned by `turn` degrees. flip goes from 1 to -1. Gives points on the screen.
@@ -65,7 +65,7 @@ const vocab = [
   ["Rigid", twin(1, 35)],
   ["Sign", nb(`△ABC ${tint("d", '<span class="cs">≅</span>')} △DEF`)],
 ];
-const L = SimLesson({ id: "match", version: "1.1.0", words: window.MATCH_WORDS, tabs: ["compare", "tests", "tall"], guide: 4, vocab, draw: () => { drawPair(); holdPair(); drawTest(); drawSun(P.at); }, round: () => M.round({ tri: triPic, rects: rectPic, test: testPic }) });
+const L = SimLesson({ id: "match", version: "1.2.0", words: window.MATCH_WORDS, tabs: ["compare", "tests", "tall"], guide: 4, vocab, draw: () => { drawPair(); holdPair(); drawTest(); drawSun(P.at); holdSun(); }, round: () => M.round({ tri: triPic, rects: rectPic, test: testPic }) });
 const { t } = L;
 
 /* ---------- Compare ---------- */
@@ -142,31 +142,48 @@ function drawTest() {
 }
 $("#groups").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; T.name = b.dataset.test; drawTest(); $(`[data-test="${T.name}"]`).focus(); };
 
-/* ---------- Tree height ---------- */
-function drawSun(i) {
-  const { h, w, k } = G, W = 760, u = Math.min(560 / (w + w * k), 300 / (h * k)), base = 350, x1 = 60, x2 = x1 + w * u + 110, H = h * u, B = h * k * u, sw = w * u, bw = w * k * u;
-  const angle = (x, y, rise, run) => { const l = Math.hypot(rise, run), r = 30; return `<path class="mark" d="M${x - r} ${y}A${r} ${r} 0 0 1 ${(x - run / l * r).toFixed(1)} ${(y - rise / l * r).toFixed(1)}"/>`; };
-  let s = `<rect class="sky" width="${W}" height="${base}" rx="16"/><rect class="ground" y="${base}" width="${W}" height="60"/><circle cx="700" cy="46" r="26" fill="#ffc93c"/>`;
-  s += `<path class="shade" d="M${x1} ${base}h${sw}M${x2} ${base}h${bw}"/><path class="ray" d="M${x1} ${base - H}L${x1 + sw} ${base}M${x2} ${base - B}L${x2 + bw} ${base}"/>`;
-  const hd = H * .12;
-  s += `<circle class="face" cx="${x1}" cy="${base - H + hd}" r="${hd}"/><path class="body" stroke-width="${Math.max(3, H * .07)}" d="M${x1} ${base - H + 2 * hd}V${base - H * .4}M${x1 - H * .16} ${base - H * .5}L${x1} ${base - H * .7}L${x1 + H * .16} ${base - H * .5}M${x1 - H * .13} ${base - 2}L${x1} ${base - H * .4}L${x1 + H * .13} ${base - 2}"/>`;
-  s += `<rect class="trunk" x="${x2 - B * .035}" y="${base - B * .45}" width="${B * .07}" height="${B * .45}"/><ellipse class="leaf" cx="${x2}" cy="${base - B * .66}" rx="${Math.min(46, B * .25)}" ry="${B * .34}"/>`;
-  if (i >= 0) s += angle(x1 + sw, base, H, sw) + angle(x2 + bw, base, B, bw);
-  s += `<text class="t" x="${x1 - 30}" y="${base - H - 10}" style="text-anchor:start">${h} ft</text><text class="t" x="${x1 + sw / 2}" y="${base + 34}">${w} ft</text><text class="t" x="${x2 + bw / 2}" y="${base + 34}">${w * k} ft</text><text class="t k" x="${x2 + Math.min(46, B * .25) + 38}" y="${Math.max(40, base - B * .8)}">${i >= 2 ? `${h * k} ft` : "? ft"}</text>`;
-  $("#sun").innerHTML = svg(W, 410, s, t("tall"));
-  const a = (x) => tint("a", x), r = (x) => tint("r", x), o = tint("b", k), d = tint("d", h * k);
-  $("#list").innerHTML = SimLesson.steps([
-    { t: t("t0"), why: t("t0w") },
-    { t: t("t1"), m: nb(`${r(w * k)} ÷ ${a(w)} = ${o}`), why: t("t1w", { k: o }) },
-    { t: t("t2"), m: nb(`${a(h)} × ${o} = ${d} ft`), why: t("t2w") },
-    { t: t("t3"), m: nb(`${frac(d, a(h))} = ${frac(r(w * k), a(w))} = ${o}`), why: t("t3w") },
-  ], i);
+/* ---------- Tree height ----------
+   The tree's shadow is any whole number, so the scale factor can be a decimal or a fraction. */
+// top ÷ bottom, exact: a decimal when it ends (13 ÷ 8 = 1.625), a fraction when it does not (13 ÷ 3)
+function exact(top, bottom) {
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a), g = gcd(top, bottom), n = top / g, d = bottom / g, ends = Number.isInteger(1000 / d);
+  return { ends, value: n / d, html: (tone) => (ends ? tint(tone, num(n / d, 3)) : frac(tint(tone, n), tint(tone, d))), about: ends ? "" : ` ≈ ${num(n / d, 2)}`, near: ends ? num(n / d, 3) : `≈ ${num(n / d, 2)}` };
 }
+function sunSteps({ h, w, tree }) {
+  const a = (x) => tint("a", x), r = (x) => tint("r", x), k = exact(tree, w), H = exact(h * tree, w), o = k.html("b"), d = H.html("d");
+  return [
+    { t: t("t0"), why: t("t0w") },
+    { t: t("t1"), m: nb(`${r(tree)} ÷ ${a(w)} = ${o}${k.about}`), why: t("t1w", { k: o }) },
+    { t: t("t2"), m: nb(`${a(h)} × ${o} = ${d}${H.about} ft`), why: t("t2w") },
+    { t: t("t3"), m: H.ends && k.ends ? nb(`${frac(d, a(h))} = ${frac(r(tree), a(w))} = ${o}`) : `${nb(`${d} ÷ ${a(h)} = ${o}`)}<br>${nb(`${r(tree)} ÷ ${a(w)} = ${o}`)}`, why: t("t3w") },
+  ];
+}
+function drawSun(i) {
+  const { h, w, tree } = G, height = exact(h * tree, w), W = 760, u = Math.min(560 / (w + tree), 285 / Math.max(h, height.value)), base = 350, x1 = 60, sw = w * u, bw = tree * u, x2 = x1 + sw + 110, H = h * u, B = height.value * u;
+  const angle = (x, y, rise, run) => { const l = Math.hypot(rise, run), r = Math.min(30, run * .7); return `<path class="mark" d="M${(x - r).toFixed(1)} ${y}A${r} ${r} 0 0 1 ${(x - run / l * r).toFixed(1)} ${(y - rise / l * r).toFixed(1)}"/>`; };
+  let s = `<rect class="sky" width="${W}" height="${base}" rx="16"/><rect class="ground" y="${base}" width="${W}" height="60"/><circle cx="715" cy="42" r="26" fill="#ffc93c"/>`;
+  s += `<path class="shade" d="M${x1} ${base}h${sw}M${x2} ${base}h${bw}"/><path class="ray" d="M${x1} ${base - H}L${x1 + sw} ${base}M${x2} ${base - B}L${x2 + bw} ${base}"/>`;
+  const hd = H * .12, rx = Math.min(46, B * .25);
+  s += `<circle class="face" cx="${x1}" cy="${base - H + hd}" r="${hd}"/><path class="body" stroke-width="${Math.max(3, H * .07)}" d="M${x1} ${base - H + 2 * hd}V${base - H * .4}M${x1 - H * .16} ${base - H * .5}L${x1} ${base - H * .7}L${x1 + H * .16} ${base - H * .5}M${x1 - H * .13} ${base - 2}L${x1} ${base - H * .4}L${x1 + H * .13} ${base - 2}"/>`;
+  s += `<rect class="trunk" x="${x2 - B * .035}" y="${base - B * .45}" width="${B * .07}" height="${B * .45}"/><ellipse class="leaf" cx="${x2}" cy="${base - B * .66}" rx="${rx}" ry="${B * .34}"/>`;
+  if (i >= 0) s += angle(x1 + sw, base, H, sw) + angle(x2 + bw, base, B, bw);
+  s += `<text class="t" x="${x1 - 30}" y="${base - H - 10}" style="text-anchor:start">${h} ft</text><text class="t" x="${x1 + sw / 2}" y="${base + 38}">${w} ft</text><text class="t" x="${x2 + bw / 2}" y="${base + 38}">${tree} ft</text><text class="t k" x="${x2}" y="${base - B - 10}">${i >= 2 ? height.near : "?"} ft</text>`;
+  $("#sun").innerHTML = svg(W, 410, s, t("tall"));
+  $("#list").innerHTML = SimLesson.steps(sunSteps(G), i);
+  $("#st").value = tree;
+  $("#st").setAttribute("aria-label", t("treeS"));
+}
+// Room for all four steps from the start
+const holdSun = () => hold($("#list"), [2, 3, 4, 5, 6, 7, 8].flatMap((w) => Array.from({ length: 40 }, (_, i) => ({ h: 6, w, tree: i + 1 }))).map((g) => `<ol class="steps">${SimLesson.steps(sunSteps(g), 3)}</ol>`));
+let listWide = 0;
+new ResizeObserver(() => { const w = $("#list").clientWidth; if (!w || w === listWide) return; listWide = w; setTimeout(holdSun); }).observe($("#list"));
+document.fonts?.ready.then(holdSun);
 const P = L.player($("#play"), { count: () => 4, draw: drawSun, time: 2800 });
 const setG = (o) => { P.stop(); Object.assign(G, o); L.refresh(); drawSun(P.at); };
 L.stepper($("#ph"), { tone: "a", name: "myH", get: () => G.h, set: (h) => setG({ h }), min: 3, max: 6, show: (x) => `${x} ft` });
 L.stepper($("#pw"), { tone: "a", name: "myS", get: () => G.w, set: (w) => setG({ w }), min: 2, max: 8, show: (x) => `${x} ft` });
-L.stepper($("#tk"), { tone: "r", name: "treeS", get: () => G.k, set: (k) => setG({ k }), min: 2, max: 5, show: (x) => `${x * G.w} ft` });
+L.stepper($("#tk"), { tone: "r", name: "treeS", get: () => G.tree, set: (tree) => setG({ tree }), min: 1, max: 40, show: (x) => `${x} ft` });
+$("#st").oninput = (e) => setG({ tree: +e.target.value });
 P.show(0);
 L.start();
 }
