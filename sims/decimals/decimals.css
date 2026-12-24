@@ -1,0 +1,29 @@
+/* Orange is the number we divide by, blue is the number inside, purple is the answer on top, green is a remainder. */
+.enter{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center}
+.enter .frac{font-size:1em;gap:6px}
+.enter .frac>span+span{border-top:4px solid var(--ink);padding-top:6px}
+.enter label{display:grid;gap:3px;justify-items:center;font-size:14px;line-height:1.2}
+#work{overflow-x:auto;margin-top:12px;text-align:center}
+#work svg{display:inline-block;max-width:none}
+#work text{font:600 25px Fredoka,Nunito,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+#work .q{fill:var(--d)}#work .n{fill:var(--a)}#work .v{fill:var(--b)}#work .z{fill:var(--mut)}#work .m{fill:var(--rem)}
+#work{--rem:var(--r)}
+#work path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+#work .bar{stroke:var(--d);stroke-width:4}
+#work .ring{fill:var(--ls);stroke:var(--l);stroke-width:2.5}
+#work .new{animation:rv .35s ease-out both}
+#talk{min-height:4.6em;font:600 19px/1.4 var(--head);background:var(--soft);border-radius:14px;padding:12px 15px;margin:0}
+#rems{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;min-height:44px}
+#rems b{min-width:42px;padding:5px 9px;border:2.5px solid var(--r);border-radius:12px;background:var(--rs);color:var(--r);text-align:center;font:600 21px/1.3 Fredoka,sans-serif}
+#rems b.back{border-color:var(--l);background:var(--ls);color:var(--l)}
+.side h3,.gap{margin-top:16px}
+.kind{display:inline-block;margin-top:4px;padding:5px 14px;border-radius:99px;background:var(--rs);color:var(--r);font-size:17px}
+.kind.go{background:var(--ls);color:var(--l)}
+.res{text-align:center;min-height:104px;margin-top:14px}
+.primes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0}
+.primes b{display:grid;place-items:center;min-width:42px;height:42px;padding:0 6px;border-radius:12px;background:var(--rs);color:var(--r);font:600 22px/1 Fredoka,sans-serif}
+.primes b.other{background:var(--ls);color:var(--l)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:7px;margin-top:12px}
+.map button{padding:3px;min-height:58px;background:var(--rs);border-color:var(--r);color:var(--r);font:600 21px/1 Fredoka,sans-serif}
+.map button.go{background:var(--ls);border-color:var(--l);color:var(--l)}
+.map button[aria-pressed=true]{box-shadow:0 0 0 3px var(--P)}

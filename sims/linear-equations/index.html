@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Linear Equations: y = mx + b | Math with Mr. Phan</title>
+<meta name="description" content="Graph y = mx + b step by step: start at b, then use rise over run. Drag the points, find the equation from two points, practice and learn the words. Grade 8, five languages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Kantumruy+Pro:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../../css/lesson.css?v=1">
+<link rel="stylesheet" href="line.css?v=1">
+<link rel="stylesheet" href="../../css/app-shell.css?v=2">
+<script src="../../js/sim-kit.js?v=3"></script>
+<script src="../../js/app-shell.js" defer></script>
+<script src="../../js/lesson.js?v=1" defer></script>
+<script src="math.js?v=1" defer></script>
+<script src="words.js?v=1" defer></script>
+<script src="line.js?v=1" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+  <h1 data-i="title">Linear Equations: y = mx + b</h1>
+  <div id="bar"></div>
+
+  <section id="see">
+    <div class="duo">
+      <div class="card">
+        <p class="big" id="eq" aria-live="polite"></p>
+        <div id="graph"></div>
+        <p class="sub mid" data-i="dragIt"></p>
+        <div class="ctrl"><div id="rise"></div><div id="run"></div><div id="b"></div></div>
+      </div>
+      <div class="card side">
+        <div id="play"></div>
+        <ol class="steps" id="list" aria-live="polite"></ol>
+        <div id="tab"></div>
+        <div class="ctrl"><button id="base" class="toggle" data-i="base" aria-pressed="false"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="two">
+    <div class="duo">
+      <div class="card">
+        <p class="big" id="eq2" aria-live="polite"></p>
+        <div id="graph2"></div>
+        <p class="sub mid" data-i="dragTwo"></p>
+        <div class="pts"><fieldset><legend class="b" data-i="p1"></legend><div id="x1"></div><div id="y1"></div></fieldset><fieldset><legend class="d" data-i="p2"></legend><div id="x2"></div><div id="y2"></div></fieldset></div>
+      </div>
+      <div class="card side">
+        <div id="play2"></div>
+        <ol class="steps" id="list2" aria-live="polite"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+<site-footer></site-footer>
+</body>
+</html>

@@ -135,6 +135,9 @@ a{color:var(--purple-dark)}
 .tags li{padding:3px 12px;border-radius:999px;font-size:.9rem;font-weight:800;background:#EFEEF6}
 .tags .t0{background:#FFDF86}.tags .t1{background:#BFD8FF}.tags .t2{background:#B4EBD0}.tags .t3{background:#FFC9C2}
 
+.sim-find{max-width:560px;margin-bottom:18px}
+.no-sims{grid-column:1/-1;padding:22px;border:3px dashed var(--navy);border-radius:var(--r);background:#fff;font-weight:800}
+.no-sims .btn{margin-left:6px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
 .chip{min-height:46px;padding:8px 18px;border-radius:999px;color:var(--navy);font:800 1rem/1.2 var(--body);cursor:pointer}
 .chip:hover{background:#ECE9FC}

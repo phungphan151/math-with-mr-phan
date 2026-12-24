@@ -1,0 +1,122 @@
+/* Shared by the simulations that use js/lesson.js. Each one adds its own small stylesheet for its drawings. */
+:root{color-scheme:light;--bg:#fffdf7;--grid:#ebe6f7;--card:#fff;--ink:#1f2340;--mut:#5b5f80;--line:#d9d4ee;
+  --a:#1d4ed8;--b:#b34700;--r:#0b7a5c;--l:#b8186c;--d:#6a3df0;--as:#e3edff;--bs:#ffeadb;--rs:#d9f5ea;--ls:#fde6f1;--ds:#e6deff;
+  --P:#6a3df0;--Pb:#6a3df0;--soft:#f3efff;--warn:#b4232c;--head:Fredoka,"Kantumruy Pro","Khmer OS",Nunito,sans-serif}
+:root:lang(vi){--head:"Baloo 2",Nunito,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#15162b;--grid:#1f2040;--card:#1d1f3a;--ink:#f1efff;--mut:#aeb1d4;--line:#4a4e80;
+  --a:#8fb4ff;--b:#ffb27a;--r:#45d9ae;--l:#ff8cc4;--d:#c3b0ff;--as:#1f2f5c;--bs:#4d2f1c;--rs:#1a453c;--ls:#4a2038;--ds:#3a2f70;--P:#b199ff;--soft:#26284d;--warn:#ff8a90}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:700 16px/1.5 Nunito,"Kantumruy Pro","Khmer OS",system-ui,sans-serif;background:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+body>main{max-width:1180px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) 20px max(16px,env(safe-area-inset-left))}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.2}
+h1{font-size:clamp(27px,4.4vw,46px)}
+h2{font-size:23px}h3{font-size:19px}
+h3 small{font:700 14px/1.2 Nunito,"Kantumruy Pro","Khmer OS",sans-serif;color:var(--mut)}
+.a{color:var(--a)}.b{color:var(--b)}.r{color:var(--r)}.l{color:var(--l)}.d{color:var(--d)}
+.nb{white-space:nowrap}
+.sub{color:var(--mut);margin-top:4px}
+.mid{text-align:center}
+.card{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:18px;scroll-margin:10px}
+.card+.card,.card+.duo,.duo+.card{margin-top:20px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.duo .card{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center}
+
+button,input,select{font:inherit;color:inherit}
+.duo{align-items:start}
+.duo.wide{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+button,select{cursor:pointer;border:2.5px solid var(--ink);background:var(--card);border-radius:14px;padding:8px 14px;min-height:46px;font-weight:800;touch-action:manipulation}
+button:hover{background:var(--soft)}
+button:disabled{opacity:.4;cursor:default}
+:is(button,input,select):focus-visible{outline:3px solid var(--P);outline-offset:2px}
+.primary,.primary:hover,.tab[aria-selected=true],.pick[aria-pressed=true],.pick[aria-pressed=true]:hover{background:var(--Pb);color:#fff}
+.primary{font-size:18px;padding:8px 22px;min-height:52px}
+.primary:hover:enabled{filter:brightness(1.1)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0 16px}
+.tabs,.tools{display:flex;flex-wrap:wrap;gap:8px}
+#guide,.player button{display:inline-flex;align-items:center;justify-content:center;gap:.4em}
+
+.player{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.big{font:600 clamp(26px,5vw,40px)/1.35 Fredoka,Nunito,"Kantumruy Pro","Khmer OS",sans-serif;text-align:center}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.76em;line-height:1.14;margin:0 .12em}
+.frac>span+span{border-top:.09em solid currentColor}
+.rep{display:inline-block;border-top:.08em solid currentColor;line-height:1;padding-top:.04em}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.chips button{min-width:52px;padding:6px 11px;font:600 18px/1.2 Fredoka,Nunito,sans-serif}
+.chips button[aria-pressed=true]{background:var(--soft);border-color:var(--P);box-shadow:0 0 0 2px var(--P)}
+.steps{list-style:none;display:grid;gap:10px;margin-top:12px}
+.steps li{border:2px solid var(--line);border-radius:14px;padding:9px 13px;line-height:1.4}
+.steps li.now{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.steps .t{display:block;font-family:var(--head);font-weight:600;font-size:18px}
+.m{display:block;font:600 23px/1.45 Fredoka,sans-serif;margin:2px 0}
+.steps .why{display:block;font-size:16px}
+.steps li:last-child{animation:rv .35s ease-out both}
+@keyframes rv{from{opacity:0;transform:translateY(8px)}}
+
+input[type=text]{width:104px;height:54px;padding:0 4px;text-align:center;font:800 24px Nunito,sans-serif;background:var(--bg);border:3px solid currentColor;border-radius:14px}
+input[aria-invalid=true]{outline:3px dashed var(--warn);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--Pb);cursor:pointer}
+.msg{color:var(--warn);margin-top:12px;text-align:center}
+.msg:empty{display:none}
+.fig{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.fig text{font-family:Fredoka,Nunito,"Kantumruy Pro","Khmer OS",sans-serif;font-weight:600}
+
+/* Practice */
+#pcard{max-width:720px;margin:0 auto}
+.topline{display:flex;justify-content:space-between;gap:12px;color:var(--mut)}
+.dots{display:flex;gap:6px;margin:10px 0 0}
+.dots i{flex:1;height:12px;border-radius:9px;background:var(--line)}
+.dots i.y{background:var(--r)}.dots i.n{background:var(--l)}.dots i.at{outline:2.5px solid var(--ink);outline-offset:1px}
+#ask{text-align:center;font:600 22px/1.4 var(--head);margin:18px 0 6px;outline:none}
+#ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+#ans.one{grid-template-columns:minmax(0,1fr)}
+.opt{min-height:56px;font-size:20px;line-height:1.25}
+.opt:disabled{opacity:.55}
+.opt.good{background:var(--rs);border-color:var(--r);color:var(--r);opacity:1}
+.opt.bad{background:var(--ls);border-color:var(--l);color:var(--l);opacity:1}
+.note{background:var(--soft);border-radius:14px;padding:11px 15px;margin-top:12px}
+.note.ok{background:var(--rs)}.note.no{background:var(--ls)}
+#fb .row{margin-top:14px}
+.score{text-align:center;display:grid;gap:14px;justify-items:center;padding:14px 0}
+.say{font:500 21px/1.4 var(--head)}
+.stars svg{width:62px;height:62px;stroke:#1f2340;stroke-width:1.4;stroke-linejoin:round;fill:var(--line)}
+.stars svg.on{fill:#ffc93c}
+.bit{position:fixed;z-index:9;width:11px;height:15px;border-radius:3px;pointer-events:none;animation:bit 1.1s ease-out forwards}
+@keyframes bit{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+/* Vocabulary */
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.words>div{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45}
+.words .ex{margin-top:auto}
+.pic{max-width:420px;margin:8px auto 0;text-align:center}
+.words .fig{max-width:190px;margin:4px auto 0}
+.words .ex{text-align:center;font:600 22px/1.4 Fredoka,Nunito,sans-serif}
+
+dialog{border:2.5px solid var(--ink);border-radius:20px;background:var(--card);color:var(--ink);padding:20px;width:min(560px,calc(100vw - 32px));box-shadow:6px 6px 0 var(--ink)}
+dialog::backdrop{background:rgba(20,18,50,.55)}
+dialog ol{padding-left:1.4em;margin:12px 0 18px;display:grid;gap:9px}
+main>footer{text-align:center;font-size:14px;color:var(--mut);margin-top:24px}
+
+.note .m{text-align:center;font-size:21px}
+
+@media(max-width:900px){.duo,.duo.wide{grid-template-columns:minmax(0,1fr)}.words{grid-template-columns:repeat(2,minmax(0,1fr))}.bar,.tabs,.tools{justify-content:center}}
+@media(max-width:600px){
+  .card{padding:14px}
+  .words{grid-template-columns:minmax(0,1fr)}
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .tab{padding:6px 4px;line-height:1.2}
+  .tools{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:6px;width:100%}
+  .tools>*{padding:6px 8px;font-size:15px}
+  .player{gap:6px}.player button{padding:8px 11px;font-size:15px}
+  .m,.note .m{font-size:19px}
+  #ask{font-size:19px}.opt{font-size:18px;padding:6px}
+}
+/* The word "Guide" makes room for the name of the language. */
+@media(min-width:360px) and (max-width:430px){#guide span{display:none}#guide{min-width:46px}}
+@media(max-width:359px){.tools{grid-template-columns:repeat(3,auto)}.tools select{grid-column:1/-1;justify-self:center;padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

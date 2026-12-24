@@ -36,10 +36,17 @@ window.VIDEOS = [
     simulation: { title: "Slope", path: "sims/slope/index.html" }
   },
   {
-    // No title here on purpose: the video is still private, so the page hides it and takes the title from YouTube when it is public.
     id: "5CgF1lN2_CU",
     label: "Episode 4",
+    title: "Who Ate My Pizza? 🍕 Adding and Subtracting Fractions",
     lesson: "Mr. Phan's pizza has 8 slices, and 5 are gone. Add and subtract fractions with the same denominator to find out who ate them.",
     simulation: { title: "Fractions", path: "sims/fractions/index.html" }
+  },
+  {
+    id: "k04Gp-nM7k4",
+    label: "Episode 5",
+    title: "The Mysterious Balance! ⚖️ Solving Equations: 2x + 3 = 13",
+    lesson: "A magic scale tips every time Mr. Phan changes only one side. Do the same thing to both sides to solve 2x + 3 = 13.",
+    simulation: { title: "Solving Equations", path: "sims/equations/index.html" }
   }
 ];

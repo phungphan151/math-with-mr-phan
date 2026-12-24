@@ -1,0 +1,27 @@
+/* Purple is the slope m, orange is the y-intercept b, blue is x, green is y. */
+.plane{max-width:480px;margin:10px auto 0;touch-action:none}
+.plane .cell{stroke:var(--line);stroke-width:1}.plane .axis{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.plane text{font-size:13px;fill:var(--mut);text-anchor:middle;dominant-baseline:central}
+.plane text.ax{font-size:18px;fill:var(--a)}.plane text.ay{font-size:18px;fill:var(--r)}
+.plane .line{stroke:var(--d);stroke-width:4.5;stroke-linecap:round}
+.plane .grow{stroke-dasharray:900;animation:grow .9s ease-out both}
+@keyframes grow{from{stroke-dashoffset:900}}
+.plane .base{stroke:var(--mut);stroke-width:3;stroke-dasharray:7 7}
+.plane .step{fill:none;stroke-width:4;stroke-linecap:round}.plane .run{stroke:var(--a)}.plane .rise{stroke:var(--r)}
+.plane text.tag{font-size:17px;stroke:var(--card);stroke-width:5;paint-order:stroke;stroke-linejoin:round}.plane text.run-t{fill:var(--a)}.plane text.rise-t{fill:var(--r)}.plane text.b-t{fill:var(--b)}
+.plane .pt{fill:var(--d);stroke:var(--card);stroke-width:2.5}.plane .pt.b{fill:var(--b)}.plane .pt.one{fill:var(--b)}
+.plane .grab{fill:transparent;cursor:grab}.plane .halo{fill:var(--d);opacity:.2}.plane .halo.b{fill:var(--b)}
+.plane .grab:focus-visible{outline:none;stroke:var(--P);stroke-width:3}
+.mini .cell{stroke-width:.8}.mini.plane{max-width:210px;margin:0 auto;touch-action:auto}.mini .axis{stroke-width:3}.mini .line{stroke-width:7}.mini .dotb{fill:var(--b)}
+#eq,#eq2{min-height:1.4em}
+.val{border-collapse:collapse;margin:10px auto 0;font:600 20px/1.3 Fredoka,sans-serif}
+.val th,.val td{border:2px solid var(--line);padding:4px 12px;text-align:center;min-width:44px}
+.val .a{background:var(--as)}.val .r{background:var(--rs)}
+.toggle[aria-pressed=true]{background:var(--soft);border-color:var(--P);box-shadow:0 0 0 2px var(--P)}
+.side .val{width:100%}.side .val th,.side .val td{padding:4px 2px;min-width:0}
+.opt .plane{pointer-events:none}
+.pts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:12px}
+.pts fieldset{border:2.5px solid var(--line);border-radius:16px;margin:0;padding:4px 10px 10px;display:flex;gap:8px;justify-content:center}
+.pts legend{padding:0 6px;font-size:15px}
+.pts .stepbox .num{min-width:1.6em}
+@media(max-width:600px){.pts fieldset{flex-wrap:wrap;gap:6px;padding:2px 5px 8px}.pts .stepbox{gap:2px;padding:4px}.pts .stepbox button{width:40px;height:44px}.pts .stepbox .num{min-width:1.3em;font-size:26px}}

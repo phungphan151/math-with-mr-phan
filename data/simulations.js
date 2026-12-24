@@ -15,6 +15,7 @@
   topic:    reuse a topic's exact spelling to group simulations together,
             or write a new topic and it gets its own filter button.
   featured: true shows the card on the Home page too.
+  keywords: optional. Extra words students may type in the search box that are not in the title or description.
 */
 window.SIMULATIONS = [
   {
@@ -185,6 +186,50 @@ window.SIMULATIONS = [
     path: "sims/shapes-3d/index.html",
     thumbnail: "assets/thumbs/shapes-3d.svg",
     thumbnailAlt: "A colorful box, half open, next to a square pyramid and a flat cube net",
+    featured: true
+  },
+  {
+    title: "Terminating and Repeating Decimals",
+    description: "Turn a fraction into a decimal with long division, one step at a time. Watch the remainder reach 0 or come back again, learn a quick test, and practice. Five languages.",
+    topic: "Number Sense",
+    grades: "Grades 7–8",
+    path: "sims/decimals/index.html",
+    thumbnail: "assets/thumbs/decimals.svg",
+    thumbnailAlt: "Long division of 1 by 3 with the answer 0.333, next to the fraction one third",
+    keywords: "fraction to decimal, remainder, quotient, rational number, bar",
+    featured: true
+  },
+  {
+    title: "Square Root",
+    description: "Build squares from small tiles to see what a square root means. Find perfect squares, estimate the ones in between, and practice. Five languages.",
+    topic: "Number Sense",
+    grades: "Grade 8",
+    path: "sims/square-root/index.html",
+    thumbnail: "assets/thumbs/square-root.svg",
+    thumbnailAlt: "A square made of nine tiles with side 3, and the square root of 9 equals 3",
+    keywords: "radical, perfect square, irrational, estimate, exponent, roots",
+    featured: true
+  },
+  {
+    title: "Cube Root",
+    description: "Build cubes from small blocks to see what a cube root means. Find perfect cubes, estimate the ones in between, try negative numbers, and practice. Five languages.",
+    topic: "Number Sense",
+    grades: "Grade 8",
+    path: "sims/cube-root/index.html",
+    thumbnail: "assets/thumbs/cube-root.svg",
+    thumbnailAlt: "A cube made of eight blocks with edge 2, and the cube root of 8 equals 2",
+    keywords: "radical, perfect cube, irrational, estimate, exponent, roots, volume",
+    featured: true
+  },
+  {
+    title: "Linear Equations: y = mx + b",
+    description: "Start at b, then use rise over run to draw the line. Drag the points, find the equation from two points, and practice with graphs, tables and stories. Five languages.",
+    topic: "Expressions & Equations",
+    grades: "Grade 8",
+    path: "sims/linear-equations/index.html",
+    thumbnail: "assets/thumbs/linear-equations.svg",
+    thumbnailAlt: "The line y = 2x + 1 on a graph, with an orange y-intercept and a rise and run triangle",
+    keywords: "slope intercept form, y-intercept, graphing lines, linear function, gradient",
     featured: true
   }
 ];

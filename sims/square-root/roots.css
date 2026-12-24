@@ -1,0 +1,28 @@
+/* Purple is the root, blue is the number inside, green is a tile or cube in use, orange is what is left over. */
+.rad{display:inline-block;border-top:.07em solid currentColor;padding:0 .1em 0 .06em;line-height:1.12}
+.ix{font-size:.5em;vertical-align:.75em;margin-right:-.42em;position:relative}
+sup{font-size:.62em;line-height:0}
+.enter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font:600 38px/1.2 Fredoka,sans-serif}
+.enter .sign{position:relative}.enter .ix{position:absolute;left:-.1em;top:-.3em;vertical-align:0}
+.group{font-size:15px;color:var(--mut);text-align:center;margin-top:12px}
+.group+.chips{margin-top:5px;gap:6px}
+.form .chips button{min-width:46px;padding:4px 8px;font-size:17px}
+#pic{max-width:430px;margin:14px auto 0}
+.fig .tile{fill:#7fdcbc;stroke:#1f2340;stroke-width:1.6}
+.fig .gone{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 4}
+.fig .top{fill:#c3f0df}.fig .left{fill:#7fdcbc}.fig .right{fill:#4fb795}
+.fig .line{fill:none;stroke:#1f2340;stroke-width:1.4}
+.fig .out{fill:none;stroke:#1f2340;stroke-width:2.8;stroke-linejoin:round}
+.fig .lab{fill:var(--d);font-size:26px;text-anchor:middle;dominant-baseline:central}
+.fig .dim{stroke:var(--d);stroke-width:3.5;stroke-linecap:round}
+.fig .axis,.fig .tick{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.fig .tick.s{stroke-width:2}
+.fig .num{fill:var(--ink);font-size:25px;text-anchor:middle}.fig .num.e{fill:var(--mut);font-size:21px}.fig .num.r{fill:var(--d);font-size:28px}
+.fig .zone{fill:var(--ds)}.fig .dot{fill:var(--d);stroke:var(--card);stroke-width:3}
+#talk{font:600 19px/1.4 var(--head);background:var(--soft);border-radius:14px;padding:12px 15px;min-height:4.4em}
+#talk.ok{background:var(--rs)}#talk.no{background:var(--bs)}
+#tries{display:grid;gap:6px;margin-top:12px;list-style:none;font:600 20px/1.35 Fredoka,sans-serif}
+#tries li{display:flex;justify-content:space-between;gap:10px;border:2px solid var(--line);border-radius:12px;padding:4px 13px}
+#tries li.yes{border-color:var(--r);background:var(--rs);color:var(--r)}
+#tries li.over{border-color:var(--b);background:var(--bs);color:var(--b)}
+#res{text-align:center;margin-top:10px}
+#goNear{margin:12px auto 0;display:block}

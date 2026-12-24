@@ -141,20 +141,47 @@ function startSlider(track, controls) {
   setPlaying(playing);
 }
 
+/* ---------- Simulations page: a search box and one button for each topic ---------- */
 const allSims = document.querySelector("#all-sims");
 const chips = document.querySelector("#chips");
 if (allSims && chips) {
-  const inTopic = (topic) => sims.filter((s) => topic === "All" || s.topic === topic);
-  const show = (topic) => {
-    allSims.replaceChildren(...inTopic(topic).map(simCard));
-    for (const c of chips.children) c.setAttribute("aria-pressed", c.dataset.topic === topic);
+  const search = document.querySelector("#sim-search");
+  const found = document.querySelector("#sim-found");
+  // What the search looks at. "Grades 6–8" also counts as grade 7.
+  const textOf = (sim) => {
+    const [from, to = from] = sim.grades.match(/\d+/g).map(Number);
+    const grades = Array.from({ length: to - from + 1 }, (_, i) => `grade ${from + i}`).join(" ");
+    return plain([sim.title, sim.description, sim.topic, sim.grades, grades, sim.keywords].filter(Boolean).join(" "));
   };
-  chips.append(...["All", ...topics].map((topic) => {
-    const chip = el("button", { type: "button", className: "chip", onclick: () => show(topic) }, `${topic} (${inTopic(topic).length})`);
-    chip.dataset.topic = topic;
+  const texts = new Map(sims.map((sim) => [sim, textOf(sim)]));
+  let topic = "All";
+  // Every word must be in the simulation. "grade 8" stays together, so the 8 doesn't match other numbers.
+  const matches = () => {
+    const words = plain(search.value).match(/grades? \d+|\S+/g) || [];
+    return sims.filter((sim) => words.every((word) => texts.get(sim).includes(word.replace(/^grades (?=\d)/, "grade "))));
+  };
+  const inTopic = (list, name) => list.filter((sim) => name === "All" || sim.topic === name);
+
+  function show() {
+    const list = matches();
+    const cards = inTopic(list, topic);
+    allSims.replaceChildren(...(cards.length ? cards.map(simCard)
+      : [el("li", { className: "no-sims" }, "No simulation matches. Try another word, like “graph”, or press ",
+        el("button", { type: "button", className: "btn", onclick: () => { search.value = ""; topic = "All"; show(); search.focus(); } }, "Show all"))]));
+    for (const chip of chips.children) {
+      const name = chip.dataset.topic;
+      chip.setAttribute("aria-pressed", name === topic);
+      chip.textContent = `${name} (${inTopic(list, name).length})`;
+    }
+    found.textContent = search.value.trim() ? `${cards.length} found` : "";
+  }
+  chips.append(...["All", ...topics].map((name) => {
+    const chip = el("button", { type: "button", className: "chip", onclick: () => { topic = name; show(); } });
+    chip.dataset.topic = name;
     return chip;
   }));
-  show("All");
+  search.addEventListener("input", () => { topic = "All"; show(); }); // a new search looks in every topic
+  show();
 }
 
 /* ---------- About: show the "MP" initials if the photo is missing ---------- */
