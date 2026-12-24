@@ -21,7 +21,7 @@ const TABS = [
   { id: "practice", name: "Practice", icon: Trophy, view: Practice },
   { id: "vocabulary", name: "Vocabulary", icon: BookA, view: Vocabulary },
 ];
-const VERSION = "6.0.1";
+const VERSION = "6.0.2";
 // Goes up by itself every January 1, and never shows less than 2026 if a device's clock is wrong.
 const year = Math.max(2026, new Date().getFullYear());
 const fromHash = () => Math.max(0, TABS.findIndex((t) => `#${t.id}` === location.hash));

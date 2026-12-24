@@ -162,7 +162,7 @@ input[aria-invalid=true]{outline:3px dashed var(--warn);outline-offset:2px}
 #vocab h3.group{margin:22px 0 0;font-size:21px}
 .words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
 .words>div{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.45}
-.words .ex{margin-top:auto;display:flex;justify-content:center}
+.words .ex{margin:auto 0;display:flex;justify-content:center}
 
 dialog{border:2.5px solid var(--ink);border-radius:20px;background:var(--card);color:var(--ink);padding:20px;width:min(560px,calc(100vw - 32px));box-shadow:6px 6px 0 var(--ink)}
 dialog::backdrop{background:rgba(20,18,50,.55)}

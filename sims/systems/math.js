@@ -53,6 +53,21 @@
     return out;
   }
 
+  /* Two dots to drag on y = mx + b, inside a plane from −G to G: [[x, y], [x, y]], or null when too little of the line shows.
+     The first is on the y-axis if it can be. Both keep away from avoid, the place where the lines cross. */
+  function dotsOn(m, b, G, avoid) {
+    const all = [];
+    for (let i = -G; i <= G; i += 1) { all.push([Q(i), add(mul(m, Q(i)), b)]); if (m[0]) all.push([div(sub(Q(i), b), m), Q(i)]); }
+    const far = (p, q) => Math.hypot(val(p[0]) - val(q[0]), val(p[1]) - val(q[1]));
+    const cost = (p) => (p[0][1] > 1 || p[1][1] > 1 ? 6 : 0) + (avoid && far(p, avoid) < 1.9 ? 8 : 0);
+    const best = (list, f) => list.reduce((a, p) => (a && f(a) <= f(p) ? a : p), null);
+    const inside = all.filter((p) => p.every((v) => Math.abs(val(v)) <= G)), one = best(inside, (p) => cost(p) + Math.abs(val(p[0])));
+    const two = one && best(inside.filter((p) => far(p, one) > .9), (p) => cost(p) + Math.abs(far(p, one) - 5));
+    return two ? [one, two] : null;
+  }
+  // The line through two dots with different x
+  function through([x1, y1], [x2, y2]) { const m = div(sub(y2, y1), sub(x2, x1)); return { m, b: sub(y1, mul(m, x1)) }; }
+
   const tools = (random) => { const r = (n) => Math.floor(random() * n); return { r, pick: (l) => l[r(l.length)], mix: (l) => { const x = [...l]; for (let i = x.length - 1; i > 0; i -= 1) { const j = r(i + 1); [x[i], x[j]] = [x[j], x[i]]; } return x; } }; };
   // A system with whole-number answers, for Solve
   function problem(random = Math.random) {
@@ -86,6 +101,6 @@
     return out;
   }
   const nbx = (s) => `<span class="nb">${s}</span>`;
-  const api = { Q, add, mul, neg, sub, div, val, solve, paper, problem, blocks, round };
+  const api = { Q, add, mul, neg, sub, div, val, solve, dotsOn, through, paper, problem, blocks, round };
   if (typeof module !== "undefined") module.exports = api; else window.SystemMath = api;
 })();

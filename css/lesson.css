@@ -92,10 +92,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--Pb);cursor:
 /* Vocabulary */
 .words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .words>div{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45}
-.words .ex{margin-top:auto}
+.words .ex{margin:auto 0}
 .pic{max-width:420px;margin:8px auto 0;text-align:center}
-.words .fig{max-width:190px;margin:4px auto 0}
-.words .ex{text-align:center;font:600 22px/1.4 Fredoka,Nunito,sans-serif}
+.words .fig{max-width:190px;margin:4px auto}
+.words .ex{text-align:center;font:600 24px/1.4 Fredoka,Nunito,sans-serif}
 
 dialog{border:2.5px solid var(--ink);border-radius:20px;background:var(--card);color:var(--ink);padding:20px;width:min(560px,calc(100vw - 32px));box-shadow:6px 6px 0 var(--ink)}
 dialog::backdrop{background:rgba(20,18,50,.55)}

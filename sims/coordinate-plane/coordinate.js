@@ -34,7 +34,7 @@ const far = (a, b, y) => P.svg(P.grid() + `<path class="line" d="M${P.at(a, y)}H
 
 const go = (x, y) => [x && t(x > 0 ? "right" : "left", { n: Math.abs(x) }), y && t(y > 0 ? "up" : "down", { n: Math.abs(y) })].filter(Boolean).join(", ");
 const vocab = [
-  ["Plane", () => small("")], ["Pair", () => p(4, 3)], ["Origin", () => small(P.pt(0, 0)) + p(0, 0)],
+  ["Plane", () => small("")], ["Pair", () => small(P.pt(4, 3)) + p(4, 3)], ["Origin", () => small(P.pt(0, 0)) + p(0, 0)],
   ["XAxis", () => small(axis("x"))], ["YAxis", () => small(axis("y"))], ["Quad", () => small(zones(0, false) + [1, 2, 3, 4].map((q) => `<text class="num on" style="font-size:72px" x="${X(M.SIGN[q][0] * 3)}" y="${Y(M.SIGN[q][1] * 3)}">${M.ROMAN[q]}</text>`).join(""))],
   ["XCo", () => nb(`(${tint("a", 4)}, 3)`)], ["YCo", () => nb(`(4, ${tint("r", 3)})`)],
 ];

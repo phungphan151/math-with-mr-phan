@@ -33,7 +33,7 @@ export function Vocabulary() {
       <h2 className="text-3xl sm:text-4xl">{t("Words to know")}</h2>
       <dl className="mt-5 grid gap-5 sm:grid-cols-2">
         {WORDS.map(([word, meaning, example]) => (
-          <Panel key={word} className={`flex flex-col gap-3 ${typeof example === "number" ? "" : "justify-between"}`}>
+          <Panel key={word} className="flex flex-col gap-3">
             <div>
               <dt className="vterm font-head text-2xl leading-tight font-semibold">
                 <span>
@@ -49,7 +49,7 @@ export function Vocabulary() {
             {typeof example === "number" ? (
               <div className="mx-auto w-full max-w-64"><Plane small w={W} line={{ k: 2, b: example }} dots={dots(example)} glowOrigin title={t("Graph of {eq}", { eq: example ? `y = 2x + ${example}` : "y = 2x" })} /></div>
             ) : (
-              <p className="rounded-xl bg-g-soft px-4 py-3 text-center text-2xl"><Math_>{example}</Math_></p>
+              <p className="my-auto rounded-xl bg-g-soft px-4 py-3 text-center text-2xl"><Math_>{example}</Math_></p>
             )}
           </Panel>
         ))}

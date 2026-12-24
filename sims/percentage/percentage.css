@@ -433,11 +433,11 @@ dialog[open] { animation: dlgIn var(--t) cubic-bezier(.3, 1.4, .5, 1); }
 
 /* Vocabulary */
 .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
-.vcard { display: grid; gap: 10px; align-content: start; animation: rise var(--t) both; animation-delay: calc(var(--i) * 40ms); }
+.vcard { display: grid; gap: 10px; grid-template-rows: auto auto 1fr; animation: rise var(--t) both; animation-delay: calc(var(--i) * 40ms); }
 .vcard header { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
 .vcard h3 { margin: 0; }
 .vcard h3 small { display: block; margin-top: 2px; font: 800 14px var(--body); color: var(--purple); }
-.vex { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--paper); border-radius: 14px; padding: 10px 14px; font-size: 22px; }
+.vex { display: flex; align-self: center; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; background: var(--paper); border-radius: 14px; padding: 10px 14px; font-size: 22px; }
 .vgrid { display: grid; grid-template-columns: repeat(10, 5px); gap: 1px; flex: none; }
 .vgrid i { width: 5px; height: 5px; background: var(--rule); }
 .vgrid i.on { background: var(--yellow); outline: 1px solid #c99400; }

@@ -1,7 +1,7 @@
 /* A coordinate plane drawn as SVG, shared by Coordinate Plane and Systems of Equations. Load after js/lesson.js. Styles: css/plane.css.
      const P = SimPlane({ G: 6, U: 34 });   G: the axes go from −G to G. U: the size of one square. */
 window.SimPlane = ({ G, U, every = 1 }) => {
-  const { minus } = window.SimLesson, PAD = 24, SIZE = 2 * G * U + 2 * PAD, X = (x) => PAD + (x + G) * U, Y = (y) => PAD + (G - y) * U;
+  const EDGE = G + 1e-9, { minus } = window.SimLesson, PAD = 24, SIZE = 2 * G * U + 2 * PAD, X = (x) => PAD + (x + G) * U, Y = (y) => PAD + (G - y) * U;
   const at = (x, y) => `${X(x).toFixed(1)} ${Y(y).toFixed(1)}`;
   function grid(mini) {
     let s = "";
@@ -21,8 +21,8 @@ window.SimPlane = ({ G, U, every = 1 }) => {
   const grab = (x, y, label) => `<circle class="halo" cx="${X(x)}" cy="${Y(y)}" r="17"/><circle class="grab" data-grab="dot" tabindex="0" role="img" aria-label="${label}" cx="${X(x)}" cy="${Y(y)}" r="24"/>`;
   // The part of y = mx + b that fits on the plane
   function line(m, b, cls) {
-    const xs = [-G, G].map((x) => { const y = m * x + b; return Math.abs(y) <= G ? x : (Math.sign(y) * G - b) / m; });
-    return Math.abs(b) > G && !m || xs[0] >= xs[1] || xs.some((x) => Math.abs(x) > G) ? "" : `<path class="line ${cls}" d="M${at(xs[0], m * xs[0] + b)}L${at(xs[1], m * xs[1] + b)}"/>`;
+    const xs = [-G, G].map((x) => { const y = m * x + b; return Math.abs(y) <= EDGE ? x : (Math.sign(y) * G - b) / m; });
+    return Math.abs(b) > G && !m || xs[0] >= xs[1] || xs.some((x) => Math.abs(x) > EDGE) ? "" : `<path class="line ${cls}" d="M${at(xs[0], m * xs[0] + b)}L${at(xs[1], m * xs[1] + b)}"/>`;
   }
   // Drawing again makes new shapes, so the one with the keyboard focus gets it back.
   function put(box, html) {

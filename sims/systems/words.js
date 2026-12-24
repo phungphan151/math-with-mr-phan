@@ -5,7 +5,7 @@ title:["Systems of Linear Equations","Hệ phương trình bậc nhất hai ẩn
 graph:["Graph","Đồ thị","Gráfica","ក្រាប","Graph"],
 blocks:["Blocks","Khối","Bloques","ប្លុក","Blocks"],
 solve:["Solve","Giải","Resolver","ដោះស្រាយ","Daws"],
-dragLine:["Drag a line to move it.","Kéo đường thẳng để di chuyển.","Arrastra una recta para moverla.","អូសបន្ទាត់ដើម្បីរំកិល។","Rub ib txoj kab kom nws txav."],
+dragLine:["Drag any dot or line.","Kéo chấm hoặc đường thẳng bất kỳ.","Arrastra cualquier punto o recta.","អូសចំណុច ឬបន្ទាត់ណាក៏បាន។","Rub ib lub teev lossis ib txoj kab twg los tau."],
 line1:["Line 1","Đường 1","Recta 1","បន្ទាត់ទី 1","Kab 1"],
 line2:["Line 2","Đường 2","Recta 2","បន្ទាត់ទី 2","Kab 2"],
 slope:["Slope","Độ dốc","Pendiente","មេគុណប្រាប់ទិស","Slope"],
@@ -116,7 +116,7 @@ vNone:["No solution","Vô nghiệm","Sin solución","គ្មានចម្ល
 dNone:["No x and y work in both equations.","Không có x và y nào đúng với cả hai phương trình.","Ninguna x y ninguna y cumplen las dos ecuaciones.","គ្មាន x និង y ណាត្រូវនឹងសមីការទាំងពីរទេ។","Tsis muaj x thiab y uas yog rau ob qho equation."],
 vMany:["Infinitely many solutions","Vô số nghiệm","Infinitas soluciones","ចម្លើយរាប់មិនអស់","Infinitely many solutions"],
 dMany:["Both equations make the same line, so every point on it works.","Hai phương trình cho cùng một đường nên mọi điểm trên đó đều là nghiệm.","Las dos ecuaciones dan la misma recta, así que todos sus puntos sirven.","សមីការទាំងពីរបង្កើតបន្ទាត់តែមួយ ដូច្នេះគ្រប់ចំណុចត្រឹមត្រូវ។","Ob qho equation ua tib txoj kab, ces txhua lub point saum nws yog."],
-g1:["In Graph, drag the lines. The solution is where they cross.","Trong Đồ thị, kéo các đường thẳng. Nghiệm là nơi chúng cắt nhau.","En Gráfica, arrastra las rectas. La solución está donde se cruzan.","ក្នុង ក្រាប អូសបន្ទាត់។ ចម្លើយគឺកន្លែងវាកាត់គ្នា។","Hauv Graph, rub ob txoj kab. Cov lus teb yog qhov lawv sib hla."],
+g1:["In Graph, drag any dot or line. The solution is the pink dot, where the lines cross.","Trong Đồ thị, kéo chấm hoặc đường thẳng bất kỳ. Nghiệm là chấm hồng, nơi hai đường cắt nhau.","En Gráfica, arrastra cualquier punto o recta. La solución es el punto rosa, donde se cruzan.","ក្នុង ក្រាប អូសចំណុច ឬបន្ទាត់ណាក៏បាន។ ចម្លើយគឺចំណុចពណ៌ផ្កាឈូក កន្លែងបន្ទាត់កាត់គ្នា។","Hauv Graph, rub ib lub teev lossis ib txoj kab. Cov lus teb yog lub teev liab dawb, qhov ob txoj kab sib hla."],
 g2:["In Blocks, press Play to find x and y by taking blocks away.","Trong Khối, bấm Chạy để tìm x và y bằng cách bớt các khối.","En Bloques, pulsa Iniciar para hallar x y y quitando bloques.","ក្នុង ប្លុក ចុច ចាក់ ដើម្បីរក x និង y ដោយដកប្លុកចេញ។","Hauv Blocks, nias Pib kom nrhiav x thiab y los ntawm kev rho cov blocks."],
 g3:["In Solve, type your own numbers and choose a method.","Trong Giải, nhập số của em và chọn phương pháp.","En Resolver, escribe tus números y elige un método.","ក្នុង ដោះស្រាយ វាយលេខរបស់អ្នក ហើយជ្រើសវិធី។","Hauv Daws, ntaus koj cov lej thiab xaiv ib txoj kev."],
 g4:["Then try Practice: 10 questions, new every time.","Sau đó thử Luyện tập: 10 câu, mỗi lần một khác.","Luego prueba Práctica: 10 preguntas, distintas cada vez.","បន្ទាប់មកសាក លំហាត់៖ 10 សំណួរ ថ្មីរាល់ពេល។","Ces sim Xyaum: 10 lo lus nug, tshiab txhua zaus."]
