@@ -167,6 +167,16 @@ action="https://formspree.io/f/mkjbbvrj"
 
 Replace only the last part if you make a new form. Messages go to the email address on your Formspree account.
 
+## Contact form robot check
+
+Visitors must pass Google reCAPTCHA before a message can be sent. It needs two keys:
+
+1. At https://www.google.com/recaptcha/admin/create choose **Challenge (v2)**, then **"I'm not a robot" Checkbox**. Add the domains `mathwithmrphan.com` and `localhost`.
+2. Paste the **site key** in `contact.html`, in `data-sitekey=""`. This key is public.
+3. In Formspree, open the form, then **Settings**. Turn on **CAPTCHA**, click **Adjust settings**, choose **Custom reCAPTCHA** and paste the **secret key**. Never put the secret key in this folder.
+
+Step 3 matters most: without it, a bot can skip the page and post straight to Formspree. While `data-sitekey` is empty, the form can't send anything.
+
 ## Put it on GitHub Pages
 
 This is already done: the site is at https://mathwithmrphan.com/. The steps are here in case you need to do it again.

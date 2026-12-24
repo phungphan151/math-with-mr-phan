@@ -18,7 +18,8 @@
 <link rel="stylesheet" href="css/style.css?v=20">
 <script src="data/holidays.js?v=2"></script>
 <script src="js/holidays.js?v=5"></script>
-<script src="js/main.js?v=9" defer></script>
+<script src="js/main.js?v=10" defer></script>
+<script src="https://www.google.com/recaptcha/api.js?hl=en" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -80,6 +81,11 @@
         <p class="err" id="message-error" aria-live="polite"></p>
       </div>
       <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <div class="field">
+        <!-- Paste the reCAPTCHA v2 site key in data-sitekey. See "Contact form robot check" in README.md. -->
+        <div class="g-recaptcha" id="captcha" data-sitekey="6Le0tk8uAAAAAOSKMs8gDkfO5gpIC7kvLnHCxCDG" data-callback="captchaDone"></div>
+        <p class="err" id="captcha-error" aria-live="polite"></p>
+      </div>
       <p class="form-error" id="form-error" role="alert"></p>
       <button class="btn btn-primary" type="submit">Send message</button>
     </form>

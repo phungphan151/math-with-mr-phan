@@ -201,6 +201,20 @@ if (form) {
   const submit = form.querySelector("[type=submit]");
   form.noValidate = true; // we show our own messages below
 
+  // Robot check (Google reCAPTCHA v2). Formspree checks the token on its server.
+  // The normal box is 304px wide, so small phones get the compact one.
+  const captcha = document.querySelector("#captcha");
+  const captchaError = document.querySelector("#captcha-error");
+  if (captcha.clientWidth < 304) captcha.dataset.size = "compact";
+  window.captchaDone = () => { captchaError.textContent = ""; };
+  const checkCaptcha = () => {
+    const box = form.elements["g-recaptcha-response"]; // added by Google's script
+    captchaError.textContent = !box
+      ? "The robot check didn't load, so your message can't be sent. Refresh the page or try another network."
+      : box.value ? "" : "Check the box \"I'm not a robot\" before sending.";
+    return !captchaError.textContent;
+  };
+
   const problems = {
     email: () => email.validity.typeMismatch ? "Check your email address. It should look like name@example.com." : "",
     message: () => message.value.trim() ? "" : "Write a message before sending."
@@ -221,7 +235,9 @@ if (form) {
     e.preventDefault();
     formError.textContent = "";
     const bad = Object.keys(problems).filter((name) => !check(name));
+    const human = checkCaptcha();
     if (bad.length) return form.elements[bad[0]].focus();
+    if (!human) return captcha.querySelector("iframe")?.focus();
 
     submit.disabled = true;
     submit.textContent = "Sending…";
@@ -237,8 +253,9 @@ if (form) {
       sent.hidden = false;
       sent.focus();
     } catch {
-      formError.textContent = "Your message wasn't sent. Check your internet connection and try again. What you wrote is still here.";
+      formError.textContent = "Your message wasn't sent. Check your internet connection, do the robot check again, and resend. What you wrote is still here.";
     } finally {
+      window.grecaptcha?.reset(); // each check works for one message only
       submit.disabled = false;
       submit.textContent = "Send message";
     }
