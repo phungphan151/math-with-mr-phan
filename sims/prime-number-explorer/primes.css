@@ -1,15 +1,17 @@
 /* Purple is prime, green is composite. In the sieve, each prime crosses out in its own color. */
-#slide{margin-top:10px}
-#rects{margin-top:8px}
-.tile{stroke:var(--card);stroke-width:1.6}
+.probe{display:grid;visibility:hidden;width:100%}.probe>div{grid-area:1/1}
+#rects,#pic{overflow:hidden}
+#rects{height:240px;margin-top:4px}#pic{height:324px;margin-top:12px}
+:is(#rects,#pic) .fig{height:100%}
+.tile{stroke:var(--card);stroke-width:1.2}
 .tile.p{fill:var(--d)}.tile.c{fill:var(--r)}.tile.n{fill:var(--mut)}
-.fig text.size{font-size:21px;fill:var(--ink);text-anchor:middle}
-#verdict .note{margin:0;text-align:center}#verdict .big{display:block}
+.fig text.size{font-size:18px;fill:var(--ink);text-anchor:middle}
+#about .note{margin:0;text-align:center}#about .big{display:block;font-size:clamp(24px,3vw,32px)}
 .note.p{background:var(--ds)}.note.c{background:var(--rs)}
-#fh{margin-top:16px;text-align:center}
-.facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
-.facts b{min-width:46px;padding:5px 9px;text-align:center;border-radius:12px;background:var(--as);color:var(--a);font:600 21px/1.4 Fredoka,sans-serif}
-#pairs{text-align:center;margin-top:10px}
+#about h3{margin-top:16px;text-align:center}
+.facts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.facts b{min-width:40px;padding:3px 7px;text-align:center;border-radius:12px;background:var(--as);color:var(--a);font:600 18px/1.4 Fredoka,sans-serif}
+.pairs{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:10px}.pairs .m{font-size:20px}
 .hundred{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
 .hundred button{position:relative;min-height:0;aspect-ratio:1;padding:0;border:2px solid var(--line);border-radius:10px;font:600 clamp(14px,2.1vw,21px)/1 Fredoka,sans-serif;transition:background .3s,color .3s}
 .hundred .x1{color:var(--mut);background:var(--line)}
@@ -20,16 +22,16 @@
 .hundred .on{outline:3.5px solid var(--ink);outline-offset:1px}
 @keyframes pop{from{transform:scale(.6)}60%{transform:scale(1.12)}}
 @media(prefers-color-scheme:dark){.hundred .prime{color:#fff}}
-#pic{margin-top:10px}
-.twig{stroke:var(--mut);stroke-width:4;stroke-linecap:round}
-.node circle,.node rect{stroke-width:3.5}
-.node text{font-size:25px;text-anchor:middle;dominant-baseline:central}
+.twig{stroke:var(--mut);stroke-width:3;stroke-linecap:round}
+.node circle,.node rect{stroke-width:3}
+.node text{font-size:20px;text-anchor:middle;dominant-baseline:central}
 .node.p circle{fill:var(--d);stroke:var(--d)}.node.p text{fill:var(--card)}
 .node.done rect{fill:var(--card);stroke:var(--line)}.node.done text{fill:var(--mut)}
 .node.c rect{fill:var(--rs);stroke:var(--r)}.node.c text{fill:var(--r)}
-.node.c{cursor:pointer}.node.c.on rect{stroke-width:6}
-.node:focus{outline:none}.node:focus-visible rect{stroke:var(--P);stroke-width:7}
+.node.c{cursor:pointer}.node.c.on rect{stroke-width:5}
+.node:focus{outline:none}.node:focus-visible rect{stroke:var(--P);stroke-width:5}
 .row.gap{margin-top:16px}
 #split .note{margin-top:0;text-align:center}
 .words .fig{max-width:200px}
 @media(max-width:600px){.hundred{gap:3px}.hundred button{border-radius:7px}}
+#root .num{min-width:52px}
