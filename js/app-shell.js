@@ -14,7 +14,7 @@
 
   // Counts the visit. After a change to js/visits.js, add 1 to ?v= here and in the seven website pages.
   const visits = document.createElement("script");
-  visits.src = root + "js/visits.js?v=2";
+  visits.src = root + "js/visits.js?v=3";
   document.head.append(visits);
 
   const links = [["index.html", "Home"], ["simulations.html", "Simulations"], ["videos.html", "Learn Math by Videos"], ["about.html", "About me"], ["contact.html", "Contact me"]];
