@@ -51,6 +51,8 @@
   const tint = (c, x) => `<b class="${c}">${x}</b>`;
   const minus = (x) => String(x).replace("-", "−");
 
+  let stepping = false;   // true while a player shows a step, so only a new step slides in
+
   function SimLesson(app) {
     const words = { ...COMMON, ...app.words }, tabs = [...app.tabs, "prac", "vocab"];
     let LG = "en";
@@ -101,7 +103,9 @@
       // Shows a step. ring: play the note that goes with a step forward.
       p.show = (i, ring) => {
         p.at = Math.max(0, Math.min(last(), i));
+        stepping = true;
         draw(p.at);
+        stepping = false;
         p.words();
         if (ring) { if (p.at === last() && last() > 0) win(); else beep(440 + 40 * (p.at % 10), .12); }
       };
@@ -227,7 +231,7 @@
   }
 
   // Turns a list of steps into HTML. A step: { t: title, m: math, why: words }. Shows steps 0 to at.
-  const steps = (list, at) => list.slice(0, at + 1).map((s, i) => `<li class="${i === at ? "now" : ""}">${s.t ? `<span class="t">${s.t}</span>` : ""}${s.m ? `<span class="m">${s.m}</span>` : ""}${s.why ? `<span class="why">${s.why}</span>` : ""}</li>`).join("");
+  const steps = (list, at) => list.slice(0, at + 1).map((s, i) => `<li class="${i !== at ? "" : stepping ? "now in" : "now"}">${s.t ? `<span class="t">${s.t}</span>` : ""}${s.m ? `<span class="m">${s.m}</span>` : ""}${s.why ? `<span class="why">${s.why}</span>` : ""}</li>`).join("");
 
   window.SimLesson = Object.assign(SimLesson, { $, $$, calm, frac, nb, tint, minus, steps });
 })();

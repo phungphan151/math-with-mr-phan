@@ -13,7 +13,8 @@
 .plane .grab{fill:transparent;cursor:grab}.plane .halo{fill:var(--d);opacity:.2}.plane .halo.b{fill:var(--b)}
 .plane .grab:focus-visible{outline:none;stroke:var(--P);stroke-width:3}
 .mini .cell{stroke-width:.8}.mini.plane{max-width:210px;margin:0 auto;touch-action:auto}.mini .axis{stroke-width:3}.mini .line{stroke-width:7}.mini .dotb{fill:var(--b)}
-#eq,#eq2{min-height:1.4em}
+/* The same height with and without a fraction, so the graph below stays in place. */
+#eq,#eq2{height:2em;display:flex;align-items:center;justify-content:center}
 .val{border-collapse:collapse;margin:10px auto 0;font:600 20px/1.3 Fredoka,sans-serif}
 .val th,.val td{border:2px solid var(--line);padding:4px 12px;text-align:center;min-width:44px}
 .val .a{background:var(--as)}.val .r{background:var(--rs)}

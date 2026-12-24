@@ -55,7 +55,7 @@ button:disabled{opacity:.4;cursor:default}
 .steps .t{display:block;font-family:var(--head);font-weight:600;font-size:18px}
 .m{display:block;font:600 23px/1.45 Fredoka,sans-serif;margin:2px 0}
 .steps .why{display:block;font-size:16px}
-.steps li:last-child{animation:rv .35s ease-out both}
+.steps li.in{animation:rv .35s ease-out both}
 @keyframes rv{from{opacity:0;transform:translateY(8px)}}
 
 input[type=text]{width:104px;height:54px;padding:0 4px;text-align:center;font:800 24px Nunito,sans-serif;background:var(--bg);border:3px solid currentColor;border-radius:14px}

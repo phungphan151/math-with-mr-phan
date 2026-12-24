@@ -70,7 +70,7 @@ const vocab = [
   ["Prop", () => closeUp([-.5, -1], [3, 6], spot(0, 0, "b big") + tag(vx(0) + 42, vy(0) - 17, "b-t", "(0, 0)")) + eq([2, 1], [0, 1], true)],
 ];
 const L = SimLesson({
-  id: "linear", version: "1.0.1", words: window.LINE_WORDS, tabs: ["see", "two"], guide: 4, vocab,
+  id: "linear", version: "1.0.2", words: window.LINE_WORDS, tabs: ["see", "two"], guide: 4, vocab,
   draw: () => { drawLine(P.at); drawTwo(T.at); }, round: () => M.round({ q, eq, n: minus, p: paren, f: frac, x: xTerm, plot, table }),
 });
 const { t } = L;
@@ -106,8 +106,14 @@ function drawLine(i) {
 }
 let fresh = false;                                       // the line grows only when a step shows it for the first time
 const P = L.player($("#play"), { count: () => 5, draw: (i) => { fresh = i === 3; drawLine(i); fresh = false; }, time: 2600 });
+// While the numbers change, the steps card may grow but not shrink. A shorter page would make the screen jump.
+const hold = (tab) => { const card = $(`${tab} .side`); card.style.minHeight = `${card.offsetHeight}px`; };
+const letGo = () => $$(".side").forEach((card) => { card.style.minHeight = ""; });
+addEventListener("resize", letGo);
+document.addEventListener("click", (e) => { if (e.target.closest(".tab, .player button")) letGo(); }, true);
+$("#lang").addEventListener("change", letGo);
 // Changing a number keeps the step the student is on.
-function change(o) { P.stop(); Object.assign(S, o); L.refresh(); drawLine(P.at); }
+function change(o) { hold("#see"); P.stop(); Object.assign(S, o); L.refresh(); drawLine(P.at); }
 const box = (q1, o) => L.stepper($(q1), o);
 box("#rise", { tone: "r", name: "rise", get: () => S.rise, set: (v) => change({ rise: v }), min: -8, max: 8 });
 box("#run", { tone: "a", name: "run", get: () => S.run, set: (v) => change({ run: v }), min: 1, max: 6 });
@@ -134,7 +140,7 @@ function drawTwo(i) {
   $("#list2").innerHTML = SimLesson.steps(list, i);
 }
 const T = L.player($("#play2"), { count: () => (D.x1 === D.x2 ? 1 : 4), draw: drawTwo, time: 2800 });
-function move(o) { T.stop(); Object.assign(D, o); L.refresh(); if (D.x1 === D.x2) T.show(0); else { drawTwo(T.at); T.words(); } }
+function move(o) { hold("#two"); T.stop(); Object.assign(D, o); L.refresh(); if (D.x1 === D.x2) T.show(0); else { drawTwo(T.at); T.words(); } }
 ["x1", "y1", "x2", "y2"].forEach((k) => box("#" + k, { tone: k[0] === "x" ? "a" : "r", name: k[0] === "x" ? "nameX" : "nameY", get: () => D[k], set: (v) => move({ [k]: v }), min: -8, max: 8 }));
 
 /* ---------- Dragging the dots, with a mouse, a finger or the arrow keys ---------- */
