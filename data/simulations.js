@@ -176,5 +176,15 @@ window.SIMULATIONS = [
     thumbnail: "assets/thumbs/volume.svg",
     thumbnailAlt: "A box built from three layers of unit cubes with a green bottom layer, next to a cylinder, a triangular prism and the formula V equals B h",
     featured: true
+  },
+  {
+    title: "3D Shapes and Nets: Open, Close and Turn",
+    description: "Open boxes, prisms, pyramids and cylinders into flat nets, fold them back and turn them any way you like. Count faces, edges and vertices, find all 11 cube nets, print a net to cut and glue, and practice. Five languages.",
+    topic: "Geometry",
+    grades: "Grades 5–8",
+    path: "sims/shapes-3d/index.html",
+    thumbnail: "assets/thumbs/shapes-3d.svg",
+    thumbnailAlt: "A colorful box, half open, next to a square pyramid and a flat cube net",
+    featured: true
   }
 ];
