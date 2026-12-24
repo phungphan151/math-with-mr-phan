@@ -64,6 +64,15 @@ YouTube's player loads when a student first presses play. Until then the page sh
 
 YouTube videos don't play when you open the file by double-clicking. To test this page, run `python3 -m http.server` in this folder and open `http://localhost:8000/videos.html`.
 
+## Life and work, under the films on the Torch of Numbers page
+
+Under each film, students can read a short biography in English, Vietnamese or Spanish, with pictures and sources. The browser remembers the language.
+
+- The words, pictures and sources are in `data/biographies.js`. Every text is a list: English, Vietnamese, Spanish.
+- For a new film, add a block there, put its two pictures in `assets/biographies/`, and write the same name after `person:` in `data/films.js`. Without `person`, the film shows no biography.
+- Use only pictures that are free to share (public domain, CC0 or Creative Commons), and keep the credit and the link.
+- Then add 1 to the `?v=` of the files you changed in `torch-of-numbers.html`.
+
 ## The mathematicians on the Torch of Numbers page
 
 Tap one, and they introduce themselves. The words are in `data/mathematicians.js`, and the code is `js/mathematicians.js`.

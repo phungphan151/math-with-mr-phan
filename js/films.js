@@ -3,6 +3,8 @@
   YouTube's player loads only when a student presses play.
 */
 (() => {
+  const $ = (id) => document.getElementById(id);
+
   // YouTube answers with a tiny gray picture (120 wide) when a video is private.
   // With no answer at all, count the video as ready: its link still works.
   const isReady = (id) => new Promise((done) => {
@@ -44,9 +46,66 @@
     };
   }
 
+  /* ---------- The mathematician's life and work, under the film, in three languages ---------- */
+  const LANGS = ["en", "vi", "es"]; // the order of the texts in data/biographies.js
+  const LABELS = {
+    works: ["Important work", "Công trình tiêu biểu", "Obras importantes"],
+    note: ["Good to know", "Bạn nên biết", "Para saber más"],
+    sources: ["Sources", "Nguồn tham khảo", "Fuentes"],
+    picture: ["Picture", "Ảnh", "Imagen"],
+    license: ["License", "Giấy phép", "Licencia"]
+  };
+  const LANG_KEY = "torch-lang";
+  const langButtons = [...document.querySelectorAll("#bio-lang button")];
+  let lang = 0;
+  let person;
+  try {
+    const saved = localStorage.getItem(LANG_KEY) || (navigator.language || "").slice(0, 2);
+    lang = Math.max(0, LANGS.indexOf(saved));
+  } catch { /* private browsing: English */ }
+
+  const outLink = (text, href) => el("a", { href, target: "_blank", rel: "noopener" }, text);
+  // "**Bold words** and the rest"
+  const rich = (text) => text.split("**").map((part, i) => i % 2 ? el("strong", {}, part) : part);
+
+  function figure(className, { file, size, alt, caption, credit, link, license }) {
+    const source = el("small", {}, `${LABELS.picture[lang]}: `, outLink(credit, link));
+    if (license) source.append(" · ", outLink(LABELS.license[lang], license));
+    return el("figure", { className },
+      el("img", { src: `assets/biographies/${file}`, alt: alt[lang], width: size[0], height: size[1], loading: "lazy" }),
+      el("figcaption", {}, caption[lang], source));
+  }
+
+  function showBio() {
+    const bio = window.BIOGRAPHIES[person];
+    $("bio").hidden = !bio;
+    if (!bio) return;
+    $("bio").lang = LANGS[lang];
+    langButtons.forEach((b) => b.setAttribute("aria-pressed", b.lang === LANGS[lang]));
+    $("bio-name").textContent = bio.name[lang];
+    $("bio-dates").textContent = bio.dates[lang];
+    $("bio-body").replaceChildren(
+      figure("bio-portrait", bio.portrait),
+      el("div", { className: "bio-life" },
+        ...bio.life.map((p) => el("p", {}, p[lang])),
+        el("div", { className: "bio-note" }, el("h3", {}, LABELS.note[lang]), el("p", {}, bio.note[lang]))),
+      el("div", { className: "bio-works" },
+        el("h3", {}, LABELS.works[lang]),
+        el("ul", {}, ...bio.works.map((w) => el("li", {}, ...rich(w[lang]))))),
+      figure("bio-work", bio.work),
+      el("div", { className: "bio-sources" },
+        el("h3", {}, LABELS.sources[lang]),
+        el("ul", {}, ...bio.sources.map((s) => el("li", {}, outLink(s.title, s.link))))));
+  }
+
+  langButtons.forEach((button, i) => button.addEventListener("click", () => {
+    lang = i;
+    try { localStorage.setItem(LANG_KEY, LANGS[i]); } catch { /* works until the next page */ }
+    showBio();
+  }));
+
   /* ---------- Search, and one film per page ---------- */
   const films = window.FILMS;
-  const $ = (id) => document.getElementById(id);
   const search = $("film-search");
   const slider = $("film-slider");
   let found = films; // the films that match the search
@@ -71,6 +130,8 @@
     const { main, text } = filmParts(film);
     $("film-main").replaceChildren(...main);
     $("film-text").replaceChildren(...text);
+    person = film.person;
+    showBio();
     if (page !== from) main[0].classList.add(page > from ? "from-right" : "from-left");
   }
 
