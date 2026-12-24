@@ -36,6 +36,8 @@ The Proportional Relationships simulation uses the same icons from `lucide-react
 
 `js/lesson.js` and `css/lesson.css` build the rest of a simulation: the tabs, the step-by-step player, the arrow boxes, Practice with 10 questions, Vocabulary and the Guide. Decimals, Square Root, Cube Root and Linear Equations use them. To start a new simulation the quick way, copy `sims/linear-equations`: its math is in `math.js`, its words in `words.js`, and its own pictures in `line.js`. Cube Root has only an `index.html`; it uses the files in `sims/square-root`.
 
+`js/plane.js` and `css/plane.css` draw a coordinate plane with dots and lines to drag. Coordinate Plane and Systems of Linear Equations use them.
+
 The search box on the Simulations page looks in the title, description, topic, grades and `keywords` in `data/simulations.js`.
 
 The menu and footer for all simulations are in `js/app-shell.js`. The seven website pages have their own copy, so if you add or rename a page, change both.

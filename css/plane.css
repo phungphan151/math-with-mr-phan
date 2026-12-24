@@ -1,0 +1,15 @@
+/* The coordinate plane from js/plane.js. x is blue and y is green. */
+.plane{max-width:500px;margin:10px auto 0;overflow:visible}
+.plane .cell{stroke:var(--line);stroke-width:1}.plane .axis{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.plane text{font-size:14px;fill:var(--mut);text-anchor:middle;dominant-baseline:central}
+.plane text.ax{font-size:20px;fill:var(--a)}.plane text.ay{font-size:20px;fill:var(--r)}
+.plane .line{stroke:var(--d);stroke-width:4.5;stroke-linecap:round;fill:none}.plane .line.two{stroke:var(--b)}
+.plane text.tag{font-size:19px;fill:var(--ink);stroke:var(--card);stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+.plane .pt{fill:var(--l);stroke:var(--card);stroke-width:2.5}
+.plane .grab{fill:transparent;cursor:grab;touch-action:none}.plane .halo{fill:var(--l);opacity:.22}
+.plane .grab:focus-visible{outline:none;stroke:var(--P);stroke-width:3}
+.plane.mini{max-width:210px;margin:0 auto}.plane.mini text{font-size:21px}.mini .axis{stroke-width:3}.mini .line{stroke-width:7}.mini .pt{r:14px}
+.opt .plane{pointer-events:none}
+.pic .plane{max-width:330px}
+.say{text-align:center;min-height:2.8em;margin-top:12px}
+.chips button.wide{min-width:0;font-family:var(--head)}

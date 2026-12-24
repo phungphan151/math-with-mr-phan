@@ -19,7 +19,7 @@ const { phonemize } = await import(require.resolve("phonemizer"));
 
 const VOICE = "af_heart", SPEED = 0.88;
 // Words the voice would read wrongly, spelled the way they sound.
-const SPEAK = { "3D shape": "three dee shape", "Pi": "pie", "x-axis": "ex axis", "y-axis": "why axis", "Pre-image": "pre image" };
+const SPEAK = { "3D shape": "three dee shape", "Pi": "pie", "x-axis": "ex axis", "y-axis": "why axis", "x-coordinate": "ex coordinate", "y-coordinate": "why coordinate", "Pre-image": "pre image" };
 // Words with the wrong stress, in the phonetic alphabet.
 const SOUNDS = {
   "Alternate interior angles": "ˈɔltəɹnət ɪntˈɪɹiəɹ ˈæŋɡəlz", "Linear equation": "lˈɪniəɹ ɪkwˈeɪʒən", "Simplest form": "sˈɪmpləst fˈɔːɹm",

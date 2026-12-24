@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coordinate Plane: Points and Quadrants | Math with Mr. Phan</title>
+<meta name="description" content="Drag a dot to see what a point (x, y) means, explore Quadrants I to IV, plot points and practice. Grades 5–8, five languages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Kantumruy+Pro:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../../css/lesson.css?v=2">
+<link rel="stylesheet" href="../../css/plane.css?v=1">
+<link rel="stylesheet" href="coordinate.css?v=1">
+<link rel="stylesheet" href="../../css/app-shell.css?v=2">
+<script src="../../js/sim-kit.js?v=4"></script>
+<script src="../../js/app-shell.js" defer></script>
+<script src="../../js/lesson.js?v=3" defer></script>
+<script src="../../js/plane.js?v=1" defer></script>
+<script src="math.js?v=1" defer></script>
+<script src="words.js?v=1" defer></script>
+<script src="coordinate.js?v=1" defer></script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+  <h1 data-i="title">Coordinate Plane</h1>
+  <div id="bar"></div>
+
+  <section id="point">
+    <div class="duo wide">
+      <div class="card">
+        <div id="g1"></div>
+        <p class="sub mid" data-i="dragIt"></p>
+      </div>
+      <div class="card">
+        <p class="big" id="xy" aria-live="polite"></p>
+        <div class="ctrl"><div id="bx"></div><div id="by"></div></div>
+        <div id="play"></div>
+        <ol class="steps" id="list" aria-live="polite"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="quad">
+    <div class="duo wide">
+      <div class="card">
+        <div id="g2"></div>
+        <p class="sub mid" data-i="dragIt"></p>
+      </div>
+      <div class="card">
+        <div id="where" aria-live="polite"></div>
+        <div id="tour"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plot">
+    <div class="card one">
+      <h2 class="mid" id="task" aria-live="polite" tabindex="-1"></h2>
+      <div id="g3"></div>
+      <div class="row"><button class="primary" id="check" data-quiet></button></div>
+      <p class="say" id="said" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+<site-footer></site-footer>
+</body>
+</html>

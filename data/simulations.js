@@ -242,5 +242,27 @@ window.SIMULATIONS = [
     thumbnailAlt: "A small house and a bigger copy of the same house, with the scale 1 cm = 3 ft",
     keywords: "map, blueprint, scale factor, enlargement, reduction, similar figures, proportional, floor plan",
     featured: true
+  },
+  {
+    title: "Coordinate Plane: Points and Quadrants",
+    description: "Drag a dot to see what a point (x, y) means, explore Quadrants I to IV, plot points and practice. Five languages.",
+    topic: "Number Sense",
+    grades: "Grades 5–8",
+    path: "sims/coordinate-plane/index.html",
+    thumbnail: "assets/thumbs/coordinate-plane.svg",
+    thumbnailAlt: "A coordinate plane with four colored quadrants and a walk from the origin to the point (3, 3)",
+    keywords: "ordered pair, x-axis, y-axis, origin, plotting points, graph, grid, coordinates, quadrant",
+    featured: true
+  },
+  {
+    title: "Systems of Linear Equations",
+    description: "Move two lines and see where they cross, take blocks away to find x and y, and solve any system by substitution or elimination, step by step. Five languages.",
+    topic: "Expressions & Equations",
+    grades: "Grade 8",
+    path: "sims/systems/index.html",
+    thumbnail: "assets/thumbs/systems.svg",
+    thumbnailAlt: "Two lines on a graph that cross at the point (1, 2)",
+    keywords: "simultaneous equations, substitution, elimination, intersection, no solution, infinitely many solutions, two variables",
+    featured: true
   }
 ];

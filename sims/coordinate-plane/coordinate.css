@@ -1,0 +1,15 @@
+/* One light color for each quadrant. The quadrant with the dot is darker. */
+.zone{opacity:.45}.zone.on{opacity:1}
+.z1{fill:var(--as)}.z2{fill:var(--rs)}.z3{fill:var(--bs)}.z4{fill:var(--ls)}
+.plane text.num{font-size:42px;opacity:.38;fill:var(--ink)}.plane text.num.on{opacity:.9}
+.plane text.num,.plane text.sgn{stroke:var(--card);stroke-width:5;stroke-opacity:.55;paint-order:stroke}
+.plane text.sgn{font-size:18px;opacity:.75;fill:var(--ink)}.plane text.sgn.on{opacity:1}
+.walk{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.walk.x{stroke:var(--a)}.walk.y{stroke:var(--r)}
+.plane text.tag.x{fill:var(--a)}.plane text.tag.y{fill:var(--r)}
+.walk.go{stroke-dasharray:260;animation:go .7s ease-out both}
+@keyframes go{from{stroke-dashoffset:260}}
+#where{text-align:center;display:grid;gap:8px;align-content:center;min-height:190px}
+#where h2{font-size:32px}#where p:not(.big){font-size:19px}
+.card.one{max-width:640px;margin:0 auto}.one .plane{max-width:450px}.one .row{margin-top:12px}
+.words .plane{max-width:180px}
+.words .hot{stroke:var(--d);stroke-width:9;stroke-linecap:round}

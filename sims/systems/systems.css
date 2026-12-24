@@ -1,0 +1,43 @@
+/* Line 1 is purple and line 2 is orange. x is blue, y is green, and the solution is pink. */
+.plane .grab.ln-hit{fill:none;stroke:transparent;stroke-width:34}
+.plane .grab.ln-hit:focus-visible{stroke:var(--P);stroke-opacity:.25;stroke-width:22}
+.plane .line.over{stroke-dasharray:14 14}
+.ln{border:2.5px solid currentColor;border-radius:16px;padding:6px 10px 12px;margin-bottom:12px}
+.ln .big{font-size:27px;color:currentColor}.ln .ctrl{margin-top:4px}
+#found{min-height:7.6em;text-align:center}#found h3{margin-bottom:4px}
+.card.one{max-width:720px;margin:0 auto}
+/* Blocks */
+#rows{display:grid;gap:14px}
+.brow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;min-height:76px;border:2px solid var(--line);border-radius:16px;padding:8px}
+.blk{display:grid;place-items:center;width:52px;height:52px;border:2.5px solid var(--ink);border-radius:12px;font:600 26px/1 Fredoka,sans-serif}
+.blk.x{background:var(--as);color:var(--a)}.blk.y{background:var(--rs);color:var(--r)}
+.blk.same{outline:4px solid var(--l);outline-offset:1px}
+.blk.gone{opacity:.16;border-style:dashed;animation:gone .7s ease-in both}
+@keyframes gone{from{opacity:1;transform:none}50%{opacity:1;transform:translateY(-10px)}}
+.blk.still{animation:none}
+.blk.new{animation:pop .5s ease-out both}
+@keyframes pop{from{transform:scale(.4) rotate(-20deg)}60%{transform:scale(1.15)}}
+.sum{font:600 28px/1.2 Fredoka,sans-serif;margin-left:4px}
+#tell h3,#now h3{font-size:22px}#tell{min-height:5.4em}#now{min-height:4.4em}
+/* Solve */
+#typed{display:grid;gap:10px}
+.type{display:flex;align-items:center;justify-content:center;gap:7px;font:600 25px/1 Fredoka,sans-serif}
+.type input{width:58px;height:50px;font-size:21px}
+#paper table{border-collapse:separate;border-spacing:0 5px;margin:4px auto 0;font:600 23px/1.5 Fredoka,sans-serif;white-space:nowrap}
+#paper td{padding:1px 3px;text-align:right}#paper td:nth-child(2):nth-last-child(4){width:1%}#paper td.eq{padding:1px 7px}#paper td.rhs{text-align:left}
+#paper td.tip{font:700 15px/1.2 Nunito,"Kantumruy Pro","Khmer OS",sans-serif;color:var(--mut);text-align:left;padding-left:10px}
+#paper tr.on td{background:var(--soft)}#paper tr.on td:first-child{border-radius:10px 0 0 10px}#paper tr.on td:last-child{border-radius:0 10px 10px 0}
+#paper tr.rule td{border-top:3px solid var(--ink)}
+#paper .cut{position:relative}#paper .cut::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;border-top:3.5px solid var(--l);transform:rotate(-14deg);animation:cut .5s ease-out both;transform-origin:left}
+@keyframes cut{from{right:100%}}
+#paper .in td{animation:rv .4s ease-out both}
+.ans{font:600 27px/1.3 Fredoka,sans-serif;color:var(--l)}
+.words .plane{max-width:180px}.words .ex{font-size:20px}
+.pic .two-eq{font:600 25px/1.5 Fredoka,sans-serif}
+@media(max-width:600px){.blk{width:44px;height:44px}.sum{font-size:24px}#paper table{font-size:20px}#paper td.tip{padding-left:4px;font-size:14px}.type input{width:52px}.type{gap:5px}}
+.plane .pt.l1{fill:var(--d);r:6.5px}.plane .pt.l2{fill:var(--b);r:6.5px}
+.huge{font-size:40px}
+/* On a phone, slope and y-intercept stay side by side. */
+@media(max-width:600px){.ln{padding:6px 6px 8px}.ln .ctrl{flex-wrap:nowrap;gap:6px}.ln .stepbox{flex:1 1 0;padding:4px 2px 5px;gap:1px}.ln .stepbox>.name{font-size:14px}.ln .stepbox button{width:40px}}
+#paper{overflow-x:auto}
+@media(max-width:350px){.ln .ctrl{flex-wrap:wrap}.ln .stepbox{flex:0 1 auto}#paper table{font-size:16px}#paper td.eq{padding:1px 4px}}
