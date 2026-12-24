@@ -25,3 +25,12 @@
 .pts legend{padding:0 6px;font-size:15px}
 .pts .stepbox .num{min-width:1.6em}
 @media(max-width:600px){.pts fieldset{flex-wrap:wrap;gap:6px;padding:2px 5px 8px}.pts .stepbox{gap:2px;padding:4px}.pts .stepbox button{width:40px;height:44px}.pts .stepbox .num{min-width:1.3em;font-size:26px}}
+/* Vocabulary pictures */
+.words .ex:has(.huge){margin:auto 0;padding:10px 0}
+.huge{font-size:36px}.key{font-size:19px}
+.words .word.plane{max-width:270px;margin:4px auto}
+.word .line.quiet{stroke-width:3;opacity:.4}
+.word .step.quiet{stroke:var(--mut);stroke-width:2.5;stroke-dasharray:5 6}
+.word .step.loud{stroke-width:7;stroke-linejoin:round}
+.word .pt.big{r:11px}
+.word text.tag{font-size:21px}

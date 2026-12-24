@@ -64,8 +64,23 @@ export function useMuted() {
   return [value, toggle] as const;
 }
 
-/** Reads an English word aloud with the device's own voice, even when the sound effects are off. */
+let clip: HTMLAudioElement | undefined;
+
+/** Reads an English word aloud from the site's recordings (assets/words), even when the sound effects are off. A word without one uses the device's own voice. */
 export function speak(text: string) {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if (clip) {
+    clip.onerror = null;
+    clip.pause();
+  }
+  clip = new Audio(`../../assets/words/${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.mp3?v=1`);
+  clip.onerror = () => deviceVoice(text);
+  clip.play().catch(() => {
+    /* onerror takes care of a missing file */
+  });
+}
+
+function deviceVoice(text: string) {
   if (!("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);

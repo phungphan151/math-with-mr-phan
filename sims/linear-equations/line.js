@@ -42,9 +42,35 @@ const table = (rows) => `<table class="val"><tr><th class="a">x</th>${rows.map((
 
 /* ---------- The page ---------- */
 const S = { rise: 2, run: 1, b: 1, base: false }, D = { x1: -2, y1: -3, x2: 2, y2: 5 };
-const vocab = [["Lin", eq([2, 1], [1, 1])], ["Form", `y = ${tint("d", "m")}x + ${tint("b", "b")}`], ["Slope", () => `m = ${frac(L.t("rise"), L.t("run"))}`], ["Int", () => svg(grid(true) + segment([1, 1], [4, 1], "line") + `<circle class="dotb" cx="${X(0)}" cy="${Y(4)}" r="16"/>`, "y-intercept", "mini")], ["Rise", () => svg(grid(true) + stair(-4, -4, 8, 8) + segment([1, 1], [0, 1], "line"), "rise", "mini")], ["Run", () => svg(grid(true) + stair(-6, -3, 12, 6) + segment([1, 2], [0, 1], "line"), "run", "mini")], ["Coef", `y = ${tint("d", "3")}x + 5`], ["Const", `y = 3x + ${tint("b", "5")}`], ["Prop", () => svg(grid(true) + segment([2, 1], [0, 1], "line") + `<circle class="dotb" cx="${X(0)}" cy="${Y(0)}" r="16"/>`, "y = 2x", "mini")]];
+// Vocabulary pictures: a close-up of the graph. Only the part the word names is thick and bright.
+const v = (x, y) => `${26 + (x + 1) * 34} ${12 + (6 - y) * 34}`, vx = (x) => 26 + (x + 1) * 34, vy = (y) => 12 + (6 - y) * 34;
+function closeUp(from, to, extra, quiet) {
+  let s = "";
+  for (let i = -1; i <= 6; i += 1) s += `<path class="cell" d="M${v(i, -1)}V${vy(6)}M${v(-1, i)}H${vx(6)}"/>`;
+  return `<svg class="fig plane word" viewBox="0 0 290 262" aria-hidden="true">${s}<path class="axis" d="M${v(-1, 0)}H${vx(6.2)}M${v(0, -1)}V${vy(6.2)}"/><path class="line${quiet ? " quiet" : ""}" d="M${v(...from)}L${v(...to)}"/>${extra}</svg>`;
+}
+const spot = (x, y, cls = "") => `<circle class="pt ${cls}" cx="${vx(x)}" cy="${vy(y)}" r="8"/>`;
+const tag = (x, y, cls, text) => `<text class="tag ${cls}" x="${x}" y="${y}">${text}</text>`;
+// A straight arrow. name is "rise" or "run"; quiet draws it as a thin dashed line.
+function arrow(name, quiet) {
+  const up = name === "rise", cls = `step ${name}${quiet ? " quiet" : " loud"}`;
+  if (quiet) return `<path class="${cls}" d="${up ? `M${v(4, 1)}V${vy(4)}` : `M${v(0, 1)}H${vx(4)}`}"/>`;
+  const head = up ? `M${vx(4) - 9} ${vy(4) + 24}L${vx(4)} ${vy(4) + 11}L${vx(4) + 9} ${vy(4) + 24}` : `M${vx(4) - 24} ${vy(1) - 9}L${vx(4) - 11} ${vy(1)}L${vx(4) - 24} ${vy(1) + 9}`;
+  return `<path class="${cls}" d="${up ? `M${v(4, 1)}V${vy(4) + 13}` : `M${v(0, 1)}H${vx(4) - 13}`}${head}"/>` + (up ? tag(vx(4) + 46, vy(2.5), "rise-t", "rise = 3") : tag(vx(2), vy(1) + 21, "run-t", "run = 4"));
+}
+const triangle = (rise, run) => closeUp([-1, .25], [6, 5.5], arrow("run", !run) + arrow("rise", !rise) + spot(0, 1) + spot(4, 4), !(rise && run));
+const key = (c, what, name) => `<div class="key ${c}">${what} = ${L.t(name).toLowerCase()}</div>`;
+const vocab = [
+  ["Lin", () => closeUp([-1, -1], [2.5, 6], spot(0, 1) + spot(1, 3) + spot(2, 5)) + eq([2, 1], [1, 1])],
+  ["Form", () => `<div class="huge">y = ${tint("d", "m")}x + ${tint("b", "b")}</div>${key("d", "m", "vSlope")}${key("b", "b", "vInt")}`],
+  ["Slope", () => `${triangle(true, true)}${nb(`${tint("d", "m")} = ${frac(tint("r", "rise"), tint("a", "run"))} = ${frac(tint("r", 3), tint("a", 4))}`)}`],
+  ["Int", () => closeUp([-1, 2], [3, 6], spot(0, 3, "b big") + tag(vx(0) + 40, vy(3) + 8, "b-t", "(0, 3)")) + eq([1, 1], [3, 1], true)],
+  ["Rise", () => triangle(true, false)], ["Run", () => triangle(false, true)],
+  ["Coef", () => `<div class="huge">y = ${tint("d", "3")}x + 5</div>${key("d", "3", "vCoef")}`], ["Const", () => `<div class="huge">y = 3x + ${tint("b", "5")}</div>${key("b", "5", "vConst")}`],
+  ["Prop", () => closeUp([-.5, -1], [3, 6], spot(0, 0, "b big") + tag(vx(0) + 42, vy(0) - 17, "b-t", "(0, 0)")) + eq([2, 1], [0, 1], true)],
+];
 const L = SimLesson({
-  id: "linear", version: "1.0.0", words: window.LINE_WORDS, tabs: ["see", "two"], guide: 4, vocab,
+  id: "linear", version: "1.0.1", words: window.LINE_WORDS, tabs: ["see", "two"], guide: 4, vocab,
   draw: () => { drawLine(P.at); drawTwo(T.at); }, round: () => M.round({ q, eq, n: minus, p: paren, f: frac, x: xTerm, plot, table }),
 });
 const { t } = L;

@@ -231,5 +231,16 @@ window.SIMULATIONS = [
     thumbnailAlt: "The line y = 2x + 1 on a graph, with an orange y-intercept and a rise and run triangle",
     keywords: "slope intercept form, y-intercept, graphing lines, linear function, gradient",
     featured: true
+  },
+  {
+    title: "Scale Drawing",
+    description: "Read a floor plan and find real sizes with a scale. Make shapes bigger and smaller with a scale factor, draw to scale on a grid, and practice. Five languages.",
+    topic: "Geometry",
+    grades: "Grade 7",
+    path: "sims/scale-drawing/index.html",
+    thumbnail: "assets/thumbs/scale-drawing.svg",
+    thumbnailAlt: "A small house and a bigger copy of the same house, with the scale 1 cm = 3 ft",
+    keywords: "map, blueprint, scale factor, enlargement, reduction, similar figures, proportional, floor plan",
+    featured: true
   }
 ];

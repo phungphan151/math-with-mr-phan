@@ -1,0 +1,33 @@
+/* Blue is the drawing or the original, green is the real thing or the copy, orange is the scale, purple is the result. */
+.plane-g{touch-action:manipulation}
+.cell{stroke:var(--line);stroke-width:1.2}
+#house{margin-top:8px}
+.room{cursor:pointer}
+.room rect{fill:var(--card);stroke:var(--ink);stroke-width:4}
+.room.on rect{fill:var(--as);stroke:var(--a);stroke-width:7}
+.room:hover rect{fill:var(--soft)}.room.on:hover rect{fill:var(--as)}
+.room:focus{outline:none}.room:focus-visible rect{stroke:var(--P);stroke-width:8}
+.room text{text-anchor:middle;font-size:17px;fill:var(--ink)}.room .em{font-size:36px}
+.dim{fill:none;stroke:var(--a);stroke-width:4;stroke-linecap:round}
+.fig text.cm{fill:var(--a);font-size:23px;text-anchor:middle}.fig text.ft{fill:var(--r);font-size:23px;text-anchor:middle}
+.one{fill:var(--bs);stroke:var(--b);stroke-width:3}
+.fig text.one-t{fill:var(--b);stroke:none;font-size:18px;dominant-baseline:central}
+.orig{fill:var(--as);stroke:var(--a);stroke-width:5;stroke-linejoin:round}.copy{fill:var(--rs);stroke:var(--r);stroke-width:5;stroke-linejoin:round}
+.fig text.lab{font-size:23px;text-anchor:middle;dominant-baseline:central;stroke:var(--card);stroke-width:5;paint-order:stroke}
+.fig text.lab.o{fill:var(--a)}.fig text.lab.c{fill:var(--r)}
+.val{border-collapse:collapse;margin:12px auto 0;width:100%;font:600 19px/1.35 Fredoka,"Kantumruy Pro","Khmer OS",sans-serif}
+.val th,.val td{border:2px solid var(--line);padding:5px 3px;text-align:center}
+.val th{font-size:15px}
+.val .a{background:var(--as)}.val .r{background:var(--rs)}.val .hit{box-shadow:inset 0 0 0 3px var(--d)}
+.val .b{white-space:nowrap}
+#kind{margin-top:0}#kind .big{display:block;font-size:30px}#why2{margin-top:12px}
+.toggle{min-height:52px}
+.row.gap{margin-top:16px}
+#board{max-width:540px;margin:8px auto 0;touch-action:none}
+#first .fig{max-width:300px;margin:6px auto}
+.grab{fill:transparent;cursor:grab}.halo{fill:var(--d);opacity:.25}.knob{fill:var(--d);stroke:var(--card);stroke-width:3}
+.grab:focus{outline:none}.grab:focus-visible{stroke:var(--P);stroke-width:4}
+.opt .fig{max-width:210px;margin:0 auto}
+.words .fig{max-width:230px}
+.words .ex:not(:has(.fig)){margin:auto 0;padding:10px 0;font-size:30px}
+@media(max-width:600px){.fig text.lab{font-size:30px}.fig text.cm,.fig text.ft{font-size:28px}.room text{font-size:20px}.val{font-size:17px}.val th{font-size:14px}}

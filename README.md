@@ -30,7 +30,7 @@ Then put `<site-header></site-header>` right after `<body>` and `<site-footer></
 - Back link: `<a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>`. The words "to all simulations" hide on narrow screens.
 - Icons in HTML: `<i data-icon="help"></i>`. In JavaScript: `SimKit.icon("soundOn")`. The names are `back`, `prev`, `next`, `up`, `down`, `play`, `pause`, `replay`, `help`, `soundOn` and `soundOff`.
 - Put the buttons above the lesson in this order: tabs, Back, Guide, sound, language. Give the sound button `class="ico-only"`.
-- Speaker button for a word in Vocabulary: `SimKit.sayButton("Numerator", "Hear “Numerator”")`. It reads the English word with the device's own voice. Put it in `<h3 class="vterm"><span>word</span>…</h3>` to place it on the right.
+- Speaker button for a word in Vocabulary: `SimKit.sayButton("Numerator", "Hear “Numerator”")`. It plays the recording `assets/words/numerator.mp3`. A word without a recording uses the device's own voice. Put it in `<h3 class="vterm"><span>word</span>…</h3>` to place it on the right.
 
 The Proportional Relationships simulation uses the same icons from `lucide-react`, and the same classes.
 
@@ -50,6 +50,7 @@ Then add 1 to the number after `data/videos.js?v=` in `videos.html`, so browsers
 
 - The list shows 3 episodes at a time. To change that, edit `PER_PAGE` in `js/videos.js`.
 - What Mr. Phan, Math Monster and Mr. Calculator say when you tap them: `data/cast-lines.js`. A few lines are different on the Quick Lessons page. Their voices are in `assets/voices/`.
+- Vocabulary voices: add new English words to `apps-src/character-voices/words.json`, then run `node apps-src/character-voices/make-word-voices.mjs` in this folder. It makes only the missing ones. You can also record a word yourself and save it as `assets/words/scale-factor.mp3` (small letters, `-` for spaces). When you replace a recording, add 1 to `.mp3?v=` in `js/sim-kit.js` and in `apps-src/proportional-relationships/src/lib/sound.ts` (then build that app again), and to `js/sim-kit.js?v=` in the simulations.
 - Character voices: after changing words, run `node apps-src/character-voices/make-voices.mjs` in this folder. It makes the sounds with the cartoon voices and needs the `videos/mrphan-promo-reel` project and ffmpeg. Then add 1 to `?v=` after `.mp3` in `js/cast.js`.
 - Their pictures: `assets/characters/`, drawn with the same code as the cartoons. Each file is a strip of 6 poses. `peek.webp` is Mr. Phan, who walks out from behind his photo on the About me page and waves (10 poses).
 - "Meet the characters", at the bottom of Everyday Math Adventures: the words are in `videos.html`.

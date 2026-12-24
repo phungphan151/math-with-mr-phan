@@ -40,11 +40,9 @@ export function Vocabulary() {
                   {t(word)}
                   {t(word) !== word && <span lang="en" className="block font-body text-base font-bold text-g-dark">{word}</span>}
                 </span>
-                {"speechSynthesis" in window && (
-                  <button type="button" className="say-btn" onClick={(e) => { speak(word); const b = e.currentTarget; b.classList.remove("talk"); void b.offsetWidth; b.classList.add("talk"); }} aria-label={t("Hear “{word}”", { word })} title={t("Hear “{word}”", { word })}>
+                <button type="button" className="say-btn" onClick={(e) => { speak(word); const b = e.currentTarget; b.classList.remove("talk"); void b.offsetWidth; b.classList.add("talk"); }} aria-label={t("Hear “{word}”", { word })} title={t("Hear “{word}”", { word })}>
                     <Volume2 className="ico" strokeWidth={2.5} aria-hidden />
                   </button>
-                )}
               </dt>
               <dd className="mt-2"><T>{t(meaning)}</T></dd>
             </div>

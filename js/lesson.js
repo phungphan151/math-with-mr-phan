@@ -46,7 +46,7 @@
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 
   /* ---------- Pieces of math ---------- */
-  const frac = (n, d) => `<span class="frac" role="img" aria-label="${n}/${d}"><span>${n}</span><span>${d}</span></span>`;
+  const frac = (n, d) => `<span class="frac" role="img" aria-label="${`${n}/${d}`.replace(/<[^>]+>/g, "")}"><span>${n}</span><span>${d}</span></span>`;
   const nb = (s) => `<span class="nb">${s}</span>`;
   const tint = (c, x) => `<b class="${c}">${x}</b>`;
   const minus = (x) => String(x).replace("-", "−");

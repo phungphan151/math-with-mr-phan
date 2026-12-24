@@ -8,7 +8,7 @@
   set the Proportional Relationships simulation uses.
 
   Words: SimKit.sayButton("Percent", label) gives a speaker button that reads the word in
-  English. label is what screen readers say, in the student's language.
+  English, from the recording assets/words/percent.mp3. label is what screen readers say, in the student's language.
 
   Notes: SimKit.note(520, .12, .3) plays one soft note: pitch, length, and how long to wait
   before it starts (in seconds), so notes can follow each other.
@@ -30,7 +30,9 @@
   };
   const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${shapes[name]}</svg>`;
 
-  // Reads English words aloud with the device's own voice. Nothing is sent anywhere.
+  // Reads English words aloud from the recordings in assets/words. A word without one uses the device's own voice.
+  const WORDS = new URL("../assets/words/", document.currentScript.src).href;
+  let clip;
   const canSpeak = "speechSynthesis" in window;
   let voice = null;
   const pickVoice = () => {
@@ -39,19 +41,24 @@
   };
   if (canSpeak) { pickVoice(); speechSynthesis.addEventListener?.("voiceschanged", pickVoice); }
   function speak(text, btn) {
+    if (btn) { btn.classList.remove("talk"); void btn.offsetWidth; btn.classList.add("talk"); }
+    if (canSpeak) speechSynthesis.cancel();
+    if (clip) { clip.onerror = null; clip.pause(); }
+    clip = new Audio(`${WORDS}${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.mp3?v=1`);
+    clip.onerror = () => deviceVoice(text);
+    clip.play().catch(() => { /* onerror takes care of a missing file */ });
+  }
+  function deviceVoice(text) {
     if (!canSpeak) return;
-    speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-US";
     u.rate = 0.9;
     if (voice) u.voice = voice;
     speechSynthesis.speak(u);
-    if (btn) { btn.classList.remove("talk"); void btn.offsetWidth; btn.classList.add("talk"); }
   }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const sayButton = (word, label = `Hear “${word}”`) => canSpeak
-    ? `<button type="button" class="say-btn" data-say="${esc(word)}" data-quiet aria-label="${esc(label)}" title="${esc(label)}">${icon("soundOn")}</button>`
-    : "";
+  const sayButton = (word, label = `Hear “${word}”`) =>
+    `<button type="button" class="say-btn" data-say="${esc(word)}" data-quiet aria-label="${esc(label)}" title="${esc(label)}">${icon("soundOn")}</button>`;
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-say]");
     if (b) speak(b.dataset.say, b);
