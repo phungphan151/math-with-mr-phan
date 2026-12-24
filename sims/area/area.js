@@ -94,6 +94,7 @@ const stage = new AreaStage($("#stage"), {
   change: (d) => setDims(d),
   words: () => {
     const d = dims(), L = Object.fromEntries(NAMES[S.key].map((n) => [n, `${letter(n)} = ${show(n, d[n])}`]));
+    if (S.key === "trap") L.sum = `<tspan class="b">a</tspan> + <tspan class="a">b</tspan> = ${d.a + d.b}`;
     if (S.key === "equi") L.h = `h ≈ ${(d.a * .8660254).toFixed(1)}`;
     if (S.key === "para") { const s = Math.hypot(d.k, d.h); L.s = Number.isInteger(s) ? `${s}` : `≈ ${s.toFixed(1)}`; }      // the slanted side, which is not the height
     L.stage = `${t(S.key)}: ${NAMES[S.key].map((n) => `${wordOf(S.key, n)} ${show(n, d[n])}`).join(", ")}`;
@@ -126,22 +127,26 @@ function drawDims() {
   }; }));
 }
 // Which words a kind of shape uses: some kinds have their own sentence.
-const SPECIAL = ["square2w", "right0w", "right1w", "iso0w", "equi0w", "equi2w"];
+const SPECIAL = ["square2w", "right0w", "right1w", "iso0w", "equi0w", "equi2w", "trapFlat1w"];
 function stepWords(i) {
-  const { key, group } = S, d = dims(), T = group === "tri" ? M.triangleOf(key, d) : d;
+  const { key, group } = S, d = dims(), last = M.last(key, d), T = group === "tri" ? M.triangleOf(key, d) : d;
   const l = { b: B(key === "equi" ? "a" : "b"), h: H(key === "right" ? "a" : "h"), r: H("r"), a: O("a"), k: K3, q: frac(root(3), 4), n: S.n };
   const [x, y] = key === "square" ? [d.s, d.s] : [d.l, d.w];
   if (group === "rect") Object.assign(l, { x: B(x), y: (key === "square" ? B : H)(y) });
   if (group === "tri") l.m = key === "equi" ? nb(`${B(d.a)} × ${K3} × ${B(d.a)}`) : nb(`${B(T.b)} × ${H(T.h)} = ${T.b * T.h}`);
+  l.base = group === "trap" ? `${O("a")} + ${B("b")}` : l.b;
   if (group === "trap") l.m = nb(`(${O(d.a)} + ${B(d.b)}) × ${H(d.h)} = ${(d.a + d.b) * d.h}`);
   if (group === "semi" || group === "sector") l.m = nb(`π${H("r²")} = ${A(`${d.r * d.r === 1 ? "" : d.r * d.r}π`)}`);
   if (group === "sector") { const f = M.make(d.q, 360); Object.assign(l, { q: O("θ"), x: O(`${d.q}°`), f: frac(f.n, f.d) }); }
-  const title = { trap1: "tri1", trap2: "tri2", semi1: "tri1", semi2: "tri2" }[group + i] ?? group + i, own = `${key}${i}w`;
-  const m = i === M.last(key) ? eqA(FORMULA[key]) : group === "circle" && i === 2 ? nb(`${HALF} × 2π${H("r")} = ${B("πr")}`) : "";
-  return { t: t(title), why: t(SPECIAL.includes(own) ? own : `${group}${i}w`, l), m };
+  // Triangles and trapezoids: turn a copy, make a rectangle ("box", unless it is one already), take half.
+  const pair = group === "tri" || group === "trap", n = pair && last === 3 ? [0, 1, "box", 2][i] : i, flat = pair && last === 2 && i === 1;
+  if (n === "box") return { t: t("box"), why: t(T.k > T.b ? "boxsw" : "boxw", l), m: "" };
+  const title = { trap1: "tri1", trap2: "tri2", semi1: "tri1", semi2: "tri2" }[group + n] ?? group + n, own = flat && group === "tri" ? "right1w" : flat ? "trapFlat1w" : `${key}${n}w`;
+  const m = i === last ? eqA(FORMULA[key]) : group === "circle" && i === 2 ? nb(`${HALF} × 2π${H("r")} = ${B("πr")}`) : "";
+  return { t: t(title), why: t(SPECIAL.includes(own) ? own : `${group}${n}w`, l), m };
 }
 function drawSee() {
-  const { key, step } = S, d = dims(), w = work(key, d), last = M.last(key);
+  const { key, step } = S, d = dims(), w = work(key, d), last = M.last(key, d);
   $("#name").textContent = t(key);
   $("#also").textContent = key === "trap" ? t("trapezium") : "";
   $("#also").hidden = key !== "trap";
@@ -174,20 +179,20 @@ function stopPlay() { clearTimeout(timer); S.playing = false; }
 function goStep(n) {
   S.step = n;
   const wait = stage.show(n);
-  if (n === M.last(S.key)) [523, 659, 784].forEach((f, i) => beep(f, .16, wait / 1000 + i * .09));
+  if (n === M.last(S.key, dims())) [523, 659, 784].forEach((f, i) => beep(f, .16, wait / 1000 + i * .09));
   drawSee();
   return wait;
 }
-function run(n) { const wait = goStep(n), last = M.last(S.key); timer = setTimeout(() => { if (n < last) run(n + 1); else { stopPlay(); drawSee(); } }, wait + (n < last ? 1800 : 0)); }
+function run(n) { const wait = goStep(n), last = M.last(S.key, dims()); timer = setTimeout(() => { if (n < last) run(n + 1); else { stopPlay(); drawSee(); } }, wait + (n < last ? 1800 : 0)); }
 $("#play").onclick = () => {
   if (S.playing) { stopPlay(); return drawSee(); }
-  if (S.step === M.last(S.key)) { S.step = 0; stage.show(0, true); }
+  if (S.step === M.last(S.key, dims())) { S.step = 0; stage.show(0, true); }
   S.playing = true;
   $("#stage").scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" });
   run(S.step + 1);
 };
 $("#prev").onclick = () => { stopPlay(); goStep(Math.max(0, S.step - 1)); keepFocus($("#see .player"), $("#prev")); };
-$("#next").onclick = () => { stopPlay(); goStep(Math.min(M.last(S.key), S.step + 1)); keepFocus($("#see .player"), $("#next")); };
+$("#next").onclick = () => { stopPlay(); goStep(Math.min(M.last(S.key, dims()), S.step + 1)); keepFocus($("#see .player"), $("#next")); };
 
 /* ---------- Find the area ---------- */
 const F = { at: 0 }, END = 3;
@@ -320,6 +325,7 @@ function setLang(l) {
   store("area-lang", LG);
   $$("[data-i]").forEach((e) => { e.innerHTML = t(e.dataset.i); });
   $$("[data-ia]").forEach((e) => e.setAttribute("aria-label", t(e.dataset.ia)));
+  $("#news").innerHTML = [1, 2].map((n) => `<li>${t("news" + n)}</li>`).join("");
   $("#gl").innerHTML = [1, 2, 3, 4].map((n) => `<li>${t("g" + n)}</li>`).join("");
   soundText();
   drawChoose();

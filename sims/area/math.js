@@ -14,7 +14,8 @@
     trap: { a: [2, 7, 4], b: [3, 8, 7], h: [2, 6, 4], k: [0, 3, 1] },
     circle: { r: [1, 6, 3] }, semi: { r: [1, 6, 4] }, sector: { r: [2, 6, 4], q: [30, 330, 90] },      // q is the angle θ, in steps of 15°
   };
-  const LAST = { circle: 3 }, last = (key) => LAST[key] ?? 2;       // the number of the last step
+  // The number of the last step. Two triangles or trapezoids need one more step when they don't make a rectangle right away.
+  const last = (key, d) => key === "circle" || (GROUPS.tri.includes(key) || key === "trap") && triangleOf(key, d).k !== 0 ? 3 : 2;
   const SLICES = [8, 16, 32, 64];
   const start = (key) => Object.fromEntries(Object.entries(DIMS[key]).map(([k, v]) => [k, v[2]]));
   // How far a measurement can go right now. Some depend on the base.
@@ -54,6 +55,30 @@
     const xs = pts.map((q) => q[0]), C = [(Math.min(...xs) + Math.max(...xs)) / 2, pts[n - 1][1] / 2];
     const M = [(pts[1][0] + pts[2][0]) / 2, (pts[1][1] + pts[2][1]) / 2], T = [2 * (M[0] - C[0]) * e, 2 * (M[1] - C[1]) * e];
     return pts.map(([x, y]) => [C[0] + (x - C[0]) * cos - (y - C[1]) * sin + T[0], C[1] + (x - C[0]) * sin + (y - C[1]) * cos + T[1]]);
+  }
+  /* The turned copy and the shape make a parallelogram. Cut it straight up along the height, and move what sticks out by the
+     whole base: now it is a rectangle from x = from, with the height on one side. When the top leans past the base (k > b), a
+     piece sticks out on both sides. A piece is { pts, copy, by }: its corners before the move, whether it is from the copy,
+     and how far it moves. */
+  function boxed(key, d) {
+    const { k } = triangleOf(key, d), base = key === "trap" ? d.a + d.b : triangleOf(key, d).b, from = k < base ? k : k - base, pieces = [];
+    [corners(key, d), turnedCopy(key, d, 1)].forEach((shape, i) => {
+      for (const n of [-1, 0, 1]) {
+        const pts = strip(shape, from - n * base, from - (n - 1) * base);
+        if (pts.length > 2) pieces.push({ pts, copy: i === 1, by: n * base });
+      }
+    });
+    return { from, base, pieces };
+  }
+  // The part of a shape between x = lo and x = hi
+  function strip(shape, lo, hi) {
+    const cut = (pts, x, way) => pts.flatMap((p, i) => {
+      const q = pts[(i + 1) % pts.length], P = (p[0] - x) * way, Q = (q[0] - x) * way, t = P / (P - Q);
+      return [...(P >= 0 ? [p] : []), ...(P * Q < 0 ? [[x, p[1] + (q[1] - p[1]) * t]] : [])];
+    });
+    const tidied = shape.map((p) => p.map((v) => Math.round(v * 1e6) / 1e6)), near = (x) => Math.round(x * 1e6) / 1e6;
+    const pts = cut(cut(tidied, near(lo), 1), near(hi), -1);
+    return pts.some((p) => p[0] - pts[0][0]) ? pts : [];
   }
   /* Circle: n equal slices. Each half is a chain of slices joined at the ends of their arcs. From step 1 to 2 the chain
      unrolls until it is straight, and from 2 to 3 the two chains fit into each other. The center of the circle is (0, 0).
@@ -152,6 +177,6 @@
     return q;
   }
 
-  const api = { GROUPS, KEYS, DIMS, SLICES, TYPES, last, start, limits, tidy, triangleOf, corners, cutAndSlide, turnedCopy, slices, room, area, value, ends, num, parse, problem, make };
+  const api = { GROUPS, KEYS, DIMS, SLICES, TYPES, last, start, limits, tidy, triangleOf, corners, cutAndSlide, turnedCopy, boxed, slices, room, area, value, ends, num, parse, problem, make };
   if (typeof module !== "undefined") module.exports = api; else window.AreaMath = api;
 })();

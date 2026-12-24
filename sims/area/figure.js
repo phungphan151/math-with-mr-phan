@@ -30,8 +30,9 @@
     };
   }
 
-  /* The shape's own lines and names. L has the names: { b: "b = 6", h: "h = 4", … }. shift moves the base (after a slide), quiet hides the extra ones. */
-  function marks(P, key, d, L, { shift = 0, quiet = false } = {}) {
+  /* The shape's own lines and names. L has the names: { b: "b = 6", h: "h = 4", … }. quiet hides the extra ones.
+     After a cut, base has the pieces of the base as SVG, shift moves its name, and box says that a rectangle is being made. */
+  function marks(P, key, d, L, { shift = 0, quiet = false, base = "", box = false } = {}) {
     let h = "";
     if (key === "rect" || key === "square") {
       const [l, w] = key === "rect" ? [d.l, d.w] : [d.s, d.s];
@@ -49,7 +50,7 @@
     }
     const T = isTri(key) ? M.triangleOf(key, d) : d, { b, h: up, k } = T, blue = key === "equi" ? L.a : L.b, foot = [k, 0], apex = [k, up];
     const upright = key === "right" || key === "trap" && k === 0, outside = k < 0 || k > b;
-    if (outside) h += P.path(`M${P.pt([k < 0 ? 0 : b, 0])}L${P.pt(foot)}`, "ext");
+    if (outside && !box) h += P.path(`M${P.pt([k < 0 ? 0 : b, 0])}L${P.pt(foot)}`, "ext");
     // Slanted sides that are equal, or that a student could mistake for the height
     if (!quiet) {
       const slant = (p, q, str, left) => { const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; return (str ? P.line(p, q, "b") : "") + P.text(m, left ? -12 : 12, -6, "b", str, left ? "end" : "start"); };
@@ -60,7 +61,7 @@
         h += P.path(tick([0, 0], apex) + tick([b, 0], apex) + (key === "equi" ? tick([0, 0], [b * .5, 0]) : ""), "tick");
       }
     }
-    h += P.line([shift, 0], [b + shift, 0], "a");
+    h += base || P.line([0, 0], [b, 0], "a");
     if (key === "trap") h += P.line(apex, [k + d.a, up], "b") + P.text([k + d.a / 2, up], 0, -20, "b", L.a);
     h += upright ? P.line([k, 0], apex, "r") : P.path(`M${P.pt(foot)}L${P.pt(apex)}`, "up r");
     h += P.right(foot, k > 0 && k >= b ? -1 : 1, Math.min(up, 2));
@@ -112,7 +113,7 @@
       this.step = step;
       const from = this.p, way = step - from;
       if (jump || calm.matches || document.hidden || !this.wide || !way) { this.p = step; this.paint(); return 0; }
-      const time = Math.abs(way) * (way < 0 ? 500 : this.key === "circle" ? [0, 900, 2600, 1700][step] : this.key === "rect" || this.key === "square" ? 1500 : 1700), begin = performance.now();
+      const time = Math.abs(way) * (way < 0 ? 500 : this.key === "circle" ? [0, 900, 2600, 1700][step] : this.key === "rect" || this.key === "square" ? 1500 : step === 2 && M.last(this.key, this.d) === 3 ? 2600 : 1700), begin = performance.now();
       const go = (now) => {
         const q = clamp((now - begin) / time), was = this.count;
         this.p = q === 1 ? step : from + way * q;
@@ -200,9 +201,11 @@
       return P.path(d, "grid", `style="opacity:${fade}"`);
     }
     paint() {
-      const { key, d, p } = this, P = pen(this.view), L = this.words(), i = Math.min(Math.floor(p), M.last(key)), e = ease(p - i), at = (k) => i > k ? 1 : i === k ? e : 0;
+      const { key, d, p } = this, P = pen(this.view), L = this.words(), last = M.last(key, d), i = Math.min(Math.floor(p), last), e = ease(p - i), at = (k) => i > k ? 1 : i === k ? e : 0;
       const face = outline(P, key, d), moved = p > 0;
-      let h = "";
+      // Triangle and trapezoid, from step 1 to 2: first the cut, then the extra piece goes over the top to the other side.
+      const box = last === 3 && key !== "circle" && p > 1, knife = box ? clamp((p - 1) * 4) : 0, go = box ? ease(clamp((p - 1.25) / .75)) : 0, B = box ? M.boxed(key, d) : null;
+      let h = "", base = "";
       this.count = 0;
       if (key === "rect" || key === "square") {
         // One square at a time in the bottom row, then copies of that row slide up.
@@ -219,10 +222,28 @@
         if (p < 1) h += P.path(face, "skin") + P.path(face, "edge");
         else h += (p < 2 || p === 2 ? P.path(face, "home") : "") + P.path(P.poly(body), "skin") + P.path(P.poly(body), "edge") + P.path(P.poly(bit), "copy") + P.path(P.poly(bit), "copyedge");
         h += this.grid(P);
-        if (p > 0 && p <= 1) h += P.path(`M${P.pt([d.k, d.h])}L${P.pt([d.k, d.h * (1 - at(0))])}`, "knife");
+        if (p > 1) base = [body, bit].map((l) => l[1][0] > l[0][0] ? P.line(l[0], l[1], "a") : "").join("");
+        if (p > 0 && p <= 1) h += P.path(`M${P.pt([d.k, 0])}L${P.pt([d.k, d.h * at(0)])}`, "knife");
       } else if (isTri(key) || key === "trap") {
-        const copy = P.poly(M.turnedCopy(key, d, i >= 1 ? 1 : e)), ghost = 1 - .75 * at(1);
-        h += P.path(face, "skin") + (moved ? `<g style="opacity:${ghost}">${P.path(copy, "copy")}${P.path(copy, "copyedge")}</g>` : "") + this.grid(P) + P.path(face, "edge");
+        const ghost = 1 - .75 * at(last - 1), faded = (s) => `<g style="opacity:${ghost}">${s}</g>`;
+        if (!box) {
+          const copy = P.poly(M.turnedCopy(key, d, i >= 1 ? 1 : e));
+          h += P.path(face, "skin") + (moved ? faded(P.path(copy, "copy") + P.path(copy, "copyedge")) : "") + this.grid(P) + P.path(face, "edge");
+        } else {
+          const top = M.corners(key, d).at(-1)[1], room = Math.min(top * 1.1, Math.max(0, P.Y([0, top]) - 8) / P.s);      // how high a piece can go
+          const ways = [...new Set(B.pieces.map((c) => c.by).filter(Boolean))], turn = (by) => ease(clamp((p - 1.25) / .75 * ways.length - ways.indexOf(by)));      // one side after the other
+          const pieces = B.pieces.map((c) => { const q = c.by ? turn(c.by) : 0; return { ...c, now: c.pts.map(([x, y]) => [x + c.by * q, y + room * Math.sin(Math.PI * q)]) }; }), stay = pieces.filter((c) => !c.by), move = pieces.filter((c) => c.by);
+          const skins = (l) => faded(l.filter((c) => c.copy).map((c) => P.path(P.poly(c.now), "copy") + P.path(P.poly(c.now), "copyedge")).join("")) + l.filter((c) => !c.copy).map((c) => P.path(P.poly(c.now), "skin") + P.path(P.poly(c.now), "edge")).join("");
+          if (go) h += move.map((c) => P.path(P.poly(c.pts), "home")).join("") + skins(stay) + skins(move) + this.grid(P);
+          else h += P.path(face, "skin") + faded(P.path(P.poly(M.turnedCopy(key, d, 1)), "copy") + P.path(P.poly(M.turnedCopy(key, d, 1)), "copyedge")) + this.grid(P) + P.path(face, "edge");
+          for (const by of go ? [] : ways) {
+            const pts = move.filter((c) => c.by === by).flatMap((c) => c.pts), x = (by > 0 ? Math.max : Math.min)(...pts.map((q) => q[0])), high = Math.max(...pts.filter((q) => q[0] === x).map((q) => q[1]));
+            h += P.path(`M${P.pt([x, 0])}L${P.pt([x, high * knife])}`, "knife");
+          }
+          // Each part of the base goes with its own piece.
+          for (const c of go ? pieces.filter((c) => !c.copy) : []) { const xs = c.pts.flatMap((q, n) => q[1] ? [] : [c.now[n]]).sort((q, r) => q[0] - r[0]); if (xs.length > 1) base += P.line(xs[0], xs.at(-1), "a"); }
+          if (p >= 2) h += P.path(P.poly([[B.from, 0], [B.from + B.base, 0], [B.from + B.base, top], [B.from, top]]), "aim");
+        }
       } else if (key === "circle") {
         h += p < 1 ? P.path(face, "skin") + this.grid(P, 1 - at(0)) + P.path(face, "edge") : "";
         if (p > 0 && p < 1) h += P.path(M.slices(d.r, this.n, 0).map((c) => `M${P.pt([0, 0])}L${P.pt(P.on([0, 0], d.r * at(0), c.turn - c.half))}`).join(""), "cut");
@@ -243,8 +264,11 @@
         if (p === 1) h += P.line([0, 0], [r, 0], "r") + P.dot([0, 0]) + P.text([r / 2, 0], 0, -18, "r", L.r);
         if (p === 2) h += P.text([0, -1.12 * r], 0, 18, "a", "πr") + P.text([0, 1.12 * r], 0, -16, "a", "πr");
         if (p === 3) h += P.path(P.poly([[-half, -r / 2], [half, -r / 2], [half, r / 2], [-half, r / 2]]), "aim") + P.line([-half, -r / 2], [half, -r / 2], "a") + P.line([half, -r / 2], [half, r / 2], "r") + P.text([0, -H / 2], 0, 26, "a", "πr") + P.text([half, 0], 12, 0, "r", "r", "start");
-      } else h += marks(P, key, d, L, { shift: key === "para" ? d.k * at(1) : 0, quiet: moved });
-      if (key === "trap" && p >= 1) h += P.line([d.b, 0], [d.b + d.a, 0], "b") + P.text([d.b + d.a / 2, 0], 0, 22, "b", L.a);
+      } else h += marks(P, key, d, key === "trap" && go ? { ...L, b: "" } : L, { shift: key === "para" ? d.k * at(1) : box && isTri(key) ? B.from * go : 0, quiet: moved, base, box: go > 0 });
+      if (key === "trap" && p >= 1) {
+        h += P.line([d.b, 0], [d.b + d.a, 0], "b") + (go ? "" : P.text([d.b + d.a / 2, 0], 0, 22, "b", L.a));
+        if (p >= 2 && last === 3) h += P.line([d.k + d.a, d.h], [d.k + d.a + d.b, d.h], "a") + P.text([d.k + d.a + d.b / 2, d.h], 0, -20, "a", L.b) + P.text([d.k + (d.a + d.b) / 2, 0], 0, 22, "sum", L.sum);
+      }
       this.art.innerHTML = h;
 
       this.svg.setAttribute("aria-label", L.stage);
