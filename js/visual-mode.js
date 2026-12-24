@@ -3,7 +3,7 @@
   A button in the header (and in the footer) turns it on, and the choice is remembered. While it is on:
     - the site makes no sound (videos keep theirs), and the speaker buttons go away
     - what a sound would tell you is shown: a glowing border with a sign, and a short vibration on phones that can
-    - the words of a video open under it
+    - the words of a video are next to it (hidden while Visual mode is off)
   The seven website pages load this file themselves. The simulations get it from js/app-shell.js.
   After a change, add 1 to ?v= in both places.
 

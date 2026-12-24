@@ -135,7 +135,7 @@ The ear button in the header, also in the footer, turns on Visual mode on every 
 - **A new simulation** gets this by itself if it plays its notes with `SimKit.note(pitch, length, wait, soundOn)` and uses the same tunes as the others. The tunes are in `TUNES` in `js/sim-kit.js`. With its own sound code, call `VisualMode.cue("yes")`, `"no"` or `"done"`, and play nothing while `VisualMode.on` is true.
 - After changing `js/visual-mode.js`, add 1 to its `?v=` in the seven website pages and in `js/app-shell.js`.
 
-"Read the words" under the Quick Lessons and Everyday Math Adventures player shows what is said, who says it and the sounds. The line being said turns yellow, and a click on a line goes to that moment. Visual mode opens it.
+With Visual mode on, "Read the words" under the Quick Lessons and Everyday Math Adventures player shows what is said, who says it and the sounds. The line being said turns yellow, and a click on a line goes to that moment. With Visual mode off, it isn't on the page.
 
 - **A new video:** add one line to `LESSONS` or `EPISODES` in `apps-src/captions/make-captions.mjs`, then run `node apps-src/captions/make-captions.mjs` in this folder. It reads the script and the times from the `videos` folder, and says if the script and the video don't match. Then add 1 to `?v=` after `data/transcripts.js` in `videos.html` and `quick-lessons.html`.
 - The same command makes the caption files for YouTube in `videos/youtube-captions/`. In YouTube Studio: Subtitles, choose the video, Add, Upload file, With timing.

@@ -45,7 +45,7 @@
     showWords(id);
   }
 
-  /* ---------- The words of the video, from data/transcripts.js ---------- */
+  /* ---------- The words of the video, from data/transcripts.js. Only Visual mode shows them. ---------- */
   const words = $("transcript"), wordList = $("transcript-lines");
   let lines = []; // [when it starts, who speaks, the words]
   let wordsOf; // the video they belong to
@@ -54,7 +54,7 @@
     if (id === wordsOf) return;
     wordsOf = id;
     lines = (window.TRANSCRIPTS || {})[id] || [];
-    words.hidden = !lines.length;
+    words.hidden = !VisualMode.on || !lines.length;
     wordList.replaceChildren(...lines.map(([time, who, text]) => {
       const clock = `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, "0")}`;
       const said = el("span", {}, ...(who ? [el("b", {}, `${who}: `)] : []), text.startsWith("[") ? el("i", {}, text) : text);
@@ -83,9 +83,12 @@
     button.setAttribute("aria-current", "true");
     if (words.open) wordList.scrollTo({ top: button.offsetTop - wordList.clientHeight / 3, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
-  const openWords = (on) => { if (on) words.open = true; };
-  openWords(VisualMode.on);
-  VisualMode.onChange(openWords);
+  words.open = true;
+  VisualMode.onChange((on) => {
+    words.hidden = !on || !lines.length;
+    words.open = true;
+    wordList.querySelector("[aria-current]")?.removeAttribute("aria-current"); // followWords finds it again and scrolls to it
+  });
 
   function markCurrent() {
     for (const button of list.querySelectorAll(".episode")) {
