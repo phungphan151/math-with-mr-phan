@@ -157,6 +157,14 @@ The banner on Quick Lessons and Everyday Math Adventures changes with the season
 
 The code is in `js/main.js` for the website pages and `js/app-shell.js` for the simulations.
 
+## Count visits
+
+`js/visits.js` counts visits to every page and simulation with [GoatCounter](https://www.goatcounter.com). It is free, uses no cookies and stores no personal data. Only you see the numbers.
+
+The code of the GoatCounter account is `mathwithmrphan`, in `const CODE` in `js/visits.js`. If you make a new account, change it there, add 1 to `js/visits.js?v=` in all seven pages and in `js/app-shell.js`, then push.
+
+See the numbers at `https://mathwithmrphan.goatcounter.com`: visits per page, countries, devices, and the websites visitors came from. Visits on your own computer (`localhost`) are never counted. To leave out your own visits to the real site, open `https://mathwithmrphan.com/#toggle-goatcounter` once in each browser you use. Ad blockers hide some visitors, so the real number is a little higher.
+
 ## Change the contact form ID
 
 The Formspree ID is `mkjbbvrj`. It is in one place, the `<form>` tag in `contact.html`:

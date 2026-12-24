@@ -11,6 +11,12 @@
   document.querySelectorAll(".year").forEach((e) => { e.textContent = year; });
 
   const root = new URL("../", document.currentScript.src).href;
+
+  // Counts the visit. After a change to js/visits.js, add 1 to ?v= here and in the seven website pages.
+  const visits = document.createElement("script");
+  visits.src = root + "js/visits.js?v=1";
+  document.head.append(visits);
+
   const links = [["index.html", "Home"], ["simulations.html", "Simulations"], ["videos.html", "Learn Math by Videos"], ["about.html", "About me"], ["contact.html", "Contact me"]];
   const series = [["quick-lessons.html", "Quick Lessons", "One skill in under a minute"], ["videos.html", "Everyday Math Adventures", "Short, funny episodes"], ["torch-of-numbers.html", "Torch of Numbers", "Films about great mathematicians"]];
   const videoMenu = `<li><details class="submenu"><summary>Learn Math by Videos</summary><ul>${series.map(([href, text, note]) =>
