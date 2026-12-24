@@ -167,7 +167,7 @@ footer{text-align:center;font-size:14px;color:var(--mut);margin-top:24px}
 @media(max-width:520px){.kinds{grid-template-columns:minmax(0,1fr)}.kinds>div{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center}.kinds svg{border:0}}
 </style>
 <link rel="stylesheet" href="../../css/app-shell.css">
-<script src="../../js/sim-kit.js?v=4"></script>
+<script src="../../js/sim-kit.js?v=5"></script>
 <script src="../../js/app-shell.js" defer></script>
 </head>
 <body>
@@ -356,7 +356,7 @@ const store = (k, v) => { try { if (v === undefined) return localStorage.getItem
 
 /* ===== Sound ===== */
 let soundOn = store("slope-sound") !== "0", rang = false;
-function beep(f, d, wait) { rang = true; if (soundOn) SimKit.note(f, d, wait); }
+function beep(f, d, wait) { rang = true; SimKit.note(f, d, wait, soundOn); }
 const tune = (notes, d = .14, gap = .09) => notes.forEach((f, i) => beep(f, d, i * gap));
 const NOTES = [[".tab", [587, 740]], [".primary", [523, 784]], [".in button", [440]], [".step", [660]], ["button", [560]]];
 document.addEventListener("click", () => { rang = false; }, true);

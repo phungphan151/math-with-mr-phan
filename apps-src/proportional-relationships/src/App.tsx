@@ -68,7 +68,7 @@ export function App() {
               <ArrowLeft className="ico" strokeWidth={2.5} aria-hidden />
               {t("Back")}<span className="more">{t("to all simulations")}</span>
             </a>
-            <Btn onClick={toggleMute} aria-pressed={!muted} aria-label={t("Sound")} title={t(muted ? "Turn sound on" : "Turn sound off")} className="shrink-0 px-3">
+            <Btn onClick={toggleMute} aria-pressed={!muted} aria-label={t("Sound")} title={t(muted ? "Turn sound on" : "Turn sound off")} className="sound-btn shrink-0 px-3">
               {muted ? <VolumeX size={22} strokeWidth={2.5} /> : <Volume2 size={22} strokeWidth={2.5} />}
             </Btn>
             <label>

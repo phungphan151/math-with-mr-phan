@@ -17,6 +17,13 @@
   visits.src = root + "js/visits.js?v=3";
   document.head.append(visits);
 
+  // Visual mode: signs instead of sounds. Its button goes in the header and the footer below, whichever is ready last.
+  const frames = [];
+  const visual = document.createElement("script");
+  visual.src = root + "js/visual-mode.js?v=1";
+  visual.onload = () => frames.forEach((frame) => VisualMode.addTo(frame));
+  document.head.append(visual);
+
   const links = [["index.html", "Home"], ["simulations.html", "Simulations"], ["videos.html", "Learn Math by Videos"], ["about.html", "About me"], ["contact.html", "Contact me"]];
   const series = [["quick-lessons.html", "Quick Lessons", "One skill in under a minute"], ["videos.html", "Everyday Math Adventures", "Short, funny episodes"], ["torch-of-numbers.html", "Torch of Numbers", "Films about great mathematicians"]];
   const videoMenu = `<li><details class="submenu"><summary>Learn Math by Videos</summary><ul>${series.map(([href, text, note]) =>
@@ -31,11 +38,13 @@
     const shadow = host.attachShadow({ mode: "open" });
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = root + "css/style.css?v=23";
+    css.href = root + "css/style.css?v=24";
     host.style.visibility = "hidden";
     css.onload = css.onerror = () => { host.style.visibility = ""; };
     shadow.innerHTML = html;
     shadow.prepend(css);
+    frames.push(shadow);
+    window.VisualMode?.addTo(shadow);
     return shadow;
   }
 

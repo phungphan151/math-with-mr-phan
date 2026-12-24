@@ -60,11 +60,13 @@
     };
     voice.onended = () => finish(2500);
     voice.onerror = () => finish(8000);
+    if (VisualMode.on) { finish(4000 + 60 * bubble.textContent.length); return; } // silent: time to read the bubble
     voice.src = `assets/voices/hello-${person.name}.mp3?v=${VERSION}`;
     voice.play().catch((error) => { if (error.name !== "AbortError" && speaker === person) finish(8000); });
   }
 
   people.forEach((person) => person.button.addEventListener("click", () => hello(person)));
+  VisualMode.onChange(quiet);
   addEventListener("resize", () => { if (speaker) place(speaker); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") quiet(); });
   document.getElementById("film-main").addEventListener("click", quiet); // the film starts

@@ -19,7 +19,19 @@ const SOUNDS = {
   oops: [[300, 0, 0.14], [240, 0.13, 0.2]],
 } satisfies Record<string, Note[]>;
 
+declare global {
+  interface Window {
+    /** The site's js/visual-mode.js: signs instead of sounds. */
+    VisualMode?: { on: boolean; cue(name: "yes" | "no" | "done"): void };
+  }
+}
+
 export function play(name: keyof typeof SOUNDS) {
+  if (window.VisualMode?.on) {
+    if (name === "win") window.VisualMode.cue("yes");
+    if (name === "oops") window.VisualMode.cue("no");
+    return;
+  }
   if (muted) return;
   try {
     ctx ??= new AudioContext();
@@ -68,6 +80,7 @@ let clip: HTMLAudioElement | undefined;
 
 /** Reads an English word aloud from the site's recordings (assets/words), even when the sound effects are off. A word without one uses the device's own voice. */
 export function speak(text: string) {
+  if (window.VisualMode?.on) return;
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   if (clip) {
     clip.onerror = null;

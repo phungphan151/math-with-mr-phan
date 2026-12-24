@@ -10,7 +10,7 @@ const calm = matchMedia("(prefers-reduced-motion:reduce)");
 
 /* ---------- Sound ---------- */
 let soundOn = store("notation-sound") !== "0", rang = false;
-const beep = (f, d, wait) => { rang = true; if (soundOn) SimKit.note(f, d, wait); };
+const beep = (f, d, wait) => { rang = true; SimKit.note(f, d, wait, soundOn); };
 const tune = (notes, d = .14, gap = .09) => notes.forEach((f, i) => beep(f, d, i * gap));
 document.addEventListener("click", () => { rang = false; }, true);
 document.addEventListener("click", (e) => {

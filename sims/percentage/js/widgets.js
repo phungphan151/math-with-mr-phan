@@ -51,7 +51,7 @@
   // ---------- sound (made in the browser, no files) ----------
   let ctx = null;
   function tone(freq, start, dur, type = "sine", vol = 0.18) {
-    if (!W.settings.sound) return;
+    if (!W.settings.sound || window.VisualMode?.on) return;
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === "suspended") ctx.resume();
     const t0 = ctx.currentTime + start;
@@ -66,10 +66,12 @@
     o.start(t0);
     o.stop(t0 + dur + 0.05);
   }
+  // In Visual mode the first three show a sign instead (js/visual-mode.js).
+  const sign = (name) => window.VisualMode?.cue(name);
   W.sound = {
-    right() { tone(659, 0, 0.18, "triangle"); tone(988, 0.1, 0.3, "triangle"); },
-    wrong() { tone(330, 0, 0.22, "sine", 0.12); tone(262, 0.16, 0.32, "sine", 0.12); },
-    party() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.35, "triangle", 0.16)); tone(1319, 0.48, 0.6, "sine", 0.12); },
+    right() { sign("yes"); tone(659, 0, 0.18, "triangle"); tone(988, 0.1, 0.3, "triangle"); },
+    wrong() { sign("no"); tone(330, 0, 0.22, "sine", 0.12); tone(262, 0.16, 0.32, "sine", 0.12); },
+    party() { sign("done"); [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.35, "triangle", 0.16)); tone(1319, 0.48, 0.6, "sine", 0.12); },
     tick() { tone(1200, 0, 0.05, "square", 0.03); },
     // a soft wooden "tok" for ordinary button presses
     click() { tone(720, 0, 0.07, "sine", 0.09); tone(1080, 0.012, 0.05, "triangle", 0.03); },

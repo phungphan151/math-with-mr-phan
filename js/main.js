@@ -209,7 +209,12 @@ if (peekSays) {
     button.setAttribute("aria-pressed", soundOn);
     button.classList.toggle("off", !soundOn);
   };
-  const speak = () => { voice.currentTime = 0; return voice.play(); };
+  const speak = () => {
+    if (VisualMode.on) return Promise.resolve(); // the bubble has the words
+    voice.currentTime = 0;
+    return voice.play();
+  };
+  VisualMode.onChange((on) => { if (on) voice.pause(); });
   show();
 
   // Browsers often block sound until the visitor clicks something. Then he speaks at the first click.

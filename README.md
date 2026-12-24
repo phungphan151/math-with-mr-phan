@@ -25,7 +25,7 @@ Then put `<site-header></site-header>` right after `<body>` and `<site-footer></
 
 ### Buttons that look the same in every simulation
 
-`js/sim-kit.js` holds the icons every simulation shares (Lucide shapes) and reads English words aloud. It also plays the short notes for sound effects: `SimKit.note(pitch, length, wait)`. Its styles are at the bottom of `css/app-shell.css`.
+`js/sim-kit.js` holds the icons every simulation shares (Lucide shapes) and reads English words aloud. It also plays the short notes for sound effects: `SimKit.note(pitch, length, wait, soundOn)`. Its styles are at the bottom of `css/app-shell.css`.
 
 - Back link: `<a class="site-back" href="../../simulations.html" aria-label="Back to all simulations"><i data-icon="back"></i>Back<span class="more">to all simulations</span></a>`. The words "to all simulations" hide on narrow screens.
 - Icons in HTML: `<i data-icon="help"></i>`. In JavaScript: `SimKit.icon("soundOn")`. The names are `back`, `prev`, `next`, `up`, `down`, `play`, `pause`, `replay`, `help`, `soundOn` and `soundOff`.
@@ -125,6 +125,21 @@ It is plain HTML, CSS and JavaScript in `sims/percentage/`, so there is nothing 
 - The math (exact, no rounding errors): `js/numbers.js`
 - Colors: the top of `percentage.css`
 - Version number: `version` at the top of `js/content.js`. Put the same number after `?v=` in the file links of `index.html`, so browsers load the new files instead of an old saved copy.
+
+## Visual mode and captions (for Deaf and hard of hearing students)
+
+The ear button in the header, also in the footer, turns on Visual mode on every page and in every simulation. The browser remembers it. The code is `js/visual-mode.js`.
+
+- The site makes no sound, and the speaker buttons go away. Videos keep their sound.
+- A glowing border with a sign replaces the sounds that mean something: a check for right, a round arrow for try again, a star for finished. Some phones also vibrate; iPhones can't.
+- **A new simulation** gets this by itself if it plays its notes with `SimKit.note(pitch, length, wait, soundOn)` and uses the same tunes as the others. The tunes are in `TUNES` in `js/sim-kit.js`. With its own sound code, call `VisualMode.cue("yes")`, `"no"` or `"done"`, and play nothing while `VisualMode.on` is true.
+- After changing `js/visual-mode.js`, add 1 to its `?v=` in the seven website pages and in `js/app-shell.js`.
+
+"Read the words" under the Quick Lessons and Everyday Math Adventures player shows what is said, who says it and the sounds. The line being said turns yellow, and a click on a line goes to that moment. Visual mode opens it.
+
+- **A new video:** add one line to `LESSONS` or `EPISODES` in `apps-src/captions/make-captions.mjs`, then run `node apps-src/captions/make-captions.mjs` in this folder. It reads the script and the times from the `videos` folder, and says if the script and the video don't match. Then add 1 to `?v=` after `data/transcripts.js` in `videos.html` and `quick-lessons.html`.
+- The same command makes the caption files for YouTube in `videos/youtube-captions/`. In YouTube Studio: Subtitles, choose the video, Add, Upload file, With timing.
+- The videos already have the words printed on the picture, so the site does not turn on YouTube's own captions: the words would show twice.
 
 ## Holiday decorations
 

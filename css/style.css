@@ -54,9 +54,9 @@ a{color:var(--purple-dark)}
 .brand img{height:90px;width:auto;flex:none}
 .brand-name{display:block;font:700 1.5rem/1.15 var(--head)}
 .brand-tag{display:block;font-size:.95rem;color:var(--muted);white-space:nowrap}
-.nav ul{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.nav ul{display:flex;gap:7px;list-style:none;margin:0;padding:0}
 .nav a{
-  display:flex;align-items:center;min-height:46px;padding:8px 16px;border:var(--line);border-radius:999px;
+  display:flex;align-items:center;min-height:46px;padding:8px 14px;border:var(--line);border-radius:999px;
   background:#fff;color:var(--navy);font-weight:800;line-height:1.2;text-decoration:none;white-space:nowrap;
 }
 .nav a:hover{background:#ECE9FC}
@@ -64,7 +64,7 @@ a{color:var(--purple-dark)}
 /* The "Learn Math by Videos" menu with its two series */
 .submenu{position:relative}
 .submenu summary{
-  display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border:var(--line);border-radius:999px;
+  display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 14px;border:var(--line);border-radius:999px;
   background:#fff;color:var(--navy);font-weight:800;line-height:1.2;white-space:nowrap;cursor:pointer;list-style:none;
 }
 .submenu summary::-webkit-details-marker{display:none}
@@ -75,6 +75,15 @@ a{color:var(--purple-dark)}
 .nav .submenu ul{position:absolute;z-index:15;top:calc(100% + 10px);left:0;flex-direction:column;gap:8px;min-width:100%;padding:10px;border:var(--line);border-radius:22px;background:#fff;box-shadow:4px 4px 0 var(--navy)}
 .nav .submenu a{display:block;padding:9px 16px;border-color:transparent;border-radius:14px}
 .nav .submenu small{display:block;margin-top:3px;font-size:.88rem;font-weight:600}
+/* Visual mode (js/visual-mode.js): only the sign in a wide header; with its name in the phone menu and the footer */
+.visual-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-width:46px;min-height:46px;padding:8px;border:var(--line);border-radius:999px;background:#fff;color:var(--navy);font:800 1em/1.2 var(--body);white-space:nowrap;cursor:pointer}
+.visual-btn svg{width:24px;height:24px;flex:none}
+.visual-btn:hover{background:#ECE9FC}
+.visual-btn[aria-pressed=true]{background:var(--yellow)}
+.site-footer .visual-btn{padding-inline:14px;border-color:#fff;background:none;color:#fff}
+.site-footer .visual-btn[aria-pressed=true]{border-color:var(--yellow);background:var(--yellow);color:var(--navy)}
+.site-footer .visual-btn[aria-pressed=true] span::after{content:": on"}
+@media (min-width:1141px){.nav .visual-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .menu-btn{display:none;width:52px;height:48px;flex:none;border:var(--line);border-radius:14px;background:#fff;color:var(--navy);cursor:pointer;padding:0;place-items:center}
 .menu-btn path{transition:transform .18s ease;transform-origin:12px 12px}
 .menu-btn .l1{transform-origin:12px 6px}
@@ -174,6 +183,19 @@ button:hover>.play-badge{scale:1.08}
 .now-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
 .now-actions .btn[disabled]{cursor:default}
 .now .episode-num,.episode-num{color:var(--purple-dark);font-weight:800}
+/* The words of the video. The line being said is yellow, and a click on a line goes there. */
+.transcript{border:var(--line);border-radius:var(--r);background:#fff;overflow:hidden}
+.transcript summary{padding:11px 18px;font-weight:800;cursor:pointer}
+.transcript summary:hover{background:#ECE9FC}
+.transcript summary:focus-visible{outline-offset:-4px}
+.transcript ol{position:relative;max-height:300px;margin:0;padding:6px;border-top:var(--line);list-style:none;overflow-y:auto;overscroll-behavior:contain}
+.transcript li button{display:grid;grid-template-columns:2.9em 1fr;gap:0 6px;width:100%;padding:8px 10px;border:0;border-radius:12px;background:none;color:var(--navy);font:600 1.0625rem/1.4 var(--body);text-align:left;cursor:pointer}
+.transcript li button:hover{background:#ECE9FC}
+.transcript li [aria-current]{background:var(--yellow)!important}
+.transcript time{color:var(--muted);font-variant-numeric:tabular-nums}
+.transcript [aria-current] time{color:inherit}
+.transcript b{font-weight:800}
+.transcript i{font-style:italic}
 .episodes-head{display:flex;align-items:baseline;gap:12px;color:var(--muted)}
 .episodes-head h3{color:var(--navy)}
 .episodes{list-style:none;margin:0;padding:0 4px 4px 0;width:100%;display:grid;gap:12px;align-content:start}
@@ -442,6 +464,7 @@ button.film-screen{cursor:pointer}
   .nav{flex-basis:100%}
   .nav ul{flex-direction:column;padding-block:12px 8px}
   .nav a,.submenu summary{padding-inline:20px}
+  .nav .visual-btn{width:100%;justify-content:flex-start;padding-inline:20px}
   .nav .submenu ul{position:static;margin-top:8px;padding:8px;box-shadow:none}
   .js .menu-btn{display:grid}
   .js .nav:not(.open){display:none}

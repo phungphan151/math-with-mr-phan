@@ -15,15 +15,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=24">
 <script src="data/holidays.js?v=2"></script>
 <script src="js/holidays.js?v=5"></script>
+<script src="js/visual-mode.js?v=1"></script>
 <script src="data/lessons.js?v=1" defer></script>
-<script src="js/main.js?v=11" defer></script>
+<script src="data/transcripts.js?v=1" defer></script>
+<script src="js/main.js?v=12" defer></script>
 <script src="js/visits.js?v=3" defer></script>
 <script src="data/cast-lines.js?v=2" defer></script>
-<script src="js/cast.js?v=3" defer></script>
-<script src="js/videos.js?v=8" defer></script>
+<script src="js/cast.js?v=4" defer></script>
+<script src="js/videos.js?v=9" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -101,6 +103,10 @@
             <button class="btn btn-primary" type="button" id="next-episode">Next lesson</button>
             <a class="btn" id="episode-sim" hidden></a>
           </div>
+          <details class="transcript" id="transcript" hidden>
+            <summary>Read the words</summary>
+            <ol id="transcript-lines"></ol>
+          </details>
         </div>
         <div class="episodes-head"><h3>All lessons</h3><span id="episode-count" role="status"></span></div>
         <label class="find"><span class="sr-only">Search lessons</span>

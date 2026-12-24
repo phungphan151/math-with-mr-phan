@@ -70,7 +70,7 @@
 
     /* ---------- Sound ---------- */
     let soundOn = store(app.id + "-sound") !== "0", rang = false;
-    const beep = (f, d, wait) => { rang = true; if (soundOn) SimKit.note(f, d, wait); };
+    const beep = (f, d, wait) => { rang = true; SimKit.note(f, d, wait, soundOn); };
     const tune = (notes, d = .14, gap = .09) => notes.forEach((f, i) => beep(f, d, i * gap));
     const win = () => tune([523, 659, 784, 1047]);
     document.addEventListener("click", () => { rang = false; }, true);

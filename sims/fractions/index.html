@@ -217,7 +217,7 @@ h2+.frow{border-top:0}
  .opt{margin:4px 0}.ctl{padding:4px 0}.step{scroll-margin-top:62px}}
 </style>
 <link rel="stylesheet" href="../../css/app-shell.css">
-<script src="../../js/sim-kit.js?v=4"></script>
+<script src="../../js/sim-kit.js?v=5"></script>
 <script src="../../js/app-shell.js" defer></script>
 </head>
 <body>
@@ -660,7 +660,7 @@ let soundOn = true,
   rang = false;
 function beep(f, d, wait) {
   rang = true;
-  if (soundOn) SimKit.note(f, d, wait);
+  SimKit.note(f, d, wait, soundOn);
 }
 // every button has a sound: each kind gets its own notes, and + − × ÷ climb the scale
 const NOTES = [

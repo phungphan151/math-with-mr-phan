@@ -10,8 +10,9 @@
   Words: SimKit.sayButton("Percent", label) gives a speaker button that reads the word in
   English, from the recording assets/words/percent.mp3. label is what screen readers say, in the student's language.
 
-  Notes: SimKit.note(520, .12, .3) plays one soft note: pitch, length, and how long to wait
-  before it starts (in seconds), so notes can follow each other.
+  Notes: SimKit.note(520, .12, .3, soundOn) plays one soft note: pitch, length, and how long to wait
+  before it starts (in seconds), so notes can follow each other. The last one is false when the student turned
+  the sound off. Call it anyway: in Visual mode (js/visual-mode.js) the tunes below show a sign instead.
 */
 (() => {
   const SPEAKER = '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>';
@@ -41,6 +42,7 @@
   };
   if (canSpeak) { pickVoice(); speechSynthesis.addEventListener?.("voiceschanged", pickVoice); }
   function speak(text, btn) {
+    if (window.VisualMode?.on) return;
     if (btn) { btn.classList.remove("talk"); void btn.offsetWidth; btn.classList.add("talk"); }
     if (canSpeak) speechSynthesis.cancel();
     if (clip) { clip.onerror = null; clip.pause(); }
@@ -64,8 +66,34 @@
     if (b) speak(b.dataset.say, b);
   });
 
+  /* The tunes that mean something, in every simulation: "notes / length of each". All others only go with a click or a move.
+     A new simulation that uses the same tunes gets the signs of Visual mode for free. */
+  const TUNES = {
+    yes: ["523,659,784,1047/.14", "523,659,784,1047/.18", "523,659,784,1047/.22", "523,659,784/.14", "523,659,784/.16", "659,880/.14", "880/.3"],
+    no: ["330,262/.18", "311,247/.16", "247,208/.18", "392,330/.14", "392/.2", "300/.15", "262/.2", "260/.2", "220/.2"],
+    done: ["523,659,784,1047,1319/.2"],
+  };
+  let heard = [];
+  function understand() {
+    const tunes = [];
+    for (const n of heard) { // a note that doesn't wait longer than the one before it starts another tune
+      if (tunes.length && n.wait > tunes.at(-1).at(-1).wait) tunes.at(-1).push(n); else tunes.push([n]);
+    }
+    heard = [];
+    for (const tune of tunes) {
+      const key = `${tune.map((n) => n.pitch).join()}/${String(tune[0].length).replace(/^0/, "")}`;
+      const meaning = Object.keys(TUNES).find((name) => TUNES[name].includes(key));
+      if (meaning) setTimeout(() => window.VisualMode.cue(meaning), tune[0].wait * 1000);
+    }
+  }
+
   let audio;
-  function note(pitch = 520, length = 0.12, wait = 0) {
+  function note(pitch = 520, length = 0.12, wait = 0, soundOn = true) {
+    if (window.VisualMode?.on) {
+      if (heard.push({ pitch, length, wait }) === 1) queueMicrotask(understand); // the notes of one tune come together
+      return;
+    }
+    if (!soundOn) return;
     try {
       audio ??= new (window.AudioContext || window.webkitAudioContext)();
       if (audio.state !== "running") audio.resume();

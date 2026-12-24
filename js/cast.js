@@ -82,12 +82,14 @@ window.Cast = (() => {
     replay(toon.button, "hop");
     const poses = (seconds) => Array.from({ length: Math.ceil(seconds * 5) }, (_, n) => POSES[how][n % 2]);
     act(toon, poses(1.6));
-    if (!soundOn) return;
+    if (!soundOn || VisualMode.on) return; // the bubble has the words
     voice.onplaying = () => { act(toon, poses(voice.duration || 2)); speaking(true); };
     voice.onended = voice.onerror = () => { rest(toon); speaking(false); };
     voice.src = `assets/voices/${id}.mp3?v=1`;
     voice.play().catch(() => speaking(false)); // blocked or missing: the bubble is enough
   }
+
+  VisualMode.onChange((on) => { if (on) hush(); });
 
   const wave = () => toons.forEach((toon) => { replay(toon.button, "hop"); act(toon, WAVE); });
 

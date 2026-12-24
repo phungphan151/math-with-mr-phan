@@ -182,7 +182,7 @@ h2+.frow{border-top:0}
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.cur .again{display:none}}
 </style>
 <link rel="stylesheet" href="../../css/app-shell.css">
-<script src="../../js/sim-kit.js?v=4"></script>
+<script src="../../js/sim-kit.js?v=5"></script>
 <script src="../../js/app-shell.js" defer></script>
 </head>
 <body>
@@ -550,7 +550,7 @@ let soundOn = true,
   rang = false;
 function beep(f, d, wait) {
   rang = true;
-  if (soundOn) SimKit.note(f, d, wait);
+  SimKit.note(f, d, wait, soundOn);
 }
 const NOTES = [
   ['.op[data-o]', b => [b.dataset.o === '+' ? 587 : 523]],

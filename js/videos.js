@@ -42,7 +42,50 @@
     prev.disabled = current === 0;
     next.disabled = current === videos.length - 1;
     markCurrent();
+    showWords(id);
   }
+
+  /* ---------- The words of the video, from data/transcripts.js ---------- */
+  const words = $("transcript"), wordList = $("transcript-lines");
+  let lines = []; // [when it starts, who speaks, the words]
+  let wordsOf; // the video they belong to
+  let goTo = null; // a line that was clicked before the player was ready
+  function showWords(id) {
+    if (id === wordsOf) return;
+    wordsOf = id;
+    lines = (window.TRANSCRIPTS || {})[id] || [];
+    words.hidden = !lines.length;
+    wordList.replaceChildren(...lines.map(([time, who, text]) => {
+      const clock = `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, "0")}`;
+      const said = el("span", {}, ...(who ? [el("b", {}, `${who}: `)] : []), text.startsWith("[") ? el("i", {}, text) : text);
+      return el("li", {}, el("button", { type: "button", onclick: () => jump(time) }, el("time", {}, clock), said));
+    }));
+    wordList.scrollTop = 0;
+  }
+  function jump(time) {
+    if (player) {
+      player.seekTo(time, true);
+      player.playVideo();
+    } else {
+      goTo = time;
+      if (!frame) play(current);
+    }
+  }
+  // Colors the line that is being said, and keeps it in sight inside the list. The page itself doesn't move.
+  function followWords(now) {
+    let at = -1;
+    lines.forEach(([time], i) => { if (now >= time - 0.15) at = i; });
+    const buttons = wordList.querySelectorAll("button"), button = buttons[at];
+    const old = wordList.querySelector("[aria-current]");
+    if (button === (old || undefined)) return;
+    old?.removeAttribute("aria-current");
+    if (!button) return;
+    button.setAttribute("aria-current", "true");
+    if (words.open) wordList.scrollTo({ top: button.offsetTop - wordList.clientHeight / 3, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  const openWords = (on) => { if (on) words.open = true; };
+  openWords(VisualMode.on);
+  VisualMode.onChange(openWords);
 
   function markCurrent() {
     for (const button of list.querySelectorAll(".episode")) {
@@ -208,13 +251,19 @@
     const now = player.getCurrentTime() || 0;
     const length = player.getDuration() || 0;
     const jumped = length > 5 && last > length - 1.5 && now < 1.5;
+    if (player.getPlayerState() !== YT.PlayerState.CUED) followWords(now);
     last = now;
     if (jumped) ended();
   }
   window.onYouTubeIframeAPIReady = () => {
     const made = new YT.Player(frame, {
       events: {
-        onReady: () => { player = made; setInterval(watchForRepeat, 300); },
+        onReady: () => {
+          player = made;
+          setInterval(watchForRepeat, 300);
+          if (goTo !== null) player.seekTo(goTo, true);
+          goTo = null;
+        },
         onStateChange: ({ data }) => {
           if (data === YT.PlayerState.PLAYING) {
             message.hidden = true;
