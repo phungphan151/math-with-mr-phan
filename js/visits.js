@@ -8,6 +8,21 @@
   // If it is empty, nothing is counted.
   const CODE = "mathwithmrphan";
 
+  // The Home page shows the total. It stays hidden if GoatCounter doesn't answer or has no visits yet.
+  addEventListener("DOMContentLoaded", async () => {
+    const line = document.querySelector(".visits");
+    if (!line || !CODE) return;
+    try {
+      const reply = await fetch(`https://${CODE}.goatcounter.com/counter/TOTAL.json`);
+      if (!reply.ok) return;
+      // GoatCounter puts spaces or commas in the number: "1 234".
+      const total = Number(String((await reply.json()).count).replace(/\D/g, ""));
+      if (!total) return;
+      line.querySelector(".visits-total").textContent = `${total.toLocaleString("en-US")} ${total === 1 ? "visit" : "visits"}`;
+      line.hidden = false;
+    } catch { /* offline or blocked by an ad blocker */ }
+  });
+
   // Count only the real website, not previews on a computer.
   if (!CODE || location.hostname !== "mathwithmrphan.com") return;
 

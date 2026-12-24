@@ -165,6 +165,8 @@ The code of the GoatCounter account is `mathwithmrphan`, in `const CODE` in `js/
 
 See the numbers at `https://mathwithmrphan.goatcounter.com`: visits per page, countries, devices, and the websites visitors came from. Visits on your own computer (`localhost`) are never counted. To leave out your own visits to the real site, open `https://mathwithmrphan.com/#toggle-goatcounter` once in each browser you use. Ad blockers hide some visitors, so the real number is a little higher.
 
+The Home page shows the total under its two buttons. For this, turn on **Allow adding visitor counts on your website** in GoatCounter's settings. While it is off, the line stays hidden. To remove the line, delete `<p class="visits" ...>` in `index.html`.
+
 ## Change the contact form ID
 
 The Formspree ID is `mkjbbvrj`. It is in one place, the `<form>` tag in `contact.html`:
