@@ -1,7 +1,8 @@
 // Makes the captions of the Quick Lessons and the Everyday Math Adventures from the scripts the videos were made from,
 // so the words and the times are exact:
 //   data/transcripts.js            the words under each video on the website
-//   ../videos/youtube-captions/    one .srt file per video, to upload in YouTube Studio
+//   ../videos/youtube-captions/    one .srt file per Quick Lesson, to upload in YouTube Studio
+//   ../videos/everyday-math-adventures/captions/    the same for the Everyday Math Adventures
 // Run it in this folder:  node apps-src/captions/make-captions.mjs
 // It needs the videos folder (set VIDEOS if that folder moves).
 // A new video: add one line to LESSONS or EPISODES below.
@@ -139,10 +140,10 @@ const stamp = (s) => new Date(Math.round(s * 1000)).toISOString().slice(11, 23).
 const srt = (list) => list.map((c, n) => `${n + 1}\n${stamp(c.t)} --> ${stamp(c.end)}\n${rows(c.text)}\n`).join("\n");
 
 /* ---------- Write the files ---------- */
-const out = join(videos, "youtube-captions");
-mkdirSync(out, { recursive: true });
 const site_ = {};
-for (const [list, read] of [[LESSONS, lesson], [EPISODES, episode]]) {
+for (const [list, read, folder] of [[LESSONS, lesson, "youtube-captions"], [EPISODES, episode, "everyday-math-adventures/captions"]]) {
+  const out = join(videos, folder);
+  mkdirSync(out, { recursive: true });
   for (const [id, video] of Object.entries(list)) {
     const lines = await read(video);
     writeFileSync(join(out, `${video[0]}.srt`), srt(cues(lines)));

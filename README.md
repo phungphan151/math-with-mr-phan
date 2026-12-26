@@ -155,7 +155,7 @@ The ear button in the header, also in the footer, turns on Visual mode on every 
 With Visual mode on, "Read the words" under the Quick Lessons and Everyday Math Adventures player shows what is said, who says it and the sounds. The line being said turns yellow, and a click on a line goes to that moment. With Visual mode off, it isn't on the page.
 
 - **A new video:** add one line to `LESSONS` or `EPISODES` in `apps-src/captions/make-captions.mjs`, then run `node apps-src/captions/make-captions.mjs` in this folder. It reads the script and the times from the `videos` folder, and says if the script and the video don't match. Then add 1 to `?v=` after `data/transcripts.js` in `videos.html` and `quick-lessons.html`.
-- The same command makes the caption files for YouTube in `videos/youtube-captions/`. In YouTube Studio: Subtitles, choose the video, Add, Upload file, With timing.
+- The same command makes the caption files for YouTube: Quick Lessons in `videos/youtube-captions/`, episodes in `videos/everyday-math-adventures/captions/`. In YouTube Studio: Subtitles, choose the video, Add, Upload file, With timing.
 - The videos already have the words printed on the picture, so the site does not turn on YouTube's own captions: the words would show twice.
 
 ## Holiday decorations
