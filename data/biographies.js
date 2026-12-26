@@ -1371,5 +1371,537 @@ window.BIOGRAPHIES = {
       { title: "J. J. O’Connor, E. F. Robertson: “John Napier”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Napier/" },
       { title: "“John Napier”, Wikipedia", link: "https://en.wikipedia.org/wiki/John_Napier" }
     ]
+  },
+
+  "descartes": {
+    name: ["René Descartes","René Descartes","René Descartes"],
+    dates: ["1596 – 1650 · La Haye, France","1596 – 1650 · La Haye, Pháp","1596 – 1650 · La Haye, Francia"],
+    life: [
+      ["Descartes had poor health at school, so he was allowed to stay in bed until eleven in the morning. He kept this habit for years. He worked for a long time in the Netherlands.",
+       "Hồi đi học, Descartes yếu sức khỏe nên được phép nằm trên giường đến mười một giờ sáng. Ông giữ thói quen này nhiều năm. Ông làm việc rất lâu ở Hà Lan.",
+       "En la escuela, Descartes tenía mala salud y le permitían quedarse en la cama hasta las once. Mantuvo esa costumbre durante años. Trabajó mucho tiempo en los Países Bajos."],
+      ["In 1649 Queen Christina of Sweden invited him to Stockholm. She wanted her lessons at five in the morning. He died there a few months later, in the cold winter.",
+       "Năm 1649, nữ hoàng Christina của Thụy Điển mời ông đến Stockholm. Bà muốn học lúc năm giờ sáng. Vài tháng sau, giữa mùa đông lạnh giá, ông qua đời ở đó.",
+       "En 1649 la reina Cristina de Suecia lo invitó a Estocolmo. Ella quería sus clases a las cinco de la mañana. Murió allí pocos meses después, en pleno invierno."]
+    ],
+    works: [
+      ["**La Géométrie (1637).** He joined algebra and geometry: an equation can become a line or a curve.",
+       "**La Géométrie (1637).** Ông nối đại số với hình học: một phương trình có thể trở thành một đường thẳng hay đường cong.",
+       "**La Géométrie (1637).** Unió el álgebra y la geometría: una ecuación puede ser una recta o una curva."],
+      ["**A famous sentence.** “I think, therefore I am.” He was one of the great philosophers, too.",
+       "**Một câu nổi tiếng.** “Tôi tư duy, vậy tôi tồn tại.” Ông cũng là một triết gia lớn.",
+       "**Una frase famosa.** «Pienso, luego existo». También fue un gran filósofo."]
+    ],
+    note: ["The story of the fly on the ceiling is probably a legend. Pierre de Fermat had a similar idea on his own.",
+      "Chuyện con ruồi trên trần nhà có lẽ là truyền thuyết. Pierre de Fermat cũng tự tìm ra ý tưởng tương tự.",
+      "La historia de la mosca en el techo probablemente es una leyenda. Pierre de Fermat tuvo una idea parecida por su cuenta."],
+    portrait: { file: "descartes-portrait.webp", size: [800, 979],
+      alt: ["Painting: René Descartes","Tranh vẽ: René Descartes","Pintura: René Descartes"],
+      caption: ["René Descartes, after a painting by Frans Hals.",
+        "René Descartes, theo tranh của Frans Hals.",
+        "René Descartes, según un cuadro de Frans Hals."],
+      credit: "After Frans Hals · Public domain", link: "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg" },
+    work: { file: "descartes-work.webp", size: [512, 599],
+      alt: ["Picture of an old page: René Descartes","Ảnh một trang sách cổ: René Descartes","Imagen de una página antigua: René Descartes"],
+      caption: ["A page of La Géométrie, 1637.",
+        "Một trang của cuốn La Géométrie, năm 1637.",
+        "Una página de La Géométrie, 1637."],
+      credit: "Wikimedia Commons · Public domain", link: "https://commons.wikimedia.org/wiki/File:GeometryDescartes.JPG" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “René Descartes”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/" },
+      { title: "“René Descartes”, Wikipedia", link: "https://en.wikipedia.org/wiki/Ren%C3%A9_Descartes" }
+    ]
+  },
+
+  "fermat": {
+    name: ["Pierre de Fermat","Pierre de Fermat","Pierre de Fermat"],
+    dates: ["1601 – 1665 · Beaumont-de-Lomagne, France","1601 – 1665 · Beaumont-de-Lomagne, Pháp","1601 – 1665 · Beaumont-de-Lomagne, Francia"],
+    life: [
+      ["Fermat was a lawyer in Toulouse. Mathematics was what he loved to do in his free time. He told other people about his ideas in letters, and he almost never wanted to turn them into finished books.",
+       "Fermat là luật gia ở Toulouse. Toán học là niềm vui của ông lúc rảnh rỗi. Ông kể ý tưởng của mình qua thư từ, và hầu như không bao giờ muốn viết chúng thành sách hoàn chỉnh.",
+       "Fermat era jurista en Toulouse. Las matemáticas eran su pasión en el tiempo libre. Contaba sus ideas en cartas y casi nunca quiso convertirlas en libros terminados."]
+    ],
+    works: [
+      ["**The note in the margin.** He wrote that two cubes never make a cube, and that he had no room for the proof. Andrew Wiles proved it in 1994.",
+       "**Lời ghi bên lề.** Ông viết rằng hai số lập phương không bao giờ cộng thành một số lập phương, và lề sách không đủ chỗ cho lời chứng minh. Andrew Wiles chứng minh được vào năm 1994.",
+       "**La nota en el margen.** Escribió que dos cubos nunca suman un cubo y que no le cabía la demostración. Andrew Wiles lo demostró en 1994."],
+      ["**Chance.** His letters with Blaise Pascal helped to start the math of probability.",
+       "**Xác suất.** Những lá thư giữa ông và Blaise Pascal góp phần mở đầu cho toán xác suất.",
+       "**El azar.** Sus cartas con Blaise Pascal ayudaron a crear las matemáticas de la probabilidad."]
+    ],
+    note: ["His son Samuel printed the notes in 1670, after Fermat died. Most experts think that Fermat’s own proof had a mistake.",
+      "Con trai ông là Samuel in các lời ghi này năm 1670, sau khi ông mất. Đa số chuyên gia cho rằng chứng minh của Fermat có chỗ sai.",
+      "Su hijo Samuel publicó las notas en 1670, después de su muerte. La mayoría de los expertos cree que su demostración tenía un error."],
+    portrait: { file: "fermat-portrait.webp", size: [299, 400],
+      alt: ["Painting: Pierre de Fermat","Tranh vẽ: Pierre de Fermat","Pintura: Pierre de Fermat"],
+      caption: ["Pierre de Fermat, painter unknown.",
+        "Pierre de Fermat, không rõ họa sĩ.",
+        "Pierre de Fermat, pintor desconocido."],
+      credit: "Wikimedia Commons · Public domain", link: "https://commons.wikimedia.org/wiki/File:Pierre_de_Fermat.jpg" },
+    work: { file: "fermat-work.webp", size: [698, 1100],
+      alt: ["Picture of an old page: Pierre de Fermat","Ảnh một trang sách cổ: Pierre de Fermat","Imagen de una página antigua: Pierre de Fermat"],
+      caption: ["The 1670 book with Fermat’s note about cubes.",
+        "Cuốn sách năm 1670 có lời ghi của Fermat về số lập phương.",
+        "El libro de 1670 con la nota de Fermat sobre los cubos."],
+      credit: "Wikimedia Commons · Public domain", link: "https://commons.wikimedia.org/wiki/File:Diophantus-II-8-Fermat.jpg" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Pierre de Fermat”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/" },
+      { title: "“Pierre de Fermat”, Wikipedia", link: "https://en.wikipedia.org/wiki/Pierre_de_Fermat" },
+      { title: "“Fermat’s Last Theorem”, Wikipedia", link: "https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem" }
+    ]
+  },
+
+  "pascal": {
+    name: ["Blaise Pascal","Blaise Pascal","Blaise Pascal"],
+    dates: ["1623 – 1662 · Clermont, France","1623 – 1662 · Clermont, Pháp","1623 – 1662 · Clermont, Francia"],
+    life: [
+      ["Pascal’s father taught him at home and wanted him to wait with mathematics. So the boy started on his own. At twelve he found out that the angles of a triangle add up to two right angles. After that, his father gave him a copy of Euclid.",
+       "Cha dạy Pascal ở nhà và muốn cậu học toán muộn hơn. Thế là cậu bé tự học. Năm mười hai tuổi, cậu tự tìm ra tổng ba góc của tam giác bằng hai góc vuông. Sau đó cha cho cậu cuốn sách của Euclid.",
+       "Su padre le enseñaba en casa y quería que esperara para estudiar matemáticas. Entonces el niño empezó solo. A los doce años descubrió que los ángulos de un triángulo suman dos ángulos rectos. Después su padre le dio un libro de Euclides."]
+    ],
+    works: [
+      ["**The Pascaline.** A machine with wheels that adds and carries the one. He made it to help his father with taxes, and he needed about 50 test machines.",
+       "**Máy Pascaline.** Chiếc máy có bánh xe biết cộng và nhớ một. Ông làm máy để giúp cha tính thuế, sau khoảng 50 lần làm thử.",
+       "**La Pascalina.** Una máquina con ruedas que suma y lleva una. La hizo para ayudar a su padre con los impuestos, tras unos 50 prototipos."],
+      ["**Chance.** He and Pierre de Fermat worked out how to share the prize of a game that stops too early.",
+       "**Xác suất.** Ông và Pierre de Fermat tìm cách chia giải thưởng khi một trò chơi phải dừng giữa chừng.",
+       "**El azar.** Con Pierre de Fermat resolvió cómo repartir el premio de un juego que se detiene antes de tiempo."]
+    ],
+    note: ["The number triangle that many people call Pascal’s triangle was known in China and Persia long before him.",
+      "Tam giác số mà nhiều người gọi là tam giác Pascal đã được biết ở Trung Quốc và Ba Tư từ rất lâu trước ông.",
+      "El triángulo de números que muchos llaman triángulo de Pascal ya se conocía mucho antes en China y Persia."],
+    portrait: { file: "pascal-portrait.webp", size: [800, 953],
+      alt: ["Painting: Blaise Pascal","Tranh vẽ: Blaise Pascal","Pintura: Blaise Pascal"],
+      caption: ["Blaise Pascal, painted around 1690, after his death.",
+        "Blaise Pascal, tranh vẽ khoảng năm 1690, sau khi ông mất.",
+        "Blaise Pascal, pintado hacia 1690, después de su muerte."],
+      credit: "Wikimedia Commons · Public domain", link: "https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles,_circa_1690.JPG" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Blaise Pascal”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/" },
+      { title: "“Blaise Pascal”, Wikipedia", link: "https://en.wikipedia.org/wiki/Blaise_Pascal" },
+      { title: "“Pascal’s calculator”, Wikipedia", link: "https://en.wikipedia.org/wiki/Pascal%27s_calculator" }
+    ]
+  },
+
+  "newton": {
+    name: ["Isaac Newton","Isaac Newton","Isaac Newton"],
+    dates: ["1643 – 1727 · Woolsthorpe, England","1643 – 1727 · Woolsthorpe, Anh","1643 – 1727 · Woolsthorpe, Inglaterra"],
+    life: [
+      ["In 1665 a plague closed the University of Cambridge, and Newton went home. He was not yet 25. In less than two years he had new ideas about mathematics, light and gravity.",
+       "Năm 1665, dịch hạch khiến Đại học Cambridge đóng cửa và Newton về nhà. Ông chưa đến 25 tuổi. Trong chưa đầy hai năm, ông có nhiều ý tưởng mới về toán học, ánh sáng và lực hấp dẫn.",
+       "En 1665 una peste cerró la Universidad de Cambridge y Newton volvió a casa. Aún no tenía 25 años. En menos de dos años tuvo ideas nuevas sobre las matemáticas, la luz y la gravedad."]
+    ],
+    works: [
+      ["**The Principia (1687).** The same pull makes an apple fall and keeps the moon on its path.",
+       "**Principia (1687).** Cùng một lực kéo làm quả táo rơi và giữ Mặt Trăng trên đường đi của nó.",
+       "**Los Principia (1687).** La misma fuerza hace caer una manzana y mantiene a la Luna en su camino."],
+      ["**Light.** With a glass prism he showed that white light is a mix of colors.",
+       "**Ánh sáng.** Bằng lăng kính thủy tinh, ông cho thấy ánh sáng trắng là hỗn hợp của nhiều màu.",
+       "**La luz.** Con un prisma de vidrio mostró que la luz blanca es una mezcla de colores."],
+      ["**Calculus.** A way to work with things that keep changing. Leibniz found it, too.",
+       "**Giải tích.** Cách tính với những thứ luôn thay đổi. Leibniz cũng tìm ra nó.",
+       "**El cálculo.** Una forma de trabajar con cosas que cambian sin parar. Leibniz también lo descubrió."]
+    ],
+    note: ["By the calendar used in England at the time, he was born on Christmas Day, 1642.",
+      "Theo lịch dùng ở Anh lúc đó, ông sinh đúng ngày Giáng Sinh năm 1642.",
+      "Según el calendario que se usaba entonces en Inglaterra, nació el día de Navidad de 1642."],
+    portrait: { file: "newton-portrait.webp", size: [800, 963],
+      alt: ["Painting: Isaac Newton","Tranh vẽ: Isaac Newton","Pintura: Isaac Newton"],
+      caption: ["Isaac Newton in 1689, painted by Godfrey Kneller.",
+        "Isaac Newton năm 1689, tranh của Godfrey Kneller.",
+        "Isaac Newton en 1689, pintado por Godfrey Kneller."],
+      credit: "Godfrey Kneller · Public domain", link: "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg" },
+    work: { file: "newton-work.webp", size: [794, 1100],
+      alt: ["Picture of an old page: Isaac Newton","Ảnh một trang sách cổ: Isaac Newton","Imagen de una página antigua: Isaac Newton"],
+      caption: ["Title page of the Principia, 1687.",
+        "Trang bìa cuốn Principia, năm 1687.",
+        "Portada de los Principia, 1687."],
+      credit: "Wikimedia Commons · Public domain", link: "https://commons.wikimedia.org/wiki/File:Newton%27s_Principia_title_page.png" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Isaac Newton”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Newton/" },
+      { title: "“Isaac Newton”, Wikipedia", link: "https://en.wikipedia.org/wiki/Isaac_Newton" }
+    ]
+  },
+
+  "leibniz": {
+    name: ["Gottfried Wilhelm Leibniz","Gottfried Wilhelm Leibniz","Gottfried Wilhelm Leibniz"],
+    dates: ["1646 – 1716 · Leipzig, Germany","1646 – 1716 · Leipzig, Đức","1646 – 1716 · Leipzig, Alemania"],
+    life: [
+      ["Leibniz’s father was a professor and died when the boy was six. He grew up with his father’s books and learned a lot by himself. Later he worked for dukes and wrote letters to people all over Europe.",
+       "Cha của Leibniz là giáo sư và mất khi cậu mới sáu tuổi. Cậu lớn lên cùng tủ sách của cha và tự học rất nhiều. Sau này ông làm việc cho các công tước và viết thư cho mọi người khắp châu Âu.",
+       "El padre de Leibniz era profesor y murió cuando él tenía seis años. Creció con los libros de su padre y aprendió mucho por su cuenta. Después trabajó para duques y escribió cartas a gente de toda Europa."]
+    ],
+    works: [
+      ["**Binary.** By 1679 he could write every number with only 0 and 1. Computers work this way today.",
+       "**Hệ nhị phân.** Đến năm 1679, ông đã viết được mọi số chỉ bằng 0 và 1. Máy tính ngày nay làm việc theo cách này.",
+       "**El sistema binario.** Hacia 1679 ya podía escribir cualquier número solo con 0 y 1. Así funcionan hoy las computadoras."],
+      ["**A calculating machine.** It could add, subtract, multiply and divide.",
+       "**Máy tính cơ học.** Máy có thể cộng, trừ, nhân và chia.",
+       "**Una máquina de calcular.** Podía sumar, restar, multiplicar y dividir."],
+      ["**Calculus.** The signs that we still write today come from him.",
+       "**Giải tích.** Các ký hiệu mà ngày nay chúng ta còn dùng là của ông.",
+       "**El cálculo.** Los signos que todavía usamos son suyos."]
+    ],
+    note: ["People argued for years about who found calculus first. Today most historians say that Newton and Leibniz each found it on their own.",
+      "Người ta tranh cãi nhiều năm xem ai tìm ra giải tích trước. Ngày nay đa số nhà sử học cho rằng Newton và Leibniz tìm ra nó độc lập với nhau.",
+      "Durante años se discutió quién descubrió primero el cálculo. Hoy la mayoría de los historiadores dice que Newton y Leibniz lo hallaron cada uno por su cuenta."],
+    portrait: { file: "leibniz-portrait.webp", size: [800, 988],
+      alt: ["Painting: Gottfried Wilhelm Leibniz","Tranh vẽ: Gottfried Wilhelm Leibniz","Pintura: Gottfried Wilhelm Leibniz"],
+      caption: ["Leibniz, painted by Christoph Bernhard Francke.",
+        "Leibniz, tranh của Christoph Bernhard Francke.",
+        "Leibniz, pintado por Christoph Bernhard Francke."],
+      credit: "Christoph Bernhard Francke · Public domain", link: "https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Bildnis_des_Philosophen_Leibniz_(ca._1695).jpg" },
+    work: { file: "leibniz-work.webp", size: [800, 532],
+      alt: ["Photo of an old machine with metal wheels: Gottfried Wilhelm Leibniz","Ảnh chiếc máy cũ có bánh xe kim loại: Gottfried Wilhelm Leibniz","Foto de una máquina antigua con ruedas de metal: Gottfried Wilhelm Leibniz"],
+      caption: ["His calculating machine.",
+        "Chiếc máy tính của ông.",
+        "Su máquina de calcular."],
+      credit: "Gottfried Wilhelm Leibniz Bibliothek · CC BY-SA 4.0", link: "https://commons.wikimedia.org/wiki/File:Leibniz_Calculator.jpg", license: "https://creativecommons.org/licenses/by-sa/4.0" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Gottfried Wilhelm Leibniz”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/" },
+      { title: "“Gottfried Wilhelm Leibniz”, Wikipedia", link: "https://en.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz" },
+      { title: "“Binary number”, Wikipedia", link: "https://en.wikipedia.org/wiki/Binary_number" }
+    ]
+  },
+
+  "euler": {
+    name: ["Leonhard Euler","Leonhard Euler","Leonhard Euler"],
+    dates: ["1707 – 1783 · Basel, Switzerland","1707 – 1783 · Basel, Thụy Sĩ","1707 – 1783 · Basilea, Suiza"],
+    life: [
+      ["Euler worked in St. Petersburg and Berlin. When he was 59 he went back to St. Petersburg, and soon he was almost blind. He didn’t stop. He worked in his head, his sons and helpers wrote things down, and he still made about half of all his works in those years.",
+       "Euler làm việc ở St. Petersburg và Berlin. Năm 59 tuổi ông trở lại St. Petersburg, và chẳng bao lâu gần như mù hẳn. Ông không dừng lại. Ông tính trong đầu, các con trai và người giúp việc ghi lại, và khoảng một nửa số công trình của ông ra đời trong những năm đó.",
+       "Euler trabajó en San Petersburgo y Berlín. A los 59 años volvió a San Petersburgo y pronto quedó casi ciego. No se detuvo. Calculaba de memoria, sus hijos y ayudantes escribían, y en esos años produjo cerca de la mitad de toda su obra."]
+    ],
+    works: [
+      ["**The seven bridges (1736).** He proved that a walk over all seven bridges is impossible. This was the start of graph theory.",
+       "**Bảy cây cầu (1736).** Ông chứng minh không thể đi qua cả bảy cây cầu, mỗi cầu đúng một lần. Đây là khởi đầu của lý thuyết đồ thị.",
+       "**Los siete puentes (1736).** Demostró que es imposible cruzar los siete puentes una sola vez cada uno. Así empezó la teoría de grafos."],
+      ["**Signs we use.** He made the letter π popular, and he gave us f(x) and the number e.",
+       "**Các ký hiệu quen thuộc.** Ông làm cho chữ π trở nên phổ biến, và cho chúng ta f(x) cùng số e.",
+       "**Signos que usamos.** Popularizó la letra π y nos dio f(x) y el número e."]
+    ],
+    note: ["Euler did not draw the picture with dots and lines. People drew it later to explain his idea.",
+      "Euler không vẽ hình có chấm và đường nối. Người đời sau vẽ để giải thích ý tưởng của ông.",
+      "Euler no hizo el dibujo con puntos y líneas. Otros lo dibujaron después para explicar su idea."],
+    portrait: { file: "euler-portrait.webp", size: [800, 1034],
+      alt: ["Painting: Leonhard Euler","Tranh vẽ: Leonhard Euler","Pintura: Leonhard Euler"],
+      caption: ["Leonhard Euler, painted by Jakob Emanuel Handmann.",
+        "Leonhard Euler, tranh của Jakob Emanuel Handmann.",
+        "Leonhard Euler, pintado por Jakob Emanuel Handmann."],
+      credit: "Jakob Emanuel Handmann · Public domain", link: "https://commons.wikimedia.org/wiki/File:Leonhard_Euler_-_Jakob_Emanuel_Handmann_(Kunstmuseum_Basel).jpg" },
+    work: { file: "euler-work.webp", size: [628, 437],
+      alt: ["Old city map with a river and seven bridges: Leonhard Euler","Bản đồ thành phố cổ có sông và bảy cây cầu: Leonhard Euler","Mapa antiguo de una ciudad con un río y siete puentes: Leonhard Euler"],
+      caption: ["The seven bridges of Königsberg on an old map.",
+        "Bảy cây cầu ở Königsberg trên bản đồ cổ.",
+        "Los siete puentes de Königsberg en un mapa antiguo."],
+      credit: "Twotwos · CC BY-SA 4.0", link: "https://commons.wikimedia.org/wiki/File:Bridges_of_Konigsberg.png", license: "https://creativecommons.org/licenses/by-sa/4.0" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Leonhard Euler”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/" },
+      { title: "“Leonhard Euler”, Wikipedia", link: "https://en.wikipedia.org/wiki/Leonhard_Euler" },
+      { title: "“Seven Bridges of Königsberg”, Wikipedia", link: "https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg" }
+    ]
+  },
+
+  "germain": {
+    name: ["Sophie Germain","Sophie Germain","Sophie Germain"],
+    dates: ["1776 – 1831 · Paris, France","1776 – 1831 · Paris, Pháp","1776 – 1831 · París, Francia"],
+    life: [
+      ["Germain was thirteen when the French Revolution began. She stayed inside with her father’s books and read about Archimedes. Her parents didn’t like it. They took away her light, her fire and her clothes, but she studied at night, wrapped in blankets.",
+       "Germain mười ba tuổi khi Cách mạng Pháp nổ ra. Cô ở trong nhà với tủ sách của cha và đọc về Archimedes. Cha mẹ không thích điều đó. Họ lấy đi đèn, lò sưởi và quần áo của cô, nhưng cô vẫn quấn chăn học ban đêm.",
+       "Germain tenía trece años cuando empezó la Revolución francesa. Se quedaba en casa con los libros de su padre y leyó sobre Arquímedes. A sus padres no les gustó. Le quitaron la luz, el fuego y la ropa, pero ella estudiaba de noche, envuelta en mantas."],
+      ["Women could not study at the big school for science in Paris. So she wrote to famous mathematicians as “Monsieur LeBlanc.”",
+       "Phụ nữ không được học ở trường khoa học lớn của Paris. Vì thế bà viết thư cho các nhà toán học nổi tiếng dưới tên “Monsieur LeBlanc”.",
+       "Las mujeres no podían estudiar en la gran escuela de ciencias de París. Por eso escribió a matemáticos famosos como «Monsieur LeBlanc»."]
+    ],
+    works: [
+      ["**Special primes.** Double a prime and add one. If the answer is prime, too, it is a Sophie Germain prime. She used them to work on Fermat’s famous problem.",
+       "**Số nguyên tố đặc biệt.** Gấp đôi một số nguyên tố rồi cộng một. Nếu kết quả cũng là số nguyên tố, đó là số nguyên tố Sophie Germain. Bà dùng chúng để nghiên cứu bài toán nổi tiếng của Fermat.",
+       "**Primos especiales.** Duplica un primo y suma uno. Si el resultado también es primo, es un primo de Sophie Germain. Los usó para trabajar en el famoso problema de Fermat."],
+      ["**How metal plates bend and shake.** Her work on this won a prize in Paris.",
+       "**Tấm kim loại uốn và rung như thế nào.** Nghiên cứu này giúp bà giành giải thưởng ở Paris.",
+       "**Cómo se doblan y vibran las placas de metal.** Este trabajo ganó un premio en París."]
+    ],
+    note: ["When French soldiers came to Gauss’s city, she asked a general she knew to keep him safe. That is how Gauss learned who LeBlanc really was.",
+      "Khi lính Pháp kéo đến thành phố của Gauss, bà nhờ một vị tướng quen bảo vệ ông. Nhờ vậy Gauss biết LeBlanc thật ra là ai.",
+      "Cuando los soldados franceses llegaron a la ciudad de Gauss, ella pidió a un general conocido que lo protegiera. Así supo Gauss quién era LeBlanc en realidad."],
+    portrait: { file: "germain-portrait.webp", size: [800, 785],
+      alt: ["Drawing: Sophie Germain","Hình vẽ: Sophie Germain","Dibujo: Sophie Germain"],
+      caption: ["Sophie Germain, from a book of 1896.",
+        "Sophie Germain, trong một cuốn sách năm 1896.",
+        "Sophie Germain, de un libro de 1896."],
+      credit: "Wikimedia Commons · Public domain", link: "https://commons.wikimedia.org/wiki/File:Germain_-_%C5%92uvres_philosophiques,_1896_(Illustration_page_4).jpg" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Sophie Germain”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Germain/" },
+      { title: "“Sophie Germain”, Wikipedia", link: "https://en.wikipedia.org/wiki/Sophie_Germain" },
+      { title: "“Safe and Sophie Germain primes”, Wikipedia", link: "https://en.wikipedia.org/wiki/Safe_and_Sophie_Germain_primes" }
+    ]
+  },
+
+  "gauss": {
+    name: ["Carl Friedrich Gauss","Carl Friedrich Gauss","Carl Friedrich Gauss"],
+    dates: ["1777 – 1855 · Brunswick, Germany","1777 – 1855 · Brunswick, Đức","1777 – 1855 · Brunswick, Alemania"],
+    life: [
+      ["When Gauss was seven, he started school. The story says that he added all the numbers from 1 to 100 right away: 50 pairs, and every pair makes 101. His teachers saw that he was special and helped him.",
+       "Gauss đi học năm bảy tuổi. Người ta kể rằng cậu cộng xong ngay các số từ 1 đến 100: 50 cặp, mỗi cặp là 101. Các thầy nhận ra cậu có tài đặc biệt và giúp đỡ cậu.",
+       "Gauss empezó la escuela a los siete años. Se cuenta que sumó al instante los números del 1 al 100: 50 parejas, y cada una da 101. Sus maestros vieron que era especial y lo ayudaron."]
+    ],
+    works: [
+      ["**Finding Ceres (1801).** Astronomers lost a tiny new planet. Gauss, 24, worked out where to look, and they found it again.",
+       "**Tìm lại Ceres (1801).** Các nhà thiên văn làm mất dấu một hành tinh nhỏ mới. Gauss, 24 tuổi, tính ra chỗ cần nhìn, và họ tìm thấy nó.",
+       "**Encontrar Ceres (1801).** Los astrónomos perdieron un pequeño planeta nuevo. Gauss, con 24 años, calculó dónde mirar y lo encontraron."],
+      ["**A great book about numbers (1801).** It is called Disquisitiones Arithmeticae.",
+       "**Cuốn sách lớn về các con số (1801).** Sách tên là Disquisitiones Arithmeticae.",
+       "**Un gran libro sobre los números (1801).** Se llama Disquisitiones Arithmeticae."],
+      ["**A shape with 17 equal sides.** He showed that you can draw it with only a ruler and a compass.",
+       "**Hình có 17 cạnh bằng nhau.** Ông chứng tỏ có thể vẽ nó chỉ bằng thước và compa.",
+       "**Una figura de 17 lados iguales.** Mostró que se puede dibujar solo con regla y compás."]
+    ],
+    note: ["People tell the story of 1 to 100 in different ways. Today Ceres is called a dwarf planet.",
+      "Chuyện cộng từ 1 đến 100 có nhiều cách kể khác nhau. Ngày nay Ceres được gọi là hành tinh lùn.",
+      "La historia del 1 al 100 se cuenta de varias maneras. Hoy Ceres se llama planeta enano."],
+    portrait: { file: "gauss-portrait.webp", size: [800, 1019],
+      alt: ["Painting: Carl Friedrich Gauss","Tranh vẽ: Carl Friedrich Gauss","Pintura: Carl Friedrich Gauss"],
+      caption: ["Gauss in 1840, painted by Christian Albrecht Jensen.",
+        "Gauss năm 1840, tranh của Christian Albrecht Jensen.",
+        "Gauss en 1840, pintado por Christian Albrecht Jensen."],
+      credit: "Christian Albrecht Jensen · Public domain", link: "https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg" },
+    work: { file: "gauss-work.webp", size: [478, 800],
+      alt: ["Picture of an old page: Carl Friedrich Gauss","Ảnh một trang sách cổ: Carl Friedrich Gauss","Imagen de una página antigua: Carl Friedrich Gauss"],
+      caption: ["Title page of his book about numbers, 1801.",
+        "Trang bìa cuốn sách về số học của ông, năm 1801.",
+        "Portada de su libro sobre los números, 1801."],
+      credit: "Wikimedia Commons · Public domain", link: "https://commons.wikimedia.org/wiki/File:Disqvisitiones-800.jpg" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Carl Friedrich Gauss”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/" },
+      { title: "“Carl Friedrich Gauss”, Wikipedia", link: "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss" }
+    ]
+  },
+
+  "lovelace": {
+    name: ["Ada Lovelace","Ada Lovelace","Ada Lovelace"],
+    dates: ["1815 – 1852 · London, England","1815 – 1852 · London, Anh","1815 – 1852 · Londres, Inglaterra"],
+    life: [
+      ["Ada’s father was the poet Lord Byron. She never really knew him. Her mother did not want her to become a poet like him, so she had her daughter learn a lot of mathematics.",
+       "Cha của Ada là nhà thơ Lord Byron. Cô gần như không biết cha mình. Mẹ cô không muốn con thành nhà thơ như cha, nên cho cô học thật nhiều toán.",
+       "El padre de Ada era el poeta Lord Byron. Ella casi no lo conoció. Su madre no quería que fuera poeta como él, así que le hizo estudiar muchas matemáticas."],
+      ["In 1833 she met Charles Babbage and saw part of his calculating machine. She loved it, and they became friends.",
+       "Năm 1833, cô gặp Charles Babbage và xem một phần chiếc máy tính của ông. Cô rất thích, và hai người trở thành bạn.",
+       "En 1833 conoció a Charles Babbage y vio una parte de su máquina de calcular. Le encantó, y se hicieron amigos."]
+    ],
+    works: [
+      ["**Her Notes (1843).** She wrote step by step how Babbage’s new machine could work out a list of special numbers. Many people call this the first computer program.",
+       "**Bản Ghi chú (1843).** Bà viết từng bước cách chiếc máy mới của Babbage tính ra một dãy số đặc biệt. Nhiều người gọi đây là chương trình máy tính đầu tiên.",
+       "**Sus Notas (1843).** Escribió paso a paso cómo la nueva máquina de Babbage podía calcular una lista de números especiales. Muchos lo llaman el primer programa de computadora."],
+      ["**A big idea.** She saw that such a machine could work with more than numbers, for example with music.",
+       "**Một ý tưởng lớn.** Bà nhận ra chiếc máy như thế có thể làm việc với nhiều thứ hơn là con số, ví dụ như âm nhạc.",
+       "**Una gran idea.** Vio que una máquina así podía trabajar con algo más que números, por ejemplo con música."]
+    ],
+    note: ["The machine was never finished. Historians still discuss how much of the program was her work and how much was Babbage’s.",
+      "Chiếc máy không bao giờ được hoàn thành. Các nhà sử học vẫn bàn xem phần nào của chương trình là của bà, phần nào là của Babbage.",
+      "La máquina nunca se terminó. Los historiadores aún discuten qué parte del programa era de ella y cuál de Babbage."],
+    portrait: { file: "lovelace-portrait.webp", size: [800, 1036],
+      alt: ["Black and white photo: Ada Lovelace","Ảnh chụp đen trắng: Ada Lovelace","Foto en blanco y negro: Ada Lovelace"],
+      caption: ["Ada Lovelace in 1843, an early photo by Antoine Claudet.",
+        "Ada Lovelace năm 1843, một trong những bức ảnh chụp thời đầu, của Antoine Claudet.",
+        "Ada Lovelace en 1843, una de las primeras fotografías, de Antoine Claudet."],
+      credit: "Antoine Claudet · Public domain", link: "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png" },
+    work: { file: "lovelace-work.webp", size: [800, 560],
+      alt: ["Picture of an old page: Ada Lovelace","Ảnh một trang sách cổ: Ada Lovelace","Imagen de una página antigua: Ada Lovelace"],
+      caption: ["Her table with the steps of the program, 1843.",
+        "Bảng ghi các bước của chương trình, năm 1843.",
+        "Su tabla con los pasos del programa, 1843."],
+      credit: "Ada Lovelace · Public domain", link: "https://commons.wikimedia.org/wiki/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Ada Lovelace”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/" },
+      { title: "“Ada Lovelace”, Wikipedia", link: "https://en.wikipedia.org/wiki/Ada_Lovelace" },
+      { title: "“Note G”, Wikipedia", link: "https://en.wikipedia.org/wiki/Note_G" }
+    ]
+  },
+
+  "nightingale": {
+    name: ["Florence Nightingale","Florence Nightingale","Florence Nightingale"],
+    dates: ["1820 – 1910 · Florence, Italy","1820 – 1910 · Florence, Ý","1820 – 1910 · Florencia, Italia"],
+    life: [
+      ["Nightingale was named after the city where she was born. She loved numbers from an early age. In November 1854 she came to a British army hospital with 38 nurses. It was dirty, and far more soldiers died from sickness than from their wounds.",
+       "Nightingale được đặt tên theo thành phố nơi bà sinh ra. Bà yêu các con số từ nhỏ. Tháng 11 năm 1854, bà cùng 38 y tá đến một bệnh viện quân đội Anh. Nơi đó rất bẩn, và số lính chết vì bệnh nhiều hơn hẳn số chết vì vết thương.",
+       "Nightingale lleva el nombre de la ciudad donde nació. Le gustaban los números desde pequeña. En noviembre de 1854 llegó a un hospital del ejército británico con 38 enfermeras. Estaba sucio, y morían muchos más soldados por enfermedades que por heridas."]
+    ],
+    works: [
+      ["**A graph that people understood.** Each slice is one month, and a bigger slice means more deaths. It helped to make army hospitals cleaner.",
+       "**Biểu đồ ai cũng hiểu.** Mỗi miếng là một tháng, miếng càng lớn càng nhiều người chết. Biểu đồ góp phần làm bệnh viện quân đội sạch hơn.",
+       "**Un gráfico que todos entendían.** Cada porción es un mes, y una porción más grande significa más muertes. Ayudó a que los hospitales militares fueran más limpios."],
+      ["**A school for nurses.** It opened in London in 1860.",
+       "**Trường đào tạo y tá.** Trường mở ở London năm 1860.",
+       "**Una escuela de enfermeras.** Se abrió en Londres en 1860."]
+    ],
+    note: ["In 1859 she became the first woman in the Royal Statistical Society.",
+      "Năm 1859, bà là người phụ nữ đầu tiên trong Hội Thống kê Hoàng gia Anh.",
+      "En 1859 fue la primera mujer en la Real Sociedad de Estadística."],
+    portrait: { file: "nightingale-portrait.webp", size: [792, 1100],
+      alt: ["Black and white photo: Florence Nightingale","Ảnh chụp đen trắng: Florence Nightingale","Foto en blanco y negro: Florence Nightingale"],
+      caption: ["Florence Nightingale, photo by Henry Hering.",
+        "Florence Nightingale, ảnh của Henry Hering.",
+        "Florence Nightingale, foto de Henry Hering."],
+      credit: "Henry Hering · Public domain", link: "https://commons.wikimedia.org/wiki/File:Florence_Nightingale_(H_Hering_NPG_x82368).jpg" },
+    work: { file: "nightingale-work.webp", size: [800, 438],
+      alt: ["Round graphs with blue, red and black slices: Florence Nightingale","Biểu đồ tròn có các miếng xanh, đỏ và đen: Florence Nightingale","Gráficos redondos con porciones azules, rojas y negras: Florence Nightingale"],
+      caption: ["Her real graph. Blue shows deaths from sickness.",
+        "Biểu đồ thật của bà. Màu xanh là số người chết vì bệnh.",
+        "Su gráfico original. El azul muestra las muertes por enfermedad."],
+      credit: "Florence Nightingale · Public domain", link: "https://commons.wikimedia.org/wiki/File:Nightingale-mortality.jpg" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Florence Nightingale”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/" },
+      { title: "“Florence Nightingale”, Wikipedia", link: "https://en.wikipedia.org/wiki/Florence_Nightingale" }
+    ]
+  },
+
+  "cantor": {
+    name: ["Georg Cantor","Georg Cantor","Georg Cantor"],
+    dates: ["1845 – 1918 · St. Petersburg, Russia","1845 – 1918 · St. Petersburg, Nga","1845 – 1918 · San Petersburgo, Rusia"],
+    life: [
+      ["Cantor was born in Russia and grew up in Germany. He taught at the university in Halle for most of his life. His ideas about infinity were so new that some famous mathematicians were strongly against them. He also had times of serious depression.",
+       "Cantor sinh ở Nga và lớn lên ở Đức. Phần lớn cuộc đời ông dạy ở đại học tại Halle. Ý tưởng của ông về vô cực mới lạ đến mức một số nhà toán học nổi tiếng phản đối gay gắt. Ông cũng có những thời kỳ trầm cảm nặng.",
+       "Cantor nació en Rusia y creció en Alemania. Enseñó casi toda su vida en la universidad de Halle. Sus ideas sobre el infinito eran tan nuevas que algunos matemáticos famosos se opusieron con fuerza. También pasó épocas de depresión grave."]
+    ],
+    works: [
+      ["**Comparing by matching.** If everything has a partner and nothing is left over, there are just as many. So there are as many even numbers as counting numbers.",
+       "**So sánh bằng cách ghép đôi.** Nếu cái nào cũng có cặp và không thừa cái nào, thì số lượng bằng nhau. Vì vậy số chẵn nhiều bằng số đếm.",
+       "**Comparar por parejas.** Si todo tiene pareja y no sobra nada, hay la misma cantidad. Por eso hay tantos números pares como números de contar."],
+      ["**Bigger infinities (1874).** The points on a line can’t be matched with the counting numbers. There are more of them.",
+       "**Vô cực lớn hơn (1874).** Các điểm trên một đường thẳng không thể ghép đôi hết với các số đếm. Chúng nhiều hơn.",
+       "**Infinitos más grandes (1874).** Los puntos de una recta no se pueden emparejar con los números de contar. Hay más."]
+    ],
+    note: ["His ideas about sets are used in almost every part of mathematics today.",
+      "Ý tưởng của ông về tập hợp ngày nay được dùng trong hầu hết các ngành toán.",
+      "Sus ideas sobre los conjuntos se usan hoy en casi todas las ramas de las matemáticas."],
+    portrait: { file: "cantor-portrait.webp", size: [800, 1081],
+      alt: ["Black and white photo: Georg Cantor","Ảnh chụp đen trắng: Georg Cantor","Foto en blanco y negro: Georg Cantor"],
+      caption: ["Georg Cantor.",
+        "Georg Cantor.",
+        "Georg Cantor."],
+      credit: "Wikimedia Commons · Public domain", link: "https://commons.wikimedia.org/wiki/File:Georg_Cantor_(Portr%C3%A4t).jpg" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Georg Cantor”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/" },
+      { title: "“Georg Cantor”, Wikipedia", link: "https://en.wikipedia.org/wiki/Georg_Cantor" }
+    ]
+  },
+
+  "ramanujan": {
+    name: ["Srinivasa Ramanujan","Srinivasa Ramanujan","Srinivasa Ramanujan"],
+    dates: ["1887 – 1920 · Erode, India","1887 – 1920 · Erode, Ấn Độ","1887 – 1920 · Erode, India"],
+    life: [
+      ["Ramanujan’s family was poor. As a schoolboy he found a book full of math results with almost no explanations, and he taught himself from it. He filled notebooks with his own discoveries. In 1912 he worked as a clerk in an office at the port of Madras.",
+       "Gia đình Ramanujan nghèo. Khi còn đi học, cậu tìm được một cuốn sách đầy kết quả toán mà hầu như không giải thích, và tự học từ đó. Cậu ghi kín các cuốn vở bằng những khám phá của mình. Năm 1912, ông làm thư ký ở cảng Madras.",
+       "La familia de Ramanujan era pobre. En la escuela encontró un libro lleno de resultados matemáticos casi sin explicaciones y aprendió solo con él. Llenó cuadernos con sus descubrimientos. En 1912 trabajaba como empleado en el puerto de Madrás."],
+      ["In 1913 he wrote to G. H. Hardy in England. In 1914 Hardy brought him to Cambridge.",
+       "Năm 1913, ông viết thư cho G. H. Hardy ở Anh. Năm 1914, Hardy đưa ông đến Cambridge.",
+       "En 1913 escribió a G. H. Hardy, en Inglaterra. En 1914 Hardy lo llevó a Cambridge."]
+    ],
+    works: [
+      ["**1729.** The smallest number that is two positive cubes added together in two ways: 10³ + 9³ and 12³ + 1³.",
+       "**1729.** Số nhỏ nhất viết được thành tổng hai số lập phương dương theo hai cách: 10³ + 9³ và 12³ + 1³.",
+       "**1729.** El número más pequeño que es suma de dos cubos positivos de dos maneras: 10³ + 9³ y 12³ + 1³."],
+      ["**His notebooks.** They are full of formulas. People still study them today.",
+       "**Những cuốn vở.** Trong đó đầy các công thức. Đến nay người ta vẫn nghiên cứu chúng.",
+       "**Sus cuadernos.** Están llenos de fórmulas. Todavía hoy se estudian."]
+    ],
+    note: ["He was often ill in England and died in India when he was only 32.",
+      "Ở Anh ông thường đau ốm, và ông mất ở Ấn Độ khi mới 32 tuổi.",
+      "En Inglaterra estuvo enfermo a menudo, y murió en la India con solo 32 años."],
+    portrait: { file: "ramanujan-portrait.webp", size: [800, 1067],
+      alt: ["Black and white photo: Srinivasa Ramanujan","Ảnh chụp đen trắng: Srinivasa Ramanujan","Foto en blanco y negro: Srinivasa Ramanujan"],
+      caption: ["Ramanujan’s passport photo.",
+        "Ảnh hộ chiếu của Ramanujan.",
+        "La foto de pasaporte de Ramanujan."],
+      credit: "Unknown author, Wikimedia Commons · CC BY 4.0", link: "https://commons.wikimedia.org/wiki/File:Srinivasa_Ramanujan-Add._MS_a94_version2_(cropped).jpg", license: "https://creativecommons.org/licenses/by/4.0" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Srinivasa Ramanujan”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan/" },
+      { title: "“Srinivasa Ramanujan”, Wikipedia", link: "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan" },
+      { title: "“1729 (number)”, Wikipedia", link: "https://en.wikipedia.org/wiki/1729_(number)" }
+    ]
+  },
+
+  "turing": {
+    name: ["Alan Turing","Alan Turing","Alan Turing"],
+    dates: ["1912 – 1954 · London, England","1912 – 1954 · London, Anh","1912 – 1954 · Londres, Inglaterra"],
+    life: [
+      ["In World War Two, Turing worked at Bletchley Park, a secret place where people broke codes. His work helped to read German messages made with the Enigma machine.",
+       "Trong Thế chiến thứ hai, Turing làm việc ở Bletchley Park, một nơi bí mật chuyên giải mã. Công việc của ông giúp đọc được các tin nhắn Đức viết bằng máy Enigma.",
+       "En la Segunda Guerra Mundial, Turing trabajó en Bletchley Park, un lugar secreto donde se descifraban códigos. Su trabajo ayudó a leer los mensajes alemanes de la máquina Enigma."],
+      ["In 1952 he was put on trial for being gay, which was against the law in Britain at that time. He died two years later. In 2009 the British government apologized.",
+       "Năm 1952, ông bị đưa ra tòa vì là người đồng tính, điều mà luật Anh khi đó cấm. Hai năm sau ông mất. Năm 2009, chính phủ Anh xin lỗi.",
+       "En 1952 lo juzgaron por ser gay, algo que entonces prohibía la ley británica. Murió dos años después. En 2009 el gobierno británico pidió perdón."]
+    ],
+    works: [
+      ["**The idea of a computer (1936).** He described a simple machine that can follow any list of clear steps.",
+       "**Ý tưởng về máy tính (1936).** Ông mô tả một chiếc máy đơn giản có thể làm theo bất kỳ dãy bước rõ ràng nào.",
+       "**La idea de la computadora (1936).** Describió una máquina sencilla que puede seguir cualquier lista de pasos claros."],
+      ["**The Bombe.** A big machine that threw out wrong settings of the Enigma. It built on earlier work from Poland, and Gordon Welchman made it better.",
+       "**Máy Bombe.** Chiếc máy lớn loại bỏ các cài đặt sai của Enigma. Nó dựa trên công trình trước đó của Ba Lan, và Gordon Welchman giúp cải tiến.",
+       "**La Bombe.** Una gran máquina que descartaba ajustes incorrectos de la Enigma. Se basó en trabajos anteriores de Polonia, y Gordon Welchman la mejoró."],
+      ["**Can machines think? (1950)** He wrote about this question long before today’s AI.",
+       "**Máy có biết nghĩ không? (1950)** Ông viết về câu hỏi này rất lâu trước khi có AI ngày nay.",
+       "**¿Pueden pensar las máquinas? (1950)** Escribió sobre esta pregunta mucho antes de la IA actual."]
+    ],
+    note: ["Polish mathematicians were the first to break an Enigma code, years before the war.",
+      "Các nhà toán học Ba Lan là những người đầu tiên giải được mã Enigma, nhiều năm trước chiến tranh.",
+      "Los matemáticos polacos fueron los primeros en descifrar un código Enigma, años antes de la guerra."],
+    portrait: { file: "turing-portrait.webp", size: [752, 1002],
+      alt: ["Black and white photo: Alan Turing","Ảnh chụp đen trắng: Alan Turing","Foto en blanco y negro: Alan Turing"],
+      caption: ["Alan Turing in 1951.",
+        "Alan Turing năm 1951.",
+        "Alan Turing en 1951."],
+      credit: "Elliott & Fry · Public domain", link: "https://commons.wikimedia.org/wiki/File:Alan_turing_header.jpg" },
+    work: { file: "turing-work.webp", size: [800, 710],
+      alt: ["Black and white photo: Alan Turing","Ảnh chụp đen trắng: Alan Turing","Foto en blanco y negro: Alan Turing"],
+      caption: ["A Bombe at Bletchley Park during the war.",
+        "Một chiếc máy Bombe ở Bletchley Park trong chiến tranh.",
+        "Una Bombe en Bletchley Park durante la guerra."],
+      credit: "Wikimedia Commons · Public domain", link: "https://commons.wikimedia.org/wiki/File:Wartime_picture_of_a_Bletchley_Park_Bombe.jpg" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Alan Turing”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Turing/" },
+      { title: "“Alan Turing”, Wikipedia", link: "https://en.wikipedia.org/wiki/Alan_Turing" },
+      { title: "“Cryptanalysis of the Enigma”, Wikipedia", link: "https://en.wikipedia.org/wiki/Cryptanalysis_of_the_Enigma" }
+    ]
+  },
+
+  "johnson": {
+    name: ["Katherine Johnson","Katherine Johnson","Katherine Johnson"],
+    dates: ["1918 – 2020 · White Sulphur Springs, West Virginia, USA","1918 – 2020 · White Sulphur Springs, West Virginia, Mỹ","1918 – 2020 · White Sulphur Springs, Virginia Occidental, EE. UU."],
+    life: [
+      ["Johnson loved to count, and she was ready for high school when she was ten. In 1953 she got a job as a “computer.” Back then, that was a person who did calculations by hand. Because of the laws at the time, Black women had to work in a separate office.",
+       "Johnson rất thích đếm, và mười tuổi đã sẵn sàng vào trung học. Năm 1953, bà nhận việc làm “máy tính”. Thời đó, đấy là người tính toán bằng tay. Vì luật lúc bấy giờ, phụ nữ da đen phải làm ở văn phòng riêng.",
+       "A Johnson le encantaba contar, y a los diez años ya estaba lista para la secundaria. En 1953 consiguió un trabajo de «computadora». Entonces eso era una persona que calculaba a mano. Por las leyes de la época, las mujeres negras trabajaban en una oficina aparte."],
+      ["She asked to go to the meetings, where no woman had gone before. She simply said that she had done the work and that she belonged there.",
+       "Bà xin vào họp, nơi trước đó chưa có phụ nữ nào. Bà chỉ nói rằng bà đã làm việc ấy, và chỗ của bà là ở đó.",
+       "Pidió entrar en las reuniones, donde antes no había ido ninguna mujer. Dijo simplemente que ella había hecho el trabajo y que ese era su lugar."]
+    ],
+    works: [
+      ["**John Glenn’s flight (1962).** Before he circled the Earth, he wanted her to check the electronic computer’s numbers.",
+       "**Chuyến bay của John Glenn (1962).** Trước khi bay quanh Trái Đất, ông muốn bà kiểm tra lại các con số của máy tính điện tử.",
+       "**El vuelo de John Glenn (1962).** Antes de dar la vuelta a la Tierra, quiso que ella revisara los números de la computadora electrónica."],
+      ["**To the moon.** She also worked on the path of Apollo 11 in 1969.",
+       "**Lên Mặt Trăng.** Bà cũng góp phần tính đường bay của Apollo 11 năm 1969.",
+       "**A la Luna.** También trabajó en la ruta del Apolo 11 en 1969."]
+    ],
+    note: ["In 2015 she received the Presidential Medal of Freedom. She lived to be 101.",
+      "Năm 2015, bà được trao Huân chương Tự do của Tổng thống Mỹ. Bà thọ 101 tuổi.",
+      "En 2015 recibió la Medalla Presidencial de la Libertad. Vivió 101 años."],
+    portrait: { file: "johnson-portrait.webp", size: [800, 1000],
+      alt: ["Black and white photo: Katherine Johnson","Ảnh chụp đen trắng: Katherine Johnson","Foto en blanco y negro: Katherine Johnson"],
+      caption: ["Katherine Johnson in 1983.",
+        "Katherine Johnson năm 1983.",
+        "Katherine Johnson en 1983."],
+      credit: "NASA · Public domain", link: "https://commons.wikimedia.org/wiki/File:Katherine_Johnson_1983.jpg" },
+    work: { file: "johnson-work.webp", size: [800, 1008],
+      alt: ["Black and white photo: Katherine Johnson","Ảnh chụp đen trắng: Katherine Johnson","Foto en blanco y negro: Katherine Johnson"],
+      caption: ["At work at NASA, 1966.",
+        "Khi làm việc ở NASA, năm 1966.",
+        "Trabajando en la NASA, 1966."],
+      credit: "Wikimedia Commons · Public domain", link: "https://commons.wikimedia.org/wiki/File:Katherine_Johnson_at_NASA,_in_1966.jpg" },
+    sources: [
+      { title: "J. J. O’Connor, E. F. Robertson: “Katherine Johnson”, MacTutor, University of St Andrews", link: "https://mathshistory.st-andrews.ac.uk/Biographies/Johnson_Katherine/" },
+      { title: "“Katherine Johnson”, Wikipedia", link: "https://en.wikipedia.org/wiki/Katherine_Johnson" }
+    ]
   }
 };
