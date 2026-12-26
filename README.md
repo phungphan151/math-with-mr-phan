@@ -73,6 +73,14 @@ Under each film, students can read a short biography in English, Vietnamese or S
 - Use only pictures that are free to share (public domain, CC0 or Creative Commons), and keep the credit and the link.
 - Then add 1 to the `?v=` of the files you changed in `torch-of-numbers.html`.
 
+## Films on the Torch of Numbers page
+
+The films are tall (9:16). The list is `data/films.js`, and the notes at its top explain each part.
+
+- When a film is on YouTube, add its `id`. Until then the page shows "Coming soon" or its `release` day.
+- Its picture is a 720×1280 frame of the film in `assets/films/`. Without one, the page shows the person from the banner.
+- Then add 1 to the `?v=` of `data/films.js` in `torch-of-numbers.html`.
+
 ## The mathematicians on the Torch of Numbers page
 
 Tap one, and they introduce themselves. The words are in `data/mathematicians.js`, and the code is `js/mathematicians.js`.

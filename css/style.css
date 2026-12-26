@@ -339,26 +339,24 @@ main{overflow-x:clip} /* the page must not scroll sideways while a card slides i
 .thinker-says::before{content:"";position:absolute;bottom:100%;left:clamp(22px,var(--tail),calc(100% - 22px));width:18px;height:18px;margin:0 0 -10px -12px;border:solid var(--navy);border-width:3px 0 0 3px;background:#fff;transform:rotate(45deg)}
 .thinkers strong{font:800 1.15rem/1.2 var(--body);color:#fff} /* not Fredoka: it has no Vietnamese letters */
 .thinkers span{font-size:.95rem}
-.film .actions{justify-content:flex-start;margin:0}
-.film{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,3.5vw,44px);align-items:start}
-.film-main{display:grid;gap:22px}
+/* The films are tall (9:16), like the player on the other video pages */
+.film{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:start}
+.film .actions{justify-content:flex-start;margin:6px 0 0}
+.film-main{width:min(380px,calc((100dvh - 48px)*9/16));min-width:260px;scroll-margin-top:16px}
 .film-main>.from-right{animation:from-right .3s ease-out}
 .film-main>.from-left{animation:from-left .3s ease-out}
-.film-side{display:grid;gap:26px}
+.film-side{display:grid;gap:30px}
 .film-tools{display:grid;gap:14px}
-.film-tools .pager{margin:0}
-.film-tools .find input{min-height:48px}
-/* Side by side: picture and words on top, then the buttons and the search box in one row */
-@media (min-width:720px){
-  .film{row-gap:22px}
-  .film-main,.film-side{display:contents}
-  .film-screen,.film .actions{grid-column:1}
-  .film-text,.film-tools{grid-column:2}
-  .film-screen,.film-text{grid-row:1}
-  .film .actions,.film-tools{grid-row:2}
-}
+.film-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.film-pick{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;padding:0;border:0;background:none;color:var(--navy);font:800 .92rem/1.2 var(--body);text-align:center;cursor:pointer}
+.film-thumb{display:block;aspect-ratio:9/16;border:var(--line);border-radius:14px;overflow:hidden;transition:translate .12s ease}
+.film-pick:hover .film-thumb{translate:0 -3px}
+.film-pick[aria-current]{color:var(--purple-dark)}
+.film-pick[aria-current] .film-thumb{outline:4px solid var(--purple);outline-offset:2px}
+.film-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.film img.film-person{padding:16% 8% 0;object-fit:contain;object-position:50% 100%;background:linear-gradient(#12143F,#2B2472 50%,#5E3474 78%,#94484A)}
 .film-soon{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:16px;background:#FFEFC4;font-weight:800;line-height:1.2}
-.film-screen{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;overflow:hidden;background:var(--navy);color:var(--navy)}
+.film-screen{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;overflow:hidden;background:var(--navy);color:var(--navy)}
 .film-screen img,.film-screen iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
 button.film-screen{cursor:pointer}
 .film-text{display:grid;gap:12px;justify-items:start}
@@ -525,6 +523,7 @@ button.film-screen{cursor:pointer}
 @media (max-width:619px){.social{grid-template-columns:1fr}}
 @media (max-width:719px){
   .film{grid-template-columns:minmax(0,1fr)}
+  .film-main{width:min(100%,380px,calc((100dvh - 32px)*9/16));margin-inline:auto}
   .thinkers{grid-template-columns:repeat(3,minmax(0,1fr))}
   .thinker-art{max-width:130px}
   .thinker-says{padding:9px 13px;font-size:.95rem;line-height:1.3}

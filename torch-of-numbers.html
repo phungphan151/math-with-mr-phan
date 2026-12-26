@@ -15,15 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=25">
+<link rel="stylesheet" href="css/style.css?v=26">
 <script src="data/holidays.js?v=2"></script>
 <script src="js/holidays.js?v=5"></script>
 <script src="js/visual-mode.js?v=1"></script>
 <script src="js/main.js?v=12" defer></script>
 <script src="js/visits.js?v=3" defer></script>
-<script src="data/films.js?v=5" defer></script>
+<script src="data/films.js?v=6" defer></script>
 <script src="data/biographies.js?v=1" defer></script>
-<script src="js/films.js?v=6" defer></script>
+<script src="js/films.js?v=7" defer></script>
 <script src="data/mathematicians.js?v=1" defer></script>
 <script src="js/mathematicians.js?v=2" defer></script>
 </head>
@@ -84,21 +84,17 @@
   </div>
   <section class="section" aria-label="Films">
     <div class="wrap film">
-      <div class="film-main" id="film-main"><noscript><p><a href="https://www.youtube.com/watch?v=_FhPbHbNSSk">Watch Film 1 on YouTube</a></p></noscript></div>
+      <div class="film-main" id="film-main"><noscript><p><a href="https://www.youtube.com/@MathWithMrPhan/shorts">Watch the films on YouTube</a></p></noscript></div>
       <div class="film-side">
         <div class="film-text" id="film-text" aria-live="polite"></div>
         <div class="film-tools" id="film-tools" hidden>
-          <span class="sr-only" id="film-count" role="status"></span>
+          <div class="episodes-head"><h3>All films</h3><span id="film-count" role="status"></span></div>
           <label class="find"><span class="sr-only">Search films</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
             <input type="search" id="film-search" placeholder="Search by name or word" autocomplete="off">
           </label>
           <p class="note" id="film-none" hidden>No film matches. Try a name, like “Eratosthenes”, or a word, like “Earth”.</p>
-          <div class="pager" id="film-pager" hidden>
-            <button class="btn" type="button" id="film-prev" aria-label="Previous film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <input type="range" id="film-slider" min="1" value="1" aria-label="Choose a film">
-            <button class="btn" type="button" id="film-next" aria-label="Next film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-          </div>
+          <ul class="film-list" id="film-list"></ul>
         </div>
       </div>
     </div>
