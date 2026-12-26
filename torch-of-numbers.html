@@ -15,15 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=26">
+<link rel="stylesheet" href="css/style.css?v=27">
 <script src="data/holidays.js?v=2"></script>
 <script src="js/holidays.js?v=5"></script>
 <script src="js/visual-mode.js?v=1"></script>
 <script src="js/main.js?v=12" defer></script>
 <script src="js/visits.js?v=3" defer></script>
-<script src="data/films.js?v=6" defer></script>
-<script src="data/biographies.js?v=1" defer></script>
-<script src="js/films.js?v=7" defer></script>
+<script src="data/films.js?v=8" defer></script>
+<script src="data/biographies.js?v=2" defer></script>
+<script src="js/films.js?v=8" defer></script>
 <script src="data/mathematicians.js?v=1" defer></script>
 <script src="js/mathematicians.js?v=2" defer></script>
 </head>
@@ -68,7 +68,7 @@
   <div class="torch">
     <div class="wrap">
       <h1>Torch of Numbers</h1>
-      <p class="lead">Meet the great mathematicians of the world. Each animated film tells the story of one person and the idea they passed on to us. Tap a person to say hi!</p>
+      <p class="lead">Meet the great mathematicians of the world. Each short film tells the story of one person and the idea they passed on to us, from ancient times to today. Tap a person to say hi!</p>
       <div class="thinkers-box">
       <ul class="thinkers" aria-label="Mathematicians in this series">
         <li><button type="button" class="thinker" data-name="pythagoras"><span class="thinker-art"><img src="assets/mathematicians/pythagoras.webp" alt="" width="400" height="698"></span><strong>Pythagoras</strong><span>Greece</span><span>Right triangles</span></button></li>
@@ -88,12 +88,14 @@
       <div class="film-side">
         <div class="film-text" id="film-text" aria-live="polite"></div>
         <div class="film-tools" id="film-tools" hidden>
-          <div class="episodes-head"><h3>All films</h3><span id="film-count" role="status"></span></div>
+          <div class="episodes-head"><h3>Choose a time in history</h3><span id="film-count" role="status"></span></div>
+          <div class="film-eras" id="film-eras" role="group" aria-label="Time in history"></div>
           <label class="find"><span class="sr-only">Search films</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
             <input type="search" id="film-search" placeholder="Search by name or word" autocomplete="off">
           </label>
           <p class="note" id="film-none" hidden>No film matches. Try a name, like “Eratosthenes”, or a word, like “Earth”.</p>
+          <p class="note" id="film-soon" hidden>Films about these mathematicians are coming soon.</p>
           <ul class="film-list" id="film-list"></ul>
         </div>
       </div>

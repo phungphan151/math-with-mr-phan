@@ -69,6 +69,7 @@ YouTube videos don't play when you open the file by double-clicking. To test thi
 Under each film, students can read a short biography in English, Vietnamese or Spanish, with pictures and sources. The browser remembers the language.
 
 - The words, pictures and sources are in `data/biographies.js`. Every text is a list: English, Vietnamese, Spanish.
+- Pictures are optional: leave out `portrait` or `work` when there is no free picture. Always write the credit, link and license.
 - For a new film, add a block there, put its two pictures in `assets/biographies/`, and write the same name after `person:` in `data/films.js`. Without `person`, the film shows no biography.
 - Use only pictures that are free to share (public domain, CC0 or Creative Commons), and keep the credit and the link.
 - Then add 1 to the `?v=` of the files you changed in `torch-of-numbers.html`.
@@ -76,6 +77,8 @@ Under each film, students can read a short biography in English, Vietnamese or S
 ## Films on the Torch of Numbers page
 
 The films are tall (9:16). The list is `data/films.js`, and the notes at its top explain each part.
+
+The films are sorted by time in history: Ancient, Medieval, Renaissance, Modern. The four buttons come from `window.ERAS` in the same file, and `era:` puts a film under its button. The page opens on the newest film that is already out.
 
 - When a film is on YouTube, add its `id`. Until then the page shows "Coming soon" or its `release` day.
 - Its picture is a 720×1280 frame of the film in `assets/films/`. Without one, the page shows the person from the banner.

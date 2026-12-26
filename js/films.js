@@ -16,7 +16,7 @@
 
   // The film's own tall picture, or the person from the banner on a night sky.
   const poster = ({ picture, person }) => picture
-    ? el("img", { src: picture, alt: "", width: 720, height: 1280 })
+    ? el("img", { src: picture, alt: "", width: 720, height: 1280, loading: "lazy" })
     : el("img", { className: "film-person", src: `assets/mathematicians/${person}.webp`, alt: "", width: 400, height: 698 });
 
   // Returns what goes under the banner: the screen (left), and the words with their buttons (right).
@@ -31,7 +31,7 @@
 
     const start = release && new Date(release);
     if (start > Date.now()) {
-      soon(`Coming ${start.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`);
+      soon(`Coming ${start.toLocaleString("en-US", { month: "short", day: "numeric", ...(start.getFullYear() !== new Date().getFullYear() && { year: "numeric" }), hour: "numeric", minute: "2-digit" })}`);
     } else if (!id) {
       // It is out, but its address is not in data/films.js yet: the channel has it.
       if (start) actions.prepend(youtubeLink("@MathWithMrPhan/shorts"));
@@ -94,14 +94,14 @@
     $("bio-name").textContent = bio.name[lang];
     $("bio-dates").textContent = bio.dates[lang];
     $("bio-body").replaceChildren(
-      figure("bio-portrait", bio.portrait),
-      el("div", { className: "bio-life" },
+      ...(bio.portrait ? [figure("bio-portrait", bio.portrait)] : []),
+      el("div", { className: bio.portrait ? "bio-life" : "bio-life bio-wide" },
         ...bio.life.map((p) => el("p", {}, p[lang])),
         el("div", { className: "bio-note" }, el("h3", {}, LABELS.note[lang]), el("p", {}, bio.note[lang]))),
-      el("div", { className: "bio-works" },
+      el("div", { className: bio.work ? "bio-works" : "bio-works bio-wide" },
         el("h3", {}, LABELS.works[lang]),
         el("ul", {}, ...bio.works.map((w) => el("li", {}, ...rich(w[lang]))))),
-      figure("bio-work", bio.work),
+      ...(bio.work ? [figure("bio-work", bio.work)] : []),
       el("div", { className: "bio-sources" },
         el("h3", {}, LABELS.sources[lang]),
         el("ul", {}, ...bio.sources.map((s) => el("li", {}, outLink(s.title, s.link))))));
@@ -131,6 +131,8 @@
     const { main, text } = filmParts(film);
     $("film-main").replaceChildren(...main);
     $("film-text").replaceChildren(...text);
+    if (first || (film.era !== era && !search.value.trim())) showEra(film.era);
+    era = film.era;
     person = film.person;
     showBio();
     if (first) return;
@@ -141,20 +143,36 @@
     }
   }
 
-  // Searching only filters the small pictures, so typing never stops the film that is playing.
-  search.addEventListener("input", () => {
+  /* ---------- The four times in history: a button shows the films of that time ---------- */
+  let era;
+  const eras = window.ERAS;
+  const eraButtons = eras.map(({ id, name, years }) => el("button", { type: "button", className: "film-era", onclick: () => { search.value = ""; showEra(id); } },
+    name, el("small", {}, years)));
+  $("film-eras").append(...eraButtons);
+
+  function showEra(id) {
+    era = id;
+    filter();
+  }
+
+  // Searching looks in every time in history. It only filters the small pictures, so typing never stops the film that is playing.
+  function filter() {
     const words = plain(search.value).split(/\s+/).filter(Boolean);
     let count = 0;
     films.forEach((f, i) => {
       const text = plain([f.name, f.label, f.title, f.about, f.keywords, f.simulation && f.simulation.title].filter(Boolean).join(" "));
-      const match = words.every((word) => text.includes(word));
+      const match = words.length ? words.every((word) => text.includes(word)) : f.era === era;
       picks[i].parentNode.hidden = !match;
       if (match) count++;
     });
+    eraButtons.forEach((button, i) => button.setAttribute("aria-pressed", !words.length && eras[i].id === era));
     $("film-count").textContent = words.length ? `${count} found` : `${count} films`;
-    $("film-none").hidden = count > 0;
-  });
-  $("film-count").textContent = `${films.length} films`;
+    $("film-none").hidden = !words.length || count > 0;
+    $("film-soon").hidden = words.length > 0 || count > 0;
+  }
+  search.addEventListener("input", filter);
   $("film-tools").hidden = false;
-  show(films[0]);
+
+  // Start with the newest film that is out, or the first one that is coming.
+  show(films.filter((f) => !f.release || new Date(f.release) <= Date.now()).pop() || films[0]);
 })();

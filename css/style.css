@@ -347,6 +347,11 @@ main{overflow-x:clip} /* the page must not scroll sideways while a card slides i
 .film-main>.from-left{animation:from-left .3s ease-out}
 .film-side{display:grid;gap:30px}
 .film-tools{display:grid;gap:14px}
+.film-eras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.film-era{display:grid;gap:2px;justify-items:center;align-content:center;min-height:58px;padding:8px 6px;border:var(--line);border-radius:16px;background:#fff;color:var(--navy);font:800 1rem/1.2 var(--body);cursor:pointer}
+.film-era small{font-size:.8rem;font-weight:600}
+.film-era:hover{background:#ECE9FC}
+.film-era[aria-pressed=true]{background:var(--purple);color:#fff}
 .film-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px;margin:0;padding:0;list-style:none}
 .film-pick{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;padding:0;border:0;background:none;color:var(--navy);font:800 .92rem/1.2 var(--body);text-align:center;cursor:pointer}
 .film-thumb{display:block;aspect-ratio:9/16;border:var(--line);border-radius:14px;overflow:hidden;transition:translate .12s ease}
@@ -377,6 +382,7 @@ button.film-screen{cursor:pointer}
 .bio figcaption small{display:block;margin-top:4px;font-size:.85rem;color:var(--muted);overflow-wrap:anywhere}
 .bio-portrait,.bio-work{grid-column:span 2}
 .bio-life,.bio-works{grid-column:span 3;display:grid;gap:14px}
+.bio-body>.bio-wide{grid-column:1/-1}
 .bio-note{display:grid;gap:6px;margin-top:4px;padding:16px 18px;border-radius:14px;background:#FFEFC4}
 .bio ul{display:grid;gap:12px;margin:0;padding-left:1.2em}
 .bio-sources{grid-column:1/-1;display:grid;gap:8px;padding-top:20px;border-top:2px solid var(--grid);font-size:.95rem}
@@ -523,6 +529,7 @@ button.film-screen{cursor:pointer}
 @media (max-width:619px){.social{grid-template-columns:1fr}}
 @media (max-width:719px){
   .film{grid-template-columns:minmax(0,1fr)}
+  .film-eras{grid-template-columns:repeat(2,minmax(0,1fr))}
   .film-main{width:min(100%,380px,calc((100dvh - 32px)*9/16));margin-inline:auto}
   .thinkers{grid-template-columns:repeat(3,minmax(0,1fr))}
   .thinker-art{max-width:130px}
