@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+  <rect width="400" height="220" fill="#E6E0FF"/>
+  <g stroke="#1E2140" stroke-width="5" stroke-linejoin="round">
+    <g transform="translate(28 34)"><path d="M0 0h44l-5 46q-.6 5-5 5H10q-4.4 0-5-5z" fill="#3B82F6"/><ellipse cx="22" cy="0" rx="22" ry="8" fill="#93BDFF"/></g><g transform="translate(84 34)"><path d="M0 0h44l-5 46q-.6 5-5 5H10q-4.4 0-5-5z" fill="#3B82F6"/><ellipse cx="22" cy="0" rx="22" ry="8" fill="#93BDFF"/></g><g transform="translate(140 34)"><path d="M0 0h44l-5 46q-.6 5-5 5H10q-4.4 0-5-5z" fill="#3B82F6"/><ellipse cx="22" cy="0" rx="22" ry="8" fill="#93BDFF"/></g>
+    <g transform="translate(56 136)"><path d="M0 0h44l-5 46q-.6 5-5 5H10q-4.4 0-5-5z" fill="#FFC93C"/><ellipse cx="22" cy="0" rx="22" ry="8" fill="#FFE59A"/></g><g transform="translate(112 136)"><path d="M0 0h44l-5 46q-.6 5-5 5H10q-4.4 0-5-5z" fill="#FFC93C"/><ellipse cx="22" cy="0" rx="22" ry="8" fill="#FFE59A"/></g>
+    <path d="M250 88Q310-2 370 88" fill="none"/>
+    <path d="M246 84H374L361 184Q360 194 350 194H270Q260 194 259 184Z" fill="#fff"/>
+    <path d="M250.5 118H369.5L361 184Q360 194 350 194H270Q260 194 259 184Z" fill="#38A65D"/>
+    <rect x="238" y="74" width="144" height="16" rx="8" fill="#fff"/>
+  </g>
+  <path d="M200 110h26M216 98l12 12-12 12" fill="none" stroke="#1E2140" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="310" y="170" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-size="42" font-weight="700" fill="#fff">3 : 2</text>
+</svg>
