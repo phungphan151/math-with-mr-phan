@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Math with Mr. Phan",
+  "short_name": "Mr. Phan Math",
+  "description": "Free interactive math simulations and short videos for grades 6–8. No login and no ads.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FDFBF3",
+  "theme_color": "#FFFFFF",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "/assets/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Simulations", "url": "/simulations.html", "icons": [{ "src": "/assets/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "State Math Test Practice", "url": "/sbac-practice.html", "icons": [{ "src": "/assets/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
