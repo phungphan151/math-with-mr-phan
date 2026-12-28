@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /apps-src/
+Allow: /
 
 Sitemap: https://mathwithmrphan.com/sitemap.xml
