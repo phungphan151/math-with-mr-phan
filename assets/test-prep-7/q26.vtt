@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00.400 --> 00:02.770 line:0
+A candle is 20 cm tall.
+
+00:02.770 --> 00:06.280 line:0
+It gets 1.5 cm shorter every hour.
+
+00:06.280 --> 00:10.100 line:0
+After how many hours is it 8 cm tall?
+
+00:14.230 --> 00:15.900 line:0
+Let h be the hours.
+
+00:15.900 --> 00:20.120 line:0
+Start with 20, and take away 1.5 for every hour.
+
+00:20.120 --> 00:21.000 line:0
+We want 8.
+
+00:21.930 --> 00:25.000 line:0
+Take 20 away from both sides.
+
+00:25.000 --> 00:26.900 line:0
+8 minus 20 is −12.
+
+00:27.830 --> 00:30.520 line:0
+Divide both sides by −1.5.
+
+00:30.520 --> 00:35.180 line:0
+A negative divided by a negative is positive.
+
+00:35.180 --> 00:35.900 line:0
+h is 8.
+
+00:36.830 --> 00:38.500 line:0
+Answer: 8 hours

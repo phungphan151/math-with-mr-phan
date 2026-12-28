@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00.400 --> 00:02.880 line:0
+A phone battery is at 28%.
+
+00:02.880 --> 00:05.640 line:0
+It gains 8% every 10 minutes.
+
+00:05.640 --> 00:09.170 line:0
+How many minutes until it is at 100%?
+
+00:13.300 --> 00:16.410 line:0
+Let c be the number of 10-minute parts.
+
+00:16.410 --> 00:19.510 line:0
+Start with 28, and add 8 for each part.
+
+00:19.510 --> 00:20.470 line:0
+We want 100.
+
+00:21.400 --> 00:23.760 line:0
+Take 28 away from both sides.
+
+00:23.760 --> 00:25.970 line:0
+The battery still needs 72.
+
+00:26.900 --> 00:31.430 line:0
+72 divided by 8 is 9. So it needs 9 parts.
+
+00:32.370 --> 00:35.020 line:0
+Careful. Each part is 10 minutes.
+
+00:35.020 --> 00:37.030 line:0
+9 times 10 is 90 minutes.
+
+00:37.970 --> 00:39.800 line:0
+Answer: 90 minutes

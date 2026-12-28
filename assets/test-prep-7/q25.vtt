@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00.400 --> 00:04.110 line:0
+An elevator can carry at most 1,200 pounds.
+
+00:04.110 --> 00:06.270 line:0
+A cart weighs 240 pounds.
+
+00:06.270 --> 00:08.510 line:0
+Each box weighs 40 pounds.
+
+00:08.510 --> 00:13.600 line:0
+Write an inequality for b, the number of boxes on the cart.
+
+00:17.730 --> 00:20.110 line:0
+The cart is 240 pounds.
+
+00:20.110 --> 00:22.700 line:0
+b boxes weigh 40 times b.
+
+00:23.630 --> 00:27.160 line:0
+At most 1,200 means 1,200 or less.
+
+00:27.160 --> 00:30.800 line:0
+So use the less than or equal sign.
+
+00:31.730 --> 00:33.780 line:0
+Let’s solve it to see.
+
+00:33.780 --> 00:36.860 line:0
+Take away 240, then divide by 40.
+
+00:36.860 --> 00:39.930 line:0
+The cart can hold up to 24 boxes.
+
+00:40.870 --> 00:46.800 line:0
+Answer: 240 + 40b ≤ 1,200

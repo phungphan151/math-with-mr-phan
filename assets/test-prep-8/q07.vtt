@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00.400 --> 00:04.170 line:0
+A pump moves 8 liters of water every 5 minutes.
+
+00:04.170 --> 00:05.930 line:0
+It starts at 0 liters.
+
+00:05.930 --> 00:08.900 line:0
+Graph the liters, y, after x minutes.
+
+00:13.030 --> 00:15.450 line:0
+At 0 minutes there are 0 liters.
+
+00:15.450 --> 00:17.870 line:0
+At 5 minutes there are 8 liters.
+
+00:18.800 --> 00:21.450 line:0
+Another 5 minutes gives 8 more liters.
+
+00:21.450 --> 00:23.530 line:0
+So at 10 minutes there are 16.
+
+00:24.470 --> 00:29.590 line:0
+The speed never changes, so the points make a straight line.
+
+00:29.590 --> 00:32.670 line:0
+The slope is 8 divided by 5, or 1.6.
+
+00:33.600 --> 00:37.430 line:0
+Answer: a line from (0, 0) through (5, 8)

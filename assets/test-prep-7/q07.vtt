@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00.400 --> 00:04.840 line:0
+The graph shows how many meters, d, a turtle walks in t minutes.
+
+00:04.840 --> 00:06.500 line:0
+Write an equation for d.
+
+00:10.630 --> 00:13.620 line:0
+Look for a point where two grid lines cross.
+
+00:13.620 --> 00:16.330 line:0
+In 4 minutes, the turtle walks 6 meters.
+
+00:17.270 --> 00:20.090 line:0
+Divide the meters by the minutes.
+
+00:20.090 --> 00:21.970 line:0
+6 divided by 4 is 3/2.
+
+00:22.900 --> 00:26.240 line:0
+So d = 3/2 t. Check with 8 minutes.
+
+00:26.240 --> 00:30.530 line:0
+3/2 times 8 is 12, and the graph says 12 too.
+
+00:31.470 --> 00:33.800 line:0
+Answer: d = 3/2 t

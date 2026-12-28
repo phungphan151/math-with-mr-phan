@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00.400 --> 00:05.750 line:0
+For which number k does this equation have no solution?
+
+00:05.750 --> 00:07.400 line:0
+kx + 6 = 3x + 10.
+
+00:11.530 --> 00:16.030 line:0
+There is no solution when the x’s disappear and something false is left.
+
+00:16.970 --> 00:18.840 line:0
+The right side has 3x.
+
+00:18.840 --> 00:22.330 line:0
+If the left side has 3x too, they cancel.
+
+00:22.330 --> 00:25.650 line:0
+Then 6 = 10 is left, and that is false.
+
+00:25.650 --> 00:26.500 line:0
+So k is 3.
+
+00:27.430 --> 00:30.670 line:0
+With any other k, there is one answer.
+
+00:30.670 --> 00:34.830 line:0
+If k is 0, then 6 = 3x + 10, and we can solve it.
+
+00:35.770 --> 00:38.130 line:0
+Answer: B, k = 3
