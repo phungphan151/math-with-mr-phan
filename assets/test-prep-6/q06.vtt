@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00.400 --> 00:03.470 line:0
+A machine wraps 56 candies in 40 seconds.
+
+00:03.470 --> 00:07.730 line:0
+At this speed, how many candies does it wrap in 1 minute?
+
+00:11.870 --> 00:13.620 line:0
+1 minute is 60 seconds.
+
+00:13.620 --> 00:16.430 line:0
+So we want the candies in 60 seconds.
+
+00:17.370 --> 00:20.460 line:0
+40 seconds is 4 groups of 10.
+
+00:20.460 --> 00:23.670 line:0
+56 divided by 4 is 14 candies.
+
+00:24.600 --> 00:27.730 line:0
+60 seconds is 6 groups of 10.
+
+00:27.730 --> 00:29.570 line:0
+6 times 14 is 84.
+
+00:30.500 --> 00:32.630 line:0
+Answer: 84 candies

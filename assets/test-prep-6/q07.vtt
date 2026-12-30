@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00.400 --> 00:03.790 line:0
+A bakery makes 240 rolls every 4 hours.
+
+00:03.790 --> 00:06.050 line:0
+It bakes 7 hours each day.
+
+00:06.050 --> 00:11.700 line:0
+What is the smallest number of days it needs to make 2,500 rolls?
+
+00:15.830 --> 00:20.270 line:0
+240 divided by 4 is 60 rolls every hour.
+
+00:21.200 --> 00:25.700 line:0
+7 hours times 60 is 420 rolls every day.
+
+00:26.630 --> 00:31.900 line:0
+2,500 divided by 420 is almost 6.
+
+00:32.830 --> 00:35.550 line:0
+5 days make only 2,100 rolls.
+
+00:35.550 --> 00:39.200 line:0
+That is not enough. So it needs 6 days.
+
+00:40.130 --> 00:41.670 line:0
+Answer: 6 days

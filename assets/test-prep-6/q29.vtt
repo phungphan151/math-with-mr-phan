@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.400 --> 00:05.420 line:0
+A box is 10 inches long, 7.5 inches wide and 5 inches tall.
+
+00:05.420 --> 00:11.300 line:0
+How many cubes fit in the box, if every edge of a cube is 2.5 inches?
+
+00:15.430 --> 00:18.900 line:0
+10 divided by 2.5 is 4.
+
+00:18.900 --> 00:22.520 line:0
+7.5 divided by 2.5 is 3.
+
+00:22.520 --> 00:25.830 line:0
+5 divided by 2.5 is 2.
+
+00:26.770 --> 00:30.070 line:0
+The bottom layer has 4 times 3, or 12 cubes.
+
+00:31.000 --> 00:34.370 line:0
+There are 2 layers. 2 times 12 is 24.
+
+00:35.300 --> 00:37.330 line:0
+Answer: 24 cubes

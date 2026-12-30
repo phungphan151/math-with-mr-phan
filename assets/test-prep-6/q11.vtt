@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.400 --> 00:02.890 line:0
+The grid shows two points, P and Q.
+
+00:02.890 --> 00:06.300 line:0
+What is the distance, in units, between P and Q?
+
+00:10.430 --> 00:13.310 line:0
+P is at (4, 5). Q is at (4, −3).
+
+00:13.310 --> 00:18.070 line:0
+Both are at 4 across, so the line goes straight down.
+
+00:19.000 --> 00:21.880 line:0
+From P down to the axis is 5 units.
+
+00:21.880 --> 00:24.770 line:0
+From the axis down to Q is 3 units.
+
+00:25.700 --> 00:29.370 line:0
+5 plus 3 is 8. The distance is 8 units.
+
+00:30.300 --> 00:31.970 line:0
+Answer: 8 units
