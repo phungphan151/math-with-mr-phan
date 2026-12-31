@@ -1,0 +1,2 @@
+/*! © 2026 Phung Phan, Math with Mr. Phan (https://mathwithmrphan.com). All rights reserved. Do not copy to another website or app. */
+(()=>{const e=(window.GRADES||[])[0]?.id,t=(window.VIDEOS||[]).filter(t=>t.title&&t.grade===e),i=t.filter(e=>e.release&&new Date(e.release)<=Date.now()).pop()||t[0];if(!i?.picture)return;const r=document.createElement("link");Object.assign(r,{rel:"preload",as:"image",href:i.picture,fetchPriority:"high"}),document.head.append(r)})();
