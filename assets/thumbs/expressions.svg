@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+  <rect width="400" height="220" fill="#E7E0FF"/>
+  <g stroke="#1E2140" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" font-family="Fredoka,Nunito,sans-serif" font-weight="700" text-anchor="middle">
+    <rect x="40" y="26" width="72" height="72" rx="16" fill="#FFD9BD"/><text x="76" y="77" font-size="42" fill="#B34700" stroke="none">3</text><rect x="122" y="26" width="72" height="72" rx="16" fill="#CFE0FF"/><text x="158" y="77" font-size="42" fill="#1D4ED8" stroke="none">x</text><rect x="206" y="26" width="72" height="72" rx="16" fill="#fff"/><text x="242" y="77" font-size="42" fill="#1E2140" stroke="none">+</text><rect x="290" y="26" width="72" height="72" rx="16" fill="#FFD9BD"/><text x="326" y="77" font-size="42" fill="#B34700" stroke="none">2</text><path d="M200 106v20M190 118l10 10 10-10" fill="none" stroke="#5B47E0" stroke-width="6"/><rect x="78" y="136" width="244" height="64" rx="18" fill="#fff"/><text x="200" y="182" font-size="40" stroke="none"><tspan fill="#B34700">3</tspan><tspan fill="#1D4ED8">x</tspan><tspan fill="#1E2140"> + </tspan><tspan fill="#B34700">2</tspan></text>
+  </g>
+</svg>
