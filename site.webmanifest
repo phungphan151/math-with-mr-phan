@@ -17,6 +17,7 @@
   ],
   "shortcuts": [
     { "name": "Simulations", "url": "/simulations.html", "icons": [{ "src": "/assets/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Practice Quizzes", "url": "/quick-lessons.html#practice-quiz", "icons": [{ "src": "/assets/app/icon-192.png", "sizes": "192x192" }] },
     { "name": "State Math Test Practice", "url": "/sbac-practice.html", "icons": [{ "src": "/assets/app/icon-192.png", "sizes": "192x192" }] }
   ]
 }
